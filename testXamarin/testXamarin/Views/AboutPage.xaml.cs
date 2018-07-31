@@ -42,31 +42,39 @@ namespace testXamarin.Views
 			if (CrossBleAdapter.Current != null)
 			{
 				var test = CrossBleAdapter.Current.Status;
-				CrossBleAdapter.Current.SetAdapterState(true);
+				//CrossBleAdapter.Current.SetAdapterState(true);
 				var test4 = CrossBleAdapter.Current.Status;
 				var scan = CrossBleAdapter.Current.Scan();
 				scan.Subscribe(scanResult =>
 				{
-					// Once finding the device/scanresult you want
-					if (scanResult.Device.Name == "Pepa") {
-						var devicePepa = scanResult.Device;
-						devicePepa.Connect();
+                    try
+                    {
+                        // Once finding the device/scanresult you want
+                        if (scanResult.Device.Name == "Pepa")
+                        {
+                            var devicePepa = scanResult.Device;
+                            devicePepa.Connect();
 
-						devicePepa.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
-						{
-							// read, write, or subscribe to notifications here
-							var result = characteristic.Read(); // use result.Data to see response
-							
-							byte[] bytes = new byte[] { 1, 0, 1 };
-							characteristic.Write(bytes);
+                            devicePepa.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
+                            {
+                                // read, write, or subscribe to notifications here
+                                var result = characteristic.Read(); // use result.Data to see response
 
-							characteristic.EnableNotifications();
-							characteristic.WhenNotificationReceived().Subscribe(newresult =>
-							{
-								//var test5 = result.Data;
-							});
-						});
-					}
+                                byte[] bytes = new byte[] { 1, 0, 1 };
+                                characteristic.Write(bytes);
+
+                                characteristic.EnableNotifications();
+                                characteristic.WhenNotificationReceived().Subscribe(newresult =>
+                                {
+                                    //var test5 = result.Data;
+                                });
+                            });
+                        }
+                    }
+                    catch (Exception e) {
+                        var testerror = e.Message;
+                    }
+
 					
 				});
 				var test1 = CrossBleAdapter.Current.Status;
@@ -97,10 +105,10 @@ namespace testXamarin.Views
 			
 		}
 
-		private async Task<byte[]> GetCharacteristic(Plugin.BluetoothLE.IGattCharacteristic characteristic) {
+		/*private async Task<byte[]> GetCharacteristic(Plugin.BluetoothLE.IGattCharacteristic characteristic) {
 			var result = await characteristic.Read(); // use result.Data to see response
 			return result.Data;
-		}
+		}*/
 
 		private void InitService(Plugin.BluetoothLE.Server.IGattService service)
 		{
