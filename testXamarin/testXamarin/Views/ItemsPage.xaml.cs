@@ -22,6 +22,15 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
+            MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                   this.BackgroundServiceLabel.Text = e;
+                     
+                });
+            });
+
             BindingContext = viewModel = new ItemsViewModel();
         }
 

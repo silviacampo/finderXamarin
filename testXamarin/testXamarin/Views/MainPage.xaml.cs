@@ -12,14 +12,7 @@ namespace testXamarin.Views
 		{
 			InitializeComponent ();
 
-			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
-			{
-				Device.BeginInvokeOnMainThread(() =>
-				{
-					//BackgroundServiceLabel.Text = e;
-					// <Label Text="Welcome to Xamarin Forms!" x: Name = "BackgroundServiceLabel"   VerticalOptions = "Center" HorizontalOptions = "Center" />
-				});
-			});
+
 		}
 	}
 }
