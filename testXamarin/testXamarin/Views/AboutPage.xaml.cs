@@ -15,7 +15,12 @@ namespace testXamarin.Views
 	{
 		public AboutPage()
 		{
-			InitializeComponent();
+            InitializeComponent();
+
+
+// https://xamarinhelp.com/xamarin-background-tasks/
+			// in xcode: First, enable Background Fetch. Go to Properties > iOS Application and Background Modes to enable Background Fetch.
+
 
             /*var saveButton = new Button { Text = "Save" };
 			saveButton.Clicked += (sender, e) => {
@@ -55,7 +60,7 @@ namespace testXamarin.Views
                     try
                     {
                         // Once finding the device/scanresult you want
-                        this.BLELabel.Text = scanResult.Device.Name + "found";
+                        this.BLELabel.Text = scanResult.Device.Name + "found!";
                         if (scanResult.Device.Name == "Pepa")
                         {
                             var devicePepa = scanResult.Device;
