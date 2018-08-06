@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Plugin.BluetoothLE;
 using Plugin.BluetoothLE.Server;
 using testXamarin.Services;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -16,7 +17,7 @@ namespace testXamarin.Views
 		{
 			InitializeComponent();
 
-			/*var saveButton = new Button { Text = "Save" };
+            /*var saveButton = new Button { Text = "Save" };
 			saveButton.Clicked += (sender, e) => {
 				DependencyService.Get<ISaveAndLoad>().SaveText("temp.txt", input.Text);
 			};
@@ -25,8 +26,8 @@ namespace testXamarin.Views
 				output.Text = DependencyService.Get<ISaveAndLoad>().LoadText("temp.txt");
 			};
 			*/
-			/*SERVER*/
-			/*
+            /*SERVER*/
+            /*
 			IGattServer server = CrossBleAdapter.Current.CreateGattServer();
 			server.AddService(Guid.NewGuid(), true, InitService);
 
@@ -36,10 +37,14 @@ namespace testXamarin.Views
 				LocalName = "TestServer"
 			});
 			*/
-			/*CLIENT*/
-
-			// discover some devices
-			if (CrossBleAdapter.Current != null)
+            /*CLIENT*/
+            Preferences.Set("my_key", "my_value");
+            var myValue = Preferences.Get("my_key", "default_value");
+            Preferences.Remove("my_key");
+            var myValue1 = Preferences.Get("my_key", "default_value");
+            Preferences.Clear();
+            // discover some devices
+            if (CrossBleAdapter.Current != null)
 			{
 				var test = CrossBleAdapter.Current.Status;
 				//CrossBleAdapter.Current.SetAdapterState(true);
@@ -50,6 +55,7 @@ namespace testXamarin.Views
                     try
                     {
                         // Once finding the device/scanresult you want
+                        this.BLELabel.Text = scanResult.Device.Name + "found";
                         if (scanResult.Device.Name == "Pepa")
                         {
                             var devicePepa = scanResult.Device;
