@@ -12,7 +12,7 @@
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 			<!--Plug-->
 			<Label Text="&#xf1e6;" 
-           FontSize="50"
+           FontSize="25"
            TextColor="SkyBlue"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
@@ -25,8 +25,8 @@
 			</Label>
 			<!--Circle-->
 			<Label Text="&#xf111;" 
-           FontSize="40"
-           TextColor="Red"
+           FontSize="25"
+           TextColor="DarkRed"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
 				<Label.FontFamily>
@@ -37,9 +37,9 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
-
+<!--Antena-->
 			<Label Text="&#xf519;" 
-               FontSize="50"
+           FontSize="25"
            TextColor="Black"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
@@ -51,7 +51,7 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
-			<Label Text="&#xf2a3;" 
+			<!--<Label Text="&#xf2a3;" 
                FontSize="100"
            TextColor="SeaGreen"
            VerticalOptions="Center" 
@@ -76,7 +76,7 @@
                         iOS="Font Awesome 5 Free" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
-			</Label>
+			</Label>-->
 
 			<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Items}"
