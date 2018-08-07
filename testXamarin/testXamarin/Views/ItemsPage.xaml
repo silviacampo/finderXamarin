@@ -4,53 +4,14 @@
              x:Class="testXamarin.Views.ItemsPage"
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
-    </ContentPage.ToolbarItems>
-    <ContentPage.Content>
-        <StackLayout>
-            <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-			<!--Plug-->
-			<Label Text="&#xf1e6;" 
-           FontSize="25"
-           TextColor="SkyBlue"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-				<Label.FontFamily>
-					<OnPlatform x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
-			<!--Circle-->
-			<Label Text="&#xf111;" 
-           FontSize="25"
-           TextColor="DarkRed"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-				<Label.FontFamily>
-					<OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
-<!--Antena-->
-			<Label Text="&#xf519;" 
-           FontSize="25"
-           TextColor="Black"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-				<Label.FontFamily>
-					<OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
+	<ContentPage.ToolbarItems>
+		<ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
+	</ContentPage.ToolbarItems>
+	<ContentPage.Content>
+		<StackLayout>
+			<Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+
+
 			<!--<Label Text="&#xf2a3;" 
                FontSize="100"
            TextColor="SeaGreen"
@@ -87,35 +48,79 @@
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
                  ItemSelected="OnItemSelected">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <StackLayout Padding="10">
-                                <Label Text="{Binding Name}" 
+				<ListView.ItemTemplate>
+					<DataTemplate>
+						<ViewCell>
+							<StackLayout BackgroundColor="#eee"
+                        Orientation="Vertical">
+								<StackLayout Orientation="Horizontal">
+									<Label Text="{Binding Name}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16" />
-								<Label Text="{Binding IsConnected}" 
+									<Label Text="{Binding IsConnected}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="13" />
-								<Label Text="{Binding Battery}" 
+									<!--Circle-->
+									<Label Text="&#xf111;" 
+           FontSize="25"
+           TextColor="DarkRed"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+										<Label.FontFamily>
+											<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>
+									<!--Plug-->
+									<Label Text="&#xf1e6;" 
+           FontSize="25"
+           TextColor="SkyBlue"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+										<Label.FontFamily>
+											<OnPlatform x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>
+									<Label Text="{Binding Battery}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="13" />
-								<Label Text="{Binding Radio}" 
+									<!--Antena-->
+									<Label Text="&#xf519;" 
+           FontSize="25"
+           TextColor="Black"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+										<Label.FontFamily>
+											<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>
+									<Label Text="{Binding Radio}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="13" />
+								</StackLayout>
 								<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" />
-                            </StackLayout>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-        </StackLayout>
-    </ContentPage.Content>
+							</StackLayout>
+						</ViewCell>
+					</DataTemplate>
+				</ListView.ItemTemplate>
+			</ListView>
+		</StackLayout>
+	</ContentPage.Content>
 </ContentPage>
