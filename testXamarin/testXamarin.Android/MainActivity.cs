@@ -7,6 +7,7 @@ using Android.Views;
 using Android.Widget;
 using Android.OS;
 using Android.Content;
+using Android;
 
 namespace testXamarin.Droid
 {
@@ -23,6 +24,13 @@ namespace testXamarin.Droid
             global::Xamarin.Forms.Forms.Init(this, bundle);
             Xamarin.Essentials.Platform.Init(this, bundle);
             LoadApplication(new App());
+
+            this.RequestPermissions(new[]
+           {
+                Manifest.Permission.AccessCoarseLocation,
+                Manifest.Permission.BluetoothPrivileged,
+                Manifest.Permission.WakeLock
+            }, 0);
 
             //StartService(new Intent(this, typeof(PeriodicService)));
             // or Alarm
