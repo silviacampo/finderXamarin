@@ -49,7 +49,8 @@ namespace testXamarin.Views
             var myValue1 = Preferences.Get("my_key", "default_value");
             Preferences.Clear();
             // discover some devices
-            if (CrossBleAdapter.Current != null)
+     /*
+      if (CrossBleAdapter.Current != null)
 			{
 				var test = CrossBleAdapter.Current.Status;
 				//CrossBleAdapter.Current.SetAdapterState(true);
@@ -91,7 +92,10 @@ namespace testXamarin.Views
 				var test1 = CrossBleAdapter.Current.Status;
 				var test3 = CrossBleAdapter.Current.IsScanning;
 			}
-			/*
+		
+            
+            */
+            /*
 			CrossBleAdapter.Current.Scan().Subscribe(scanResult => {
 				// Once finding the device/scanresult you want
 				scanResult.Device.Connect();
