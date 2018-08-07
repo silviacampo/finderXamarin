@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Plugin.BluetoothLE;
 using Plugin.BluetoothLE.Server;
 using testXamarin.Services;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -14,9 +15,14 @@ namespace testXamarin.Views
 	{
 		public AboutPage()
 		{
-			InitializeComponent();
+            InitializeComponent();
 
-			/*var saveButton = new Button { Text = "Save" };
+
+// https://xamarinhelp.com/xamarin-background-tasks/
+			// in xcode: First, enable Background Fetch. Go to Properties > iOS Application and Background Modes to enable Background Fetch.
+
+
+            /*var saveButton = new Button { Text = "Save" };
 			saveButton.Clicked += (sender, e) => {
 				DependencyService.Get<ISaveAndLoad>().SaveText("temp.txt", input.Text);
 			};
@@ -25,8 +31,8 @@ namespace testXamarin.Views
 				output.Text = DependencyService.Get<ISaveAndLoad>().LoadText("temp.txt");
 			};
 			*/
-			/*SERVER*/
-			/*
+            /*SERVER*/
+            /*
 			IGattServer server = CrossBleAdapter.Current.CreateGattServer();
 			server.AddService(Guid.NewGuid(), true, InitService);
 
@@ -36,43 +42,60 @@ namespace testXamarin.Views
 				LocalName = "TestServer"
 			});
 			*/
-			/*CLIENT*/
-
-			// discover some devices
-			if (CrossBleAdapter.Current != null)
+            /*CLIENT*/
+            Preferences.Set("my_key", "my_value");
+            var myValue = Preferences.Get("my_key", "default_value");
+            Preferences.Remove("my_key");
+            var myValue1 = Preferences.Get("my_key", "default_value");
+            Preferences.Clear();
+            // discover some devices
+     /*
+      if (CrossBleAdapter.Current != null)
 			{
 				var test = CrossBleAdapter.Current.Status;
-				CrossBleAdapter.Current.SetAdapterState(true);
+				//CrossBleAdapter.Current.SetAdapterState(true);
 				var test4 = CrossBleAdapter.Current.Status;
 				var scan = CrossBleAdapter.Current.Scan();
 				scan.Subscribe(scanResult =>
 				{
-					// Once finding the device/scanresult you want
-					if (scanResult.Device.Name == "Pepa") {
-						var devicePepa = scanResult.Device;
-						devicePepa.Connect();
+                    try
+                    {
+                        // Once finding the device/scanresult you want
+                        this.BLELabel.Text = scanResult.Device.Name + "found!";
+                        if (scanResult.Device.Name == "Pepa")
+                        {
+                            var devicePepa = scanResult.Device;
+                            devicePepa.Connect();
 
-						devicePepa.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
-						{
-							// read, write, or subscribe to notifications here
-							var result = characteristic.Read(); // use result.Data to see response
-							
-							byte[] bytes = new byte[] { 1, 0, 1 };
-							characteristic.Write(bytes);
+                            devicePepa.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
+                            {
+                                // read, write, or subscribe to notifications here
+                                var result = characteristic.Read(); // use result.Data to see response
 
-							characteristic.EnableNotifications();
-							characteristic.WhenNotificationReceived().Subscribe(newresult =>
-							{
-								//var test5 = result.Data;
-							});
-						});
-					}
+                                byte[] bytes = new byte[] { 1, 0, 1 };
+                                characteristic.Write(bytes);
+
+                                characteristic.EnableNotifications();
+                                characteristic.WhenNotificationReceived().Subscribe(newresult =>
+                                {
+                                    //var test5 = result.Data;
+                                });
+                            });
+                        }
+                    }
+                    catch (Exception e) {
+                        var testerror = e.Message;
+                    }
+
 					
 				});
 				var test1 = CrossBleAdapter.Current.Status;
 				var test3 = CrossBleAdapter.Current.IsScanning;
 			}
-			/*
+		
+            
+            */
+            /*
 			CrossBleAdapter.Current.Scan().Subscribe(scanResult => {
 				// Once finding the device/scanresult you want
 				scanResult.Device.Connect();
@@ -97,10 +120,10 @@ namespace testXamarin.Views
 			
 		}
 
-		private async Task<byte[]> GetCharacteristic(Plugin.BluetoothLE.IGattCharacteristic characteristic) {
+		/*private async Task<byte[]> GetCharacteristic(Plugin.BluetoothLE.IGattCharacteristic characteristic) {
 			var result = await characteristic.Read(); // use result.Data to see response
 			return result.Data;
-		}
+		}*/
 
 		private void InitService(Plugin.BluetoothLE.Server.IGattService service)
 		{

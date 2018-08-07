@@ -22,6 +22,21 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
+            testXamarin.Services.BLE.devicesAvailable = new System.Collections.Generic.List<string>
+            {
+                "[TV] Samsung 7 Series (55) 1",
+                "Bluegiga CR Demo"
+            };
+
+            MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+            {
+                Device.BeginInvokeOnMainThread(() =>
+                {
+                   this.BackgroundServiceLabel.Text = e;
+                     
+                });
+            });
+
             BindingContext = viewModel = new ItemsViewModel();
         }
 

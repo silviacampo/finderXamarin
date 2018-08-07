@@ -11,6 +11,8 @@ namespace testXamarin.Views
 		public MainPage ()
 		{
 			InitializeComponent ();
+
+
 		}
 	}
 }
