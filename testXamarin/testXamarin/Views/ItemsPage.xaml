@@ -10,7 +10,75 @@
     <ContentPage.Content>
         <StackLayout>
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-            <ListView x:Name="ItemsListView" 
+			<!--Plug-->
+			<Label Text="&#xf1e6;" 
+           FontSize="50"
+           TextColor="SkyBlue"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+				<Label.FontFamily>
+					<OnPlatform x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+			<!--Circle-->
+			<Label Text="&#xf111;" 
+           FontSize="40"
+           TextColor="Red"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+				<Label.FontFamily>
+					<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+
+			<Label Text="&#xf519;" 
+               FontSize="50"
+           TextColor="Black"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+				<Label.FontFamily>
+					<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+			<Label Text="&#xf2a3;" 
+               FontSize="100"
+           TextColor="SeaGreen"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+				<Label.FontFamily>
+					<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+			<Label Text="&#xf0f9;" 
+               FontSize="100"
+           TextColor="GreenYellow"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+				<Label.FontFamily>
+					<OnPlatform 
+                        x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+
+			<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Items}"
                 VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
