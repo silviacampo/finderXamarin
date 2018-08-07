@@ -22,11 +22,11 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-            testXamarin.Services.BLE.devicesAvailable = new System.Collections.Generic.List<string>
-            {
-                "[TV] Samsung 7 Series (55) 1",
-                "Bluegiga CR Demo"
-            };
+            //testXamarin.Services.BLE.devicesAvailable = new System.Collections.Generic.List<string>
+            //{
+            //    "[TV] Samsung 7 Series (55) 1",
+            //    "Bluegiga CR Demo"
+            //};
 
             MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
@@ -38,7 +38,9 @@ namespace testXamarin.Views
             });
 
             BindingContext = viewModel = new ItemsViewModel();
-        }
+
+			
+		}
 
         async void OnItemSelected(object sender, SelectedItemChangedEventArgs args)
         {
@@ -63,6 +65,8 @@ namespace testXamarin.Views
 
             if (viewModel.Items.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
-        }
+
+			testXamarin.Services.BLE.devicesAvailable = viewModel.Items.Select(c => c.Name).ToList();
+		}
     }
 }

@@ -13,7 +13,7 @@ namespace testXamarin.Services
         public static void Start() {
             if (devicesConnected == null)
                 devicesConnected = new List<IDevice>();
-
+			/*
             if (CrossBleAdapter.Current != null)
             {
                 CrossBleAdapter.Current.SetAdapterState(true);           
@@ -58,6 +58,7 @@ namespace testXamarin.Services
                 var test1 = CrossBleAdapter.Current.Status;
                 var test3 = CrossBleAdapter.Current.IsScanning;
             }
-        }
+			*/
+		}
     }
 }
