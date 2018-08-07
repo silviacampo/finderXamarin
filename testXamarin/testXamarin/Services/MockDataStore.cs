@@ -15,14 +15,14 @@ namespace testXamarin.Services
         public MockDataStore()
         {
             items = new List<Item>();
-            var mockItems = new List<Item>
-            {
-                new Item { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", Text = "First item", Description="This is an item description." },
-                new Item { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 1", Text = "Second item", Description="This is an item description." },
-                new Item { Id = Guid.NewGuid().ToString(), Text = "Third item", Description="This is an item description." },
-                new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
-                new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },
-                new Item { Id = Guid.NewGuid().ToString(), Text = "Sixth item", Description="This is an item description." },
+			var mockItems = new List<Item>
+			{
+				new Item { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, Battery=70, Radio=50, Text = "First item", Description="This is an item description." },
+				new Item { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 1", IsConnected= false, Text = "Second item", Description="This is an item description." },
+				new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Sixth item", Description="This is an item description." },
             };
 
             foreach (var item in mockItems)
