@@ -28,6 +28,7 @@ namespace testXamarin.Services
                             {
                                 var device = scanResult.Device;
                                 device.Connect();
+                                //notify interface
                                 if (!devicesConnected.Contains(device))
                                 {
                                     devicesConnected.Add(device);
@@ -38,6 +39,7 @@ namespace testXamarin.Services
                                 }
                                 device.WhenDisconnected().Subscribe(observer =>
                                 {
+                                    //notify interface
                                     //reconnect
                                     
                                 }
