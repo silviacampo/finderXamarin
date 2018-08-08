@@ -13,7 +13,7 @@ namespace testXamarin.Services
         public static void Start() {
             if (devicesConnected == null)
                 devicesConnected = new List<IDevice>();
-			/*
+			
             if (CrossBleAdapter.Current != null)
             {
                 CrossBleAdapter.Current.SetAdapterState(true);           
@@ -29,7 +29,19 @@ namespace testXamarin.Services
                                 var device = scanResult.Device;
                                 device.Connect();
                                 if (!devicesConnected.Contains(device))
-                                devicesConnected.Add(device);
+                                {
+                                    devicesConnected.Add(device);
+                                    if (devicesAvailable.Count == devicesConnected.Count)
+                                    {
+                                        CrossBleAdapter.Current.StopScan();
+                                    }
+                                }
+                                device.WhenDisconnected().Subscribe(observer =>
+                                {
+                                    //reconnect
+                                    
+                                }
+                                );
                                 device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
                                 {
                                     // read, write, or subscribe to notifications here
@@ -58,7 +70,7 @@ namespace testXamarin.Services
                 var test1 = CrossBleAdapter.Current.Status;
                 var test3 = CrossBleAdapter.Current.IsScanning;
             }
-			*/
+			
 		}
     }
 }
