@@ -67,6 +67,7 @@
 									<ContentPage.Resources>
 										<ResourceDictionary>
 											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+											<local:PercentageValueToBatteryConverter x:Key="PercentageValueToBatteryConverter" />
 										</ResourceDictionary>
 									</ContentPage.Resources>
 									<Label Text="&#xf111;" 
@@ -96,7 +97,7 @@
 										</Label.FontFamily>
 									</Label>-->
 									<!--battery 240 full a 244 empty -->
-									<Label Text="&#xf240;" 
+									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToBatteryConverter}}" 
            FontSize="25"
            TextColor="SkyBlue"
            VerticalOptions="Center" 
