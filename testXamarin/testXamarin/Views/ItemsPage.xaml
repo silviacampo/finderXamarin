@@ -1,9 +1,11 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:local="clr-namespace:testXamarin;"
              x:Class="testXamarin.Views.ItemsPage"
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
+	<!--xmlns:local="clr-namespace:testXamarin;"-->
 	<ContentPage.ToolbarItems>
 		<ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
 	</ContentPage.ToolbarItems>
@@ -51,29 +53,33 @@
 				<ListView.ItemTemplate>
 					<DataTemplate>
 						<ViewCell>
-							<StackLayout BackgroundColor="#eee"
-                        Orientation="Vertical">
+							<StackLayout Padding="10" Orientation="Vertical">
 								<StackLayout Orientation="Horizontal">
 									<Label Text="{Binding Name}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16" />
-									<Label Text="{Binding IsConnected}" 
+									<!--<Label Text="{Binding IsConnected}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />
+                       FontSize="13" />-->
 									<!--Circle-->
+									<ContentPage.Resources>
+										<ResourceDictionary>
+											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+										</ResourceDictionary>
+									</ContentPage.Resources>
 									<Label Text="&#xf111;" 
-           FontSize="25"
-           TextColor="DarkRed"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-										<Label.FontFamily>
-											<OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+									   FontSize="15"
+									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" >
+									<Label.FontFamily>
+										<OnPlatform 
+									x:TypeArguments="x:String"
+									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+									iOS="Font Awesome 5 Free" 
+									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
 									<!--Plug-->

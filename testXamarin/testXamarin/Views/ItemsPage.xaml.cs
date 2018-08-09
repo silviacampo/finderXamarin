@@ -22,12 +22,6 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-            //testXamarin.Services.BLE.devicesAvailable = new System.Collections.Generic.List<string>
-            //{
-            //    "[TV] Samsung 7 Series (55) 1",
-            //    "Bluegiga CR Demo"
-            //};
-
             MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
                 Device.BeginInvokeOnMainThread(() =>
@@ -37,7 +31,10 @@ namespace testXamarin.Views
                 });
             });
 
-            BindingContext = viewModel = new ItemsViewModel();
+			//YesNoToColorConverter test = new YesNoToColorConverter();
+			//test.Convert(true,null , null,null);
+
+			BindingContext = viewModel = new ItemsViewModel();
 
 			
 		}
