@@ -77,7 +77,20 @@
 										</Label.FontFamily>
 									</Label>
 									<!--Plug-->
-									<Label Text="&#xf1e6;" 
+									<!--<Label Text="&#xf1e6;" 
+           FontSize="25"
+           TextColor="SkyBlue"
+           VerticalOptions="Center" 
+           HorizontalOptions="Center" >
+										<Label.FontFamily>
+											<OnPlatform x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>-->
+									<!--battery 240 full a 244 empty -->
+									<Label Text="&#xf240;" 
            FontSize="25"
            TextColor="SkyBlue"
            VerticalOptions="Center" 
@@ -94,7 +107,7 @@
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="13" />
 									<!--Antena-->
-									<Label Text="&#xf519;" 
+									<Label Text="&#xf012;" 
            FontSize="25"
            TextColor="Black"
            VerticalOptions="Center" 
