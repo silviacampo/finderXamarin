@@ -31,9 +31,6 @@ namespace testXamarin.Views
                 });
             });
 
-			//YesNoToColorConverter test = new YesNoToColorConverter();
-			//test.Convert(true,null , null,null);
-
 			BindingContext = viewModel = new ItemsViewModel();
 
 			
@@ -60,10 +57,10 @@ namespace testXamarin.Views
         {
             base.OnAppearing();
 
-            if (viewModel.Items.Count == 0)
+            if (viewModel.Bases.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
 
-			testXamarin.Services.BLE.devicesAvailable = viewModel.Items.Select(c => c.Name).ToList();
+			testXamarin.Services.BLE.devicesAvailable = viewModel.Bases.Select(c => c.Name).ToList();
 		}
     }
 }

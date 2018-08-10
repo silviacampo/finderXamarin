@@ -12,14 +12,14 @@ namespace testXamarin.ViewModels
 {
     public class ItemsViewModel : BaseViewModel
     {
-        public ObservableCollection<Base> Items { get; set; }
+        public ObservableCollection<Base> Bases { get; set; }
 		public ObservableCollection<Collar> Collars { get; set; }
 		public Command LoadItemsCommand { get; set; }
 
         public ItemsViewModel()
         {
             Title = "Browse";
-            Items = new ObservableCollection<Base>();
+            Bases = new ObservableCollection<Base>();
 			Collars = new ObservableCollection<Collar>();
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
@@ -27,7 +27,7 @@ namespace testXamarin.ViewModels
             MessagingCenter.Subscribe<NewItemPage, Base>(this, "AddItem", async (obj, item) =>
             {
                 var _item = item as Base;
-                Items.Add(_item);
+                Bases.Add(_item);
                 await BaseDataStore.AddItemAsync(_item);
             });
 
@@ -48,11 +48,11 @@ namespace testXamarin.ViewModels
 
             try
             {
-                Items.Clear();
+                Bases.Clear();
                 var items = await BaseDataStore.GetItemsAsync(true);
                 foreach (var item in items)
                 {
-                    Items.Add(item);
+                    Bases.Add(item);
                 }
 
 				Collars.Clear();
