@@ -12,9 +12,10 @@ namespace testXamarin.ViewModels
 {
     public class BaseViewModel : INotifyPropertyChanged
     {
-        public IDataStore<Item> DataStore => DependencyService.Get<IDataStore<Item>>() ?? new MockDataStore();
+        public IDataStore<Base> BaseDataStore => DependencyService.Get<IDataStore<Base>>() ?? new MockBaseDataStore();
+		public IDataStore<Collar> CollarDataStore => DependencyService.Get<IDataStore<Collar>>() ?? new MockCollarDataStore();
 
-        bool isBusy = false;
+		bool isBusy = false;
         public bool IsBusy
         {
             get { return isBusy; }

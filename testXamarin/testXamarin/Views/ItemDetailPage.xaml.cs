@@ -24,7 +24,7 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-            var item = new Item
+            var item = new Base
             {
                 Text = "Item 1",
                 Description = "This is an item description."

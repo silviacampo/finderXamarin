@@ -1,0 +1,69 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using testXamarin.Models;
+
+[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockCollarDataStore))]
+namespace testXamarin.Services
+{
+		public class MockCollarDataStore : IDataStore<Collar>
+		{
+			List<Collar> collars;
+
+			public MockCollarDataStore()
+			{
+				collars = new List<Collar>();
+				var mockCollars = new List<Collar>
+			{
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, Battery=70, Radio=50, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false, Description="This is an item description." },
+				//new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },
+                //new Item { Id = Guid.NewGuid().ToString(), Text = "Sixth item", Description="This is an item description." },
+            };
+
+				foreach (var item in mockCollars)
+				{
+					collars.Add(item);
+				}
+
+			}
+
+			public async Task<bool> AddItemAsync(Collar item)
+			{
+				collars.Add(item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<bool> UpdateItemAsync(Collar item)
+			{
+				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				collars.Remove(_item);
+				collars.Add(item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<bool> DeleteItemAsync(Collar item)
+			{
+				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				collars.Remove(_item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<Collar> GetItemAsync(string id)
+			{
+				return await Task.FromResult(collars.FirstOrDefault(s => s.Id == id));
+			}
+
+			public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
+			{
+				return await Task.FromResult(collars);
+			}
+		}
+}

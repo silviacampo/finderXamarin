@@ -5,20 +5,20 @@ using System.Threading.Tasks;
 
 using testXamarin.Models;
 
-[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockDataStore))]
+[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockBaseDataStore))]
 namespace testXamarin.Services
 {
-    public class MockDataStore : IDataStore<Item>
+    public class MockBaseDataStore : IDataStore<Base>
     {
-        List<Item> items;
+        List<Base> items;
 
-        public MockDataStore()
+        public MockBaseDataStore()
         {
-            items = new List<Item>();
-			var mockItems = new List<Item>
+            items = new List<Base>();
+			var mockItems = new List<Base>
 			{
-				new Item { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, Battery=70, Radio=50, Text = "First item", Description="This is an item description." },
-				new Item { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, Text = "Second item", Description="This is an item description." },
+				new Base { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, Battery=70, Radio=50, Text = "First item", Description="This is an item description." },
+				new Base { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, Text = "Second item", Description="This is an item description." },
 				//new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },
@@ -29,40 +29,41 @@ namespace testXamarin.Services
             {
                 items.Add(item);
             }
-        }
 
-        public async Task<bool> AddItemAsync(Item item)
+		}
+
+		public async Task<bool> AddItemAsync(Base item)
         {
             items.Add(item);
 
             return await Task.FromResult(true);
         }
 
-        public async Task<bool> UpdateItemAsync(Item item)
+        public async Task<bool> UpdateItemAsync(Base item)
         {
-            var _item = items.Where((Item arg) => arg.Id == item.Id).FirstOrDefault();
+            var _item = items.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
             items.Remove(_item);
             items.Add(item);
 
             return await Task.FromResult(true);
         }
 
-        public async Task<bool> DeleteItemAsync(Item item)
+        public async Task<bool> DeleteItemAsync(Base item)
         {
-            var _item = items.Where((Item arg) => arg.Id == item.Id).FirstOrDefault();
+            var _item = items.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
             items.Remove(_item);
 
             return await Task.FromResult(true);
         }
 
-        public async Task<Item> GetItemAsync(string id)
+        public async Task<Base> GetItemAsync(string id)
         {
             return await Task.FromResult(items.FirstOrDefault(s => s.Id == id));
         }
 
-        public async Task<IEnumerable<Item>> GetItemsAsync(bool forceRefresh = false)
+        public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
         {
             return await Task.FromResult(items);
         }
-    }
+	}
 }

@@ -1,6 +1,6 @@
 ﻿namespace testXamarin.Models
 {
-	public class Item
+	public class Base
     {
         public string Id { get; set; }
 		public string Name { get; set; }
