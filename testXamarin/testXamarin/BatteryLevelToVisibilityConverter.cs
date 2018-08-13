@@ -1,26 +1,35 @@
 ﻿using System;
+using System.Text;
 using Xamarin.Forms;
 
 namespace testXamarin
 {
-	class BatteryLevelToVisibilityConverter : IValueConverter
+	public class BatteryLevelToVisibilityConverter : IValueConverter
 	{
 		public object Convert(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
 		{
 			int Length = Int32.Parse(value.ToString().ToLower());
 			int range = Length / 25;
+			var label = parameter as Label;
+			string labelText = label.Text;
+
+			byte[] encodedBytes = Encoding.UTF8.GetBytes(labelText);
+
+			// convert them into unicode bytes.
+			byte[] unicodeBytes = Encoding.Convert(Encoding.UTF8, Encoding.Unicode, encodedBytes);
+
 			switch (range)
 			{
 				case 0:
-					return parameter.ToString() == "&#xf244;";
+					return labelText == "&#xf244;";
 				case 1:
-					return parameter.ToString() == "&#xf243;";
+					return labelText == "&#xf243;";
 				case 2:
-					return parameter.ToString() == "&#xf242;";
+					return labelText == "&#xf242;";
 				case 3:
-					return parameter.ToString() == "&#xf241;";
+					return labelText == "&#xf241;";
 			}
-			return parameter.ToString() == "&#xf240;";
+			return labelText == "&#xf240;";
 		}
 
 		public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)

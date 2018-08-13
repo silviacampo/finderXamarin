@@ -40,7 +40,7 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>-->
-			<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+			<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />
 			<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                 VerticalOptions="FillAndExpand"
@@ -68,13 +68,14 @@
 										<ResourceDictionary>
 											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
 											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											<!--<local:BatteryLevelToVisibilityConverter x:Key="BatteryLevelToVisibilityConverter" />-->
 										</ResourceDictionary>
 									</ContentPage.Resources>
 									<Label Text="&#xf111;" 
 									   FontSize="15"
 									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
 									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" >
+									   HorizontalOptions="End" >
 									<Label.FontFamily>
 										<OnPlatform 
 									x:TypeArguments="x:String"
@@ -97,22 +98,22 @@
 										</Label.FontFamily>
 									</Label>-->
 									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
-									<Label Text="&#xf240;" 
-           FontSize="25"
-           TextColor="SkyBlue"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" IsVisible="true" >
+									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
+									   FontSize="25"
+									   TextColor="SkyBlue"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+													iOS="Font Awesome 5 Free" 
+													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="{Binding Battery}" 
+									<!--<Label Text="{Binding Battery}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />
+                       FontSize="13" />-->
 									<!--Antena-->
 									<Label Text="&#xf012;" 
            FontSize="25"
@@ -141,7 +142,7 @@
 					</DataTemplate>
 				</ListView.ItemTemplate>
 			</ListView>
-			<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+			<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />
 			<ListView x:Name="Items2ListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
@@ -169,6 +170,7 @@
 										<ResourceDictionary>
 											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
 											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											<!--<local:BatteryLevelToVisibilityConverter x:Key="BatteryLevelToVisibilityConverter" />-->
 										</ResourceDictionary>
 									</ContentPage.Resources>
 									<Label Text="&#xf111;" 
@@ -199,21 +201,21 @@
 									</Label>-->
 									<!--battery 240 full a 244 empty -->
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
-           FontSize="25"
-           TextColor="SkyBlue"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
+									   FontSize="25"
+									   TextColor="SkyBlue"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+													iOS="Font Awesome 5 Free" 
+													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="{Binding Battery}" 
+									<!--<Label Text="{Binding Battery}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />
+                       FontSize="13" />-->
 									<!--Antena-->
 									<Label Text="&#xf012;" 
            FontSize="25"

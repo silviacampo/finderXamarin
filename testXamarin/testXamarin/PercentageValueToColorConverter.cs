@@ -12,15 +12,15 @@ namespace testXamarin
 			switch (range)
 			{
 				case 0:
-					return "&#xf244;";					
+					return "\uf244";					
 				case 1:
-					return "&#xf243;";
+					return "\uf243";
 				case 2:
-					return "&#xf242;";
+					return "\uf242";
 				case 3:
-					return "&#xf241;";
+					return "\uf241";
 			}
-			return "&#xf240;";
+			return "\uf240";
 		}
 
 		public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
