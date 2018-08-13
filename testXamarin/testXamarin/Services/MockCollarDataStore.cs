@@ -17,8 +17,8 @@ namespace testXamarin.Services
 				collars = new List<Collar>();
 				var mockCollars = new List<Collar>
 			{
-				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, Battery=100, Radio=50, Description="This is an item description." },
-				new Collar { Id = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false,  Battery=50, Radio=50, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, Battery=100, Radio=90, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false,  Battery=50, Radio=20, Description="This is an item description." },
 				//new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },

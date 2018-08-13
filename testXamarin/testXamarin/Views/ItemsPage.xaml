@@ -40,7 +40,20 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>-->
-			<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />
+			<!--<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />-->
+			<Label Text="&#xf015;" 
+           FontSize="Large"
+           TextColor="White"
+		   BackgroundColor="SkyBlue"
+           VerticalTextAlignment="Center" 
+           HorizontalOptions="Fill"  HeightRequest="75" >
+				<Label.FontFamily>
+					<OnPlatform x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
 			<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                 VerticalOptions="FillAndExpand"
@@ -142,7 +155,21 @@
 					</DataTemplate>
 				</ListView.ItemTemplate>
 			</ListView>
-			<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />
+			<!--<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />-->
+			<Label Text="&#xf1b0;" 
+           FontSize="Large"
+           TextColor="White"
+		   BackgroundColor="SkyBlue"
+           VerticalTextAlignment="Center" 
+           HorizontalOptions="Fill"  HeightRequest="75">
+				<Label.FontFamily>
+					<OnPlatform x:TypeArguments="x:String"
+                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                        iOS="Font Awesome 5 Free" 
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+
 			<ListView x:Name="Items2ListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
