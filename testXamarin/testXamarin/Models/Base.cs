@@ -7,6 +7,11 @@
 		public bool IsConnected { get; set; }
 		public int Battery { get; set; }
 		public int Radio { get; set; }
+
+		public string RadioPercentage { get {
+				return Radio.ToString() + "%";
+			} }
+
 		public string Text { get; set; }
         public string Description { get; set; }
     }

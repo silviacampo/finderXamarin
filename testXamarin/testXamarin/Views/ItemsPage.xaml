@@ -40,7 +40,7 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>-->
-
+			<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 			<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                 VerticalOptions="FillAndExpand"
@@ -96,12 +96,12 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>-->
-									<!--battery 240 full a 244 empty -->
-									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
+									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
+									<Label Text="&#xf240;" 
            FontSize="25"
            TextColor="SkyBlue"
            VerticalOptions="Center" 
-           HorizontalOptions="Center" >
+           HorizontalOptions="Center" IsVisible="true" >
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
@@ -116,7 +116,7 @@
 									<!--Antena-->
 									<Label Text="&#xf012;" 
            FontSize="25"
-           TextColor="Black"
+           TextColor="LightGray"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
 										<Label.FontFamily>
@@ -127,10 +127,10 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="{Binding Radio}" 
+									<Label Text="{Binding RadioPercentage}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />
+                       Font="Bold,13" Margin="-25, 0,0,0" />
 								</StackLayout>
 								<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
@@ -141,7 +141,7 @@
 					</DataTemplate>
 				</ListView.ItemTemplate>
 			</ListView>
-
+			<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 			<ListView x:Name="Items2ListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
@@ -217,7 +217,7 @@
 									<!--Antena-->
 									<Label Text="&#xf012;" 
            FontSize="25"
-           TextColor="Black"
+           TextColor="LightGray"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
 										<Label.FontFamily>
@@ -228,10 +228,10 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="{Binding Radio}" 
+									<Label Text="{Binding RadioPercentage}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />
+                       Font="Bold,13" Margin="-25, 0,0,0" />
 								</StackLayout>
 								<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
