@@ -17,7 +17,9 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-            BindingContext = this.viewModel = viewModel;
+			this.Browser.Source = "http://xamarin.com";
+
+			BindingContext = this.viewModel = viewModel;
         }
 
         public ItemDetailPage()
@@ -30,8 +32,41 @@ namespace testXamarin.Views
                 Description = "This is an item description."
             };
 
-            viewModel = new ItemDetailViewModel(item);
+			this.Browser.Source = "http://xamarin.com";
+
+			viewModel = new ItemDetailViewModel(item);
             BindingContext = viewModel;
         }
-    }
+
+		private void backClicked(object sender, EventArgs e)
+		{
+			// Check to see if there is anywhere to go back to
+			if (Browser.CanGoBack)
+			{
+				Browser.GoBack();
+			}
+			else
+			{ // If not, leave the view
+				Navigation.PopAsync();
+			}
+		}
+
+		private void forwardClicked(object sender, EventArgs e)
+		{
+			if (Browser.CanGoForward)
+			{
+				Browser.GoForward();
+			}
+		}
+
+		void webOnNavigating(object sender, WebNavigatingEventArgs e)
+		{
+			LoadingLabel.IsVisible = true;
+		}
+
+		void webOnEndNavigating(object sender, WebNavigatedEventArgs e)
+		{
+			LoadingLabel.IsVisible = false;
+		}
+	}
 }

@@ -29,7 +29,8 @@ namespace testXamarin.Droid
            {
                 Manifest.Permission.AccessCoarseLocation,
                 Manifest.Permission.BluetoothPrivileged,
-                Manifest.Permission.WakeLock
+                Manifest.Permission.WakeLock,
+				Manifest.Permission.Internet
             }, 0);
 
             //StartService(new Intent(this, typeof(PeriodicService)));

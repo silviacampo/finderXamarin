@@ -3,10 +3,19 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="testXamarin.Views.ItemDetailPage"
              Title="{Binding Title}">
-    <StackLayout Spacing="20" Padding="15">
-        <Label Text="Text:" FontSize="Medium" />
+    <StackLayout Spacing="20" Padding="0">
+        <!--<Label Text="Text:" FontSize="Medium" />
         <Label Text="{Binding Item.Text}" FontSize="Small"/>
         <Label Text="Description:" FontSize="Medium" />
-        <Label Text="{Binding Item.Description}" FontSize="Small"/>
+        <Label Text="{Binding Item.Description}" FontSize="Small"/>-->
+		<StackLayout Orientation="Horizontal" Padding="5,5">
+			<Button Text="Back" HorizontalOptions="StartAndExpand" Clicked="backClicked" />
+			<Button Text="Forward" HorizontalOptions="End" Clicked="forwardClicked" />
+		</StackLayout>
+		<Label x:Name="LoadingLabel"
+        Text="Loading..."
+        HorizontalOptions="Center"
+        IsVisible="false" />
+		<WebView x:Name="Browser" WidthRequest="1000" HeightRequest="1000" Navigating="webOnNavigating" Navigated="webOnEndNavigating"  />
     </StackLayout>
 </ContentPage>
