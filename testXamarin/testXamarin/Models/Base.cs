@@ -5,6 +5,8 @@
         public string Id { get; set; }
 		public string Name { get; set; }
 		public bool IsConnected { get; set; }
+		public bool IsPlugged { get; set; }
+		public bool IsCharging { get; set; }
 		public int Battery { get; set; }
 		public int Radio { get; set; }
 

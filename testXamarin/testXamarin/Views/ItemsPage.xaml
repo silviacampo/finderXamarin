@@ -98,18 +98,18 @@
 										</Label.FontFamily>
 									</Label>
 									<!--Plug-->
-									<!--<Label Text="&#xf1e6;" 
-           FontSize="25"
-           TextColor="SkyBlue"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
+									<Label Text="&#xf1e6;" 
+									   FontSize="20"
+									   TextColor="DarkGray"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" IsVisible="{Binding IsPlugged}" >
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+												iOS="Font Awesome 5 Free" 
+												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
-									</Label>-->
+									</Label>
 									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
 									   FontSize="25"
@@ -123,28 +123,38 @@
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<!--<Label Text="{Binding Battery}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />-->
-									<!--Antena-->
-									<Label Text="&#xf012;" 
-           FontSize="25"
-           TextColor="LightGray"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
+									<!--bolt-->
+									<Label Text="&#xf0e7;" 
+									   FontSize="15"
+									   TextColor="DarkGray"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" Margin="-28, 0,0,0" IsVisible="{Binding IsCharging}" >
 										<Label.FontFamily>
 											<OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+												x:TypeArguments="x:String"
+												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+												iOS="Font Awesome 5 Free" 
+												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>
+									<!--Antena-->
+									<Label Text="&#xf012;" 
+									   FontSize="25"
+									   TextColor="LightGray"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" Margin="15, 0,0,0">
+										<Label.FontFamily>
+											<OnPlatform 
+												x:TypeArguments="x:String"
+												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+												iOS="Font Awesome 5 Free" 
+												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
 									<Label Text="{Binding RadioPercentage}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       Font="Bold,13" Margin="-25, 0,0,0" />
+										LineBreakMode="NoWrap" 
+										Style="{DynamicResource ListItemTextStyle}" 
+										Font="Bold,13" Margin="-28, 0,0,0" />
 								</StackLayout>
 								<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
@@ -185,21 +195,16 @@
 							<StackLayout Padding="10" Orientation="Vertical">
 								<StackLayout Orientation="Horizontal">
 									<Label Text="{Binding Name}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="16" />
-									<!--<Label Text="{Binding IsConnected}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />-->
-									<!--Circle-->
+									   LineBreakMode="NoWrap" 
+									   Style="{DynamicResource ListItemTextStyle}" 
+									   FontSize="16" />
 									<ContentPage.Resources>
 										<ResourceDictionary>
 											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
 											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
-											<!--<local:BatteryLevelToVisibilityConverter x:Key="BatteryLevelToVisibilityConverter" />-->
 										</ResourceDictionary>
 									</ContentPage.Resources>
+									<!--Circle-->
 									<Label Text="&#xf111;" 
 									   FontSize="15"
 									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
@@ -213,19 +218,6 @@
 									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<!--Plug-->
-									<!--<Label Text="&#xf1e6;" 
-           FontSize="25"
-           TextColor="SkyBlue"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-										<Label.FontFamily>
-											<OnPlatform x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>-->
 									<!--battery 240 full a 244 empty -->
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
 									   FontSize="25"
@@ -239,33 +231,42 @@
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<!--<Label Text="{Binding Battery}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />-->
+									<!--GPS-->
+									<Label Text="&#xf3c5;" 
+									   FontSize="25"
+									   TextColor="DarkGray"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" IsVisible="{Binding IsGPSConnected}" >
+										<Label.FontFamily>
+											<OnPlatform x:TypeArguments="x:String"
+												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+												iOS="Font Awesome 5 Free" 
+												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+										</Label.FontFamily>
+									</Label>
 									<!--Antena-->
 									<Label Text="&#xf012;" 
-           FontSize="25"
-           TextColor="LightGray"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
+									   FontSize="25"
+									   TextColor="LightGray"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" >
 										<Label.FontFamily>
 											<OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+												x:TypeArguments="x:String"
+												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+												iOS="Font Awesome 5 Free" 
+												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
 									<Label Text="{Binding RadioPercentage}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       Font="Bold,13" Margin="-25, 0,0,0" />
-								</StackLayout>
-								<Label Text="{Binding Description}" 
-                       LineBreakMode="NoWrap"
-                       Style="{DynamicResource ListItemDetailTextStyle}"
-                       FontSize="13" />
+									   LineBreakMode="NoWrap" 
+									   Style="{DynamicResource ListItemTextStyle}" 
+									   Font="Bold,13" Margin="-25, 0,0,0" />
+												</StackLayout>
+												<Label Text="{Binding Description}" 
+									   LineBreakMode="NoWrap"
+									   Style="{DynamicResource ListItemDetailTextStyle}"
+									   FontSize="13" />
 							</StackLayout>
 						</ViewCell>
 					</DataTemplate>

@@ -17,8 +17,8 @@ namespace testXamarin.Services
             items = new List<Base>();
 			var mockItems = new List<Base>
 			{
-				new Base { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, Battery=80, Radio=50, Text = "First item", Description="This is an item description." },
-				new Base { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, Battery=0, Radio=80, Text = "Second item", Description="This is an item description." },
+				new Base { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, Radio=50, Text = "First item", Description="This is an item description." },
+				new Base { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, Radio=80, Text = "Second item", Description="This is an item description." },
 				//new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },
