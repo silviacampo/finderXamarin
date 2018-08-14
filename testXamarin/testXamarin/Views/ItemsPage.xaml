@@ -102,13 +102,20 @@
 									   FontSize="20"
 									   TextColor="DarkGray"
 									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" IsVisible="{Binding IsPlugged}" >
+									   HorizontalOptions="Center" >
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
 												iOS="Font Awesome 5 Free" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
+									</Label>
+									<Label Text="/" 
+									   FontSize="25"
+									   FontAttributes="Bold"
+									   TextColor="Black"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsPlugged}">
 									</Label>
 									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
@@ -233,16 +240,23 @@
 									</Label>
 									<!--GPS-->
 									<Label Text="&#xf3c5;" 
-									   FontSize="25"
+									   FontSize="20"
 									   TextColor="DarkGray"
 									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" IsVisible="{Binding IsGPSConnected}" >
+									   HorizontalOptions="Center">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
 												iOS="Font Awesome 5 Free" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
+									</Label>
+									<Label Text="/" 
+									   FontSize="25"
+									   FontAttributes="Bold"
+									   TextColor="Black"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsGPSConnected}">
 									</Label>
 									<!--Antena-->
 									<Label Text="&#xf012;" 
