@@ -6,10 +6,10 @@ namespace testXamarin.ViewModels
 {
     public class ItemDetailViewModel : BaseViewModel
     {
-        public Base Item { get; set; }
-        public ItemDetailViewModel(Base item = null)
+        public Collar Item { get; set; }
+        public ItemDetailViewModel(Collar item = null)
         {
-            Title = item?.Text;
+            Title = item?.Name;
             Item = item;
         }
     }

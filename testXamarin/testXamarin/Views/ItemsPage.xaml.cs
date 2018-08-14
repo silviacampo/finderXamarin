@@ -38,7 +38,7 @@ namespace testXamarin.Views
 
         async void OnItemSelected(object sender, SelectedItemChangedEventArgs args)
         {
-            var item = args.SelectedItem as Base;
+            var item = args.SelectedItem as Collar;
             if (item == null)
                 return;
 
