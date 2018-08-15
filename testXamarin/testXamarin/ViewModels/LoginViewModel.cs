@@ -13,14 +13,14 @@ namespace testXamarin.ViewModels
 	{
 		public Action DisplayInvalidLoginPrompt;
 		public event PropertyChangedEventHandler PropertyChanged = delegate { };
-		private string email;
-		public string Email
+		private string username;
+		public string Username
 		{
-			get { return email; }
+			get { return username; }
 			set
 			{
-				email = value;
-				PropertyChanged(this, new PropertyChangedEventArgs("Email"));
+				username = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Username"));
 			}
 		}
 		private string password;
@@ -41,7 +41,7 @@ namespace testXamarin.ViewModels
 		public void OnSubmit()
 		{
 			Preferences.Remove("user");
-			Preferences.Set("user", email);
+			Preferences.Set("user", username);
 			Preferences.Remove("password");
 			Preferences.Set("password", password);
 			//MasterDetailPage fpm = new MasterDetailPage();
