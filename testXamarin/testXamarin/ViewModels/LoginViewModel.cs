@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text;
 using System.Windows.Input;
+using testXamarin.Views;
 using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
@@ -38,10 +39,14 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
-			if (email != "macoratti@yahoo.com" || password != "secret")
-			{
-				DisplayInvalidLoginPrompt();
-			}
+			//MasterDetailPage fpm = new MasterDetailPage();
+			//fpm.Master = new ItemsView(); // You have to create a Master ContentPage()
+			//fpm.Detail = new NavigationPage(new Detail()); // You have to create a Detail ContenPage()
+			Application.Current.MainPage = new MainPage();
+			//if (email != "macoratti@yahoo.com" || password != "secret")
+			//{
+			//	DisplayInvalidLoginPrompt();
+			//}
 		}
 	}
 }
