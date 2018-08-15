@@ -11,16 +11,16 @@ namespace testXamarin.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class NewItemPage : ContentPage
     {
-        public Base Item { get; set; }
+        public User Item { get; set; }
 
         public NewItemPage()
         {
             InitializeComponent();
 
-            Item = new Base
+            Item = new User
             {
-                Text = "Item name",
-                Description = "This is an item description."
+                Username = "Item name",
+                Password = "This is an item description."
             };
 
             BindingContext = this;

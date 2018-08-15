@@ -19,6 +19,8 @@ namespace testXamarin.Services
 			{
 				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90, Description="This is an item description." },
 				new Collar { Id = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false, IsGPSConnected = true,  Battery=50, Radio=20, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa2", IsConnected= true, IsGPSConnected= true, Battery=80, Radio=9, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa3", IsConnected= false, IsGPSConnected= false, Battery=20, Radio=90, Description="This is an item description." },
 				//new Item { Id = Guid.NewGuid().ToString(), Name="Other", IsConnected = false, Text = "Third item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fourth item", Description="This is an item description." },
                 //new Item { Id = Guid.NewGuid().ToString(), Text = "Fifth item", Description="This is an item description." },

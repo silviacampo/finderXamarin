@@ -5,7 +5,6 @@
              x:Class="testXamarin.Views.ItemsPage"
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
-	<!--xmlns:local="clr-namespace:testXamarin;"-->
 	<ContentPage.ToolbarItems>
 		<ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
 	</ContentPage.ToolbarItems>
