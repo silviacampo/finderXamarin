@@ -1,5 +1,5 @@
 ﻿using System;
-
+using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
 
@@ -8,13 +8,19 @@ namespace testXamarin
 	public partial class App : Application
 	{
 
-		public App ()
+		public App()
 		{
 			InitializeComponent();
 
-
-            MainPage = new LoginPage();
-        }
+			if (LoginService.IsValidated())
+			{
+				MainPage = new MainPage();
+			}
+			else
+			{
+				MainPage = new LoginPage();
+			}
+		}
 
 		protected override void OnStart ()
 		{
