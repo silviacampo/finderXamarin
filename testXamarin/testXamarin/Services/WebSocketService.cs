@@ -14,7 +14,7 @@ namespace testXamarin.Services
 			{
 				// Connection to internet is available
 			}
-			return true;
+			return false;
 		}
 
 		//can open connection if can login
