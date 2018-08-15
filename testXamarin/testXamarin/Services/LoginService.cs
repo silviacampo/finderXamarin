@@ -15,7 +15,7 @@ namespace testXamarin.Services
 				return false;
 			}
 
-			return WebSocketService.OpenConnection(username, password);
+			return WebSocketService.ConnectionOpen();
 		}
 
 		public static bool Validate(string username, string password) {
