@@ -5,6 +5,7 @@ using System.Text;
 using System.Windows.Input;
 using testXamarin.Views;
 using Xamarin.Forms;
+using Xamarin.Essentials;
 
 namespace testXamarin.ViewModels
 {
@@ -39,6 +40,10 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
+			Preferences.Remove("user");
+			Preferences.Set("user", email);
+			Preferences.Remove("password");
+			Preferences.Set("password", password);
 			//MasterDetailPage fpm = new MasterDetailPage();
 			//fpm.Master = new ItemsView(); // You have to create a Master ContentPage()
 			//fpm.Detail = new NavigationPage(new Detail()); // You have to create a Detail ContenPage()
