@@ -72,10 +72,6 @@
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16" />
-									<!--<Label Text="{Binding IsConnected}" 
-                       LineBreakMode="NoWrap" 
-                       Style="{DynamicResource ListItemTextStyle}" 
-                       FontSize="13" />-->
 									<!--Circle-->
 									<ContentPage.Resources>
 										<ResourceDictionary>
@@ -110,12 +106,13 @@
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="/" 
+									<!--slash-->
+									<Label Text="\" 
 									   FontSize="25"
 									   FontAttributes="Bold"
 									   TextColor="Black"
 									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsPlugged}">
+									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsNotPlugged}">
 									</Label>
 									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
@@ -144,6 +141,14 @@
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
+									<!--slash-->
+									<Label Text="\" 
+									   FontSize="25"
+									   FontAttributes="Bold"
+									   TextColor="Black"
+									   VerticalOptions="Center" 
+									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsMissingBattery}">
+									</Label>
 									<!--Antena-->
 									<Label Text="&#xf012;" 
 									   FontSize="25"
@@ -158,6 +163,7 @@
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
+									<!--Percentage-->
 									<Label Text="{Binding RadioPercentage}" 
 										LineBreakMode="NoWrap" 
 										Style="{DynamicResource ListItemTextStyle}" 
@@ -251,12 +257,13 @@
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
-									<Label Text="/" 
+									<!--slash-->
+									<Label Text="\" 
 									   FontSize="25"
 									   FontAttributes="Bold"
 									   TextColor="Black"
 									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsGPSConnected}">
+									   HorizontalOptions="Center" Margin="-18, 0,0,3" IsVisible="{Binding IsNotGPSConnected}">
 									</Label>
 									<!--Antena-->
 									<Label Text="&#xf012;" 
@@ -272,6 +279,7 @@
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
+									<!--percentage-->
 									<Label Text="{Binding RadioPercentage}" 
 									   LineBreakMode="NoWrap" 
 									   Style="{DynamicResource ListItemTextStyle}" 

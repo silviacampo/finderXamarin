@@ -6,6 +6,9 @@
 			public string Name { get; set; }
 			public bool IsConnected { get; set; }
 			public bool IsGPSConnected { get; set; }
+
+		public bool IsNotGPSConnected { get { return !IsGPSConnected; } }
+
 			public int Battery { get; set; }
 			public int Radio { get; set; }
 

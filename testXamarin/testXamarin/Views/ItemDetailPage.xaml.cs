@@ -17,7 +17,7 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-			this.Browser.Source = "http://xamarin.com";
+			this.Browser.Source = "https://www.google.ca/maps/@45.5144908,-73.7346981,15z";
 
 			BindingContext = this.viewModel = viewModel;
         }
