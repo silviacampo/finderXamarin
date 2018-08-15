@@ -10,15 +10,29 @@ namespace testXamarin.Services
 		public static bool IsValidated() {
 			var username = Preferences.Get("username", String.Empty);
 			var password = Preferences.Get("password", String.Empty);
-			return false;
+
+			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
+				return false;
+			}
+
+			return WebSocketService.OpenConnection(username, password);
 		}
 
 		public static bool Validate(string username, string password) {
-			Preferences.Remove("username");
-			Preferences.Set("username", username);
-			Preferences.Remove("password");
-			Preferences.Set("password", password);
-			return true;
+
+			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+			{
+				return false;
+			}
+			if (WebSocketService.OpenConnection(username, password))
+			{
+				Preferences.Remove("username");
+				Preferences.Set("username", username);
+				Preferences.Remove("password");
+				Preferences.Set("password", password);
+				return true;
+			}
+			return false;
 		}
     }
 }
