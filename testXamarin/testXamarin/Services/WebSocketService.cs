@@ -8,14 +8,15 @@ namespace testXamarin.Services
     public class WebSocketService
     {
 		public static bool ConnectionOpen() {
-			var current = Connectivity.NetworkAccess;
-
-			if (current == NetworkAccess.Internet)
-			{
-				// Connection to internet is available
-			}
+			
 			return false;
 		}
+
+		public static bool HasNetworkAccess() {
+
+			return Connectivity.NetworkAccess == NetworkAccess.Internet;
+		}
+
 
 		//can open connection if can login
 		public static bool OpenConnection(string username, string password) {
@@ -23,6 +24,18 @@ namespace testXamarin.Services
 		}
 
 
+		public static void Start()
+		{
+			if (!ConnectionOpen()) {
+				var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
+				var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
 
-    }
+				if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+				{
+					return;
+				}
+				OpenConnection(username,password);
+			}
+		}
+	}
 }

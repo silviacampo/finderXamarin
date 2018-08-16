@@ -8,14 +8,14 @@ namespace testXamarin.Services
     public class LoginService
     {
 		public static bool IsValidated() {
-			var username = Preferences.Get("username", String.Empty);
-			var password = Preferences.Get("password", String.Empty);
+			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
+			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
 				return false;
 			}
 
-			return WebSocketService.ConnectionOpen();
+			return WebSocketService.ConnectionOpen() || !WebSocketService.HasNetworkAccess();
 		}
 
 		public static bool Validate(string username, string password) {
@@ -24,12 +24,12 @@ namespace testXamarin.Services
 			{
 				return false;
 			}
-			if (WebSocketService.OpenConnection(username, password))
+			if (!WebSocketService.HasNetworkAccess() || WebSocketService.OpenConnection(username, password))
 			{
-				Preferences.Remove("username");
-				Preferences.Set("username", username);
-				Preferences.Remove("password");
-				Preferences.Set("password", password);
+				Preferences.Remove(PreferencesService.Items.username.ToString());
+				Preferences.Set(PreferencesService.Items.username.ToString(), username);
+				Preferences.Remove(PreferencesService.Items.password.ToString());
+				Preferences.Set(PreferencesService.Items.password.ToString(), password);
 				return true;
 			}
 			return false;
