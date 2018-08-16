@@ -76,9 +76,9 @@ namespace testXamarin.ViewModels
 						{
 							var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
 							Messages.Add(msg);
-							//var messageexit = "{ \"from\": 0, \"to\": 10}";
-							//Command c = new Command<string>(SendMessageAsync, CanSendMessage));
-				}
+							var messageGet = "{ \"from\": 0, \"to\": 10}";
+							SendMessage.Execute(messageGet); // or whatever param it expects
+						}
 						catch (Exception ex)
 						{
 							Console.WriteLine($"Invalide message format. {ex.Message}");
@@ -109,9 +109,10 @@ namespace testXamarin.ViewModels
 
 			var byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segmnet = new ArraySegment<byte>(byteMessage);
-
+			Console.WriteLine($"Websocket state {client.State}");
 			await client.SendAsync(segmnet, WebSocketMessageType.Text, true, cts.Token);
-			MessageText = string.Empty;
+			Console.WriteLine($"Websocket state {client.State}");
+			//MessageText = string.Empty;
 		}
 
 		bool CanSendMessage(string message)
