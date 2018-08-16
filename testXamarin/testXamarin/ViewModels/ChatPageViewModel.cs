@@ -13,8 +13,17 @@ using testXamarin.Models;
 
 namespace testXamarin.ViewModels
 {
-	public sealed class ChatPageViewModel : INotifyPropertyChanged
+	public class ChatPageViewModel : INotifyPropertyChanged
 	{
+		readonly ClientWebSocket client;
+		readonly CancellationTokenSource cts;
+		readonly string username;
+
+
+		Command<string> sendMessageCommand;
+		ObservableCollection<WebSocketMessage> messages;
+		string messageText;
+
 
 		public ChatPageViewModel(string username)
 		{
@@ -24,7 +33,7 @@ namespace testXamarin.ViewModels
 
 			this.username = username;
 			//this.messageText = "{ \"from\": 0, \"to\": 10}";  
-			ConnectToServerAsync();
+			//ConnectToServerAsync();
 		}
 
 		public bool IsConnected => client.State == WebSocketState.Open;
@@ -127,13 +136,6 @@ namespace testXamarin.ViewModels
 			PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
 		}
 
-		readonly ClientWebSocket client;
-		readonly CancellationTokenSource cts;
-		readonly string username;
 
-
-		Command<string> sendMessageCommand;
-		ObservableCollection<WebSocketMessage> messages;
-		string messageText;
 	}
 }
