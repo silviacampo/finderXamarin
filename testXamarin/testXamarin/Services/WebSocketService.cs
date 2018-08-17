@@ -43,7 +43,7 @@ namespace testXamarin.Services
 		}
 
 
-		public static async void Start()
+		public static void Start()
 		{
 			if (!ConnectionOpen())
 			{
@@ -54,7 +54,7 @@ namespace testXamarin.Services
 				{
 					return;
 				}
-				await OpenConnection(username, password);
+				var result = Task.Run(() => OpenConnection(username, password).Result).Result;
 			}
 		}
 
