@@ -7,6 +7,7 @@ using testXamarin.Views;
 using Xamarin.Forms;
 using Xamarin.Essentials;
 using testXamarin.Services;
+using System.Threading.Tasks;
 
 namespace testXamarin.ViewModels
 {
@@ -41,7 +42,8 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
-			if (LoginService.Validate(username, password))
+			var result = Task.Run(() => LoginService.Validate(username, password).Result).Result;
+			if (result)
 			{
 				Application.Current.MainPage = new MainPage();
 			}

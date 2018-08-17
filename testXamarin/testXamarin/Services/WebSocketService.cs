@@ -16,14 +16,11 @@ namespace testXamarin.Services
 	{
 		static readonly ClientWebSocket client;
 		static readonly CancellationTokenSource cts;
-		//Command<string> sendMessageCommand;
 
 		static WebSocketService()
 		{
 			client = new ClientWebSocket();
 			cts = new CancellationTokenSource();
-
-			//ConnectToServerAsync();
 		}
 
 
@@ -39,15 +36,14 @@ namespace testXamarin.Services
 		}
 
 
-		//can open connection if can login
-		public static bool OpenConnection(string username, string password)
+		public static async Task<bool> OpenConnection(string username, string password)
 		{
-			ConnectToServerAsync();
+			await ConnectToServerAsync();
 			return ConnectionOpen();
 		}
 
 
-		public static void Start()
+		public static async void Start()
 		{
 			if (!ConnectionOpen())
 			{
@@ -58,14 +54,16 @@ namespace testXamarin.Services
 				{
 					return;
 				}
-				OpenConnection(username, password);
+				await OpenConnection(username, password);
 			}
 		}
 
-		static async void ConnectToServerAsync()
+		static async Task<bool> ConnectToServerAsync()
 		{
+			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
+			{
+				await client.ConnectAsync(new Uri("wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456"), cts.Token);
 
-			await client.ConnectAsync(new Uri("wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456"), cts.Token);
 			Console.WriteLine($"Websocket state {client.State}");
 
 			await Task.Factory.StartNew(async () =>
@@ -94,7 +92,8 @@ namespace testXamarin.Services
 					} while (!result.EndOfMessage);
 				}
 			}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
-
+			}
+			return client.State == WebSocketState.Open;
 		}
 
 		//public Command SendMessage => sendMessageCommand ??

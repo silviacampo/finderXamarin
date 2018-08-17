@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 using Xamarin.Essentials;
 
 namespace testXamarin.Services
@@ -18,13 +19,13 @@ namespace testXamarin.Services
 			return WebSocketService.ConnectionOpen() || !WebSocketService.HasNetworkAccess();
 		}
 
-		public static bool Validate(string username, string password) {
+		public static async Task<bool> Validate(string username, string password) {
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
 				return false;
 			}
-			if (!WebSocketService.HasNetworkAccess() || WebSocketService.OpenConnection(username, password))
+			if (!WebSocketService.HasNetworkAccess())
 			{
 				Preferences.Remove(PreferencesService.Items.username.ToString());
 				Preferences.Set(PreferencesService.Items.username.ToString(), username);
@@ -32,7 +33,8 @@ namespace testXamarin.Services
 				Preferences.Set(PreferencesService.Items.password.ToString(), password);
 				return true;
 			}
-			return false;
+			bool open = await WebSocketService.OpenConnection(username, password);
+			return open;
 		}
     }
 }
