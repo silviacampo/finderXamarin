@@ -14,22 +14,22 @@ namespace testXamarin.Services
 {
 	public class WebSocketService
 	{
-		readonly ClientWebSocket client;
-		readonly CancellationTokenSource cts;
+		static readonly ClientWebSocket client;
+		static readonly CancellationTokenSource cts;
 		//Command<string> sendMessageCommand;
 
-		public WebSocketService()
+		static WebSocketService()
 		{
 			client = new ClientWebSocket();
 			cts = new CancellationTokenSource();
 
-			ConnectToServerAsync();
+			//ConnectToServerAsync();
 		}
 
 
 		public static bool ConnectionOpen()
 		{
-			return false;
+			return client != null && client.State == WebSocketState.Open;
 		}
 
 		public static bool HasNetworkAccess()
@@ -42,8 +42,8 @@ namespace testXamarin.Services
 		//can open connection if can login
 		public static bool OpenConnection(string username, string password)
 		{
-			//ConnectToServerAsync();
-			return true;
+			ConnectToServerAsync();
+			return ConnectionOpen();
 		}
 
 
@@ -62,7 +62,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		async void ConnectToServerAsync()
+		static async void ConnectToServerAsync()
 		{
 
 			await client.ConnectAsync(new Uri("wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456"), cts.Token);
@@ -100,7 +100,7 @@ namespace testXamarin.Services
 		//public Command SendMessage => sendMessageCommand ??
 			//(sendMessageCommand = new Command<string>(SendMessageAsync, CanSendMessage));
 
-		public async void SendMessageAsync(string message)
+		public static async void SendMessageAsync(string message)
 		{
 			//var msg = new WebSocketMessage
 			//{
@@ -122,6 +122,6 @@ namespace testXamarin.Services
 		//{
 		//	return IsConnected && !string.IsNullOrEmpty(message);
 		//}
-		public bool IsConnected => client.State == WebSocketState.Open;
+		//public bool IsConnected => client.State == WebSocketState.Open;
 	}
 }
