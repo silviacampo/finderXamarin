@@ -13,6 +13,7 @@ namespace testXamarin.Services
 	class SharedBaseDataStore : IDataStore<Base>
 	{
 		List<Base> items;
+		List<Base> bases;
 
 		public SharedBaseDataStore()
 		{
@@ -37,10 +38,10 @@ namespace testXamarin.Services
 
 		public async Task<bool> UpdateItemAsync(Base item)
 		{
-			var _item = items.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
-			items.Remove(_item);
-			items.Add(item);
-
+			var _item = bases.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
+			bases.Remove(_item);
+			bases.Add(item);
+			StoreBases(JsonConvert.SerializeObject(bases));
 			return await Task.FromResult(true);
 		}
 
@@ -54,14 +55,20 @@ namespace testXamarin.Services
 
 		public async Task<Base> GetItemAsync(string id)
 		{
-			return await Task.FromResult(items.FirstOrDefault(s => s.Id == id));
+			return await Task.FromResult(bases.FirstOrDefault(s => s.Id == id));
 		}
 
 		public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
 		{
 			var strBases = Preferences.Get(PreferencesService.Items.bases.ToString(), String.Empty);
-			List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(strBases);
+			bases = JsonConvert.DeserializeObject<List<Base>>(strBases);
 			return await Task.FromResult(bases);
+		}
+
+		public static void StoreBases(string Text)
+		{
+			Preferences.Remove(PreferencesService.Items.bases.ToString());
+			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 	}
 }

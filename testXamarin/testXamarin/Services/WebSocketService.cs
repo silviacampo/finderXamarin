@@ -52,7 +52,7 @@ namespace testXamarin.Services
 				var msg = new WSMessage
 				{
 					MessagDateTime = DateTime.Now,
-					Type = Models.WSMessageType.Base,
+					Type = WSMessageType.Base,
 					Text = JsonConvert.SerializeObject(b),
 					UserId = username
 				};
@@ -63,12 +63,6 @@ namespace testXamarin.Services
 			else {
 				//show an error
 			}
-		}
-
-		public static void ReceiveBases(string Text)
-		{
-			Preferences.Remove(PreferencesService.Items.bases.ToString());
-			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 
 		public static void Start()
@@ -125,10 +119,25 @@ namespace testXamarin.Services
 				new Base { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, HasBattery = true, Radio=80, Text = "Second item", Description="This is an item description." },
             };
 							string serialisedText = JsonConvert.SerializeObject(mockItems);
-							ReceiveBases(serialisedText);
+							SharedBaseDataStore.StoreBases(serialisedText);
+
+							var mockCollars = new List<Collar>
+			{
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90, Description="This is an item description." },
+				new Collar { Id = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false, IsGPSConnected = true,  Battery=50, Radio=20, Description="This is an item description." },
+            };
+							string serialisedText2 = JsonConvert.SerializeObject(mockCollars);
+							SharedCollarDataStore.StoreCollars(serialisedText2);
 							try
 							{
-								//var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
+								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessae);
+								if (msg.Type == WSMessageType.Bases) {
+									SharedBaseDataStore.StoreBases(msg.Text);
+								}
+								else if (msg.Type == WSMessageType.Collars)
+								{
+									SharedCollarDataStore.StoreCollars(msg.Text);
+								}
 							}
 							catch (Exception ex)
 							{

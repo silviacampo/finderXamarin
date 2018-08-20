@@ -17,6 +17,10 @@ namespace testXamarin.Models
 	}
 
 	public enum WSMessageType {
-		Base
+		None,
+		Base,
+		Collar,
+		Bases,
+		Collars,
 	}
 }

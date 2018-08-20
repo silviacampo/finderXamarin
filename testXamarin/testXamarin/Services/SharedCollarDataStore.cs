@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using testXamarin.Models;
+using Xamarin.Essentials;
+
+[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedCollarDataStore))]
+namespace testXamarin.Services
+{
+		public class SharedCollarDataStore : IDataStore<Collar>
+		{
+			List<Collar> collars;
+
+			public SharedCollarDataStore()
+			{
+				collars = new List<Collar>();
+				var mockCollars = new List<Collar>
+			{
+            };
+
+				foreach (var item in mockCollars)
+				{
+					collars.Add(item);
+				}
+
+			}
+
+			public async Task<bool> AddItemAsync(Collar item)
+			{
+				collars.Add(item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<bool> UpdateItemAsync(Collar item)
+			{
+				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				collars.Remove(_item);
+				collars.Add(item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<bool> DeleteItemAsync(Collar item)
+			{
+				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				collars.Remove(_item);
+
+				return await Task.FromResult(true);
+			}
+
+			public async Task<Collar> GetItemAsync(string id)
+			{
+				return await Task.FromResult(collars.FirstOrDefault(s => s.Id == id));
+			}
+
+			public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
+			{
+			var strCollars = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
+			collars = JsonConvert.DeserializeObject<List<Collar>>(strCollars);
+			return await Task.FromResult(collars);
+		}
+
+
+		public static void StoreCollars(string Text)
+		{
+			Preferences.Remove(PreferencesService.Items.collars.ToString());
+			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
+		}
+	}
+}

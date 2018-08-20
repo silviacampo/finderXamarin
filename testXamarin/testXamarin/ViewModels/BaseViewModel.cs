@@ -13,7 +13,7 @@ namespace testXamarin.ViewModels
     public class BaseViewModel : INotifyPropertyChanged
     {
         public IDataStore<Base> BaseDataStore => DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
-		public IDataStore<Collar> CollarDataStore => DependencyService.Get<IDataStore<Collar>>() ?? new MockCollarDataStore();
+		public IDataStore<Collar> CollarDataStore => DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
 
 		bool isBusy = false;
         public bool IsBusy
