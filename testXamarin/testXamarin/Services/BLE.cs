@@ -2,12 +2,13 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using testXamarin.Models;
 
 namespace testXamarin.Services
 {
 	public class BLE
 	{
-		public static List<string> devicesAvailable;
+		public static List<Base> basesAvailable;
 		public static List<IDevice> devicesConnected;
 		private static bool wssConnected;
 
@@ -28,16 +29,18 @@ namespace testXamarin.Services
 							try
 							{
 								// Once finding the device/scanresult you want
-								if (devicesAvailable.Contains(scanResult.Device.Name))
+								if (basesAvailable.Exists(c=>c.Name == scanResult.Device.Name))
 								{
 									var device = scanResult.Device;
+									var b = basesAvailable.Find(c => c.Name == scanResult.Device.Name);
 									device.Connect();
 									//notify interface
 									if (!devicesConnected.Contains(device))
 									{
 										devicesConnected.Add(device);
-										//BackGroundSync.UpdateDevicesConnected(device);
-										if (devicesAvailable.Count == devicesConnected.Count)
+										b.IsConnected = true;
+										BackGroundSync.UpdateDevicesConnected(b);
+										if (basesAvailable.Count == devicesConnected.Count)
 										{
 											CrossBleAdapter.Current.StopScan();
 										}
@@ -45,6 +48,8 @@ namespace testXamarin.Services
 									device.WhenDisconnected().Subscribe(observer =>
 									{
 										//notify interface
+										b.IsConnected = false;
+										BackGroundSync.UpdateDevicesConnected(b);
 										//reconnect
 
 									}

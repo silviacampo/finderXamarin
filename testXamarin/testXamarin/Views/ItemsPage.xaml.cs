@@ -60,7 +60,7 @@ namespace testXamarin.Views
             if (viewModel.Bases.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
 
-			testXamarin.Services.BLE.devicesAvailable = viewModel.Bases.Select(c => c.Name).ToList();
+			testXamarin.Services.BLE.basesAvailable = viewModel.Bases.ToList();
 		}
     }
 }
