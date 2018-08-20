@@ -38,7 +38,7 @@ namespace testXamarin.Services
 		public static void UpdateDevicesConnected(Base b)
 		{
 			Bases.Add(b);
-			WebSocketService.BasesConnected(b);
+			WebSocketService.SendBaseConnected(b);
 		}
 	}
 }

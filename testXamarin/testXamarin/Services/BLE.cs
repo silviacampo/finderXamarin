@@ -94,10 +94,10 @@ namespace testXamarin.Services
 			wssConnected = v;
 			if (devicesConnected == null)
 			{
-				foreach (var d in devicesConnected)
-				{
+				//foreach (var d in devicesConnected)
+				//{
 					// write de changement in a characteristic
-				}
+				//}
 			}
 		}
 	}

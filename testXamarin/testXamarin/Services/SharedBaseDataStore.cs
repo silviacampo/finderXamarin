@@ -1,0 +1,67 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+using testXamarin.Models;
+using Xamarin.Essentials;
+
+[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedBaseDataStore))]
+namespace testXamarin.Services
+{
+	class SharedBaseDataStore : IDataStore<Base>
+	{
+		List<Base> items;
+
+		public SharedBaseDataStore()
+		{
+			items = new List<Base>();
+			var mockItems = new List<Base>
+			{
+            };
+
+			foreach (var item in mockItems)
+			{
+				items.Add(item);
+			}
+
+		}
+
+		public async Task<bool> AddItemAsync(Base item)
+		{
+			items.Add(item);
+
+			return await Task.FromResult(true);
+		}
+
+		public async Task<bool> UpdateItemAsync(Base item)
+		{
+			var _item = items.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
+			items.Remove(_item);
+			items.Add(item);
+
+			return await Task.FromResult(true);
+		}
+
+		public async Task<bool> DeleteItemAsync(Base item)
+		{
+			var _item = items.Where((Base arg) => arg.Id == item.Id).FirstOrDefault();
+			items.Remove(_item);
+
+			return await Task.FromResult(true);
+		}
+
+		public async Task<Base> GetItemAsync(string id)
+		{
+			return await Task.FromResult(items.FirstOrDefault(s => s.Id == id));
+		}
+
+		public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
+		{
+			var strBases = Preferences.Get(PreferencesService.Items.bases.ToString(), String.Empty);
+			List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(strBases);
+			return await Task.FromResult(bases);
+		}
+	}
+}

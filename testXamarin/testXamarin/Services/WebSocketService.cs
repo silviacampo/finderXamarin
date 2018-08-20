@@ -45,7 +45,7 @@ namespace testXamarin.Services
 			return ConnectionOpen();
 		}
 
-		public static void BasesConnected(Base b)
+		public static void SendBaseConnected(Base b)
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
@@ -63,6 +63,12 @@ namespace testXamarin.Services
 			else {
 				//show an error
 			}
+		}
+
+		public static void ReceiveBases(string Text)
+		{
+			Preferences.Remove(PreferencesService.Items.bases.ToString());
+			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 
 		public static void Start()
@@ -113,6 +119,13 @@ namespace testXamarin.Services
 							string serialisedMessae = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessae}");
 
+							var mockItems = new List<Base>
+			{
+				new Base { Id = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50, Text = "First item", Description="This is an item description." },
+				new Base { Id = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, HasBattery = true, Radio=80, Text = "Second item", Description="This is an item description." },
+            };
+							string serialisedText = JsonConvert.SerializeObject(mockItems);
+							ReceiveBases(serialisedText);
 							try
 							{
 								//var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
