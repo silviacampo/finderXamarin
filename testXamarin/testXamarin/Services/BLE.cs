@@ -48,9 +48,10 @@ namespace testXamarin.Services
 									device.WhenDisconnected().Subscribe(observer =>
 									{
 										//notify interface
+										devicesConnected.Remove(device);
 										b.IsConnected = false;
 										BackGroundSync.UpdateDevicesConnected(b);
-										//reconnect
+										//rescan
 
 									}
 									);
