@@ -1,8 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using testXamarin.Services;
 using testXamarin.ViewModels;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -12,6 +9,8 @@ namespace testXamarin.Views
 	[XamlCompilation(XamlCompilationOptions.Compile)]
 	public partial class LoginPage : ContentPage
 	{
+		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+
 		public LoginPage ()
 		{
 			var vm = new LoginViewModel();
@@ -29,6 +28,8 @@ namespace testXamarin.Views
 			{
 				vm.SubmitCommand.Execute(null);
 			};
+
+			logger.Debug("Debug Clicked");
 		}
 	}
 }

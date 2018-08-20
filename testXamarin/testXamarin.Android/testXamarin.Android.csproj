@@ -48,6 +48,9 @@
     <PackageReference Include="Newtonsoft.Json">
       <Version>11.0.2</Version>
     </PackageReference>
+    <PackageReference Include="NLog">
+      <Version>4.5.8</Version>
+    </PackageReference>
     <PackageReference Include="PCLStorage">
       <Version>1.0.2</Version>
     </PackageReference>
@@ -70,6 +73,8 @@
   <ItemGroup>
     <Compile Include="BackgroundReceiver.cs" />
     <Compile Include="MainActivity.cs" />
+    <Compile Include="NLogLogger.cs" />
+    <Compile Include="NLogManager.cs" />
     <Compile Include="PeriodicService.cs" />
     <Compile Include="Resources\Resource.Designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
