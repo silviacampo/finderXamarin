@@ -5,14 +5,16 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    public class BLE
-    {
-        public static List<string> devicesAvailable;
-        public static List<IDevice> devicesConnected;
+	public class BLE
+	{
+		public static List<string> devicesAvailable;
+		public static List<IDevice> devicesConnected;
+		private static bool wssConnected;
 
-        public static void Start() {
-            if (devicesConnected == null)
-                devicesConnected = new List<IDevice>();
+		public static void Start()
+		{
+			if (devicesConnected == null)
+				devicesConnected = new List<IDevice>();
 			try
 			{
 				if (CrossBleAdapter.Current != null)
@@ -34,6 +36,7 @@ namespace testXamarin.Services
 									if (!devicesConnected.Contains(device))
 									{
 										devicesConnected.Add(device);
+										//BackGroundSync.UpdateDevicesConnected(device);
 										if (devicesAvailable.Count == devicesConnected.Count)
 										{
 											CrossBleAdapter.Current.StopScan();
@@ -79,5 +82,17 @@ namespace testXamarin.Services
 			{
 			}
 		}
-    }
+
+		public static void WSSConnected(bool v)
+		{
+			wssConnected = v;
+			if (devicesConnected == null)
+			{
+				foreach (var d in devicesConnected)
+				{
+					// write de changement in a characteristic
+				}
+			}
+		}
+	}
 }

@@ -15,9 +15,8 @@ namespace testXamarin.Droid
 			PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
 			wakeLock.Acquire();
 
-            // From shared code
-            testXamarin.Services.BLE.Start();
-			testXamarin.Services.WebSocketService.Start();
+			// From shared code
+			testXamarin.Services.BackGroundSync.Start();
 
 			 MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
 

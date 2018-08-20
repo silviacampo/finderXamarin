@@ -19,7 +19,7 @@ namespace testXamarin.Services
 			return WebSocketService.ConnectionOpen() || !WebSocketService.HasNetworkAccess();
 		}
 
-		public static async Task<bool> Validate(string username, string password) {
+		public static bool Validate(string username, string password) {
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
@@ -33,7 +33,7 @@ namespace testXamarin.Services
 				Preferences.Set(PreferencesService.Items.password.ToString(), password);
 				return true;
 			}
-			bool open = await WebSocketService.OpenConnection(username, password);
+			bool open = Task.Run(() => WebSocketService.OpenConnection(username, password).Result).Result;
 			return open;
 		}
     }

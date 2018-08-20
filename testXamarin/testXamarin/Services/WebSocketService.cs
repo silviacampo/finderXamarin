@@ -16,6 +16,7 @@ namespace testXamarin.Services
 	{
 		static readonly ClientWebSocket client;
 		static readonly CancellationTokenSource cts;
+		const string wssurl = "wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456";
 
 		static WebSocketService()
 		{
@@ -42,6 +43,19 @@ namespace testXamarin.Services
 			return ConnectionOpen();
 		}
 
+		public static void BasesConnected(Base b)
+		{
+			var msg = new WebSocketMessage
+			{
+				MessagDateTime = DateTime.Now,
+				Type = Models.WebSocketMessageType.Base,
+				Text = JsonConvert.SerializeObject(b),
+				UserId = "Me"
+			};
+
+			string serialisedMessage = JsonConvert.SerializeObject(msg);
+			SendMessageAsync(serialisedMessage);
+		}
 
 		public static void Start()
 		{
@@ -62,42 +76,54 @@ namespace testXamarin.Services
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
-				await client.ConnectAsync(new Uri("wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456"), cts.Token);
-
-			Console.WriteLine($"Websocket state {client.State}");
-
-			await Task.Factory.StartNew(async () =>
-			{
-				while (true)
+				await client.ConnectAsync(new Uri(wssurl), cts.Token);
+				Console.WriteLine($"Websocket state {client.State}");
+				BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+				await Task.Factory.StartNew(async () =>
 				{
-					WebSocketReceiveResult result;
-					var message = new ArraySegment<byte>(new byte[4096]);
-					do
+					while (true)
 					{
-						result = await client.ReceiveAsync(message, cts.Token);
-						var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
-						string serialisedMessae = Encoding.UTF8.GetString(messageBytes);
-						Console.WriteLine($"Received: {serialisedMessae}");
-						try
+						WebSocketReceiveResult result;
+						var message = new ArraySegment<byte>(new byte[4096]);
+						do
 						{
-							//var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
+							result = await client.ReceiveAsync(message, cts.Token);
+							//
+							if (result.MessageType == WebSocketMessageType.Close)
+							{
+								//to test , how??
+								Console.WriteLine($"Websocket state {client.State}");
+								BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+								if (HasNetworkAccess())
+								{
+									await client.ConnectAsync(new Uri(wssurl), cts.Token);
+									Console.WriteLine($"Websocket state {client.State}");
+								}
+								return; 
+							}
+							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
+							string serialisedMessae = Encoding.UTF8.GetString(messageBytes);
+							Console.WriteLine($"Received: {serialisedMessae}");
 
-							
-						}
-						catch (Exception ex)
-						{
-							Console.WriteLine($"Invalide message format. {ex.Message}");
-						}
-						Console.WriteLine($"End of message: {result.EndOfMessage}");
-					} while (!result.EndOfMessage);
-				}
-			}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+							try
+							{
+								//var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
+							}
+							catch (Exception ex)
+							{
+								Console.WriteLine($"Invalide message format. {ex.Message}");
+							}
+
+							Console.WriteLine($"End of message: {result.EndOfMessage}");
+						} while (!result.EndOfMessage);
+					}
+				}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 			}
 			return client.State == WebSocketState.Open;
 		}
 
 		//public Command SendMessage => sendMessageCommand ??
-			//(sendMessageCommand = new Command<string>(SendMessageAsync, CanSendMessage));
+		//(sendMessageCommand = new Command<string>(SendMessageAsync, CanSendMessage));
 
 		public static async void SendMessageAsync(string message)
 		{

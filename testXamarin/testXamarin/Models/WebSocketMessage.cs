@@ -12,5 +12,11 @@ namespace testXamarin.Models
 		public bool IsIncoming => UserId == "system";
 
 		public string UserId { get; set; }
+
+		public WebSocketMessageType Type { get; set; }
+	}
+
+	public enum WebSocketMessageType {
+		Base
 	}
 }

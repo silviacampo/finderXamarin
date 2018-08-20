@@ -42,7 +42,7 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
-			var result = Task.Run(() => LoginService.Validate(username, password).Result).Result;
+			var result = LoginService.Validate(username, password);
 			if (result)
 			{
 				Application.Current.MainPage = new MainPage();
