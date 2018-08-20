@@ -8,7 +8,9 @@ namespace testXamarin.Services
     {
 		public enum Items {
 			username,
-			password
+			password,
+			bases,
+			collars
 		}
     }
 }

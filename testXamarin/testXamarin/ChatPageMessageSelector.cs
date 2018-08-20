@@ -17,7 +17,7 @@ namespace testXamarin
 
 		protected override DataTemplate OnSelectTemplate(object item, BindableObject container)
 		{
-			var messageVm = item as WebSocketMessage;
+			var messageVm = item as WSMessage;
 			if (messageVm == null)
 				return null;
 			//return messageVm.IsIncoming ? this.incomingDataTemplate : this.outgoingDataTemplate;

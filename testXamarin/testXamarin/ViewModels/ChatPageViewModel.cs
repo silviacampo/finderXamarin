@@ -21,7 +21,7 @@ namespace testXamarin.ViewModels
 
 
 		Command<string> sendMessageCommand;
-		ObservableCollection<WebSocketMessage> messages;
+		ObservableCollection<WSMessage> messages;
 		string messageText;
 
 
@@ -29,7 +29,7 @@ namespace testXamarin.ViewModels
 		{
 			client = new ClientWebSocket();
 			cts = new CancellationTokenSource();
-			messages = new ObservableCollection<WebSocketMessage>();
+			messages = new ObservableCollection<WSMessage>();
 
 			this.username = username;
 			//this.messageText = "{ \"from\": 0, \"to\": 10}";  
@@ -41,7 +41,7 @@ namespace testXamarin.ViewModels
 		public Command SendMessage => sendMessageCommand ??
 			(sendMessageCommand = new Command<string>(SendMessageAsync, CanSendMessage));
 
-		ObservableCollection<WebSocketMessage> Messages => messages;
+		ObservableCollection<WSMessage> Messages => messages;
 
 		public string MessageText
 		{
@@ -83,7 +83,7 @@ namespace testXamarin.ViewModels
 
 						try
 						{
-							var msg = JsonConvert.DeserializeObject<WebSocketMessage>(serialisedMessae);
+							var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessae);
 							Messages.Add(msg);
 							var messageGet = "{ \"from\": 0, \"to\": 10}";
 							SendMessage.Execute(messageGet); // or whatever param it expects
@@ -107,7 +107,7 @@ namespace testXamarin.ViewModels
 
 		async void SendMessageAsync(string message)
 		{
-			var msg = new WebSocketMessage
+			var msg = new WSMessage
 			{
 				MessagDateTime = DateTime.Now,
 				Text = message,

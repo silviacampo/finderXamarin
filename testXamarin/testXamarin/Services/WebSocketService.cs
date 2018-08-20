@@ -17,6 +17,7 @@ namespace testXamarin.Services
 		static readonly ClientWebSocket client;
 		static readonly CancellationTokenSource cts;
 		const string wssurl = "wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456";
+		static string username;
 
 		static WebSocketService()
 		{
@@ -37,24 +38,31 @@ namespace testXamarin.Services
 		}
 
 
-		public static async Task<bool> OpenConnection(string username, string password)
+		public static async Task<bool> OpenConnection(string u, string p)
 		{
-			await ConnectToServerAsync();
+			await ConnectToServerAsync(u, p);
+			username = u;
 			return ConnectionOpen();
 		}
 
 		public static void BasesConnected(Base b)
 		{
-			var msg = new WebSocketMessage
+			if (!string.IsNullOrEmpty(username))
 			{
-				MessagDateTime = DateTime.Now,
-				Type = Models.WebSocketMessageType.Base,
-				Text = JsonConvert.SerializeObject(b),
-				UserId = "Me"
-			};
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = Models.WSMessageType.Base,
+					Text = JsonConvert.SerializeObject(b),
+					UserId = username
+				};
 
-			string serialisedMessage = JsonConvert.SerializeObject(msg);
-			SendMessageAsync(serialisedMessage);
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				SendMessageAsync(serialisedMessage);
+			}
+			else {
+				//show an error
+			}
 		}
 
 		public static void Start()
@@ -72,7 +80,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		static async Task<bool> ConnectToServerAsync()
+		static async Task<bool> ConnectToServerAsync(string username, string password)
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
