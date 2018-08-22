@@ -37,7 +37,7 @@ namespace testXamarin.Services
 
 			public async Task<bool> UpdateItemAsync(Collar item)
 			{
-				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				var _item = collars.Where((Collar arg) => arg.CollarId == item.CollarId).FirstOrDefault();
 				collars.Remove(_item);
 				collars.Add(item);
 
@@ -46,7 +46,7 @@ namespace testXamarin.Services
 
 			public async Task<bool> DeleteItemAsync(Collar item)
 			{
-				var _item = collars.Where((Collar arg) => arg.Id == item.Id).FirstOrDefault();
+				var _item = collars.Where((Collar arg) => arg.CollarId == item.CollarId).FirstOrDefault();
 				collars.Remove(_item);
 
 				return await Task.FromResult(true);
@@ -54,7 +54,7 @@ namespace testXamarin.Services
 
 			public async Task<Collar> GetItemAsync(string id)
 			{
-				return await Task.FromResult(collars.FirstOrDefault(s => s.Id == id));
+				return await Task.FromResult(collars.FirstOrDefault(s => s.CollarId == id));
 			}
 
 			public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)

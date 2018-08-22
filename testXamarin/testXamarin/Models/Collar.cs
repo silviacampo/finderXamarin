@@ -2,8 +2,9 @@
 {
 		public class Collar
 		{
-			public string Id { get; set; }
-			public string Name { get; set; }
+			public string CollarId { get; set; }
+		public string HWId { get; set; }
+		public string Name { get; set; }
 			public bool IsConnected { get; set; }
 			public bool IsGPSConnected { get; set; }
 
