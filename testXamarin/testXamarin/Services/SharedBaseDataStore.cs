@@ -70,5 +70,24 @@ namespace testXamarin.Services
 			Preferences.Remove(PreferencesService.Items.bases.ToString());
 			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
+
+		public static void UpdateBases(string Text)
+		{			
+			try
+			{
+				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
+				Base b = JsonConvert.DeserializeObject<Base>(Text);
+				Base found = bases.FirstOrDefault(c => c.BaseId == c.BaseId);
+				if (found != default(Base)) {
+					bases.Remove(found);
+				}
+				bases.Add(b);
+
+				Preferences.Remove(PreferencesService.Items.bases.ToString());
+				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
+			}
+			catch (Exception e) { }
+			
+		}
 	}
 }

@@ -70,5 +70,24 @@ namespace testXamarin.Services
 			Preferences.Remove(PreferencesService.Items.collars.ToString());
 			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
 		}
+
+		internal static void UpdateCollars(string text)
+		{
+			try
+			{
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				Collar b = JsonConvert.DeserializeObject<Collar>(text);
+				Collar found = collars.FirstOrDefault(c => c.CollarId == c.CollarId);
+				if (found != default(Collar))
+				{
+					collars.Remove(found);
+				}
+				collars.Add(b);
+
+				Preferences.Remove(PreferencesService.Items.collars.ToString());
+				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+			}
+			catch (Exception e) { }
+		}
 	}
 }

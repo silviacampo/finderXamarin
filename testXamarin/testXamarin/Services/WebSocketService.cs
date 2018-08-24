@@ -138,7 +138,7 @@ namespace testXamarin.Services
 						do
 						{
 							result = await client.ReceiveAsync(message, cts.Token);
-							//
+
 							if (result.MessageType == WebSocketMessageType.Close)
 							{
 								//to test , how??
@@ -155,30 +155,28 @@ namespace testXamarin.Services
 							string serialisedMessae = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessae}");
 
-							var mockItems = new List<Base>
-			{
-				new Base { BaseId = Guid.NewGuid().ToString(), Name="Bluegiga CR Demo", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50, Text = "First item", Description="This is an item description." },
-				new Base { BaseId = Guid.NewGuid().ToString(), Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, HasBattery = true, Radio=80, Text = "Second item", Description="This is an item description." },
-            };
-							string serialisedText = JsonConvert.SerializeObject(mockItems);
-							SharedBaseDataStore.StoreBases(serialisedText);
-
-							var mockCollars = new List<Collar>
-			{
-				new Collar { CollarId = Guid.NewGuid().ToString(), Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90, Description="This is an item description." },
-				new Collar { CollarId = Guid.NewGuid().ToString(), Name="Hunter", IsConnected= false, IsGPSConnected = true,  Battery=50, Radio=20, Description="This is an item description." },
-            };
-							string serialisedText2 = JsonConvert.SerializeObject(mockCollars);
-							SharedCollarDataStore.StoreCollars(serialisedText2);
 							try
 							{
 								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessae);
-								if (msg.Type == WSMessageType.Bases) {
+								if (msg.Type == WSMessageType.Bases)
+								{
 									SharedBaseDataStore.StoreBases(msg.Text);
+								}
+								else if (msg.Type == WSMessageType.Base) {
+									SharedBaseDataStore.UpdateBases(msg.Text);
 								}
 								else if (msg.Type == WSMessageType.Collars)
 								{
 									SharedCollarDataStore.StoreCollars(msg.Text);
+								}
+								else if (msg.Type == WSMessageType.Collar)
+								{
+									SharedCollarDataStore.UpdateCollars(msg.Text);
+								}
+								else if (msg.Type == WSMessageType.DeviceInfo)
+								{
+									string DevId = JsonConvert.DeserializeObject<ConnectedDevice>(msg.Text).DeviceId;
+									SharedDeviceInfoDataStore.StoreId(DevId);
 								}
 							}
 							catch (Exception ex)
@@ -194,19 +192,9 @@ namespace testXamarin.Services
 			return client.State == WebSocketState.Open;
 		}
 
-		//public Command SendMessage => sendMessageCommand ??
-		//(sendMessageCommand = new Command<string>(SendMessageAsync, CanSendMessage));
-
 		public static async void SendMessageAsync(string message)
 		{
-			//var msg = new WebSocketMessage
-			//{
-			//	MessagDateTime = DateTime.Now,
-			//	Text = message,
-			//	UserId = "Me"
-			//};
-
-			string serialisedMessage = message; // JsonConvert.SerializeObject(msg);
+			string serialisedMessage = message; 
 
 			var byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segmnet = new ArraySegment<byte>(byteMessage);
@@ -214,11 +202,5 @@ namespace testXamarin.Services
 			await client.SendAsync(segmnet, WebSocketMessageType.Text, true, cts.Token);
 			Console.WriteLine($"Message sent");
 		}
-
-		//bool CanSendMessage(string message)
-		//{
-		//	return IsConnected && !string.IsNullOrEmpty(message);
-		//}
-		//public bool IsConnected => client.State == WebSocketState.Open;
 	}
 }
