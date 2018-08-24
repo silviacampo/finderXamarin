@@ -23,7 +23,8 @@ namespace testXamarin.Droid
 
             global::Xamarin.Forms.Forms.Init(this, bundle);
             Xamarin.Essentials.Platform.Init(this, bundle);
-            LoadApplication(new App());
+
+			LoadApplication(new App());
 
             this.RequestPermissions(new[]
            {

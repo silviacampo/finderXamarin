@@ -10,7 +10,8 @@ namespace testXamarin.Services
 			username,
 			password,
 			bases,
-			collars
+			collars,
+			hardwareid
 		}
     }
 }

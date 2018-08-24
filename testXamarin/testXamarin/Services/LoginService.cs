@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 using Xamarin.Essentials;
 
@@ -11,6 +9,24 @@ namespace testXamarin.Services
 		public static bool IsValidated() {
 			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
 			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
+
+			// Device Model (SMG-950U, iPhone10,6)
+			var device = DeviceInfo.Model;
+
+			// Manufacturer (Samsung)
+			var manufacturer = DeviceInfo.Manufacturer;
+
+			// Device Name (Motz's iPhone)
+			var deviceName = DeviceInfo.Name;
+
+			// Operating System Version Number (7.0) //not in ios
+			var version = DeviceInfo.VersionString;
+
+			// Platform (Android)
+			var platform = DeviceInfo.Platform;
+
+			// Idiom (Phone)
+			var idiom = DeviceInfo.Idiom;
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
 				return false;
