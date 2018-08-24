@@ -22,5 +22,6 @@ namespace testXamarin.Models
 		Collar,
 		Bases,
 		Collars,
+		DeviceInfo,
 	}
 }

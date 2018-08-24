@@ -16,7 +16,7 @@ namespace testXamarin.Services
 	{
 		static readonly ClientWebSocket client;
 		static readonly CancellationTokenSource cts;
-		const string wssurl = "wss://albums.silviacampo.com/wsphotoalbum/wsAlbums?u=system&p=123456";
+		const string wssurl = "wss://albums.silviacampo.com/wsphotoalbum/wsAlbums";
 		static string username;
 
 		static WebSocketService()
@@ -40,8 +40,11 @@ namespace testXamarin.Services
 
 		public static async Task<bool> OpenConnection(string u, string p)
 		{
-			await ConnectToServerAsync(u, p);
+			var hwGuid = Preferences.Get(PreferencesService.Items.hardwareGuid.ToString(), String.Empty);
+
 			username = u;
+			await ConnectToServerAsync(u, p, hwGuid);
+
 			return ConnectionOpen();
 		}
 
@@ -65,6 +68,37 @@ namespace testXamarin.Services
 			}
 		}
 
+		public static void SendConnectedDeviceInfo()
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				ConnectedDevice d = new ConnectedDevice
+				{
+					Type = DeviceInfo.Idiom,
+					Platform = DeviceInfo.Platform,
+					Name = DeviceInfo.Name,
+					Model = DeviceInfo.Model,
+					Manufacturer = DeviceInfo.Manufacturer,
+					OSVersion = DeviceInfo.VersionString
+				};
+
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.DeviceInfo,
+					Text = JsonConvert.SerializeObject(d),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
+		}
+
 		public static void Start()
 		{
 			if (!ConnectionOpen())
@@ -80,13 +114,21 @@ namespace testXamarin.Services
 			}
 		}
 
-		static async Task<bool> ConnectToServerAsync(string username, string password)
+		static async Task<bool> ConnectToServerAsync(string username, string password,string hwGuid)
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
-				await client.ConnectAsync(new Uri(wssurl), cts.Token);
+				// Todo: remove
+				username = "system";password = "123456";
+				string url = wssurl + "?u="+ username+"&p="+password+"&g=" + hwGuid;
+
+				await client.ConnectAsync(new Uri(url), cts.Token);
 				Console.WriteLine($"Websocket state {client.State}");
 				BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+				if (hwGuid == string.Empty)
+				{
+					SendConnectedDeviceInfo();
+				}
 				await Task.Factory.StartNew(async () =>
 				{
 					while (true)
