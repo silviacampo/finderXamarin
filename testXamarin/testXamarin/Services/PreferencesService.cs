@@ -11,7 +11,8 @@ namespace testXamarin.Services
 			password,
 			bases,
 			collars,
-			hardwareGuid
+			hardwareGuid,
+			gpsPoint
 		}
     }
 }

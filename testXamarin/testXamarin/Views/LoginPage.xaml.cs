@@ -32,8 +32,6 @@ namespace testXamarin.Views
 			};
 
 			logger.Debug("Debug Clicked");
-			//TODO	
-			Task.Run(() => GPSService.getLocationAsync());
 		}
 	}
 }

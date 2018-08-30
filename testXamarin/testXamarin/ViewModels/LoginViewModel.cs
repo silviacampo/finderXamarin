@@ -45,6 +45,9 @@ namespace testXamarin.ViewModels
 			var result = LoginService.Validate(username, password);
 			if (result)
 			{
+				//TODO	
+				Task.Run(() => GPSService.getLastLocation());
+
 				Application.Current.MainPage = new MainPage();
 			}
 			else

@@ -13,10 +13,15 @@ namespace testXamarin.Services
 	public class SharedDeviceInfoDataStore
 	{
 
-		public static void StoreId(string Text)
+		public static void StoreId(string guid)
 		{
-			Preferences.Remove(PreferencesService.Items.bases.ToString());
-			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
+			Preferences.Remove(PreferencesService.Items.hardwareGuid.ToString());
+			Preferences.Set(PreferencesService.Items.hardwareGuid.ToString(), guid);
+		}
+
+		public static string GetId()
+		{
+			return Preferences.Get(PreferencesService.Items.hardwareGuid.ToString(), String.Empty);
 		}
 	}
 }

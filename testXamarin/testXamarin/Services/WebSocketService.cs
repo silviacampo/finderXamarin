@@ -40,7 +40,7 @@ namespace testXamarin.Services
 
 		public static async Task<bool> OpenConnection(string u, string p)
 		{
-			var hwGuid = Preferences.Get(PreferencesService.Items.hardwareGuid.ToString(), String.Empty);
+			string hwGuid = SharedDeviceInfoDataStore.GetId();
 
 			username = u;
 			await ConnectToServerAsync(u, p, hwGuid);

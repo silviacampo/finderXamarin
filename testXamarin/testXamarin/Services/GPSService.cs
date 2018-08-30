@@ -1,14 +1,26 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
+using testXamarin.Models;
 using Xamarin.Essentials;
 
 namespace testXamarin.Services
 {
     public class GPSService
     {
-		public static async System.Threading.Tasks.Task<Tuple<double, double>> getLocationAsync() {
-			Tuple<double, double> point = new Tuple<double, double>(0,0);
+		public static async Task<GPSPoint> getLastLocation() {
+			GPSPoint gps = SharedGPSPointDataStore.GetPoint();
+			if (gps == null) {
+				gps = await getLocationAsync();
+				SharedGPSPointDataStore.StorePoint(gps);
+			}
+			return gps;
+		}
+		
+
+		private static async Task<GPSPoint> getLocationAsync() {
+			GPSPoint point = new GPSPoint();
 			try
 			{
 				//var location = await Geolocation.GetLastKnownLocationAsync();
@@ -18,7 +30,7 @@ namespace testXamarin.Services
 
 				if (location != null)
 				{
-					point = new Tuple<double, double>(location.Latitude, location.Longitude);
+					point = new GPSPoint() { Latitude = location.Latitude, Longitude = location.Longitude, CreatedDate = location.TimestampUtc.DateTime };
 					Console.WriteLine($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Time: {location.TimestampUtc}");
 				}
 			}
