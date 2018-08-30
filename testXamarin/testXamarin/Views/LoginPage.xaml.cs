@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Threading.Tasks;
 using testXamarin.Services;
 using testXamarin.ViewModels;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
@@ -30,6 +32,8 @@ namespace testXamarin.Views
 			};
 
 			logger.Debug("Debug Clicked");
+			//TODO	
+			Task.Run(() => GPSService.getLocationAsync());
 		}
 	}
 }

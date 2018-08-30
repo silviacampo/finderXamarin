@@ -59,6 +59,9 @@
 
 	  <!--To add a description to the Bluetooth request message (on iOS 10 this is required!)-->
 	  <key>NSBluetoothPeripheralUsageDescription</key>
-	  <string>YOUR CUSTOM MESSAGE</string>  
+	  <string>YOUR CUSTOM MESSAGE</string>
+
+	  <key>NSLocationWhenInUseUsageDescription</key>
+	  <string>This app needs access location when open.</string>
   </dict>
 </plist>
