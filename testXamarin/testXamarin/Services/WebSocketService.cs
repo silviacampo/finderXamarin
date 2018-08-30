@@ -68,6 +68,27 @@ namespace testXamarin.Services
 			}
 		}
 
+		public static void SendCollarConnected(Collar c)
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.Collar,
+					Text = JsonConvert.SerializeObject(c),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
+		}
+
 		public static void SendConnectedDeviceInfo()
 		{
 			if (!string.IsNullOrEmpty(username))
