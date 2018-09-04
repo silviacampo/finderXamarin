@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Timers;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
@@ -30,7 +31,9 @@ namespace testXamarin.Views
 				{
 					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.GPSLabel.Text = e;
-
+					GPSPoint device = JsonConvert.DeserializeObject<GPSPoint>(e);
+					GPSPoint collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");//(this.CollarGPSLabel.Text);
+					this.DistanceLabel.Text = $"{gps.CalculateDistance(device, collar)} km";
 				});
 			});
 
@@ -61,7 +64,6 @@ namespace testXamarin.Views
 
 			compass = new CompassService();
 			gps = new GPSService();
-			//this.UpdateLocalPosition();
 
 			BindingContext = this.viewModel = viewModel;
 		}
@@ -86,24 +88,6 @@ namespace testXamarin.Views
 			//your code here;
 			compass.Stop();
 			gps.Stop();
-		}
-
-		public void UpdateLocalPosition() {
-			Device.StartTimer(TimeSpan.FromSeconds(30), loop); //30 sec
-			bool loop()
-			{
-				Device.BeginInvokeOnMainThread(async() => {
-					string test = "test";
-					//GPSPoint point = await GPSService.getNewLocation();
-					//string Text = $"({point.Latitude},{point.Longitude})";
-					//MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", Text);
-					//more stuff;
-				});
-				return true;
-			}
-
-		}
-
-		
+		}		
 	}
 }

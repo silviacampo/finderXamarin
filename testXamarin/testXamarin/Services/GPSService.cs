@@ -56,7 +56,7 @@ namespace testXamarin.Services
 			return gps;
 		}
 
-		public static double CalculateDistance(GPSPoint point1, GPSPoint point2) {
+		public double CalculateDistance(GPSPoint point1, GPSPoint point2) {
 			Location loc1 = new Location(point1.Latitude, point1.Longitude);
 			Location loc2 = new Location(point2.Latitude, point2.Longitude);
 			double km = Location.CalculateDistance(loc1, loc2, DistanceUnits.Kilometers);
@@ -65,20 +65,20 @@ namespace testXamarin.Services
 		bool mustStop = false;
 		public void Start()
 		{
-			Device.StartTimer(TimeSpan.FromSeconds(3), loop); //30 sec
+			Task.Run(() => notifyLastLocationAsync());
+			Device.StartTimer(TimeSpan.FromSeconds(30), loop);
 			bool loop()
 			{
-					string test = "test";
-					notifyLastLocationAsync();
-				return mustStop;
+				Task.Run(() => notifyLastLocationAsync());
+				return !mustStop;
 			}
 		}
 
 		private async Task notifyLastLocationAsync()
 		{
-			GPSPoint point = await Task.Run(() => getLastLocation());
-			Console.WriteLine($"({point.Latitude},{point.Longitude})");
-			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", $"({point.Latitude},{point.Longitude})");
+			GPSPoint point = await getLastLocation();
+			Console.WriteLine($"GPS Point: ({point.Latitude},{point.Longitude})");
+			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", $"{{\"Latitude\":{point.Latitude},\"Longitude\":{point.Longitude},\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}}");
 		}
 
 		internal void Stop()
