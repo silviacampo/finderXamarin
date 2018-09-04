@@ -62,25 +62,28 @@ namespace testXamarin.Services
 			double km = Location.CalculateDistance(loc1, loc2, DistanceUnits.Kilometers);
 			return km;
 		}
-
+		bool mustStop = false;
 		public void Start()
 		{
-			Device.StartTimer(TimeSpan.FromSeconds(30), loop); //30 sec
+			Device.StartTimer(TimeSpan.FromSeconds(3), loop); //30 sec
 			bool loop()
 			{
 					string test = "test";
-					//GPSPoint point = Task.Run(() => getLastLocation());
-					//string Text = $"({point.Latitude},{point.Longitude})";
-					//MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", Text);
-					//more stuff;
-
-				return true;
+					notifyLastLocationAsync();
+				return mustStop;
 			}
+		}
+
+		private async Task notifyLastLocationAsync()
+		{
+			GPSPoint point = await Task.Run(() => getLastLocation());
+			Console.WriteLine($"({point.Latitude},{point.Longitude})");
+			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", $"({point.Latitude},{point.Longitude})");
 		}
 
 		internal void Stop()
 		{
-			throw new NotImplementedException();
+			mustStop = true;
 		}
 	}
 }
