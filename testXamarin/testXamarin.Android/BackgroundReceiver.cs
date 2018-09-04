@@ -8,6 +8,8 @@ namespace testXamarin.Droid
 [BroadcastReceiver]
 	public class BackgroundReceiver : BroadcastReceiver
 	{
+		Services.BackGroundSync backGroundTask= new Services.BackGroundSync();
+
 		public override void OnReceive(Context context, Intent intent)
 		{
 			Toast.MakeText(context, "Received intent!", ToastLength.Short).Show();
@@ -15,10 +17,11 @@ namespace testXamarin.Droid
 			PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
 			wakeLock.Acquire();
 
+			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
 			// From shared code
-			testXamarin.Services.BackGroundSync.Start();
+			backGroundTask.Start();
 
-			 MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
+
 
 			wakeLock.Release();
 		}

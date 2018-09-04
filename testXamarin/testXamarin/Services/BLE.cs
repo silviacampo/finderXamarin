@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using testXamarin.Models;
+using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
@@ -11,6 +12,7 @@ namespace testXamarin.Services
 		public static List<Base> basesAvailable;
 		public static List<IDevice> devicesConnected;
 		private static bool wssConnected;
+		
 
 		public static void Start()
 		{
@@ -67,6 +69,8 @@ namespace testXamarin.Services
 										characteristic.WhenNotificationReceived().Subscribe(newresult =>
 										{
 											//var test5 = result.Data;
+											Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
+											backGroundTask.UpdateCollarGPS();											
 										});
 									});
 								}

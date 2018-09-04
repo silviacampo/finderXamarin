@@ -33,10 +33,26 @@ namespace testXamarin.Services
 
 		public static bool HasNetworkAccess()
 		{
-
 			return Connectivity.NetworkAccess == NetworkAccess.Internet;
 		}
 
+		public static void StartCheckingConnectivity() {
+			Connectivity.ConnectivityChanged += Connectivity_ConnectivityChanged;
+		}
+
+		public static void StopCheckingConnectivity()
+		{
+			Connectivity.ConnectivityChanged -= Connectivity_ConnectivityChanged;
+		}
+
+		private static void Connectivity_ConnectivityChanged(ConnectivityChangedEventArgs e)
+		{
+			var access = e.NetworkAccess;
+			if (access != NetworkAccess.Internet)
+			{
+				VibrationService.VibrateLong();
+			}
+		}
 
 		public static async Task<bool> OpenConnection(string u, string p)
 		{

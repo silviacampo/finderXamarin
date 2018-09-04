@@ -12,8 +12,14 @@ namespace testXamarin.Services
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
 
-		public static void Start()
+		public BackGroundSync()
 		{
+
+		}
+
+		public void Start()
+		{
+			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
 			BLE.Start();
 			WebSocketService.Start();
 			/*
@@ -39,6 +45,11 @@ namespace testXamarin.Services
 		{
 			Bases.Add(b);
 			WebSocketService.SendBaseConnected(b);
+		}
+
+		public void UpdateCollarGPS()
+		{
+			MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
 		}
 	}
 }

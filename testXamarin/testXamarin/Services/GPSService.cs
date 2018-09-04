@@ -1,13 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using Xamarin.Essentials;
+using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-    public class GPSService
+	public class GPSService
     {
 		public static async Task<GPSPoint> getLastLocation() {
 			GPSPoint gps = SharedGPSPointDataStore.GetPoint();
@@ -25,7 +24,7 @@ namespace testXamarin.Services
 			{
 				//var location = await Geolocation.GetLastKnownLocationAsync();
 
-				var request = new GeolocationRequest(GeolocationAccuracy.Medium);
+				var request = new GeolocationRequest(GeolocationAccuracy.Best);
 				Location location = await Geolocation.GetLocationAsync(request);
 
 				if (location != null)
@@ -50,5 +49,38 @@ namespace testXamarin.Services
 			return point;
 
 		}
-    }
+
+		public static async Task<GPSPoint> getNewLocation()
+		{
+			GPSPoint gps =  await getLocationAsync();
+			return gps;
+		}
+
+		public static double CalculateDistance(GPSPoint point1, GPSPoint point2) {
+			Location loc1 = new Location(point1.Latitude, point1.Longitude);
+			Location loc2 = new Location(point2.Latitude, point2.Longitude);
+			double km = Location.CalculateDistance(loc1, loc2, DistanceUnits.Kilometers);
+			return km;
+		}
+
+		public void Start()
+		{
+			Device.StartTimer(TimeSpan.FromSeconds(30), loop); //30 sec
+			bool loop()
+			{
+					string test = "test";
+					//GPSPoint point = Task.Run(() => getLastLocation());
+					//string Text = $"({point.Latitude},{point.Longitude})";
+					//MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", Text);
+					//more stuff;
+
+				return true;
+			}
+		}
+
+		internal void Stop()
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

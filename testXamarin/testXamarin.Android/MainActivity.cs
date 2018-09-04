@@ -33,6 +33,7 @@ namespace testXamarin.Droid
                 Manifest.Permission.WakeLock,
 				Manifest.Permission.Internet,
 				Manifest.Permission.AccessNetworkState,
+				Manifest.Permission.Vibrate
 			}, 0);
 
             //StartService(new Intent(this, typeof(PeriodicService)));
