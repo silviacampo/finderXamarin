@@ -45,7 +45,7 @@ namespace testXamarin.Services
 			Connectivity.ConnectivityChanged -= Connectivity_ConnectivityChanged;
 		}
 
-		private static void Connectivity_ConnectivityChanged(ConnectivityChangedEventArgs e)
+		private static void Connectivity_ConnectivityChanged(object sender, ConnectivityChangedEventArgs e)
 		{
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)

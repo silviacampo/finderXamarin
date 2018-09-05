@@ -9,7 +9,7 @@ namespace testXamarin.Services
 	public class CompassService
     {
 		// Set speed delay for monitoring changes.
-		SensorSpeed speed = SensorSpeed.Ui;
+		SensorSpeed speed = SensorSpeed.UI;
 
 		public void Start() {
 			try
@@ -33,7 +33,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		private void Compass_ReadingChanged(CompassChangedEventArgs e)
+		private void Compass_ReadingChanged(object sender, CompassChangedEventArgs e)
 		{
 			//Reading from 0 to 360
 			var data = e.Reading;
