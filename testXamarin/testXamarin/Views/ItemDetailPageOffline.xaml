@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			 xmlns:skia="clr-namespace:SkiaSharp.Views.Forms;assembly=SkiaSharp.Views.Forms"             
              x:Class="testXamarin.Views.ItemDetailPageOffline"
              Title="{Binding Title}">
 	<StackLayout Spacing="20" Padding="0">
@@ -8,5 +9,10 @@
 		<Label Text="(45.1,-73.0)" x:Name="CollarGPSLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 		<Label Text="" x:Name="DistanceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 		<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+		<skia:SKCanvasView PaintSurface="OnCanvasViewPaintSurface" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+			<skia:SKCanvasView.GestureRecognizers>
+				<TapGestureRecognizer Tapped="OnCanvasViewTapped" />
+			</skia:SKCanvasView.GestureRecognizers>
+		</skia:SKCanvasView>
 	</StackLayout>
 </ContentPage>

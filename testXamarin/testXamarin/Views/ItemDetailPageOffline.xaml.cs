@@ -11,6 +11,8 @@ using testXamarin.ViewModels;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
+using SkiaSharp.Views.Forms;
+using SkiaSharp;
 
 namespace testXamarin.Views
 {
@@ -88,6 +90,62 @@ namespace testXamarin.Views
 			//your code here;
 			compass.Stop();
 			gps.Stop();
-		}		
+		}
+
+		//bool showFill = true;
+
+		void OnCanvasViewTapped(object sender, EventArgs args)
+		{
+			//showFill ^= true;
+			(sender as SKCanvasView).InvalidateSurface();
+		}
+
+		void OnCanvasViewPaintSurface(object sender, SKPaintSurfaceEventArgs args)
+		{
+			SKImageInfo info = args.Info;
+			SKSurface surface = args.Surface;
+			SKCanvas canvas = surface.Canvas;
+
+			canvas.Clear();
+
+			SKPaint paint = new SKPaint
+			{
+				Style = SKPaintStyle.Stroke,
+				Color = Color.Black.ToSKColor(),
+				StrokeWidth = 10
+			};
+
+			SKPaint paintDevice = new SKPaint
+			{
+				Style = SKPaintStyle.Fill,
+				Color = Color.Blue.ToSKColor(),
+				StrokeWidth = 10
+		};
+
+			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 20;
+			//small circle
+			canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 4, paint);
+			//big circle
+			canvas.DrawCircle(info.Width /2, info.Height /2, minsize / 2, paint);
+			//device
+			canvas.DrawCircle(info.Width / 2, info.Height / 2, 20, paintDevice);
+			//vertical line
+			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
+			//N
+			string str = "N";
+			paint.TextSize = 10;
+			canvas.DrawText(str, new SKPoint((info.Width / 2) + 5, 0), paint);
+			//horizontal line
+			canvas.DrawLine(0, info.Height /2, info.Width, info.Height/2, paint);
+
+			/*
+		    if (showFill)
+			{
+				paint.Style = SKPaintStyle.Fill;
+				paint.Color = SKColors.Blue;
+				canvas.DrawCircle(info.Width / 2, info.Height / 2, 100, paint);
+			}
+			*/
+		}
 	}
 }
