@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using Xamarin.Essentials;
 using Xamarin.Forms;
@@ -62,23 +63,26 @@ namespace testXamarin.Services
 			double km = Location.CalculateDistance(loc1, loc2, DistanceUnits.Kilometers);
 			return km;
 		}
+
 		bool mustStop = false;
+
 		public void Start()
 		{
-			Task.Run(() => notifyLastLocationAsync());
+			Task.Run(() => notifyNewLocationAsync());
 			Device.StartTimer(TimeSpan.FromSeconds(30), loop);
 			bool loop()
 			{
-				Task.Run(() => notifyLastLocationAsync());
+				Task.Run(() => notifyNewLocationAsync());
 				return !mustStop;
 			}
 		}
 
-		private async Task notifyLastLocationAsync()
+		private async Task notifyNewLocationAsync()
 		{
-			GPSPoint point = await getLastLocation();
+			GPSPoint point = await getNewLocation();
+			point.CreatedDate = DateTime.Now;
 			Console.WriteLine($"GPS Point: ({point.Latitude},{point.Longitude})");
-			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", $"{{\"Latitude\":{point.Latitude},\"Longitude\":{point.Longitude},\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}}");
+			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", JsonConvert.SerializeObject(point));
 		}
 
 		internal void Stop()
