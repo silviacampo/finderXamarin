@@ -22,6 +22,8 @@ namespace testXamarin.Views
 		ItemDetailViewModel viewModel;
 		CompassService compass;
 		GPSService gps;
+		GPSPoint device;
+		GPSPoint collar;
 
 		public ItemDetailPageOffline(ItemDetailViewModel viewModel)
 		{
@@ -33,9 +35,21 @@ namespace testXamarin.Views
 				{
 					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.GPSLabel.Text = e;
-					GPSPoint device = JsonConvert.DeserializeObject<GPSPoint>(e);
-					GPSPoint collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");//(this.CollarGPSLabel.Text);
+					device = JsonConvert.DeserializeObject<GPSPoint>(e);
+					//TODO
+					if (collar == null)
+					{
+						collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");
+					}
+					else {
+						collar = new GPSPoint()
+						{
+							Longitude = collar.Longitude + 1,
+							Latitude = collar.Latitude + 1
+						};
+					}
 					this.DistanceLabel.Text = $"{gps.CalculateDistance(device, collar)} km";
+					this.CanvasBase.InvalidateSurface();
 				});
 			});
 
@@ -45,7 +59,7 @@ namespace testXamarin.Views
 				{
 					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.CollarGPSLabel.Text = e;
-
+					collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");//(this.CollarGPSLabel.Text);
 				});
 			});
 
@@ -53,8 +67,8 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.CompassLabel.Text = e;
+
 					int angle = ((int)Math.Round(double.Parse(e),0));
 					if (((int)(this.CanvasBase.Rotation/10)) != (angle/10))
 					{
@@ -73,6 +87,24 @@ namespace testXamarin.Views
 			gps = new GPSService();
 
 			BindingContext = this.viewModel = viewModel;
+		}
+
+		private GPSPoint CalculatePoint(GPSPoint device, GPSPoint collar)
+		{
+			if (device != null && collar != null)
+			{
+				double latitude = device.Latitude - collar.Latitude;
+				double longitude = device.Longitude - collar.Longitude;
+				return new GPSPoint()
+				{
+					Latitude = latitude,
+					Longitude = longitude,
+					CreatedDate = DateTime.Now
+				};
+			}
+			else {
+				return new GPSPoint();
+			}
 		}
 
 		public ItemDetailPageOffline ()
@@ -127,13 +159,26 @@ namespace testXamarin.Views
 				StrokeWidth = 10
 		};
 
+			SKPaint paintCollar = new SKPaint
+			{
+				Style = SKPaintStyle.Fill,
+				Color = Color.Red.ToSKColor(),
+				StrokeWidth = 10
+			};
+
 			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 20;
+			//gps.CalculateDistance(device, collar)
 			//small circle
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 4, paint);
 			//big circle
 			canvas.DrawCircle(info.Width /2, info.Height /2, minsize / 2, paint);
 			//device
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, 20, paintDevice);
+			//collar
+			GPSPoint collarPoint = CalculatePoint(device, collar);
+			float x = info.Width / 2 + ((float)collarPoint.Longitude) * 10;
+			float y = info.Height / 2 + ((float)collarPoint.Latitude) * 10;
+			canvas.DrawCircle(x, y, 20, paintCollar);
 			//vertical line
 			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
 			//N
