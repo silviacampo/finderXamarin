@@ -177,18 +177,23 @@ namespace testXamarin.Views
 			};
 
 			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 10;
-			//gps.CalculateDistance(device, collar)
 			//small circle
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 4, paint);
 			//big circle
 			canvas.DrawCircle(info.Width /2, info.Height /2, minsize / 2, paint);
 			//device
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, 20, paintDevice);
-			//collar
-			GPSPoint collarPoint = CalculatePoint(device, collar);
-			float x = info.Width / 2 + ((float)collarPoint.Longitude) * 10;
-			float y = info.Height / 2 + ((float)collarPoint.Latitude) * 10;
-			canvas.DrawCircle(x, y, 20, paintCollar);
+			if (device != null && collar != null)
+			{
+				double distance = gps.CalculateDistance(device, collar) * 1000; //meters
+				int scaleInMeters = CalculateScale(distance);
+				//collar
+				GPSPoint collarPoint = CalculatePoint(device, collar);
+				float x = info.Width / 2 + ((float)collarPoint.Longitude) * 10;
+				float y = info.Height / 2 + ((float)collarPoint.Latitude) * 10;
+				canvas.DrawCircle(x, y, 20, paintCollar);
+			}
+
 			//vertical line
 			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
 			//N
@@ -196,15 +201,11 @@ namespace testXamarin.Views
 			canvas.DrawText(str, new SKPoint((info.Width / 2) + 10, 0 + 40), paintText);
 			//horizontal line
 			canvas.DrawLine(0, info.Height /2, info.Width, info.Height/2, paint);
+		}
 
-			/*
-		    if (showFill)
-			{
-				paint.Style = SKPaintStyle.Fill;
-				paint.Color = SKColors.Blue;
-				canvas.DrawCircle(info.Width / 2, info.Height / 2, 100, paint);
-			}
-			*/
+		private int CalculateScale(double distance)
+		{
+			return 100;
 		}
 	}
 }
