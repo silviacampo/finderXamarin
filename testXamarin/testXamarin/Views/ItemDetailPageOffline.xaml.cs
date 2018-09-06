@@ -39,14 +39,16 @@ namespace testXamarin.Views
 					//TODO
 					if (collar == null)
 					{
-						collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");
+						collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.51,\"Longitude\":-73.72,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");
+						this.CollarGPSLabel.Text = JsonConvert.SerializeObject(collar);
 					}
 					else {
 						collar = new GPSPoint()
 						{
-							Longitude = collar.Longitude + 1,
-							Latitude = collar.Latitude + 1
+							Longitude = collar.Longitude + 0.01,
+							Latitude = collar.Latitude + 0.01
 						};
+						this.CollarGPSLabel.Text = JsonConvert.SerializeObject(collar);
 					}
 					this.DistanceLabel.Text = $"{gps.CalculateDistance(device, collar)} km";
 
@@ -68,10 +70,10 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					this.CompassLabel.Text = e;
+					//this.CompassLabel.Text = e;
 
 					int angle = ((int)Math.Round(double.Parse(e),0));
-					if (((int)(this.CanvasBase.Rotation/10)) != (angle/10))
+					if (((int)(this.CanvasBase.Rotation/15)) != (angle/15))
 					{
 						this.CanvasBase.Rotation = angle;
 					}
@@ -90,22 +92,25 @@ namespace testXamarin.Views
 			BindingContext = this.viewModel = viewModel;
 		}
 
-		private GPSPoint CalculatePoint(GPSPoint device, GPSPoint collar)
+		private GPSPoint CalculatePoint(GPSPoint device, GPSPoint collar, double scaleInMeters)
 		{
-			if (device != null && collar != null)
-			{
-				double latitude = device.Latitude - collar.Latitude;
-				double longitude = device.Longitude - collar.Longitude;
-				return new GPSPoint()
+			double latitude = collar.Latitude - device.Latitude;
+			double longitude = collar.Longitude - device.Longitude;
+
+			double verticaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = collar.Latitude, Longitude = device.Longitude }) * 1000; //meters
+			double horizontaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = device.Latitude, Longitude = collar.Longitude }) * 1000; //meters
+
+			/*
+						double ydex = latitude / longitude;
+						double x;
+						x = Math.Sqrt(Math.Pow(distance, 2) + Math.Pow(y, 2));
+			*/
+			return new GPSPoint()
 				{
-					Latitude = latitude,
-					Longitude = longitude,
+					Latitude = verticaldistance / scaleInMeters,
+					Longitude = horizontaldistance / scaleInMeters,
 					CreatedDate = DateTime.Now
 				};
-			}
-			else {
-				return new GPSPoint();
-			}
 		}
 
 		public ItemDetailPageOffline ()
@@ -176,36 +181,108 @@ namespace testXamarin.Views
 				StrokeWidth = 10
 			};
 
-			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 10;
+			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 5;
 			//small circle
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 4, paint);
 			//big circle
 			canvas.DrawCircle(info.Width /2, info.Height /2, minsize / 2, paint);
+			//vertical line
+			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
+			//horizontal line
+			canvas.DrawLine(0, info.Height / 2, info.Width, info.Height / 2, paint);
+			//N
+			string str = "N";
+			canvas.DrawText(str, new SKPoint((info.Width / 2) + 10, 0 + 40), paintText);
 			//device
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, 20, paintDevice);
+
 			if (device != null && collar != null)
 			{
 				double distance = gps.CalculateDistance(device, collar) * 1000; //meters
 				int scaleInMeters = CalculateScale(distance);
+				//100 m
+				string scalestr = scaleInMeters + " m";
+				canvas.DrawText(scalestr, new SKPoint((info.Width *3 / 4) + 60, (info.Height * 1 / 4) - 60), paintText);
+				//50 m
+				string scaleministr = scaleInMeters/2 + " m";
+				canvas.DrawText(scaleministr, new SKPoint((info.Width * 5 / 8) + 40, (info.Height * 3 / 8) - 40), paintText);
 				//collar
-				GPSPoint collarPoint = CalculatePoint(device, collar);
-				float x = info.Width / 2 + ((float)collarPoint.Longitude) * 10;
-				float y = info.Height / 2 + ((float)collarPoint.Latitude) * 10;
+				GPSPoint collarPoint = CalculatePoint(device, collar, scaleInMeters);
+				float x = info.Width / 2 + ((float)collarPoint.Longitude * info.Width / 2);
+				float y = info.Height / 2 + ((float)collarPoint.Latitude * info.Height / 2);
 				canvas.DrawCircle(x, y, 20, paintCollar);
 			}
 
-			//vertical line
-			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
-			//N
-			string str = "N";
-			canvas.DrawText(str, new SKPoint((info.Width / 2) + 10, 0 + 40), paintText);
-			//horizontal line
-			canvas.DrawLine(0, info.Height /2, info.Width, info.Height/2, paint);
+
 		}
 
 		private int CalculateScale(double distance)
 		{
-			return 100;
+			int distanceInt = (int)distance;
+			if (distance < 1) {
+				return 1;
+			}
+			else if (distance < 5)
+			{
+				return 5;
+			}
+			else if (distance < 10)
+			{
+				return 10;
+			}
+			else if (distance < 25)
+			{
+				return 25;
+			}
+			else if (distance < 50)
+			{
+				return 50;
+			}
+			else if (distance < 100)
+			{
+				return 100;
+			}
+			else if (distance < 200)
+			{
+				return 200;
+			}
+			else if (distance < 400)
+			{
+				return 400;
+			}
+			else if (distance < 600)
+			{
+				return 600;
+			}
+			else if (distance < 800)
+			{
+				return 800;
+			}
+			else if (distance < 1000)
+			{
+				return 1000;
+			}
+			else if (distance < 2000)
+			{
+				return 2000;
+			}
+			else if (distance < 4000)
+			{
+				return 4000;
+			}
+			else if (distance < 6000)
+			{
+				return 6000;
+			}
+			else if (distance < 8000)
+			{
+				return 8000;
+			}
+			else if (distance < 10000)
+			{
+				return 10000;
+			}
+			return 10000;
 		}
 	}
 }
