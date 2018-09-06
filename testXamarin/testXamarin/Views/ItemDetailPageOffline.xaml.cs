@@ -55,6 +55,11 @@ namespace testXamarin.Views
 				{
 					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.CompassLabel.Text = e;
+					int angle = ((int)Math.Round(double.Parse(e),0));
+					if (((int)(this.CanvasBase.Rotation/10)) != (angle/10))
+					{
+						this.CanvasBase.Rotation = angle;
+					}
 
 				});
 			});
