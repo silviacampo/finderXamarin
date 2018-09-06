@@ -49,6 +49,7 @@ namespace testXamarin.Views
 						};
 					}
 					this.DistanceLabel.Text = $"{gps.CalculateDistance(device, collar)} km";
+
 					this.CanvasBase.InvalidateSurface();
 				});
 			});
@@ -57,9 +58,9 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.CollarGPSLabel.Text = e;
-					collar = JsonConvert.DeserializeObject<GPSPoint>("{ \"Latitude\":45.1,\"Longitude\":-73.0,\"CreatedDate\":\"0001 - 01 - 01T00: 00:00\"}");//(this.CollarGPSLabel.Text);
+					collar = JsonConvert.DeserializeObject<GPSPoint>(e);
+					this.CanvasBase.InvalidateSurface();
 				});
 			});
 
@@ -152,6 +153,15 @@ namespace testXamarin.Views
 				StrokeWidth = 10
 			};
 
+			SKPaint paintText = new SKPaint
+			{
+				Style = SKPaintStyle.StrokeAndFill,
+				Color = Color.Black.ToSKColor(),
+				StrokeWidth = 1,
+				TextSize = 30
+			
+			};
+
 			SKPaint paintDevice = new SKPaint
 			{
 				Style = SKPaintStyle.Fill,
@@ -166,7 +176,7 @@ namespace testXamarin.Views
 				StrokeWidth = 10
 			};
 
-			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 20;
+			float minsize = ((info.Height < info.Width)? info.Height: info.Width) - 10;
 			//gps.CalculateDistance(device, collar)
 			//small circle
 			canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 4, paint);
@@ -183,8 +193,7 @@ namespace testXamarin.Views
 			canvas.DrawLine(info.Width / 2, 0, info.Width / 2, info.Height, paint);
 			//N
 			string str = "N";
-			paint.TextSize = 10;
-			canvas.DrawText(str, new SKPoint((info.Width / 2) + 5, 0), paint);
+			canvas.DrawText(str, new SKPoint((info.Width / 2) + 10, 0 + 40), paintText);
 			//horizontal line
 			canvas.DrawLine(0, info.Height /2, info.Width, info.Height/2, paint);
 
