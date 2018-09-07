@@ -13,7 +13,7 @@
             <Label Text="Password" FontSize="Medium" />
 			<Entry Text="{Binding Item.Password}" FontSize="Small" IsPassword="True" />
 			<Label Text="I'm away" FontSize="Medium" />
-			<Switch  HorizontalOptions="Start"  Toggled="iamaway_Toogled"></Switch>
+			<Switch  HorizontalOptions="Start" IsToggled="{Binding Item.Away}"></Switch>
 		</StackLayout>
     </ContentPage.Content>
 </ContentPage>

@@ -12,7 +12,8 @@ namespace testXamarin.Services
 			bases,
 			collars,
 			hardwareGuid,
-			gpsPoint
+			gpsPoint,
+			away
 		}
     }
 }

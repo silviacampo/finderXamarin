@@ -1,24 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using testXamarin.Models;
 using Xamarin.Essentials;
 
 namespace testXamarin.Services
 {
     class SharedLoginDataStore
     {
-		public static void StoreCreadentials(string username, string password)
+		public static void StoreCreadentials(string username, string password, bool away=false)
 		{
+			//Todo: think...when coming from login: always store away a false
 			Preferences.Remove(PreferencesService.Items.username.ToString());
 			Preferences.Set(PreferencesService.Items.username.ToString(), username);
 			Preferences.Remove(PreferencesService.Items.password.ToString());
 			Preferences.Set(PreferencesService.Items.password.ToString(), password);
+			Preferences.Remove(PreferencesService.Items.away.ToString());
+			Preferences.Set(PreferencesService.Items.away.ToString(), away);
 		}
 
-		public static Tuple<string, string> GetCredentials() {
+		public static User GetCredentials() {
 			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
 			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
-			return new Tuple<string, string>(username, password);
+			bool away = Preferences.Get(PreferencesService.Items.away.ToString(), false);
+			return new User() { Username = username, Password = password, Away = away};
 		}
 	}
 }

@@ -5,6 +5,7 @@ using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
 using testXamarin.Models;
+using testXamarin.Services;
 
 namespace testXamarin.Views
 {
@@ -17,24 +18,16 @@ namespace testXamarin.Views
         {
             InitializeComponent();
 
-            Item = new User
-            {
-                Username = "Item name",
-                Password = "This is an item description."
-            };
+			Item = SharedLoginDataStore.GetCredentials();
 
             BindingContext = this;
         }
 
         async void Save_Clicked(object sender, EventArgs e)
         {
-            MessagingCenter.Send(this, "AddItem", Item);
-            await Navigation.PopModalAsync();
+			//MessagingCenter.Send(this, "AddItem", Item);
+			SharedLoginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
+			await Navigation.PopModalAsync();
         }
-
-		void iamaway_Toogled(object sender, ToggledEventArgs e)
-		{
-			var test = String.Format("Switch is now {0}", e.Value);
-		}
 	}
 }

@@ -140,9 +140,9 @@ namespace testXamarin.Services
 		{
 			if (!ConnectionOpen())
 			{
-				Tuple<string,string> cred =SharedLoginDataStore.GetCredentials();
-				var username = cred.Item1;
-				var password = cred.Item2;
+				User cred =SharedLoginDataStore.GetCredentials();
+				var username = cred.Username;
+				var password = cred.Password;
 
 				if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 				{
