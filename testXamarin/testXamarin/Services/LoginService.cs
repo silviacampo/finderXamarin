@@ -15,7 +15,7 @@ namespace testXamarin.Services
 				return false;
 			}
 
-			return WebSocketService.ConnectionOpen() || !WebSocketService.HasNetworkAccess();
+			return !WebSocketService.HasNetworkAccess() || WebSocketService.ConnectionOpen();
 		}
 
 		public static bool Validate(string username, string password) {
@@ -26,13 +26,13 @@ namespace testXamarin.Services
 			}
 			if (!WebSocketService.HasNetworkAccess())
 			{
-				Preferences.Remove(PreferencesService.Items.username.ToString());
-				Preferences.Set(PreferencesService.Items.username.ToString(), username);
-				Preferences.Remove(PreferencesService.Items.password.ToString());
-				Preferences.Set(PreferencesService.Items.password.ToString(), password);
+				SharedLoginDataStore.StoreCreadentials(username, password);
 				return true;
 			}
 			bool open = Task.Run(() => WebSocketService.OpenConnection(username, password).Result).Result;
+			if (open) {
+				SharedLoginDataStore.StoreCreadentials(username, password);
+			}
 			return open;
 		}
     }

@@ -18,7 +18,7 @@ namespace testXamarin
 			}
 			else
 			{
-				MainPage = new LoginPage(); //ChatPage("silvia");  
+				MainPage = new LoginPage();
 			}
 		}
 

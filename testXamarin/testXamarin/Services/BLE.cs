@@ -10,6 +10,7 @@ namespace testXamarin.Services
 	public class BLE
 	{
 		public static List<Base> basesAvailable;
+		public static List<Collar> collarsAvailable;
 		public static List<IDevice> devicesConnected;
 		private static bool wssConnected;
 		

@@ -118,7 +118,7 @@ namespace testXamarin.Views
 			base.OnAppearing();
 			//your code here;
 			compass.Start();
-			VibrationService.VibrateLong();
+			//VibrationService.VibrateLong();
 			gps.Start();
 		}
 

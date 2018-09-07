@@ -1,15 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
-
 using testXamarin.Models;
-using testXamarin.Views;
 using testXamarin.ViewModels;
+using testXamarin.Services;
 
 namespace testXamarin.Views
 {
@@ -41,8 +36,9 @@ namespace testXamarin.Views
             var item = args.SelectedItem as Collar;
             if (item == null)
                 return;
-
+			//if (WebSocketService.HasNetworkAccess())
             //await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item)));
+			//else
 			await Navigation.PushAsync(new ItemDetailPageOffline(new ItemDetailViewModel(item)));
 
 			// Manually deselect item.
@@ -61,7 +57,8 @@ namespace testXamarin.Views
             if (viewModel.Bases.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
 
-			testXamarin.Services.BLE.basesAvailable = viewModel.Bases.ToList();
+			BLE.basesAvailable = viewModel.Bases.ToList();
+			BLE.collarsAvailable = viewModel.Collars.ToList();
 		}
     }
 }

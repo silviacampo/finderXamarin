@@ -140,8 +140,9 @@ namespace testXamarin.Services
 		{
 			if (!ConnectionOpen())
 			{
-				var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
-				var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
+				Tuple<string,string> cred =SharedLoginDataStore.GetCredentials();
+				var username = cred.Item1;
+				var password = cred.Item2;
 
 				if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 				{
