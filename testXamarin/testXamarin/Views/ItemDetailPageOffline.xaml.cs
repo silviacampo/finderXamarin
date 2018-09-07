@@ -72,7 +72,7 @@ namespace testXamarin.Views
 				{
 					//this.CompassLabel.Text = e;
 
-					int angle = ((int)Math.Round(double.Parse(e),0));
+					int angle = 360 - ((int)Math.Round(double.Parse(e),0));
 					if (((int)(this.CanvasBase.Rotation/15)) != (angle/15))
 					{
 						this.CanvasBase.Rotation = angle;
@@ -100,11 +100,6 @@ namespace testXamarin.Views
 			double verticaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = collar.Latitude, Longitude = device.Longitude }) * 1000; //meters
 			double horizontaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = device.Latitude, Longitude = collar.Longitude }) * 1000; //meters
 
-			/*
-						double ydex = latitude / longitude;
-						double x;
-						x = Math.Sqrt(Math.Pow(distance, 2) + Math.Pow(y, 2));
-			*/
 			return new GPSPoint()
 				{
 					Latitude = verticaldistance / scaleInMeters,

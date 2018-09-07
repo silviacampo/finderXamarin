@@ -5,14 +5,53 @@
              x:Class="testXamarin.Views.ItemDetailPageOffline"
              Title="{Binding Title}">
 	<StackLayout Spacing="20" Padding="0">
-		<Label Text="" x:Name="GPSLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-		<Label Text="(45.1,-73.0)" x:Name="CollarGPSLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-		<Label Text="" x:Name="DistanceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-		<!--<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="*" />
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto" />
+				<ColumnDefinition Width="*" />
+			</Grid.ColumnDefinitions>
+			<Label Text="&#xf111;" 
+			FontSize="15"
+			TextColor="Blue"
+			VerticalOptions="Center" 
+			HorizontalOptions="Start"  Grid.Row="0" Grid.Column="0" >
+				<Label.FontFamily>
+					<OnPlatform 
+					x:TypeArguments="x:String"
+					Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+					iOS="Font Awesome 5 Free" 
+					WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+			<Label Text="" x:Name="GPSLabel" Grid.Row="0" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
+			<Label Text="&#xf111;" 
+			FontSize="15"
+			TextColor="Red"
+			VerticalOptions="Center" 
+			HorizontalOptions="Start"  Grid.Row="1" Grid.Column="0" >
+				<Label.FontFamily>
+					<OnPlatform 
+					x:TypeArguments="x:String"
+					Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+					iOS="Font Awesome 5 Free" 
+					WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+				</Label.FontFamily>
+			</Label>
+			<Label Text="(45.1,-73.0)" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
+			<Label Text="" x:Name="DistanceLabel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  VerticalOptions="Center" HorizontalOptions="Start" />
+			<!--<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
+		</Grid>
 		<skia:SKCanvasView x:Name="CanvasBase" PaintSurface="OnCanvasViewPaintSurface" VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
-			<skia:SKCanvasView.GestureRecognizers>
-				<TapGestureRecognizer Tapped="OnCanvasViewTapped" />
-			</skia:SKCanvasView.GestureRecognizers>
-		</skia:SKCanvasView>
+				<skia:SKCanvasView.GestureRecognizers>
+					<TapGestureRecognizer Tapped="OnCanvasViewTapped" />
+				</skia:SKCanvasView.GestureRecognizers>
+			</skia:SKCanvasView>
+		
 	</StackLayout>
 </ContentPage>
