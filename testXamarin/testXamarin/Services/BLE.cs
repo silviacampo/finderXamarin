@@ -94,6 +94,19 @@ namespace testXamarin.Services
 			}
 		}
 
+		public static void Stop() {
+			try
+			{
+				if (CrossBleAdapter.Current != null)
+				{
+					CrossBleAdapter.Current.StopScan();
+				}
+			}
+			catch (Exception e)
+			{
+			}
+		}
+
 		public static void WSSConnected(bool v)
 		{
 			wssConnected = v;

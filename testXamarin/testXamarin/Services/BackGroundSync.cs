@@ -20,8 +20,17 @@ namespace testXamarin.Services
 		public void Start()
 		{
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
-			BLE.Start();
-			WebSocketService.Start();
+
+			User u = SharedLoginDataStore.GetCredentials();
+			if (!u.Away)
+			{
+				BLE.Start();
+				WebSocketService.Start();
+			}
+			else {
+				BLE.Stop();
+				WebSocketService.Stop();
+			}
 			/*
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
 			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
