@@ -140,6 +140,8 @@ namespace testXamarin.Views
 
 		void OnCanvasViewPaintSurface(object sender, SKPaintSurfaceEventArgs args)
 		{
+			//https://forums.xamarin.com/discussion/91436/how-to-achieve-advanced-performance
+
 			SKImageInfo info = args.Info;
 			SKSurface surface = args.Surface;
 			SKCanvas canvas = surface.Canvas;

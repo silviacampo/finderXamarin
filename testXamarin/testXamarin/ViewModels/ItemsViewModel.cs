@@ -24,14 +24,14 @@ namespace testXamarin.ViewModels
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
-            MessagingCenter.Subscribe<NewItemPage, Base>(this, "AddItem", async (obj, item) =>
+            MessagingCenter.Subscribe<SettingsPage, Base>(this, "AddItem", async (obj, item) =>
             {
                 var _item = item as Base;
                 Bases.Add(_item);
                 await BaseDataStore.AddItemAsync(_item);
             });
 
-			MessagingCenter.Subscribe<NewItemPage, Collar>(this, "AddItem", async (obj, item) =>
+			MessagingCenter.Subscribe<SettingsPage, Collar>(this, "AddItem", async (obj, item) =>
 			{
 				var _item = item as Collar;
 				Collars.Add(_item);

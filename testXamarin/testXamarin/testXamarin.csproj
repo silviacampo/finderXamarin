@@ -33,8 +33,9 @@
     <Compile Update="Views\MainPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
-    <Compile Update="Views\NewItemPage.xaml.cs">
+    <Compile Update="Views\SettingsPage.xaml.cs">
       <SubType>Code</SubType>
+      <DependentUpon>SettingsPage.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
 

@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-             x:Class="testXamarin.Views.NewItemPage"
+             x:Class="testXamarin.Views.SettingsPage"
 		     Title="New Item">
     <ContentPage.ToolbarItems>
         <ToolbarItem Text="Save" Clicked="Save_Clicked" />
@@ -12,6 +12,8 @@
             <Entry Text="{Binding Item.Username}" FontSize="Small" />
             <Label Text="Password" FontSize="Medium" />
 			<Entry Text="{Binding Item.Password}" FontSize="Small" IsPassword="True" />
+			<Label Text="I'm away" FontSize="Medium" />
+			<Switch  HorizontalOptions="Start"  Toggled="iamaway_Toogled"></Switch>
 		</StackLayout>
     </ContentPage.Content>
 </ContentPage>

@@ -47,7 +47,7 @@ namespace testXamarin.Views
 
         async void AddItem_Clicked(object sender, EventArgs e)
         {
-            await Navigation.PushModalAsync(new NavigationPage(new LoginPage()));
+            await Navigation.PushModalAsync(new NavigationPage(new SettingsPage()));
         }
 
         protected override void OnAppearing()

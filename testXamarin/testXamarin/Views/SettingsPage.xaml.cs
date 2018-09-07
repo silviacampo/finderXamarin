@@ -9,11 +9,11 @@ using testXamarin.Models;
 namespace testXamarin.Views
 {
     [XamlCompilation(XamlCompilationOptions.Compile)]
-    public partial class NewItemPage : ContentPage
+    public partial class SettingsPage : ContentPage
     {
         public User Item { get; set; }
 
-        public NewItemPage()
+        public SettingsPage()
         {
             InitializeComponent();
 
@@ -31,5 +31,10 @@ namespace testXamarin.Views
             MessagingCenter.Send(this, "AddItem", Item);
             await Navigation.PopModalAsync();
         }
-    }
+
+		void iamaway_Toogled(object sender, ToggledEventArgs e)
+		{
+			var test = String.Format("Switch is now {0}", e.Value);
+		}
+	}
 }
