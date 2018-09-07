@@ -71,7 +71,7 @@ namespace testXamarin.Services
 			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 
-		public static void UpdateBases(string Text)
+		public static void UpdateBase(string Text)
 		{			
 			try
 			{

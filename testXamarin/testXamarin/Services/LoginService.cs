@@ -7,6 +7,12 @@ namespace testXamarin.Services
 {
     public class LoginService
     {
+		static WebSocketService webSocket;
+
+		static LoginService() {
+			webSocket = new WebSocketService(); 
+		}
+
 		public static bool IsValidated() {
 			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
 			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);			
@@ -29,7 +35,7 @@ namespace testXamarin.Services
 				SharedLoginDataStore.StoreCreadentials(username, password);
 				return true;
 			}
-			bool open = Task.Run(() => WebSocketService.OpenConnection(username, password).Result).Result;
+			bool open = Task.Run(() => webSocket.OpenConnection(username, password).Result).Result;
 			if (open) {
 				SharedLoginDataStore.StoreCreadentials(username, password);
 			}

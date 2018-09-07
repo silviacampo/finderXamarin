@@ -54,7 +54,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static async Task<bool> OpenConnection(string u, string p)
+		public async Task<bool> OpenConnection(string u, string p)
 		{
 			string hwGuid = SharedDeviceInfoDataStore.GetId();
 
@@ -136,7 +136,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void Start()
+		public void Start()
 		{
 			if (!ConnectionOpen())
 			{
@@ -152,13 +152,13 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void Stop() {
+		public void Stop() {
 			//Todo not working, check disconnected in the website client
 			//client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
 			//client.Dispose();
 		}
 
-		static async Task<bool> ConnectToServerAsync(string username, string password,string hwGuid)
+		async Task<bool> ConnectToServerAsync(string username, string password,string hwGuid)
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
@@ -191,7 +191,7 @@ namespace testXamarin.Services
 								if (HasNetworkAccess())
 								{
 									await client.ConnectAsync(new Uri(wssurl), cts.Token);
-									Console.WriteLine($"Websocket state {client.State}");
+									Console.WriteLine($"Reconnecting - Websocket state {client.State}");
 								}
 								return; 
 							}
@@ -205,17 +205,21 @@ namespace testXamarin.Services
 								if (msg.Type == WSMessageType.Bases)
 								{
 									SharedBaseDataStore.StoreBases(msg.Text);
+									MessagingCenter.Send(this, "StoreBases", JsonConvert.DeserializeObject<List<Base>>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.Base) {
-									SharedBaseDataStore.UpdateBases(msg.Text);
+									SharedBaseDataStore.UpdateBase(msg.Text);
+									MessagingCenter.Send(this, "UpdateBase", JsonConvert.DeserializeObject<Base>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.Collars)
 								{
 									SharedCollarDataStore.StoreCollars(msg.Text);
+									MessagingCenter.Send(this, "StoreCollars", JsonConvert.DeserializeObject<List<Collar>>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.Collar)
 								{
-									SharedCollarDataStore.UpdateCollars(msg.Text);
+									SharedCollarDataStore.UpdateCollar(msg.Text);
+									MessagingCenter.Send(this, "UpdateCollar", JsonConvert.DeserializeObject<Collar>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.DeviceInfo)
 								{

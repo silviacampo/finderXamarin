@@ -19,10 +19,10 @@ namespace testXamarin.Views
 		{
 			InitializeComponent();
 			//WebSocketService wss = new WebSocketService();
-			WebSocketService.OpenConnection("a","b");
+			//WebSocketService.OpenConnection("a","b");
 			System.Threading.Thread.Sleep(60000);
-			var messageGet = "{ \"from\": 0, \"to\": 10}";
-			WebSocketService.SendMessageAsync(messageGet); // or whatever param it expects
+			//var messageGet = "{ \"from\": 0, \"to\": 10}";
+			//WebSocketService.SendMessageAsync(messageGet); // or whatever param it expects
 
 			BindingContext = vm = new ChatPageViewModel(username);
 		}

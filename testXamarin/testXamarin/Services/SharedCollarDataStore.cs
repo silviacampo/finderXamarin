@@ -71,7 +71,7 @@ namespace testXamarin.Services
 			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
 		}
 
-		internal static void UpdateCollars(string text)
+		internal static void UpdateCollar(string text)
 		{
 			try
 			{

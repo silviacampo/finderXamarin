@@ -11,10 +11,11 @@ namespace testXamarin.Services
 		private static bool wssConnected;
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
+		WebSocketService webSocket;
 
 		public BackGroundSync()
 		{
-
+			webSocket = new WebSocketService();
 		}
 
 		public void Start()
@@ -25,11 +26,11 @@ namespace testXamarin.Services
 			if (!u.Away)
 			{
 				BLE.Start();
-				WebSocketService.Start();
+				webSocket.Start();
 			}
 			else {
 				BLE.Stop();
-				WebSocketService.Stop();
+				webSocket.Stop();
 			}
 			/*
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");

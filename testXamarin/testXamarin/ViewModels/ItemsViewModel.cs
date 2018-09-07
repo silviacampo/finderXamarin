@@ -7,6 +7,8 @@ using Xamarin.Forms;
 
 using testXamarin.Models;
 using testXamarin.Views;
+using testXamarin.Services;
+using System.Collections.Generic;
 
 namespace testXamarin.ViewModels
 {
@@ -24,18 +26,63 @@ namespace testXamarin.ViewModels
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
-            MessagingCenter.Subscribe<SettingsPage, Base>(this, "AddItem", async (obj, item) =>
-            {
-                var _item = item as Base;
-                Bases.Add(_item);
-                await BaseDataStore.AddItemAsync(_item);
-            });
+			//MessagingCenter.Subscribe<SettingsPage, Base>(this, "AddItem", async (obj, item) =>
+			//{
+			//  var _item = item as Base;
+			//  Bases.Add(_item);
+			//  await BaseDataStore.AddItemAsync(_item);
+			//});
 
-			MessagingCenter.Subscribe<SettingsPage, Collar>(this, "AddItem", async (obj, item) =>
+			//MessagingCenter.Subscribe<SettingsPage, Collar>(this, "AddItem", async (obj, item) =>
+			//{
+			//	var _item = item as Collar;
+			//	Collars.Add(_item);
+			//	await CollarDataStore.AddItemAsync(_item);
+			//});
+
+			MessagingCenter.Subscribe<WebSocketService, List<Base>>(this, "StoreBases", (obj, items) =>
 			{
-				var _item = item as Collar;
-				Collars.Add(_item);
-				await CollarDataStore.AddItemAsync(_item);
+				Bases = new ObservableCollection<Base>();
+				foreach (Base b in items as List<Base>)
+				{
+					Bases.Add(b);
+				}
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, Base>(this, "UpdateBase", (obj, item) =>
+			{
+				Base b = item as Base;
+				Bases.RemoveAt(Bases.IndexOf(b));
+				Bases.Add(b);
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, List<Collar>>(this, "StoreCollars", (obj, items) =>
+			{
+				Collars = new ObservableCollection<Collar>();
+				foreach (Collar b in items as List<Collar>)
+				{
+					Collars.Add(b);
+				}
+			});
+			MessagingCenter.Subscribe<WebSocketService, Collar>(this, "UpdateCollar", (obj, item) =>
+			{
+				Collar b = item as Collar;
+				Collars.RemoveAt(Collars.IndexOf(b));
+				Collars.Add(b);
+			});
+
+			MessagingCenter.Subscribe<BLE, Base>(this, "UpdateBase", (obj, item) =>
+			{
+				Base b = item as Base;
+				Bases.RemoveAt(Bases.IndexOf(b));
+				Bases.Add(b);
+			});
+
+			MessagingCenter.Subscribe<BLE, Collar>(this, "UpdateCollar", (obj, item) =>
+			{
+				Collar b = item as Collar;
+				Collars.RemoveAt(Collars.IndexOf(b));
+				Collars.Add(b);
 			});
 		}
 
