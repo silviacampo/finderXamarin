@@ -153,8 +153,9 @@ namespace testXamarin.Services
 		}
 
 		public static void Stop() {
-			client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
-			client.Dispose();
+			//Todo not working, check disconnected in the website client
+			//client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+			//client.Dispose();
 		}
 
 		static async Task<bool> ConnectToServerAsync(string username, string password,string hwGuid)
