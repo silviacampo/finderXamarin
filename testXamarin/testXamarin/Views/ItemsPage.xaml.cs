@@ -31,7 +31,16 @@ namespace testXamarin.Views
 			
 		}
 
-        async void OnItemSelected(object sender, SelectedItemChangedEventArgs args)
+		async void OnBaseSelected(object sender, SelectedItemChangedEventArgs args)
+		{
+			var item = args.SelectedItem as Base;
+			if (item == null)
+				return;
+			// Manually deselect item.
+			ItemsListView.SelectedItem = null;
+		}
+
+		async void OnCollarSelected(object sender, SelectedItemChangedEventArgs args)
         {
             var item = args.SelectedItem as Collar;
             if (item == null)
@@ -42,7 +51,7 @@ namespace testXamarin.Views
 			await Navigation.PushAsync(new ItemDetailPageOffline(new ItemDetailViewModel(item)));
 
 			// Manually deselect item.
-			ItemsListView.SelectedItem = null;
+			CollarsListView.SelectedItem = null;
         }
 
         async void AddItem_Clicked(object sender, EventArgs e)

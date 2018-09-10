@@ -28,8 +28,7 @@ namespace testXamarin.Views
 
             var item = new Collar
             {
-                Name = "Item 1",
-                Description = "This is an item description."
+                Name = "Item 1"
             };
 
 			this.Browser.Source = "http://xamarin.com";

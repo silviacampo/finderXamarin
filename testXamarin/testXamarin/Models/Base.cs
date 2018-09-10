@@ -2,11 +2,9 @@
 {
 	public class Base
     {
-        public string BaseId { get; set; }
+		public byte BaseNumber { get; set; }
 		public string HWId { get; set; }
 		public string Name { get; set; }
-
-		public byte BaseNumber { get; set; }
 
 		public bool IsConnected { get; set; }
 		public bool IsPlugged { get; set; }
@@ -25,8 +23,5 @@
 		public string RadioPercentage { get {
 				return Radio.ToString() + "%";
 			} }
-
-		public string Text { get; set; }
-        public string Description { get; set; }
     }
 }

@@ -9,17 +9,17 @@ namespace testXamarin.Services
 {
 	public class GPSService
     {
-		public static async Task<GPSPoint> getLastLocation() {
+		public static async Task<GPSPoint> GetLastLocation() {
 			GPSPoint gps = SharedGPSPointDataStore.GetPoint();
 			if (gps == null) {
-				gps = await getLocationAsync();
+				gps = await GetLocationAsync();
 				SharedGPSPointDataStore.StorePoint(gps);
 			}
 			return gps;
 		}
 		
 
-		private static async Task<GPSPoint> getLocationAsync() {
+		private static async Task<GPSPoint> GetLocationAsync() {
 			GPSPoint point = new GPSPoint();
 			try
 			{
@@ -51,9 +51,9 @@ namespace testXamarin.Services
 
 		}
 
-		public static async Task<GPSPoint> getNewLocation()
+		public static async Task<GPSPoint> GetNewLocation()
 		{
-			GPSPoint gps =  await getLocationAsync();
+			GPSPoint gps =  await GetLocationAsync();
 			return gps;
 		}
 
@@ -68,18 +68,18 @@ namespace testXamarin.Services
 
 		public void Start()
 		{
-			Task.Run(() => notifyNewLocationAsync());
+			Task.Run(() => NotifyNewLocationAsync());
 			Device.StartTimer(TimeSpan.FromSeconds(30), loop);
 			bool loop()
 			{
-				Task.Run(() => notifyNewLocationAsync());
+				Task.Run(() => NotifyNewLocationAsync());
 				return !mustStop;
 			}
 		}
 
-		private async Task notifyNewLocationAsync()
+		private async Task NotifyNewLocationAsync()
 		{
-			GPSPoint point = await getNewLocation();
+			GPSPoint point = await GetNewLocation();
 			point.CreatedDate = DateTime.Now;
 			Console.WriteLine($"GPS Point: ({point.Latitude},{point.Longitude})");
 			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", JsonConvert.SerializeObject(point));

@@ -2,10 +2,9 @@
 {
 		public class Collar
 		{
-			public string CollarId { get; set; }
+		public byte CollarNumber { get; set; }
 		public string HWId { get; set; }
 		public string Name { get; set; }
-		public byte CollarNumber { get; set; }
 		public byte BaseNumber { get; set; }
 		public bool IsConnected { get; set; }
 			public bool IsGPSConnected { get; set; }
@@ -22,8 +21,6 @@
 				return Radio.ToString() + "%";
 			}
 		}
-
-		public string Description { get; set; }
 		}
 	}
 

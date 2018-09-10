@@ -38,7 +38,7 @@ namespace testXamarin.Services
 
 		public async Task<bool> UpdateItemAsync(Base item)
 		{
-			var _item = bases.Where((Base arg) => arg.BaseId == item.BaseId).FirstOrDefault();
+			var _item = bases.Where((Base arg) => arg.BaseNumber == item.BaseNumber).FirstOrDefault();
 			bases.Remove(_item);
 			bases.Add(item);
 			StoreBases(JsonConvert.SerializeObject(bases));
@@ -47,15 +47,15 @@ namespace testXamarin.Services
 
 		public async Task<bool> DeleteItemAsync(Base item)
 		{
-			var _item = items.Where((Base arg) => arg.BaseId == item.BaseId).FirstOrDefault();
+			var _item = items.Where((Base arg) => arg.BaseNumber == item.BaseNumber).FirstOrDefault();
 			items.Remove(_item);
 
 			return await Task.FromResult(true);
 		}
 
-		public async Task<Base> GetItemAsync(string id)
+		public async Task<Base> GetItemAsync(byte id)
 		{
-			return await Task.FromResult(bases.FirstOrDefault(s => s.BaseId == id));
+			return await Task.FromResult(bases.FirstOrDefault(s => s.BaseNumber == id));
 		}
 
 		public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
@@ -77,7 +77,7 @@ namespace testXamarin.Services
 			{
 				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
 				Base b = JsonConvert.DeserializeObject<Base>(Text);
-				Base found = bases.FirstOrDefault(c => c.BaseId == c.BaseId);
+				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
 				if (found != default(Base)) {
 					bases.Remove(found);
 				}

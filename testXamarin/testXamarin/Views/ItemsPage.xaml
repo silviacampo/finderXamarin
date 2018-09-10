@@ -61,7 +61,7 @@
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnItemSelected">
+                 ItemSelected="OnBaseSelected">
 				<ListView.ItemTemplate>
 					<DataTemplate>
 						<ViewCell>
@@ -177,10 +177,10 @@
 										Style="{DynamicResource ListItemTextStyle}" 
 										Font="Bold,13"  Margin="0, 0,3,0"  Grid.Row="0" Grid.Column="4" />
 								</Grid>
-								<Label Text="{Binding Description}" 
+								<!--<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
-                       FontSize="13" />
+                       FontSize="13" />-->
 							</StackLayout>
 						</ViewCell>
 					</DataTemplate>
@@ -201,7 +201,7 @@
 				</Label.FontFamily>
 			</Label>
 
-			<ListView x:Name="Items2ListView" 
+			<ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
@@ -209,7 +209,7 @@
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnItemSelected">
+                 ItemSelected="OnCollarSelected">
 				<ListView.ItemTemplate>
 					<DataTemplate>
 						<ViewCell>
@@ -303,10 +303,10 @@
 									   Style="{DynamicResource ListItemTextStyle}" 
 									   Font="Bold,13" Margin="0, 0,3,0" Grid.Row="0" Grid.Column="4" />
 								</Grid>
-								<Label Text="{Binding Description}" 
+								<!--<Label Text="{Binding Description}" 
 									   LineBreakMode="NoWrap"
 									   Style="{DynamicResource ListItemDetailTextStyle}"
-									   FontSize="13" />
+									   FontSize="13" />-->
 							</StackLayout>
 						</ViewCell>
 					</DataTemplate>

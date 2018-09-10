@@ -10,60 +10,59 @@ using Xamarin.Essentials;
 [assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedCollarDataStore))]
 namespace testXamarin.Services
 {
-		public class SharedCollarDataStore : IDataStore<Collar>
+	public class SharedCollarDataStore : IDataStore<Collar>
+	{
+		List<Collar> collars;
+
+		public SharedCollarDataStore()
 		{
-			List<Collar> collars;
-
-			public SharedCollarDataStore()
+			collars = new List<Collar>();
+			var mockCollars = new List<Collar>
 			{
-				collars = new List<Collar>();
-				var mockCollars = new List<Collar>
-			{
-            };
+			};
 
-				foreach (var item in mockCollars)
-				{
-					collars.Add(item);
-				}
-
-			}
-
-			public async Task<bool> AddItemAsync(Collar item)
+			foreach (var item in mockCollars)
 			{
 				collars.Add(item);
-
-				return await Task.FromResult(true);
 			}
 
-			public async Task<bool> UpdateItemAsync(Collar item)
-			{
-				var _item = collars.Where((Collar arg) => arg.CollarId == item.CollarId).FirstOrDefault();
-				collars.Remove(_item);
-				collars.Add(item);
+		}
 
-				return await Task.FromResult(true);
-			}
+		public async Task<bool> AddItemAsync(Collar item)
+		{
+			collars.Add(item);
 
-			public async Task<bool> DeleteItemAsync(Collar item)
-			{
-				var _item = collars.Where((Collar arg) => arg.CollarId == item.CollarId).FirstOrDefault();
-				collars.Remove(_item);
+			return await Task.FromResult(true);
+		}
 
-				return await Task.FromResult(true);
-			}
+		public async Task<bool> UpdateItemAsync(Collar item)
+		{
+			var _item = collars.Where((Collar arg) => arg.CollarNumber == item.CollarNumber).FirstOrDefault();
+			collars.Remove(_item);
+			collars.Add(item);
 
-			public async Task<Collar> GetItemAsync(string id)
-			{
-				return await Task.FromResult(collars.FirstOrDefault(s => s.CollarId == id));
-			}
+			return await Task.FromResult(true);
+		}
 
-			public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
-			{
+		public async Task<bool> DeleteItemAsync(Collar item)
+		{
+			var _item = collars.Where((Collar arg) => arg.CollarNumber == item.CollarNumber).FirstOrDefault();
+			collars.Remove(_item);
+
+			return await Task.FromResult(true);
+		}
+
+		public async Task<Collar> GetItemAsync(byte id)
+		{
+			return await Task.FromResult(collars.FirstOrDefault(s => s.CollarNumber == id));
+		}
+
+		public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
+		{
 			var strCollars = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
 			collars = JsonConvert.DeserializeObject<List<Collar>>(strCollars);
 			return await Task.FromResult(collars);
 		}
-
 
 		public static void StoreCollars(string Text)
 		{
@@ -77,7 +76,7 @@ namespace testXamarin.Services
 			{
 				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
 				Collar b = JsonConvert.DeserializeObject<Collar>(text);
-				Collar found = collars.FirstOrDefault(c => c.CollarId == c.CollarId);
+				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
 				if (found != default(Collar))
 				{
 					collars.Remove(found);
