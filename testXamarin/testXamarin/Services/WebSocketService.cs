@@ -202,30 +202,48 @@ namespace testXamarin.Services
 							try
 							{
 								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessae);
-								if (msg.Type == WSMessageType.Bases)
-								{
+								if (msg.Type == WSMessageType.Bases) { //initialization list from website
 									SharedBaseDataStore.StoreBases(msg.Text);
 									MessagingCenter.Send(this, "StoreBases", JsonConvert.DeserializeObject<List<Base>>(msg.Text));
 								}
-								else if (msg.Type == WSMessageType.Base) {
-									SharedBaseDataStore.UpdateBase(msg.Text);
-									MessagingCenter.Send(this, "UpdateBase", JsonConvert.DeserializeObject<Base>(msg.Text));
+								else if (msg.Type == WSMessageType.Base) { //add base in website
+									SharedBaseDataStore.InsertBase(msg.Text);
+									MessagingCenter.Send(this, "NewBase", JsonConvert.DeserializeObject<Base>(msg.Text));
 								}
-								else if (msg.Type == WSMessageType.Collars)
+								else if (msg.Type == WSMessageType.BaseCore) //edit base in website
 								{
+									SharedBaseDataStore.UpdateBaseCore(msg.Text);
+									MessagingCenter.Send(this, "UpdateBaseCore", JsonConvert.DeserializeObject<BaseCore>(msg.Text));
+								}
+								else if (msg.Type == WSMessageType.BaseStatus) //base connected to other device
+								{
+									SharedBaseDataStore.UpdateBaseStatus(msg.Text);
+									MessagingCenter.Send(this, "UpdateBaseStatus", JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
+								}
+								else if (msg.Type == WSMessageType.Collars)	{ //initialization list from website
 									SharedCollarDataStore.StoreCollars(msg.Text);
 									MessagingCenter.Send(this, "StoreCollars", JsonConvert.DeserializeObject<List<Collar>>(msg.Text));
 								}
-								else if (msg.Type == WSMessageType.Collar)
+								else if (msg.Type == WSMessageType.Collar)	{  //add collar in website
+									SharedCollarDataStore.InsertCollar(msg.Text);
+									MessagingCenter.Send(this, "NewCollar", JsonConvert.DeserializeObject<Collar>(msg.Text));
+								}
+								else if (msg.Type == WSMessageType.CollarCore) //edit collar in website
 								{
-									SharedCollarDataStore.UpdateCollar(msg.Text);
-									MessagingCenter.Send(this, "UpdateCollar", JsonConvert.DeserializeObject<Collar>(msg.Text));
+									SharedCollarDataStore.UpdateCollarCore(msg.Text);
+									MessagingCenter.Send(this, "UpdateCollarCore", JsonConvert.DeserializeObject<CollarCore>(msg.Text));
+								}
+								else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
+								{
+									SharedCollarDataStore.UpdateCollarStatus(msg.Text);
+									MessagingCenter.Send(this, "UpdateCollarStatus", JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.DeviceInfo)
 								{
 									string DevId = JsonConvert.DeserializeObject<ConnectedDevice>(msg.Text).DeviceId;
 									SharedDeviceInfoDataStore.StoreId(DevId);
 								}
+
 							}
 							catch (Exception ex)
 							{

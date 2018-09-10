@@ -16,12 +16,21 @@ namespace testXamarin.Models
 		public WSMessageType Type { get; set; }
 	}
 
-	public enum WSMessageType {
+	public enum WSMessageType
+	{
 		None,
 		Base,
 		Collar,
 		Bases,
 		Collars,
 		DeviceInfo,
+		LastGPS,
+		TrackingInfo,
+		DeletedBase,
+		DeletedCollar,
+		BaseCore,
+		CollarCore,
+		BaseStatus,
+		CollarStatus,
 	}
 }

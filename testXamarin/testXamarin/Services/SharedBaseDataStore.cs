@@ -71,16 +71,12 @@ namespace testXamarin.Services
 			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 
-		public static void UpdateBase(string Text)
+		public static void InsertBase(string Text)
 		{			
 			try
 			{
 				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
 				Base b = JsonConvert.DeserializeObject<Base>(Text);
-				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
-				if (found != default(Base)) {
-					bases.Remove(found);
-				}
 				bases.Add(b);
 
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
@@ -88,6 +84,41 @@ namespace testXamarin.Services
 			}
 			catch (Exception e) { }
 			
+		}
+
+		internal static void UpdateBaseStatus(string text)
+		{
+			try
+			{
+				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
+				BaseStatus b = JsonConvert.DeserializeObject<BaseStatus>(text);
+				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
+				found.IsConnected = b.IsConnected;
+				found.IsCharging = b.IsCharging;
+				found.IsPlugged = b.IsPlugged;
+				found.HasBattery = b.HasBattery;
+				found.Battery = b.Battery;
+				found.Radio = b.Radio;
+
+				Preferences.Remove(PreferencesService.Items.bases.ToString());
+				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
+			}
+			catch (Exception e) { }
+		}
+
+		internal static void UpdateBaseCore(string text)
+		{
+			try
+			{
+				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
+				BaseCore b = JsonConvert.DeserializeObject<BaseCore>(text);
+				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
+				found.Name = b.Name;
+
+				Preferences.Remove(PreferencesService.Items.bases.ToString());
+				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
+			}
+			catch (Exception e) { }
 		}
 	}
 }

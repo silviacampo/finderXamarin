@@ -70,7 +70,7 @@ namespace testXamarin.Services
 			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
 		}
 
-		internal static void UpdateCollar(string text)
+		internal static void InsertCollar(string text)
 		{
 			try
 			{
@@ -85,6 +85,39 @@ namespace testXamarin.Services
 
 				Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+			}
+			catch (Exception e) { }
+		}
+
+		internal static void UpdateCollarCore(string text)
+		{
+			try
+			{
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				CollarCore b = JsonConvert.DeserializeObject<CollarCore>(text);
+				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+				found.Name = b.Name;
+
+				Preferences.Remove(PreferencesService.Items.collars.ToString());
+				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+			}
+			catch (Exception e) { }
+		}
+
+		internal static void UpdateCollarStatus(string text)
+		{
+			try
+			{
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				CollarStatus b = JsonConvert.DeserializeObject<CollarStatus>(text);
+				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+				found.IsConnected = b.IsConnected;
+				found.IsGPSConnected = b.IsGPSConnected;
+				found.Battery = b.Battery;
+				found.Radio = b.Radio;
+
+				Preferences.Remove(PreferencesService.Items.bases.ToString());
+				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
 		}

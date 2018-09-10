@@ -9,6 +9,7 @@ using testXamarin.Models;
 using testXamarin.Views;
 using testXamarin.Services;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace testXamarin.ViewModels
 {
@@ -49,11 +50,29 @@ namespace testXamarin.ViewModels
 				}
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, Base>(this, "UpdateBase", (obj, item) =>
+			MessagingCenter.Subscribe<WebSocketService, Base>(this, "NewBase", (obj, item) =>
 			{
 				Base b = item as Base;
-				Bases.RemoveAt(Bases.IndexOf(b));
 				Bases.Add(b);
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, BaseCore>(this, "UpdateBaseCore", (obj, item) =>
+			{
+				BaseCore bc = item as BaseCore;
+				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+				found.Name = bc.Name;
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, BaseStatus>(this, "UpdateBaseStatus", (obj, item) =>
+			{
+				BaseStatus bc = item as BaseStatus;
+				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+				found.IsConnected = bc.IsConnected;
+				found.IsCharging = bc.IsCharging;
+				found.IsPlugged = bc.IsPlugged;
+				found.Battery = bc.Battery;
+				found.HasBattery = bc.HasBattery;
+				found.Radio = bc.Radio;
 			});
 
 			MessagingCenter.Subscribe<WebSocketService, List<Collar>>(this, "StoreCollars", (obj, items) =>
@@ -64,11 +83,27 @@ namespace testXamarin.ViewModels
 					Collars.Add(b);
 				}
 			});
-			MessagingCenter.Subscribe<WebSocketService, Collar>(this, "UpdateCollar", (obj, item) =>
+			MessagingCenter.Subscribe<WebSocketService, Collar>(this, "NewCollar", (obj, item) =>
 			{
 				Collar b = item as Collar;
-				Collars.RemoveAt(Collars.IndexOf(b));
 				Collars.Add(b);
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, CollarCore>(this, "UpdateCollarCore", (obj, item) =>
+			{
+				CollarCore b = item as CollarCore;
+				var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+				found.Name = b.Name;
+			});
+
+			MessagingCenter.Subscribe<WebSocketService, CollarStatus>(this, "UpdateCollarStatus", (obj, item) =>
+			{
+				CollarStatus b = item as CollarStatus;
+				var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+				found.IsConnected = b.IsConnected;
+				found.IsGPSConnected = b.IsGPSConnected;
+				found.Battery = b.Battery;
+				found.Radio = b.Radio;
 			});
 
 			MessagingCenter.Subscribe<BLE, Base>(this, "UpdateBase", (obj, item) =>
