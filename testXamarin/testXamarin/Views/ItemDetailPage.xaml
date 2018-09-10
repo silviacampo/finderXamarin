@@ -9,13 +9,13 @@
         <Label Text="Description:" FontSize="Medium" />
         <Label Text="{Binding Item.Description}" FontSize="Small"/>-->
 		<StackLayout Orientation="Horizontal" Padding="5,5">
-			<Button Text="Back" HorizontalOptions="StartAndExpand" Clicked="backClicked" />
-			<Button Text="Forward" HorizontalOptions="End" Clicked="forwardClicked" />
+			<Button Text="Back" HorizontalOptions="StartAndExpand" Clicked="BackClicked" />
+			<Button Text="Forward" HorizontalOptions="End" Clicked="ForwardClicked" />
 		</StackLayout>
 		<Label x:Name="LoadingLabel"
         Text="Loading..."
         HorizontalOptions="Center"
         IsVisible="false" />
-		<WebView x:Name="Browser" WidthRequest="1000" HeightRequest="1000" Navigating="webOnNavigating" Navigated="webOnEndNavigating"  />
+		<WebView x:Name="Browser" WidthRequest="1000" HeightRequest="1000" Navigating="OnNavigating" Navigated="OnNavigated"  />
     </StackLayout>
 </ContentPage>

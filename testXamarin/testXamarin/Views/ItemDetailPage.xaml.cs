@@ -5,6 +5,7 @@ using Xamarin.Forms.Xaml;
 
 using testXamarin.Models;
 using testXamarin.ViewModels;
+using testXamarin.Services;
 
 namespace testXamarin.Views
 {
@@ -16,7 +17,8 @@ namespace testXamarin.Views
         public ItemDetailPage(ItemDetailViewModel viewModel)
         {
             InitializeComponent();
-
+			var username = SharedLoginDataStore.GetCredentials().Username;
+			var id = viewModel.Item.CollarNumber;
 			this.Browser.Source = "https://www.google.ca/maps/@45.5144908,-73.7346981,15z";
 
 			BindingContext = this.viewModel = viewModel;
@@ -31,13 +33,11 @@ namespace testXamarin.Views
                 Name = "Item 1"
             };
 
-			this.Browser.Source = "http://xamarin.com";
-
 			viewModel = new ItemDetailViewModel(item);
             BindingContext = viewModel;
         }
 
-		private void backClicked(object sender, EventArgs e)
+		private void BackClicked(object sender, EventArgs e)
 		{
 			// Check to see if there is anywhere to go back to
 			if (Browser.CanGoBack)
@@ -50,7 +50,7 @@ namespace testXamarin.Views
 			}
 		}
 
-		private void forwardClicked(object sender, EventArgs e)
+		private void ForwardClicked(object sender, EventArgs e)
 		{
 			if (Browser.CanGoForward)
 			{
@@ -58,12 +58,12 @@ namespace testXamarin.Views
 			}
 		}
 
-		void webOnNavigating(object sender, WebNavigatingEventArgs e)
+		void OnNavigating(object sender, WebNavigatingEventArgs e)
 		{
 			LoadingLabel.IsVisible = true;
 		}
 
-		void webOnEndNavigating(object sender, WebNavigatedEventArgs e)
+		void OnNavigated(object sender, WebNavigatedEventArgs e)
 		{
 			LoadingLabel.IsVisible = false;
 		}
