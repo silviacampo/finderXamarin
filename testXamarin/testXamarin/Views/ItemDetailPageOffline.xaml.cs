@@ -98,7 +98,14 @@ namespace testXamarin.Views
 			double longitude = collar.Longitude - device.Longitude;
 
 			double verticaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = collar.Latitude, Longitude = device.Longitude }) * 1000; //meters
+			if (latitude < 0) {
+				verticaldistance = -1 * verticaldistance;
+			}
 			double horizontaldistance = gps.CalculateDistance(device, new GPSPoint() { Latitude = device.Latitude, Longitude = collar.Longitude }) * 1000; //meters
+			if (longitude < 0)
+			{
+				horizontaldistance = -1 * horizontaldistance;
+			}
 
 			return new GPSPoint()
 				{
@@ -205,8 +212,10 @@ namespace testXamarin.Views
 				canvas.DrawText(scaleministr, new SKPoint((info.Width * 5 / 8) + 40, (info.Height * 3 / 8) - 40), paintText);
 				//collar
 				GPSPoint collarPoint = CalculatePoint(device, collar, scaleInMeters);
-				float x = info.Width / 2 + ((float)collarPoint.Longitude * minsize / 2);
-				float y = info.Height / 2 + ((float)collarPoint.Latitude * minsize / 2);
+				// increase to the right
+				float x = (info.Width / 2) + ((float)collarPoint.Longitude * minsize / 2); 
+				// increase to the bottom
+				float y = (info.Height / 2) - ((float)collarPoint.Latitude * minsize / 2);
 				canvas.DrawCircle(x, y, 20, paintCollar);
 			}
 
