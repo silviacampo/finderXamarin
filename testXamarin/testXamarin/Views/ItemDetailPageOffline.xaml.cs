@@ -29,7 +29,7 @@ namespace testXamarin.Views
 		{
 			InitializeComponent();
 
-			MessagingCenter.Subscribe<object, string>(this, "UpdateLocalGPS", (s, e) =>
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), (s, e) =>
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
@@ -56,7 +56,7 @@ namespace testXamarin.Views
 				});
 			});
 
-			MessagingCenter.Subscribe<object, string>(this, "UpdateCollarGPS", (s, e) =>
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, e) =>
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
@@ -66,7 +66,7 @@ namespace testXamarin.Views
 				});
 			});
 
-			MessagingCenter.Subscribe<object, string>(this, "UpdateCompass", (s, e) =>
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), (s, e) =>
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{

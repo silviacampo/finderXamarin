@@ -38,7 +38,7 @@ namespace testXamarin.Services
 			//Reading from 0 to 360
 			var data = e.Reading;
 			Console.WriteLine($"Reading: {data.HeadingMagneticNorth} degrees");
-			MessagingCenter.Send<object, string>(this, "UpdateCompass", data.HeadingMagneticNorth.ToString());
+			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), data.HeadingMagneticNorth.ToString());
 			// Process Heading Magnetic North
 		}
 

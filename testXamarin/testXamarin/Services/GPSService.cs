@@ -82,7 +82,7 @@ namespace testXamarin.Services
 			GPSPoint point = await GetNewLocation();
 			point.CreatedDate = DateTime.Now;
 			Console.WriteLine($"GPS Point: ({point.Latitude},{point.Longitude})");
-			MessagingCenter.Send<object, string>(this, "UpdateLocalGPS", JsonConvert.SerializeObject(point));
+			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), JsonConvert.SerializeObject(point));
 		}
 
 		internal void Stop()
