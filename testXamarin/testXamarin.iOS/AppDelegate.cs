@@ -25,7 +25,9 @@ namespace testXamarin.iOS
             global::Xamarin.Forms.Forms.Init();
             LoadApplication(new App());
             UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
-            return base.FinishedLaunching(app, options);
+			//https://forums.xamarin.com/discussion/86333/font-awesome-not-working-in-ios
+			//https://forums.xamarin.com/discussion/94921/font-awesome-problem
+			return base.FinishedLaunching(app, options);
         }
 
 

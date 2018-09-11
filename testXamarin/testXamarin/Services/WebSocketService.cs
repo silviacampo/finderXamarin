@@ -196,12 +196,22 @@ namespace testXamarin.Services
 								return; 
 							}
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
-							string serialisedMessae = Encoding.UTF8.GetString(messageBytes);
-							Console.WriteLine($"Received: {serialisedMessae}");
+							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
+							Console.WriteLine($"Received: {serialisedMessage}");
+							//if (serialisedMessage == "{\"success\":\"true\"}")
+							//{
+							//	BaseCore bc = new BaseCore();
+							//	bc.BaseNumber = 1;
+							//	bc.Name = "Sweet Home";
+							//	WSMessage msg = new WSMessage();
+							//	msg.Text = JsonConvert.SerializeObject(bc);
+							//	msg.Type = WSMessageType.BaseCore;
+							//	serialisedMessage = JsonConvert.SerializeObject(msg);
+							//}
 
 							try
 							{
-								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessae);
+								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
 								if (msg.Type == WSMessageType.Bases) { //initialization list from website
 									SharedBaseDataStore.StoreBases(msg.Text);
 									MessagingCenter.Send(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));

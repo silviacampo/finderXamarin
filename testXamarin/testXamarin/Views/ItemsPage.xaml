@@ -35,7 +35,7 @@
 					<OnPlatform 
                         x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
+                        iOS="Font Awesome 5 Free Solid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>-->
@@ -45,11 +45,12 @@
            TextColor="White"
 		   BackgroundColor="SkyBlue"
            VerticalTextAlignment="Center" 
+		   FontAttributes ="Bold"
            HorizontalOptions="Fill"  HeightRequest="75" >
 				<Label.FontFamily>
 					<OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
+                        iOS="Font Awesome 5 Free Solid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
@@ -92,12 +93,13 @@
 									   FontSize="15"
 									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
 									   VerticalOptions="Center" 
+										   FontAttributes ="Bold"
 									   HorizontalOptions="End"  Grid.Row="0" Grid.Column="1" >
-									<Label.FontFamily>
-										<OnPlatform 
+										<Label.FontFamily>
+											<OnPlatform 
 									x:TypeArguments="x:String"
 									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="Font Awesome 5 Free" 
+									iOS="Font Awesome 5 Free Solid" 
 									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -106,11 +108,12 @@
 									   FontSize="20"
 									   TextColor="DarkGray"
 									   VerticalOptions="Center" 
+										   FontAttributes ="Bold"
 									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="2">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free" 
+												iOS="Font Awesome 5 Free Solid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -126,12 +129,13 @@
 									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
 									   FontSize="25"
 									   TextColor="SkyBlue"
-									   VerticalOptions="Center" 
+									   VerticalOptions="Center"
+										   FontAttributes ="Bold"
 									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="3">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="Font Awesome 5 Free" 
+													iOS="Font Awesome 5 Free Solid" 
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -140,12 +144,13 @@
 									   FontSize="15"
 									   TextColor="DarkGray"
 									   VerticalOptions="Center" 
+										   FontAttributes ="Bold"
 									   HorizontalOptions="Center" Margin="0, 0,0,0"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsCharging}" >
 										<Label.FontFamily>
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free" 
+												iOS="Font Awesome 5 Free Solid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -162,12 +167,13 @@
 									   FontSize="25"
 									   TextColor="LightGray"
 									   VerticalOptions="Center" 
+										   FontAttributes ="Bold"
 									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="4">
 										<Label.FontFamily>
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free" 
+												iOS="Font Awesome 5 Free Solid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -192,11 +198,12 @@
            TextColor="White"
 		   BackgroundColor="SkyBlue"
            VerticalTextAlignment="Center" 
+				   FontAttributes ="Bold"
            HorizontalOptions="Fill"  HeightRequest="75">
 				<Label.FontFamily>
 					<OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
+                        iOS="Font Awesome 5 Free Solid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
@@ -240,25 +247,27 @@
 									   FontSize="15"
 									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
 									   VerticalOptions="Center" 
+										FontAttributes ="Bold"										   
 									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="1">
 										<Label.FontFamily>
 											<OnPlatform 
 									x:TypeArguments="x:String"
 									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="Font Awesome 5 Free" 
+									iOS="Font Awesome 5 Free Solid" 
 									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
 									<!--battery 240 full a 244 empty -->
-    								<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
+									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
 									   FontSize="25"
 									   TextColor="SkyBlue"
 									   VerticalOptions="Center" 
+										FontAttributes ="Bold"										   
 									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="2">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="Font Awesome 5 Free" 
+													iOS="Font Awesome 5 Free Solid" 
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -267,11 +276,12 @@
 									   FontSize="20"
 									   TextColor="DarkGray"
 									   VerticalOptions="Center" 
+										FontAttributes ="Bold"										   
 									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="3">
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free" 
+												iOS="Font Awesome 5 Free Solid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -288,12 +298,13 @@
 									   FontSize="25"
 									   TextColor="LightGray"
 									   VerticalOptions="Center" 
+										FontAttributes ="Bold"										   
 									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="4">
 										<Label.FontFamily>
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free" 
+												iOS="Font Awesome 5 Free Solid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
