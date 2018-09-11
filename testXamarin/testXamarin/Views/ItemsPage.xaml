@@ -1,60 +1,60 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-			 xmlns:local="clr-namespace:testXamarin;"
+             xmlns:local="clr-namespace:testXamarin;"
              x:Class="testXamarin.Views.ItemsPage"
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
-	<ContentPage.ToolbarItems>
-		<ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
-	</ContentPage.ToolbarItems>
-	<ContentPage.Content>
-		<StackLayout>
-			<Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
+    </ContentPage.ToolbarItems>
+    <ContentPage.Content>
+        <StackLayout>
+            <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
 
 
-			<!--<Label Text="&#xf2a3;" 
+            <!--<Label Text="&#xf2a3;" 
                FontSize="100"
            TextColor="SeaGreen"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
-				<Label.FontFamily>
-					<OnPlatform 
+                <Label.FontFamily>
+                    <OnPlatform 
                         x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
                         iOS="Font Awesome 5 Free" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
-			<Label Text="&#xf0f9;" 
+                </Label.FontFamily>
+            </Label>
+            <Label Text="&#xf0f9;" 
                FontSize="100"
            TextColor="GreenYellow"
            VerticalOptions="Center" 
            HorizontalOptions="Center" >
-				<Label.FontFamily>
-					<OnPlatform 
+                <Label.FontFamily>
+                    <OnPlatform 
                         x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
                         iOS="Font Awesome 5 Free Solid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>-->
-			<!--<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />-->
-			<Label Text="&#xf015;" 
+                </Label.FontFamily>
+            </Label>-->
+            <!--<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />-->
+            <Label Text="&#xf015;" 
            FontSize="Large"
            TextColor="White"
-		   BackgroundColor="SkyBlue"
+           BackgroundColor="SkyBlue"
            VerticalTextAlignment="Center" 
-		   FontAttributes ="Bold"
+           FontAttributes ="Bold"
            HorizontalOptions="Fill"  HeightRequest="75" >
-				<Label.FontFamily>
-					<OnPlatform x:TypeArguments="x:String"
+                <Label.FontFamily>
+                    <OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="FontAwesome5FreeSolid" 
+                        iOS="Font Awesome 5 Free Solid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
-			<ListView x:Name="ItemsListView" 
+                </Label.FontFamily>
+            </Label>
+            <ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                 VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
@@ -63,152 +63,152 @@
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
                  ItemSelected="OnBaseSelected">
-				<ListView.ItemTemplate>
-					<DataTemplate>
-						<ViewCell>
-							<StackLayout Padding="10" Orientation="Vertical">
-								<Grid>
-									<Grid.RowDefinitions>
-										<RowDefinition Height="Auto" />
-									</Grid.RowDefinitions>
-									<Grid.ColumnDefinitions>
-										<ColumnDefinition Width="*" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-									</Grid.ColumnDefinitions>
-									<ContentPage.Resources>
-										<ResourceDictionary>
-											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
-										</ResourceDictionary>
-									</ContentPage.Resources>
-									<Label Text="{Binding Name}" 
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Orientation="Vertical">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPage.Resources>
+                                        <ResourceDictionary>
+                                            <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+                                            <local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+                                        </ResourceDictionary>
+                                    </ContentPage.Resources>
+                                    <Label Text="{Binding Name}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16"  Grid.Row="0" Grid.Column="0"/>
-									<!--Circle-->
-									<Label Text="&#xf111;" 
-									   FontSize="15"
-									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
-									   VerticalOptions="Center" 
-										   FontAttributes ="Bold"
-									   HorizontalOptions="End"  Grid.Row="0" Grid.Column="1" >
-										<Label.FontFamily>
-											<OnPlatform 
-									x:TypeArguments="x:String"
-									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="FontAwesome5FreeSolid" 
-									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--Plug-->
-									<Label Text="&#xf1e6;" 
-									   FontSize="20"
-									   TextColor="DarkGray"
-									   VerticalOptions="Center" 
-										   FontAttributes ="Bold"
-									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="2">
-										<Label.FontFamily>
-											<OnPlatform x:TypeArguments="x:String"
-												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="FontAwesome5FreeSolid" 
-												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--slash-->
-									<Label Text="\" 
-									   FontSize="25"
-									   FontAttributes="Bold"
-									   TextColor="Black"
-									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="2" IsVisible="{Binding IsNotPlugged}">
-									</Label>
-									<!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
-									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
-									   FontSize="25"
-									   TextColor="SkyBlue"
-									   VerticalOptions="Center"
-										   FontAttributes ="Bold"
-									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="3">
-										<Label.FontFamily>
-											<OnPlatform x:TypeArguments="x:String"
-													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="FontAwesome5FreeSolid" 
-													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--bolt-->
-									<Label Text="&#xf0e7;" 
-									   FontSize="15"
-									   TextColor="DarkGray"
-									   VerticalOptions="Center" 
-										   FontAttributes ="Bold"
-									   HorizontalOptions="Center" Margin="0, 0,0,0"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsCharging}" >
-										<Label.FontFamily>
-											<OnPlatform 
-												x:TypeArguments="x:String"
-												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="FontAwesome5FreeSolid" 
-												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--slash-->
-									<Label Text="\" 
-									   FontSize="25"
-									   FontAttributes="Bold"
-									   TextColor="Black"
-									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsMissingBattery}">
-									</Label>
-									<!--Antena-->
-									<Label Text="&#xf012;" 
-									   FontSize="25"
-									   TextColor="LightGray"
-									   VerticalOptions="Center" 
-										   FontAttributes ="Bold"
-									   HorizontalOptions="Center"  Grid.Row="0" Grid.Column="4">
-										<Label.FontFamily>
-											<OnPlatform 
-												x:TypeArguments="x:String"
-												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="FontAwesome5FreeSolid" 
-												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--Percentage-->
-									<Label Text="{Binding RadioPercentage}" 
-										LineBreakMode="NoWrap" 
-										Style="{DynamicResource ListItemTextStyle}" 
-										Font="Bold,13"  Margin="0, 0,3,0"  Grid.Row="0" Grid.Column="4" />
-								</Grid>
-								<!--<Label Text="{Binding Description}" 
+                                    <!--Circle-->
+                                    <Label Text="&#xf111;" 
+                                       FontSize="15"
+                                       TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
+                                       VerticalOptions="Center" 
+                                           FontAttributes ="Bold"
+                                       HorizontalOptions="End"  Grid.Row="0" Grid.Column="1" >
+                                        <Label.FontFamily>
+                                            <OnPlatform 
+                                    x:TypeArguments="x:String"
+                                    Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                    iOS="FontAwesome5FreeSolid" 
+                                    WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--Plug-->
+                                    <Label Text="&#xf1e6;" 
+                                       FontSize="20"
+                                       TextColor="DarkGray"
+                                       VerticalOptions="Center" 
+                                           FontAttributes ="Bold"
+                                       HorizontalOptions="Center"  Grid.Row="0" Grid.Column="2">
+                                        <Label.FontFamily>
+                                            <OnPlatform x:TypeArguments="x:String"
+                                                Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                iOS="FontAwesome5FreeSolid" 
+                                                WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--slash-->
+                                    <Label Text="\" 
+                                       FontSize="25"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="2" IsVisible="{Binding IsNotPlugged}">
+                                    </Label>
+                                    <!--battery 240 full a 244 empty {Binding Battery, Converter={StaticResource PercentageValueToColorConverter}} -->
+                                    <Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
+                                       FontSize="25"
+                                       TextColor="SkyBlue"
+                                       VerticalOptions="Center"
+                                           FontAttributes ="Bold"
+                                       HorizontalOptions="Center"  Grid.Row="0" Grid.Column="3">
+                                        <Label.FontFamily>
+                                            <OnPlatform x:TypeArguments="x:String"
+                                                    Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                    iOS="FontAwesome5FreeSolid" 
+                                                    WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--bolt-->
+                                    <Label Text="&#xf0e7;" 
+                                       FontSize="15"
+                                       TextColor="DarkGray"
+                                       VerticalOptions="Center" 
+                                           FontAttributes ="Bold"
+                                       HorizontalOptions="Center" Margin="0, 0,0,0"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsCharging}" >
+                                        <Label.FontFamily>
+                                            <OnPlatform 
+                                                x:TypeArguments="x:String"
+                                                Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                iOS="FontAwesome5FreeSolid" 
+                                                WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--slash-->
+                                    <Label Text="\" 
+                                       FontSize="25"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsMissingBattery}">
+                                    </Label>
+                                    <!--Antena-->
+                                    <Label Text="&#xf012;" 
+                                       FontSize="25"
+                                       TextColor="LightGray"
+                                       VerticalOptions="Center" 
+                                           FontAttributes ="Bold"
+                                       HorizontalOptions="Center"  Grid.Row="0" Grid.Column="4">
+                                        <Label.FontFamily>
+                                            <OnPlatform 
+                                                x:TypeArguments="x:String"
+                                                Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                iOS="FontAwesome5FreeSolid" 
+                                                WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--Percentage-->
+                                    <Label Text="{Binding RadioPercentage}" 
+                                        LineBreakMode="NoWrap" 
+                                        Style="{DynamicResource ListItemTextStyle}" 
+                                        Font="Bold,13"  Margin="0, 0,3,0"  Grid.Row="0" Grid.Column="4" />
+                                </Grid>
+                                <!--<Label Text="{Binding Description}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" />-->
-							</StackLayout>
-						</ViewCell>
-					</DataTemplate>
-				</ListView.ItemTemplate>
-			</ListView>
-			<!--<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />-->
-			<Label Text="&#xf1b0;" 
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <!--<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />-->
+            <Label Text="&#xf1b0;" 
            FontSize="Large"
            TextColor="White"
-		   BackgroundColor="SkyBlue"
+           BackgroundColor="SkyBlue"
            VerticalTextAlignment="Center" 
-				   FontAttributes ="Bold"
+                   FontAttributes ="Bold"
            HorizontalOptions="Fill"  HeightRequest="75">
-				<Label.FontFamily>
-					<OnPlatform x:TypeArguments="x:String"
+                <Label.FontFamily>
+                    <OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
                         iOS="FontAwesome5FreeSolid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
+                </Label.FontFamily>
+            </Label>
 
-			<ListView x:Name="CollarsListView" 
+            <ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
@@ -217,113 +217,113 @@
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
                  ItemSelected="OnCollarSelected">
-				<ListView.ItemTemplate>
-					<DataTemplate>
-						<ViewCell>
-							<StackLayout Padding="10" Orientation="Vertical">
-								<Grid>
-									<Grid.RowDefinitions>
-										<RowDefinition Height="Auto" />
-									</Grid.RowDefinitions>
-									<Grid.ColumnDefinitions>
-										<ColumnDefinition Width="*" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-										<ColumnDefinition Width="Auto" />
-									</Grid.ColumnDefinitions>
-									<ContentPage.Resources>
-										<ResourceDictionary>
-											<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
-										</ResourceDictionary>
-									</ContentPage.Resources>
-									<Label Text="{Binding Name}" 
-									   LineBreakMode="NoWrap" 
-									   Style="{DynamicResource ListItemTextStyle}" 
-									   FontSize="16" Grid.Row="0" Grid.Column="0" />
-									<!--Circle-->
-									<Label Text="&#xf111;" 
-									   FontSize="15"
-									   TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
-									   VerticalOptions="Center" 
-										FontAttributes ="Bold"										   
-									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="1">
-										<Label.FontFamily>
-											<OnPlatform 
-									x:TypeArguments="x:String"
-									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="FontAwesome5FreeSolid" 
-									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--battery 240 full a 244 empty -->
-									<Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
-									   FontSize="25"
-									   TextColor="SkyBlue"
-									   VerticalOptions="Center" 
-										FontAttributes ="Bold"										   
-									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="2">
-										<Label.FontFamily>
-											<OnPlatform x:TypeArguments="x:String"
-													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="FontAwesome5FreeSolid" 
-													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--GPS-->
-									<Label Text="&#xf3c5;" 
-									   FontSize="20"
-									   TextColor="DarkGray"
-									   VerticalOptions="Center" 
-										FontAttributes ="Bold"										   
-									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="3">
-										<Label.FontFamily>
-											<OnPlatform x:TypeArguments="x:String"
-												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="FontAwesome5FreeSolid" 
-												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--slash-->
-									<Label Text="\" 
-									   FontSize="25"
-									   FontAttributes="Bold"
-									   TextColor="Black"
-									   VerticalOptions="Center" 
-									   HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotGPSConnected}">
-									</Label>
-									<!--Antena-->
-									<Label Text="&#xf012;" 
-									   FontSize="25"
-									   TextColor="LightGray"
-									   VerticalOptions="Center" 
-										FontAttributes ="Bold"										   
-									   HorizontalOptions="Center" Grid.Row="0" Grid.Column="4">
-										<Label.FontFamily>
-											<OnPlatform 
-												x:TypeArguments="x:String"
-												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="FontAwesome5FreeSolid" 
-												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-										</Label.FontFamily>
-									</Label>
-									<!--percentage-->
-									<Label Text="{Binding RadioPercentage}" 
-									   LineBreakMode="NoWrap" 
-									   Style="{DynamicResource ListItemTextStyle}" 
-									   Font="Bold,13" Margin="0, 0,3,0" Grid.Row="0" Grid.Column="4" />
-								</Grid>
-								<!--<Label Text="{Binding Description}" 
-									   LineBreakMode="NoWrap"
-									   Style="{DynamicResource ListItemDetailTextStyle}"
-									   FontSize="13" />-->
-							</StackLayout>
-						</ViewCell>
-					</DataTemplate>
-				</ListView.ItemTemplate>
-			</ListView>
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <StackLayout Padding="10" Orientation="Vertical">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ContentPage.Resources>
+                                        <ResourceDictionary>
+                                            <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+                                            <local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+                                        </ResourceDictionary>
+                                    </ContentPage.Resources>
+                                    <Label Text="{Binding Name}" 
+                                       LineBreakMode="NoWrap" 
+                                       Style="{DynamicResource ListItemTextStyle}" 
+                                       FontSize="16" Grid.Row="0" Grid.Column="0" />
+                                    <!--Circle-->
+                                    <Label Text="&#xf111;" 
+                                       FontSize="15"
+                                       TextColor="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}"
+                                       VerticalOptions="Center" 
+                                        FontAttributes ="Bold"                                           
+                                       HorizontalOptions="Center" Grid.Row="0" Grid.Column="1">
+                                        <Label.FontFamily>
+                                            <OnPlatform 
+                                    x:TypeArguments="x:String"
+                                    Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                    iOS="FontAwesome5FreeSolid" 
+                                    WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--battery 240 full a 244 empty -->
+                                    <Label Text="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" 
+                                       FontSize="25"
+                                       TextColor="SkyBlue"
+                                       VerticalOptions="Center" 
+                                        FontAttributes ="Bold"                                           
+                                       HorizontalOptions="Center" Grid.Row="0" Grid.Column="2">
+                                        <Label.FontFamily>
+                                            <OnPlatform x:TypeArguments="x:String"
+                                                    Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                    iOS="FontAwesome5FreeSolid" 
+                                                    WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--GPS-->
+                                    <Label Text="&#xf3c5;" 
+                                       FontSize="20"
+                                       TextColor="DarkGray"
+                                       VerticalOptions="Center" 
+                                        FontAttributes ="Bold"                                           
+                                       HorizontalOptions="Center" Grid.Row="0" Grid.Column="3">
+                                        <Label.FontFamily>
+                                            <OnPlatform x:TypeArguments="x:String"
+                                                Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                iOS="FontAwesome5FreeSolid" 
+                                                WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--slash-->
+                                    <Label Text="\" 
+                                       FontSize="25"
+                                       FontAttributes="Bold"
+                                       TextColor="Black"
+                                       VerticalOptions="Center" 
+                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotGPSConnected}">
+                                    </Label>
+                                    <!--Antena-->
+                                    <Label Text="&#xf012;" 
+                                       FontSize="25"
+                                       TextColor="LightGray"
+                                       VerticalOptions="Center" 
+                                        FontAttributes ="Bold"                                           
+                                       HorizontalOptions="Center" Grid.Row="0" Grid.Column="4">
+                                        <Label.FontFamily>
+                                            <OnPlatform 
+                                                x:TypeArguments="x:String"
+                                                Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
+                                                iOS="FontAwesome5FreeSolid" 
+                                                WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                                        </Label.FontFamily>
+                                    </Label>
+                                    <!--percentage-->
+                                    <Label Text="{Binding RadioPercentage}" 
+                                       LineBreakMode="NoWrap" 
+                                       Style="{DynamicResource ListItemTextStyle}" 
+                                       Font="Bold,13" Margin="0, 0,3,0" Grid.Row="0" Grid.Column="4" />
+                                </Grid>
+                                <!--<Label Text="{Binding Description}" 
+                                       LineBreakMode="NoWrap"
+                                       Style="{DynamicResource ListItemDetailTextStyle}"
+                                       FontSize="13" />-->
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
 
-		</StackLayout>
-	</ContentPage.Content>
+        </StackLayout>
+    </ContentPage.Content>
 </ContentPage>
