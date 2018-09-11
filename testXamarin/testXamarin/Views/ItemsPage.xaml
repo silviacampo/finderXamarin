@@ -50,7 +50,7 @@
 				<Label.FontFamily>
 					<OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free Solid" 
+                        iOS="FontAwesome5FreeSolid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
@@ -99,7 +99,7 @@
 											<OnPlatform 
 									x:TypeArguments="x:String"
 									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="Font Awesome 5 Free Solid" 
+									iOS="FontAwesome5FreeSolid" 
 									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -113,7 +113,7 @@
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free Solid" 
+												iOS="FontAwesome5FreeSolid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -135,7 +135,7 @@
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="Font Awesome 5 Free Solid" 
+													iOS="FontAwesome5FreeSolid" 
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -150,7 +150,7 @@
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free Solid" 
+												iOS="FontAwesome5FreeSolid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -173,7 +173,7 @@
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free Solid" 
+												iOS="FontAwesome5FreeSolid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -203,7 +203,7 @@
 				<Label.FontFamily>
 					<OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free Solid" 
+                        iOS="FontAwesome5FreeSolid" 
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
@@ -253,7 +253,7 @@
 											<OnPlatform 
 									x:TypeArguments="x:String"
 									Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-									iOS="Font Awesome 5 Free Solid" 
+									iOS="FontAwesome5FreeSolid" 
 									WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -267,7 +267,7 @@
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 													Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-													iOS="Font Awesome 5 Free Solid" 
+													iOS="FontAwesome5FreeSolid" 
 													WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -281,7 +281,7 @@
 										<Label.FontFamily>
 											<OnPlatform x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free Solid" 
+												iOS="FontAwesome5FreeSolid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
@@ -304,7 +304,7 @@
 											<OnPlatform 
 												x:TypeArguments="x:String"
 												Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-												iOS="Font Awesome 5 Free Solid" 
+												iOS="FontAwesome5FreeSolid" 
 												WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 										</Label.FontFamily>
 									</Label>
