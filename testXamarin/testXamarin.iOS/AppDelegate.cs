@@ -24,13 +24,14 @@ namespace testXamarin.iOS
         {
             global::Xamarin.Forms.Forms.Init();
             LoadApplication(new App());
-            UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
+			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
 			//https://forums.xamarin.com/discussion/86333/font-awesome-not-working-in-ios
 			//https://forums.xamarin.com/discussion/94921/font-awesome-problem
-
 			//https://xamarinhelp.com/xamarin-background-tasks/
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/ios-backgrounding-with-tasks
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/registering-applications-to-run-in-background
+			//https://forums.xamarin.com/discussion/33499/call-function-in-background-thread-indefinitely-for-every-x-minute-foreground-background
+			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/introduction-to-backgrounding-in-ios
 			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
 
 			//runs on main or background thread
