@@ -71,7 +71,7 @@ namespace testXamarin.Views
 				Device.BeginInvokeOnMainThread(() =>
 				{
 					//this.CompassLabel.Text = e;
-					Averager a = new Averager(15,true);
+					Averager a = new Averager(20,true);
 					int angle = 360 - ((int)Math.Round(double.Parse(e),0));
 					this.CanvasBase.Rotation = a.DoAverage(angle);
 					//int angle = 360 - ((int)Math.Round(double.Parse(e),0));
