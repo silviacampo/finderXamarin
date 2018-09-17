@@ -35,7 +35,14 @@ namespace testXamarin.Views
 				{
 					//Todo: from e to $"({point.Latitude},{point.Longitude})";
 					this.GPSLabel.Text = e;
-					device = JsonConvert.DeserializeObject<GPSPoint>(e);
+					if (e == MessagingCenterService.Responses.FeatureNotSupported.ToString())
+					{
+						//Todo: show something
+					}
+					else
+					{
+						device = JsonConvert.DeserializeObject<GPSPoint>(e);
+					}
 					//TODO
 					if (collar == null)
 					{
@@ -70,17 +77,23 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					Averager a = new Averager(100,true);
-					int angle = 360 - ((int)Math.Round(double.Parse(e),0));
-					this.CanvasBase.Rotation = a.DoAverage(angle);
-					if (angle != this.CanvasBase.Rotation)
-					this.CollarGPSLabel.Text = this.CollarGPSLabel.Text + " (" + angle + "," + this.CanvasBase.Rotation + ")";
-					//int angle = 360 - ((int)Math.Round(double.Parse(e),0));
-					//if (((int)(this.CanvasBase.Rotation/15)) != (angle/15))
-					//{
-					//	this.CanvasBase.Rotation = angle;
-					//}
-
+					if (e == MessagingCenterService.Responses.FeatureNotSupported.ToString())
+					{
+						//Todo: show something
+					}
+					else
+					{
+						Averager a = new Averager(100, true);
+						int angle = 360 - ((int)Math.Round(double.Parse(e), 0));
+						this.CanvasBase.Rotation = a.DoAverage(angle);
+						if (angle != this.CanvasBase.Rotation)
+							this.CollarGPSLabel.Text = this.CollarGPSLabel.Text + " (" + angle + "," + this.CanvasBase.Rotation + ")";
+						//int angle = 360 - ((int)Math.Round(double.Parse(e),0));
+						//if (((int)(this.CanvasBase.Rotation/15)) != (angle/15))
+						//{
+						//	this.CanvasBase.Rotation = angle;
+						//}
+					}
 				});
 			});
 

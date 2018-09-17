@@ -22,7 +22,8 @@ namespace testXamarin.Services
 		}
 
 		public enum Responses {
-			FeatureNotSupported
+			FeatureNotSupported,
+			PermissionMissing
 		}
 	}
 }
