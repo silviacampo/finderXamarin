@@ -7,7 +7,7 @@
 		<StackLayout Orientation="Vertical" Padding="30" Spacing="40">
 			<BoxView HeightRequest="10"/>
 			<Image HorizontalOptions="Center" WidthRequest="300" Source="xamarin_logo.png"/>
-			<Frame BackgroundColor="#BF043055" HasShadow="False">
+			<Frame BackgroundColor="#043055" HasShadow="False" Opacity="0.7">
 				<StackLayout Orientation="Vertical" Spacing="10">
 					<Label Text="User" FontSize="Medium" TextColor="White" />
 					<Entry x:Name="Username" Text="{Binding Username}"    
