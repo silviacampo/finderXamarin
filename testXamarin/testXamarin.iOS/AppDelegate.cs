@@ -4,6 +4,7 @@ using System.Linq;
 
 using Foundation;
 using UIKit;
+using Xamarin.Forms;
 
 namespace testXamarin.iOS
 {
@@ -50,11 +51,20 @@ namespace testXamarin.iOS
 			return base.FinishedLaunching(app, options);
         }
 
+		Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
 
-        public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
+		public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
 		{
 			// Check for new data, and display it
+			//Toast.MakeText(context, "Received intent!", ToastLength.Short).Show();
+			//PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
+			//PowerManager.WakeLock wakeLock = pm.NewWakeLock((WakeLockFlags.Partial, "BackgroundReceiver");
+			//wakeLock.Acquire();
 
+			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS");
+			// From shared code
+			backGroundTask.Start();
+			//wakeLock.Release();
 
 			// Inform system of fetch results
 			completionHandler(UIBackgroundFetchResult.NewData);
