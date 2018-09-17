@@ -20,5 +20,9 @@ namespace testXamarin.Services
 			UpdateCollarGPS,
 			UpdateLocalGPS,
 		}
+
+		public enum Responses {
+			FeatureNotSupported
+		}
 	}
 }

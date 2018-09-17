@@ -70,10 +70,11 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					//this.CompassLabel.Text = e;
 					Averager a = new Averager(100,true);
 					int angle = 360 - ((int)Math.Round(double.Parse(e),0));
 					this.CanvasBase.Rotation = a.DoAverage(angle);
+					if (angle != this.CanvasBase.Rotation)
+					this.CollarGPSLabel.Text = this.CollarGPSLabel.Text + " (" + angle + "," + this.CanvasBase.Rotation + ")";
 					//int angle = 360 - ((int)Math.Round(double.Parse(e),0));
 					//if (((int)(this.CanvasBase.Rotation/15)) != (angle/15))
 					//{

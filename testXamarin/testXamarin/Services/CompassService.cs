@@ -9,13 +9,14 @@ namespace testXamarin.Services
 	public class CompassService
     {
 		// Set speed delay for monitoring changes.
-		SensorSpeed speed = SensorSpeed.UI;
+		SensorSpeed speed = SensorSpeed.Normal;
+		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		public void Start() {
 			try
 			{
 				//for android
-				//Compass.ApplyLowPassFilter = true;
+				Compass.ApplyLowPassFilter = true;
 
 				if (!Compass.IsMonitoring)
 				{
@@ -25,11 +26,12 @@ namespace testXamarin.Services
 			}
 			catch (FeatureNotSupportedException fnsEx)
 			{
-				// Feature not supported on device
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(),MessagingCenterService.Responses.FeatureNotSupported.ToString());
+				logger.Error("Compass Feature not supported: " + fnsEx.Message);
 			}
 			catch (Exception ex)
 			{
-				// Some other exception has occurred
+				logger.Error("Compass Error: " + ex.Message);
 			}
 		}
 
@@ -37,9 +39,8 @@ namespace testXamarin.Services
 		{
 			//Reading from 0 to 360
 			var data = e.Reading;
-			//Console.WriteLine($"Reading: {data.HeadingMagneticNorth} degrees");
+			logger.Debug($"Compass Reading: {data.HeadingMagneticNorth} degrees");
 			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), data.HeadingMagneticNorth.ToString());
-			// Process Heading Magnetic North
 		}
 
 		public void Stop() {
@@ -50,11 +51,12 @@ namespace testXamarin.Services
 			}
 			catch (FeatureNotSupportedException fnsEx)
 			{
-				// Feature not supported on device
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), MessagingCenterService.Responses.FeatureNotSupported.ToString());
+				logger.Error("Compass Feature not supported: " + fnsEx.Message);
 			}
 			catch (Exception ex)
 			{
-				// Some other exception has occurred
+				logger.Error("Compass Error: " + ex.Message);
 			}
 		}
 	}
