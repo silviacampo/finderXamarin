@@ -1,0 +1,29 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.iOS", "testXamarin.iOS.csproj", "{D73D91EF-782D-4410-AF82-2B828D83DF5A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|iPhoneSimulator = Debug|iPhoneSimulator
+		Release|iPhoneSimulator = Release|iPhoneSimulator
+		Debug|iPhone = Debug|iPhone
+		Release|iPhone = Release|iPhone
+		Ad-Hoc|iPhone = Ad-Hoc|iPhone
+		AppStore|iPhone = AppStore|iPhone
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Debug|iPhone.ActiveCfg = Debug|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Debug|iPhone.Build.0 = Debug|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Release|iPhone.ActiveCfg = Release|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Release|iPhone.Build.0 = Release|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Ad-Hoc|iPhone.ActiveCfg = Ad-Hoc|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.Ad-Hoc|iPhone.Build.0 = Ad-Hoc|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.AppStore|iPhone.ActiveCfg = AppStore|iPhone
+		{D73D91EF-782D-4410-AF82-2B828D83DF5A}.AppStore|iPhone.Build.0 = AppStore|iPhone
+	EndGlobalSection
+EndGlobal
