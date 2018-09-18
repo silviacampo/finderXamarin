@@ -28,14 +28,14 @@ namespace testXamarin.iOS
 			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
 			//https://forums.xamarin.com/discussion/86333/font-awesome-not-working-in-ios
 			//https://forums.xamarin.com/discussion/94921/font-awesome-problem
-			foreach (var familyNames in UIFont.FamilyNames.OrderBy(c => c).ToList())
-        {
-            Console.WriteLine(" * " + familyNames);
-            foreach (var familyName in UIFont.FontNamesForFamilyName(familyNames).OrderBy(c => c).ToList())
-            {
-                Console.WriteLine(" *-- " + familyName);
-            }
-        }
+		//	foreach (var familyNames in UIFont.FamilyNames.OrderBy(c => c).ToList())
+        //{
+        //    Console.WriteLine(" * " + familyNames);
+        //    foreach (var familyName in UIFont.FontNamesForFamilyName(familyNames).OrderBy(c => c).ToList())
+        //    {
+        //        Console.WriteLine(" *-- " + familyName);
+       //     }
+        //}
 			//https://xamarinhelp.com/xamarin-background-tasks/
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/ios-backgrounding-with-tasks
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/registering-applications-to-run-in-background
