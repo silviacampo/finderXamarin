@@ -1,4 +1,5 @@
 ﻿using System;
+using Autofac;
 using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
@@ -11,6 +12,9 @@ namespace testXamarin
 		public App()
 		{
 			InitializeComponent();
+
+			var builder = new ContainerBuilder();
+			//builder.RegisterType<SomeType>().As<IService>();
 
 			if (LoginService.IsValidated())
 			{
