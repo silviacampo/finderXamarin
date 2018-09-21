@@ -13,10 +13,11 @@ namespace testXamarin
 		{
 			InitializeComponent();
 
-			var builder = new ContainerBuilder();
-			//builder.RegisterType<SomeType>().As<IService>();
+			//var builder = new ContainerBuilder();
+			//builder.RegisterInstance<ILoginService>(new LoginService()).SingleInstance();
+			//builder.Build();
 
-			if (LoginService.IsValidated())
+			if ((new LoginService()).IsValidated())
 			{
 				MainPage = new MainPage();
 			}

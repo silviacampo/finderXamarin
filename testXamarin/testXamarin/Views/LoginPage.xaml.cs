@@ -15,7 +15,8 @@ namespace testXamarin.Views
 
 		public LoginPage ()
 		{
-			var vm = new LoginViewModel();
+			ILoginService _loginService = new LoginService();
+			var vm = new LoginViewModel(_loginService);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Login, try again", "OK");
 
