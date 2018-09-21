@@ -19,11 +19,16 @@ namespace testXamarin.ViewModels
 		public ObservableCollection<Collar> Collars { get; set; }
 		public Command LoadItemsCommand { get; set; }
 
-        public ItemsViewModel()
+		public IDataStore<Base> _baseDataStore;
+		public IDataStore<Collar> _collarDataStore;
+
+		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
         {
-            Title = "Browse";
+            Title = "Finder";
             Bases = new ObservableCollection<Base>();
 			Collars = new ObservableCollection<Collar>();
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
@@ -131,14 +136,14 @@ namespace testXamarin.ViewModels
             try
             {
                 Bases.Clear();
-                var items = await BaseDataStore.GetItemsAsync(true);
+                var items = await _baseDataStore.GetItemsAsync(true);
                 foreach (var item in items)
                 {
                     Bases.Add(item);
                 }
 
 				Collars.Clear();
-				var collars = await CollarDataStore.GetItemsAsync(true);
+				var collars = await _collarDataStore.GetItemsAsync(true);
 				foreach (var item in collars)
 				{
 					Collars.Add(item);

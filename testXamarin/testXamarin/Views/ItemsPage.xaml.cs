@@ -12,8 +12,11 @@ namespace testXamarin.Views
 	public partial class ItemsPage : ContentPage
 	{
         ItemsViewModel viewModel;
+		public IDataStore<Base> BaseDataStore => DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
+		public IDataStore<Collar> CollarDataStore => DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
 
-        public ItemsPage()
+
+		public ItemsPage()
         {
             InitializeComponent();
 
@@ -26,7 +29,7 @@ namespace testXamarin.Views
                 });
             });
 
-			BindingContext = viewModel = new ItemsViewModel();
+			BindingContext = viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore);
 
 			
 		}
