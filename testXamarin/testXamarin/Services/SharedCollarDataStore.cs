@@ -95,10 +95,20 @@ namespace testXamarin.Services
 			{
 				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
 				CollarCore b = JsonConvert.DeserializeObject<CollarCore>(text);
-				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
-				found.Name = b.Name;
-
-				Preferences.Remove(PreferencesService.Items.collars.ToString());
+				if (collars != null)
+                {
+                    Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+                    if (found != null)
+                    {
+                        found.Name = b.Name;
+                    }
+                }
+                else
+                {
+                    collars = new List<Collar>();
+                    collars.Add(new Collar() { BaseNumber = b.CollarNumber, Name = b.Name });
+                }
+                Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }

@@ -108,13 +108,22 @@ namespace testXamarin.Services
 
 		internal static void UpdateBaseCore(string text)
 		{
-			try
-			{
-				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
-				BaseCore b = JsonConvert.DeserializeObject<BaseCore>(text);
-				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
-				found.Name = b.Name;
-
+            try
+            {
+                List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
+                BaseCore b = JsonConvert.DeserializeObject<BaseCore>(text);
+                if (bases != null)
+                {
+                    Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
+                    if (found != null)
+                    {
+                        found.Name = b.Name;
+                    }
+                }
+                else {
+                    bases = new List<Base>();
+                    bases.Add(new Base() { BaseNumber = b.BaseNumber, Name = b.Name });
+                }
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
