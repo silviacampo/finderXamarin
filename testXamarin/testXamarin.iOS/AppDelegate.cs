@@ -34,7 +34,7 @@ namespace testXamarin.iOS
 
 			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
 			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
-				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS");
+				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
 				// From shared code
 				backGroundTask.Start();
 
