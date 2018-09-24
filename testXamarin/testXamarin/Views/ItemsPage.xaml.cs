@@ -12,15 +12,18 @@ namespace testXamarin.Views
 	public partial class ItemsPage : ContentPage
 	{
         ItemsViewModel viewModel;
-		public IDataStore<Base> BaseDataStore => DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
-		public IDataStore<Collar> CollarDataStore => DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
+		public IDataStore<Base> BaseDataStore = DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
+		public IDataStore<Collar> CollarDataStore = DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
 
 
 		public ItemsPage()
         {
             InitializeComponent();
 
-            MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+			BaseDataStore = DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
+		    CollarDataStore = DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
+
+		MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {

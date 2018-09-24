@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
 
-[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockCollarDataStore))]
+//[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockCollarDataStore))]
 namespace testXamarin.Services
 {
 	public class MockCollarDataStore : IDataStore<Collar>

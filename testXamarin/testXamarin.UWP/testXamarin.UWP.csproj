@@ -98,7 +98,6 @@
     <Compile Include="NLogLogger.cs" />
     <Compile Include="NLogManager.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UWPDeviceInfoStore.cs" />
   </ItemGroup>
   <ItemGroup>
     <AppxManifest Include="Package.appxmanifest">
