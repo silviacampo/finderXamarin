@@ -105,9 +105,11 @@ namespace testXamarin.Services
                 }
                 else
                 {
-                    collars = new List<Collar>();
-                    collars.Add(new Collar() { BaseNumber = b.CollarNumber, Name = b.Name });
-                }
+					collars = new List<Collar>
+					{
+						new Collar() { BaseNumber = b.CollarNumber, Name = b.Name }
+					};
+				}
                 Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
@@ -126,8 +128,8 @@ namespace testXamarin.Services
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
 
-				Preferences.Remove(PreferencesService.Items.bases.ToString());
-				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(collars));
+				Preferences.Remove(PreferencesService.Items.collars.ToString());
+				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
 		}

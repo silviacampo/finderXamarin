@@ -121,9 +121,11 @@ namespace testXamarin.Services
                     }
                 }
                 else {
-                    bases = new List<Base>();
-                    bases.Add(new Base() { BaseNumber = b.BaseNumber, Name = b.Name });
-                }
+					bases = new List<Base>
+					{
+						new Base() { BaseNumber = b.BaseNumber, Name = b.Name }
+					};
+				}
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
