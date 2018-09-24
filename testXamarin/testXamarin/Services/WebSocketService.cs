@@ -198,16 +198,16 @@ namespace testXamarin.Services
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
 							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessage}");
-							//if (serialisedMessage == "{\"success\":\"true\"}")
-							//{
-							//	BaseCore bc = new BaseCore();
-							//	bc.BaseNumber = 1;
-							//	bc.Name = "Sweet Home";
-							//	WSMessage msg = new WSMessage();
-							//	msg.Text = JsonConvert.SerializeObject(bc);
-							//	msg.Type = WSMessageType.BaseCore;
-							//	serialisedMessage = JsonConvert.SerializeObject(msg);
-							//}
+							if (serialisedMessage == "{\"success\":\"true\"}")
+							{
+								BaseCore bc = new BaseCore();
+								bc.BaseNumber = 1;
+								bc.Name = "Sweet Home";
+								WSMessage msg = new WSMessage();
+								msg.Text = JsonConvert.SerializeObject(bc);
+								msg.Type = WSMessageType.BaseCore;
+								serialisedMessage = JsonConvert.SerializeObject(msg);
+							}
 
 							try
 							{
