@@ -16,13 +16,14 @@ namespace testXamarin.Services
 	{
 		static readonly ClientWebSocket client;
 		static readonly CancellationTokenSource cts;
-		const string wssurl = "wss://albums.silviacampo.com/wsphotoalbum/wsAlbums";
+		static readonly string wssurl;
 		static string username;
 
 		static WebSocketService()
 		{
 			client = new ClientWebSocket();
 			cts = new CancellationTokenSource();
+			wssurl = GlobalService.wssURL;
 		}
 
 

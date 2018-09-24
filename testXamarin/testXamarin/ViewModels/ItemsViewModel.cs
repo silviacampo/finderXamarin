@@ -88,6 +88,7 @@ namespace testXamarin.ViewModels
 					Collars.Add(b);
 				}
 			});
+
 			MessagingCenter.Subscribe<WebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
 			{
 				Collar b = item as Collar;
