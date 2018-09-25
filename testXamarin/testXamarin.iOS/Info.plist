@@ -25,7 +25,7 @@
 	<key>CFBundleDisplayName</key>
 	<string>testXamarin</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.companyname.testXamarin</string>
+	<string>com.silviacampo.testXamarin</string>
 	<key>CFBundleVersion</key>
 	<string>1.0</string>
 	<key>CFBundleIconFiles</key>
