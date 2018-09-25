@@ -60,7 +60,11 @@ namespace testXamarin.Services
 		public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
 		{
 			var strCollars = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
-			collars = JsonConvert.DeserializeObject<List<Collar>>(strCollars);
+			collars = new List<Collar>();
+			if (!string.IsNullOrEmpty(strCollars))
+			{
+				collars = JsonConvert.DeserializeObject<List<Collar>>(strCollars);
+			}
 			return await Task.FromResult(collars);
 		}
 
