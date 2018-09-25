@@ -201,22 +201,22 @@ namespace testXamarin.Services
 							Console.WriteLine($"Received: {serialisedMessage}");
                             if (serialisedMessage == "{\"success\":\"true\"}")
                             {
-								//BaseCore bc = new BaseCore();
-								//bc.BaseNumber = 1;
-								//bc.Name = "Sweet Home";
-								//WSMessage msg = new WSMessage();
-								//msg.Text = JsonConvert.SerializeObject(bc);
-								//msg.Type = WSMessageType.BaseCore;
-								//serialisedMessage = JsonConvert.SerializeObject(msg);
+                                BaseCore bc = new BaseCore();
+                                bc.BaseNumber = 1;
+                                bc.Name = "Sweet Home";
+                                WSMessage msg = new WSMessage();
+                                msg.Text = JsonConvert.SerializeObject(bc);
+                                msg.Type = WSMessageType.BaseCore;
+                                serialisedMessage = JsonConvert.SerializeObject(msg);
 
-								//CollarCore cc = new CollarCore();
-								//cc.CollarNumber = 1;
-								//cc.Name = "Pepa";
-								//WSMessage msg1 = new WSMessage();
-								//msg1.Text = JsonConvert.SerializeObject(cc);
-								//msg1.Type = WSMessageType.CollarCore;
-								//serialisedMessage = JsonConvert.SerializeObject(msg1);
-							}
+                                CollarCore cc = new CollarCore();
+                                cc.CollarNumber = 1;
+                                cc.Name = "Pepa";
+                                WSMessage msg1 = new WSMessage();
+                                msg1.Text = JsonConvert.SerializeObject(cc);
+                                msg1.Type = WSMessageType.CollarCore;
+                                serialisedMessage = JsonConvert.SerializeObject(msg1);
+                            }
 
                             try
 							{
