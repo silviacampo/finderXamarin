@@ -8,9 +8,9 @@ namespace testXamarinXUnitTest
 {
     public class LoginUnitTest
     {
-		[Fact]
-		public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
-		{
+		//[Fact]
+		//public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
+		//{
 			//var orderService = new OrderMockService();
 			//var orderViewModel = new OrderDetailViewModel(orderService);
 
@@ -18,7 +18,7 @@ namespace testXamarinXUnitTest
 			//await orderViewModel.InitializeAsync(order);
 
 			//Assert.NotNull(orderViewModel.Order);
-		}
+		//}
 
 		[Fact]
 		public void SettingUsernamePropertyShouldRaisePropertyChanged()
@@ -54,10 +54,10 @@ namespace testXamarinXUnitTest
 			Assert.True(invoked);
 		}
 
-		[Fact]
-		public void AddCatalogItemCommandSendsAddProductMessageTest()
-		{
-			bool messageReceived = false;
+		//[Fact]
+		//public void AddCatalogItemCommandSendsAddProductMessageTest()
+		//{
+			//bool messageReceived = false;
 			//var catalogService = new CatalogMockService();
 			//var catalogViewModel = new CatalogViewModel(catalogService);
 
@@ -68,8 +68,8 @@ namespace testXamarinXUnitTest
 			//	});
 			//catalogViewModel.AddCatalogItemCommand.Execute(null);
 
-			Assert.True(messageReceived);
-		}
+			//Assert.True(messageReceived);
+		//}
 
 		[Fact]
 		public void InvalidLoginCallDisplayInvalidLoginPromptAction()

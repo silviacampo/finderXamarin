@@ -6,15 +6,15 @@ namespace testXamarinXUnitTest
 {
     public class UnitTest1
     {
-        [Fact]
-        public void Test1()
-        {
+        //[Fact]
+        //public void Test1()
+        //{
 
-        }
+        //}
 
-		[Fact]
-		public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
-		{
+		//[Fact]
+		//public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
+		//{
 			//var orderService = new OrderMockService();
 			//var orderViewModel = new OrderDetailViewModel(orderService);
 
@@ -22,12 +22,12 @@ namespace testXamarinXUnitTest
 			//await orderViewModel.InitializeAsync(order);
 
 			//Assert.NotNull(orderViewModel.Order);
-		}
+		//}
 
-		[Fact]
-		public async Task SettingOrderPropertyShouldRaisePropertyChanged()
-		{
-			bool invoked = false;
+		//[Fact]
+		//public async Task SettingOrderPropertyShouldRaisePropertyChanged()
+		//{
+			//bool invoked = false;
 			//var orderService = new OrderMockService();
 			//var orderViewModel = new OrderDetailViewModel(orderService);
 
@@ -39,13 +39,13 @@ namespace testXamarinXUnitTest
 			//var order = await orderService.GetOrderAsync(1, GlobalSetting.Instance.AuthToken);
 			//await orderViewModel.InitializeAsync(order);
 
-			Assert.True(invoked);
-		}
+		//	Assert.True(invoked);
+		//}
 
-		[Fact]
-		public void AddCatalogItemCommandSendsAddProductMessageTest()
-		{
-			bool messageReceived = false;
+		//[Fact]
+		//public void AddCatalogItemCommandSendsAddProductMessageTest()
+		//{
+		//	bool messageReceived = false;
 			//var catalogService = new CatalogMockService();
 			//var catalogViewModel = new CatalogViewModel(catalogService);
 
@@ -56,12 +56,12 @@ namespace testXamarinXUnitTest
 			//	});
 			//catalogViewModel.AddCatalogItemCommand.Execute(null);
 
-			Assert.True(messageReceived);
-		}
+		//	Assert.True(messageReceived);
+		//}
 
-		[Fact]
-		public void InvalidEventNameShouldThrowArgumentExceptionText()
-		{
+		//[Fact]
+		//public void InvalidEventNameShouldThrowArgumentExceptionText()
+		//{
 			//var behavior = new MockEventToCommandBehavior
 			//{
 			//	EventName = "OnItemTapped"
@@ -69,11 +69,11 @@ namespace testXamarinXUnitTest
 			//var listView = new ListView();
 
 			//Assert.Throws<ArgumentException>(() => listView.Behaviors.Add(behavior));
-		}
+		//}
 
-		[Fact]
-		public void CheckValidationPassesWhenBothPropertiesHaveDataTest()
-		{
+		//[Fact]
+		//public void CheckValidationPassesWhenBothPropertiesHaveDataTest()
+		//{
 			//var mockViewModel = new MockViewModel();
 			//mockViewModel.Forename.Value = "John";
 			//mockViewModel.Surname.Value = "Smith";
@@ -81,11 +81,11 @@ namespace testXamarinXUnitTest
 			//bool isValid = mockViewModel.Validate();
 
 			//Assert.True(isValid);
-		}
+		//}
 
-		[Fact]
-		public void CheckValidationFailsWhenOnlyForenameHasDataTest()
-		{
+		//[Fact]
+		//public void CheckValidationFailsWhenOnlyForenameHasDataTest()
+		//{
 			//var mockViewModel = new MockViewModel();
 			//mockViewModel.Forename.Value = "John";
 
@@ -98,6 +98,6 @@ namespace testXamarinXUnitTest
 			//Assert.False(mockViewModel.Surname.IsValid);
 			//Assert.Empty(mockViewModel.Forename.Errors);
 			//Assert.NotEmpty(mockViewModel.Surname.Errors);
-		}
+		//}
 	}
 }
