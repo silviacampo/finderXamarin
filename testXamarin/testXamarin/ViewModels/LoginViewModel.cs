@@ -36,13 +36,17 @@ namespace testXamarin.ViewModels
 			}
 		}
 		public ICommand SubmitCommand { protected set; get; }
-		public LoginViewModel()
+
+		ILoginService _loginService;
+
+		public LoginViewModel(ILoginService loginService)
 		{
 			SubmitCommand = new Command(OnSubmit);
+			_loginService = loginService;
 		}
 		public void OnSubmit()
 		{
-			var result = LoginService.Validate(username, password);
+			var result = _loginService.Validate(username, password);
 			if (result)
 			{
 				//TODO	

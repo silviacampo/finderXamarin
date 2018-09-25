@@ -19,7 +19,7 @@ namespace testXamarin.Views
             InitializeComponent();
 			var username = SharedLoginDataStore.GetCredentials().Username;
 			var id = viewModel.Item.CollarNumber;
-			this.Browser.Source = "https://www.google.ca/maps/@45.5144908,-73.7346981,15z";
+			this.Browser.Source = GlobalService.mapURL;
 
 			BindingContext = this.viewModel = viewModel;
         }

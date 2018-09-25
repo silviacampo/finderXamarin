@@ -1,4 +1,5 @@
 ﻿using System;
+using Autofac;
 using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
@@ -12,7 +13,11 @@ namespace testXamarin
 		{
 			InitializeComponent();
 
-			if (LoginService.IsValidated())
+			//var builder = new ContainerBuilder();
+			//builder.RegisterInstance<ILoginService>(new LoginService()).SingleInstance();
+			//builder.Build();
+
+			if ((new LoginService()).IsValidated())
 			{
 				MainPage = new MainPage();
 			}

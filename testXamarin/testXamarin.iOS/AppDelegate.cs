@@ -25,28 +25,21 @@ namespace testXamarin.iOS
         {
             global::Xamarin.Forms.Forms.Init();
             LoadApplication(new App());
-			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
-			//https://forums.xamarin.com/discussion/86333/font-awesome-not-working-in-ios
-			//https://forums.xamarin.com/discussion/94921/font-awesome-problem
-		//	foreach (var familyNames in UIFont.FamilyNames.OrderBy(c => c).ToList())
-        //{
-        //    Console.WriteLine(" * " + familyNames);
-        //    foreach (var familyName in UIFont.FontNamesForFamilyName(familyNames).OrderBy(c => c).ToList())
-        //    {
-        //        Console.WriteLine(" *-- " + familyName);
-       //     }
-        //}
+
 			//https://xamarinhelp.com/xamarin-background-tasks/
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/ios-backgrounding-with-tasks
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/registering-applications-to-run-in-background
 			//https://forums.xamarin.com/discussion/33499/call-function-in-background-thread-indefinitely-for-every-x-minute-foreground-background
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/introduction-to-backgrounding-in-ios
-			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => { });
 
-			//runs on main or background thread
-			//FinishLongRunningTask(taskID);
+			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
+			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
+				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
+				// From shared code
+				backGroundTask.Start();
 
-			UIApplication.SharedApplication.EndBackgroundTask(taskID);
+			});
+			//UIApplication.SharedApplication.EndBackgroundTask(taskID);
 
 			return base.FinishedLaunching(app, options);
         }

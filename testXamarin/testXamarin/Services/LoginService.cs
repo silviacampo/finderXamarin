@@ -5,7 +5,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-    public class LoginService
+    public class LoginService: ILoginService
     {
 		static WebSocketService webSocket;
 
@@ -13,7 +13,7 @@ namespace testXamarin.Services
 			webSocket = new WebSocketService(); 
 		}
 
-		public static bool IsValidated() {
+		public bool IsValidated() {
 			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
 			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);			
 
@@ -24,7 +24,7 @@ namespace testXamarin.Services
 			return !WebSocketService.HasNetworkAccess() || WebSocketService.ConnectionOpen();
 		}
 
-		public static bool Validate(string username, string password) {
+		public bool Validate(string username, string password) {
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 using testXamarin.Models;
 
-[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockBaseDataStore))]
+//[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockBaseDataStore))]
 namespace testXamarin.Services
 {
     public class MockBaseDataStore : IDataStore<Base>
