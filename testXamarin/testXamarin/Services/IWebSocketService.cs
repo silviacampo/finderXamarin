@@ -13,7 +13,7 @@ namespace testXamarin.Services
 		Task<bool> OpenConnection(string u, string p);
 		void SendMessageAsync(string message);
 		bool HasNetworkAccess();
-		bool ConnectionOpen();
+		bool HasConnectionOpen();
 		void SendBaseConnected(Base b);
 		void SendCollarConnected(Collar c);
 		void SendConnectedDeviceInfo();

@@ -28,7 +28,7 @@ namespace testXamarin.Services
 			_loginDataStore = loginDataStore;
 		}
 
-		public bool ConnectionOpen()
+		public bool HasConnectionOpen()
 		{
 			return client != null && client.State == WebSocketState.Open;
 		}
@@ -63,7 +63,7 @@ namespace testXamarin.Services
 			username = u;
 			await ConnectToServerAsync(u, p, hwGuid);
 
-			return ConnectionOpen();
+			return HasConnectionOpen();
 		}
 
 		public void SendBaseConnected(Base b)
@@ -140,7 +140,7 @@ namespace testXamarin.Services
 
 		public void Start()
 		{
-			if (!ConnectionOpen())
+			if (!HasConnectionOpen())
 			{
 				User cred = _loginDataStore.GetCredentials();
 				var username = cred.Username;

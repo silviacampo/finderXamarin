@@ -8,12 +8,6 @@ namespace testXamarinXUnitTest
 {
     public class LoginUnitTest
     {
-        [Fact]
-        public void Test1()
-        {
-
-        }
-
 		[Fact]
 		public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
 		{
@@ -132,5 +126,128 @@ namespace testXamarinXUnitTest
 
 			Assert.False(isValid);
 		}
+
+		[Fact]
+		public void CheckIsValidatedLoginServiceWithoutUsernameTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.IsValidated();
+
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckIsValidatedLoginServiceWithoutPasswordTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.IsValidated();
+
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckIsValidatedLoginServiceWithoutNetworkTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+			((MockWebSocketService)webSocket).Network = false;
+			((MockWebSocketService)webSocket).ConnectionOpen = false;
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.IsValidated();
+
+			Assert.True(isValid);
+		}
+
+		[Fact]
+		public void CheckIsValidatedLoginServiceWithoutConnectionOpenTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+			((MockWebSocketService)webSocket).Network = true;
+			((MockWebSocketService)webSocket).ConnectionOpen = false;
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.IsValidated();
+
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckIsValidatedLoginServiceSuccedTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+			((MockWebSocketService)webSocket).Network = true;
+			((MockWebSocketService)webSocket).ConnectionOpen = true;
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.IsValidated();
+
+			Assert.True(isValid);
+		}
+
+		[Fact]
+		public void CheckValidateLoginServiceWithoutUsernameTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.Validate(string.Empty, "123456");
+
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckValidateLoginServiceWithoutPasswordTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.Validate("John", string.Empty);
+
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckValidateLoginServiceWithoutNetworkTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+			((MockWebSocketService)webSocket).Network = false;
+			((MockWebSocketService)webSocket).ConnectionOpen = false;
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.Validate("John", "123456");
+
+			Assert.True(isValid);
+		}
+
+		[Fact]
+		public void CheckValidateLoginServiceWithoutConnectionOpenTest()
+		{
+			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
+			((MockWebSocketService)webSocket).Network = true;
+			((MockWebSocketService)webSocket).ConnectionOpen = true;
+			var loginService = new LoginService(webSocket, loginDataStore);
+
+			bool isValid = loginService.Validate("John", "123456");
+
+			Assert.True(isValid);
+		}
+
 	}
 }

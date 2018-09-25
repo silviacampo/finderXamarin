@@ -24,7 +24,7 @@ namespace testXamarin.Services
 				return false;
 			}
 
-			return !webSocket.HasNetworkAccess() || webSocket.ConnectionOpen();
+			return !webSocket.HasNetworkAccess() || webSocket.HasConnectionOpen();
 		}
 
 		public bool Validate(string username, string password) {
