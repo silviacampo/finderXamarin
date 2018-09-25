@@ -13,12 +13,13 @@ namespace testXamarin.Views
     public partial class SettingsPage : ContentPage
     {
         public User Item { get; set; }
+		ISharedLoginDataStore loginDataStore;
 
-        public SettingsPage()
+		public SettingsPage()
         {
             InitializeComponent();
-
-			Item = SharedLoginDataStore.GetCredentials();
+			loginDataStore = new SharedLoginDataStore();
+			Item = loginDataStore.GetCredentials();
 
             BindingContext = this;
         }
@@ -26,7 +27,7 @@ namespace testXamarin.Views
         async void Save_Clicked(object sender, EventArgs e)
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
-			SharedLoginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
+			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
 			await Navigation.PopModalAsync();
         }
 	}

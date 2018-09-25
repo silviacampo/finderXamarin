@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using testXamarin.Models;
 using Xamarin.Essentials;
 using Xamarin.Forms;
 
@@ -7,21 +8,23 @@ namespace testXamarin.Services
 {
     public class LoginService: ILoginService
     {
-		static WebSocketService webSocket;
-
-		static LoginService() {
-			webSocket = new WebSocketService(); 
+		static IWebSocketService webSocket;
+		ISharedLoginDataStore loginDataStore;
+		public LoginService(IWebSocketService _websocket, ISharedLoginDataStore _loginDataStore) {
+			webSocket = _websocket;
+			loginDataStore = _loginDataStore;
 		}
 
 		public bool IsValidated() {
-			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
-			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);			
+			User u = loginDataStore.GetCredentials();
+			var username = u.Username;
+			var password = u.Password;			
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
 				return false;
 			}
 
-			return !WebSocketService.HasNetworkAccess() || WebSocketService.ConnectionOpen();
+			return !webSocket.HasNetworkAccess() || webSocket.ConnectionOpen();
 		}
 
 		public bool Validate(string username, string password) {
@@ -30,14 +33,14 @@ namespace testXamarin.Services
 			{
 				return false;
 			}
-			if (!WebSocketService.HasNetworkAccess())
+			if (!webSocket.HasNetworkAccess())
 			{
-				SharedLoginDataStore.StoreCreadentials(username, password);
+				loginDataStore.StoreCreadentials(username, password);
 				return true;
 			}
 			bool open = Task.Run(() => webSocket.OpenConnection(username, password).Result).Result;
 			if (open) {
-				SharedLoginDataStore.StoreCreadentials(username, password);
+				loginDataStore.StoreCreadentials(username, password);
 			}
 			return open;
 		}

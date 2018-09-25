@@ -112,14 +112,14 @@ namespace testXamarin.ViewModels
 				found.Radio = b.Radio;
 			});
 
-			MessagingCenter.Subscribe<BLE, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<BLEService, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 			{
 				Base b = item as Base;
 				Bases.RemoveAt(Bases.IndexOf(b));
 				Bases.Add(b);
 			});
 
-			MessagingCenter.Subscribe<BLE, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<BLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
 			{
 				Collar b = item as Collar;
 				Collars.RemoveAt(Collars.IndexOf(b));

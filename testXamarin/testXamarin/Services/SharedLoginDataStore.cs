@@ -6,9 +6,9 @@ using Xamarin.Essentials;
 
 namespace testXamarin.Services
 {
-    class SharedLoginDataStore
+    public class SharedLoginDataStore:ISharedLoginDataStore
     {
-		public static void StoreCreadentials(string username, string password, bool away=false)
+		public void StoreCreadentials(string username, string password, bool away=false)
 		{
 			//Todo: think...when coming from login: always store away a false
 			Preferences.Remove(PreferencesService.Items.username.ToString());
@@ -19,7 +19,7 @@ namespace testXamarin.Services
 			Preferences.Set(PreferencesService.Items.away.ToString(), away);
 		}
 
-		public static User GetCredentials() {
+		public User GetCredentials() {
 			var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
 			var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
 			bool away = Preferences.Get(PreferencesService.Items.away.ToString(), false);

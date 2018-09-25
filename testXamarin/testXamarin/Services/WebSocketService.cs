@@ -12,27 +12,28 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public class WebSocketService
+	public class WebSocketService: IWebSocketService
 	{
-		static readonly ClientWebSocket client;
-		static readonly CancellationTokenSource cts;
-		static readonly string wssurl;
+		static ClientWebSocket client;
+		static CancellationTokenSource cts;
+		static string wssurl;
 		static string username;
+		ISharedLoginDataStore _loginDataStore;
 
-		static WebSocketService()
+		public WebSocketService(ISharedLoginDataStore loginDataStore)
 		{
 			client = new ClientWebSocket();
 			cts = new CancellationTokenSource();
 			wssurl = GlobalService.wssURL;
+			_loginDataStore = loginDataStore;
 		}
 
-
-		public static bool ConnectionOpen()
+		public bool ConnectionOpen()
 		{
 			return client != null && client.State == WebSocketState.Open;
 		}
 
-		public static bool HasNetworkAccess()
+		public bool HasNetworkAccess()
 		{
 			return Connectivity.NetworkAccess == NetworkAccess.Internet;
 		}
@@ -65,7 +66,7 @@ namespace testXamarin.Services
 			return ConnectionOpen();
 		}
 
-		public static void SendBaseConnected(Base b)
+		public void SendBaseConnected(Base b)
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
@@ -85,7 +86,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void SendCollarConnected(Collar c)
+		public void SendCollarConnected(Collar c)
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
@@ -106,7 +107,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void SendConnectedDeviceInfo()
+		public void SendConnectedDeviceInfo()
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
@@ -141,7 +142,7 @@ namespace testXamarin.Services
 		{
 			if (!ConnectionOpen())
 			{
-				User cred =SharedLoginDataStore.GetCredentials();
+				User cred = _loginDataStore.GetCredentials();
 				var username = cred.Username;
 				var password = cred.Password;
 
@@ -169,7 +170,7 @@ namespace testXamarin.Services
 
 				await client.ConnectAsync(new Uri(url), cts.Token);
 				Console.WriteLine($"Websocket state {client.State}");
-				BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+				//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 				if (hwGuid == string.Empty)
 				{
 					SendConnectedDeviceInfo();
@@ -188,7 +189,7 @@ namespace testXamarin.Services
 							{
 								//to test , how??
 								Console.WriteLine($"Websocket state {client.State}");
-								BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+								//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 								if (HasNetworkAccess())
 								{
 									await client.ConnectAsync(new Uri(wssurl), cts.Token);
@@ -271,7 +272,7 @@ namespace testXamarin.Services
 			return client.State == WebSocketState.Open;
 		}
 
-		public static async void SendMessageAsync(string message)
+		public async void SendMessageAsync(string message)
 		{
 			string serialisedMessage = message; 
 

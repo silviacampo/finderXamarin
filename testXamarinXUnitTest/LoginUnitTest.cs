@@ -30,7 +30,7 @@ namespace testXamarinXUnitTest
 		public void SettingUsernamePropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			var loginService = new LoginService();
+			var loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()),new SharedLoginDataStore());
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -47,7 +47,7 @@ namespace testXamarinXUnitTest
 		public void SettingPasswordPropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			var loginService = new LoginService();
+			var loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -108,7 +108,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyUsernameHasDataTest()
 		{
-			ILoginService loginService = new LoginService();
+			ILoginService loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Username = "John"
@@ -122,7 +122,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyPasswordHasDataTest()
 		{
-			ILoginService loginService = new LoginService();
+			ILoginService loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Password = "123456"

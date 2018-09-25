@@ -13,11 +13,13 @@ namespace testXamarin.Views
 	public partial class ItemDetailPage : ContentPage
 	{
         ItemDetailViewModel viewModel;
+		ISharedLoginDataStore loginDataStore;
 
-        public ItemDetailPage(ItemDetailViewModel viewModel)
+		public ItemDetailPage(ItemDetailViewModel viewModel)
         {
             InitializeComponent();
-			var username = SharedLoginDataStore.GetCredentials().Username;
+			loginDataStore = new SharedLoginDataStore();
+			var username = loginDataStore.GetCredentials().Username;
 			var id = viewModel.Item.CollarNumber;
 			this.Browser.Source = GlobalService.mapURL;
 
