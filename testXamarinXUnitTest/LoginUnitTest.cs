@@ -1,5 +1,7 @@
 using System;
 using System.Threading.Tasks;
+using testXamarin.Services;
+using testXamarin.ViewModels;
 using Xunit;
 
 namespace testXamarinXUnitTest
@@ -25,19 +27,35 @@ namespace testXamarinXUnitTest
 		}
 
 		[Fact]
-		public async Task SettingOrderPropertyShouldRaisePropertyChanged()
+		public void SettingUsernamePropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			//var orderService = new OrderMockService();
-			//var orderViewModel = new OrderDetailViewModel(orderService);
+			var loginService = new LoginService();
+			var loginViewModel = new LoginViewModel(loginService);
 
-			//orderViewModel.PropertyChanged += (sender, e) =>
-			//{
-			//	if (e.PropertyName.Equals("Order"))
-			//		invoked = true;
-			//};
-			//var order = await orderService.GetOrderAsync(1, GlobalSetting.Instance.AuthToken);
-			//await orderViewModel.InitializeAsync(order);
+			loginViewModel.PropertyChanged += (sender, e) =>
+			{
+				if (e.PropertyName.Equals("Username"))
+					invoked = true;
+			};
+			loginViewModel.Username = "John";
+
+			Assert.True(invoked);
+		}
+
+		[Fact]
+		public void SettingPasswordPropertyShouldRaisePropertyChanged()
+		{
+			bool invoked = false;
+			var loginService = new LoginService();
+			var loginViewModel = new LoginViewModel(loginService);
+
+			loginViewModel.PropertyChanged += (sender, e) =>
+			{
+				if (e.PropertyName.Equals("Password"))
+					invoked = true;
+			};
+			loginViewModel.Password = "123456";
 
 			Assert.True(invoked);
 		}
@@ -60,15 +78,19 @@ namespace testXamarinXUnitTest
 		}
 
 		[Fact]
-		public void InvalidEventNameShouldThrowArgumentExceptionText()
+		public void InvalidLoginCallDisplayInvalidLoginPromptAction()
 		{
-			//var behavior = new MockEventToCommandBehavior
-			//{
-			//	EventName = "OnItemTapped"
-			//};
-			//var listView = new ListView();
+			bool invoked = false;
+			ILoginService loginService = new MockLoginService();
+			var loginViewModel = new LoginViewModel(loginService)
+			{
+				Username = "John",
+				Password = "1234"
+			};
+			loginViewModel.DisplayInvalidLoginPrompt += () => invoked = true;
+			loginViewModel.OnSubmit();
 
-			//Assert.Throws<ArgumentException>(() => listView.Behaviors.Add(behavior));
+			Assert.True(invoked);
 		}
 
 		[Fact]
@@ -84,20 +106,31 @@ namespace testXamarinXUnitTest
 		}
 
 		[Fact]
-		public void CheckValidationFailsWhenOnlyForenameHasDataTest()
+		public void CheckValidationFailsWhenOnlyUsernameHasDataTest()
 		{
-			//var mockViewModel = new MockViewModel();
-			//mockViewModel.Forename.Value = "John";
+			ILoginService loginService = new LoginService();
+			var LoginViewModel = new LoginViewModel(loginService)
+			{
+				Username = "John"
+			};
 
-			//bool isValid = mockViewModel.Validate();
+			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password);
 
-			//Assert.False(isValid);
-			//Assert.NotNull(mockViewModel.Forename.Value);
-			//Assert.Null(mockViewModel.Surname.Value);
-			//Assert.True(mockViewModel.Forename.IsValid);
-			//Assert.False(mockViewModel.Surname.IsValid);
-			//Assert.Empty(mockViewModel.Forename.Errors);
-			//Assert.NotEmpty(mockViewModel.Surname.Errors);
+			Assert.False(isValid);
+		}
+
+		[Fact]
+		public void CheckValidationFailsWhenOnlyPasswordHasDataTest()
+		{
+			ILoginService loginService = new LoginService();
+			var LoginViewModel = new LoginViewModel(loginService)
+			{
+				Password = "123456"
+			};
+
+			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password);
+
+			Assert.False(isValid);
 		}
 	}
 }
