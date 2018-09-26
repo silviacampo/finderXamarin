@@ -28,7 +28,8 @@ namespace testXamarinXUnitTest
 
 		public Task<bool> OpenConnection(string u, string p)
 		{
-			return new Task<bool>(()=> ConnectionOpen);
+			//https://stackoverflow.com/questions/19846507/return-taskbool-instantly
+			return Task.FromResult(ConnectionOpen);
 		}
 
 		public void SendBaseConnected(Base b)

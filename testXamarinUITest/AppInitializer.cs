@@ -14,11 +14,13 @@ namespace testXamarinUITest
 			{
 				return ConfigureApp
 					.Android
+					.ApkFile("../../../testXamarin.Android/bin/Debug/com.companyname.testXamarin.apk")
 					.StartApp();
 			}
 
 			return ConfigureApp
 				.iOS
+				.AppBundle("../../../iOSAppProject/bin/iPhoneSimulator/Debug/iosapp.app")
 				.StartApp();
 		}
 	}

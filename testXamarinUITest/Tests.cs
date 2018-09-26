@@ -29,7 +29,21 @@ namespace testXamarinUITest
 		public void AppLaunches()
 		{
 			app.Screenshot("First screen.");
+			app.EnterText("NameField", "asmus");
+			app.Tap("SubmitButton");
 		}
+
+		//[Test]
+		//public void MyFirstTest()
+		//{
+		//	var app = ConfigureApp
+		//	  .Android
+		//	  .ApkFile("MyApkFile.apk")
+		//	  .StartApp();
+
+		//	app.EnterText("NameField", "asmus");
+		//	app.Tap("SubmitButton");
+		//}
 	}
 }
 

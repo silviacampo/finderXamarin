@@ -235,19 +235,21 @@ namespace testXamarinXUnitTest
 			Assert.True(isValid);
 		}
 
+		//https://msdn.microsoft.com/en-us/magazine/dn818493.aspx
+		//https://stackoverflow.com/questions/23827877/how-to-unit-test-a-void-method-with-a-task-inside
+		//https://stackoverflow.com/questions/22945080/xunit-not-awaiting-async-test
+
 		[Fact]
-		public void CheckValidateLoginServiceWithoutConnectionOpenTest()
-		{
+		public void CheckValidateLoginServiceWithoutConnectionOpenTest() {
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
 			var loginService = new LoginService(webSocket, loginDataStore);
-
 			bool isValid = loginService.Validate("John", "123456");
+
 
 			Assert.True(isValid);
 		}
-
 	}
 }
