@@ -4,7 +4,7 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    class MessagingCenterService
+   public class MessagingCenterService
     {
 		public enum Items
 		{

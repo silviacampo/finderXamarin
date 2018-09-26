@@ -1,6 +1,10 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
+using Xamarin.Forms;
 
 namespace testXamarinXUnitTest
 {
@@ -60,6 +64,12 @@ namespace testXamarinXUnitTest
 		public void Stop()
 		{
 			throw new System.NotImplementedException();
+		}
+
+		public void SendBases(List<Base> b)
+		{
+			MessagingCenter.Send<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), b);
+			//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
 		}
 	}
 }

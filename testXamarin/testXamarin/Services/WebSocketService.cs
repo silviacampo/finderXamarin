@@ -218,7 +218,7 @@ namespace testXamarin.Services
 								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
 								if (msg.Type == WSMessageType.Bases) { //initialization list from website
 									SharedBaseDataStore.StoreBases(msg.Text);
-									MessagingCenter.Send(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
+									MessagingCenter.Send<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
 								}
 								else if (msg.Type == WSMessageType.Base) { //add base in website
 									SharedBaseDataStore.InsertBase(msg.Text);

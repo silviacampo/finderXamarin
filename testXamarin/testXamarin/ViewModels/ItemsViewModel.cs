@@ -6,14 +6,13 @@ using System.Threading.Tasks;
 using Xamarin.Forms;
 
 using testXamarin.Models;
-using testXamarin.Views;
 using testXamarin.Services;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace testXamarin.ViewModels
 {
-    public class ItemsViewModel : BaseViewModel
+	public class ItemsViewModel : BaseViewModel
     {
         public ObservableCollection<Base> Bases { get; set; }
 		public ObservableCollection<Collar> Collars { get; set; }
@@ -45,8 +44,7 @@ namespace testXamarin.ViewModels
 			//	Collars.Add(_item);
 			//	await CollarDataStore.AddItemAsync(_item);
 			//});
-
-			MessagingCenter.Subscribe<WebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+			MessagingCenter.Subscribe<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
 				Bases = new ObservableCollection<Base>();
 				foreach (Base b in items as List<Base>)

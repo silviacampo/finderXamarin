@@ -246,6 +246,7 @@ namespace testXamarinXUnitTest
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
 			var loginService = new LoginService(webSocket, loginDataStore);
+
 			bool isValid = loginService.Validate("John", "123456");
 
 

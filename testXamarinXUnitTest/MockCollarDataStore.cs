@@ -4,25 +4,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
+using testXamarin.Services;
 
 //[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockCollarDataStore))]
-namespace testXamarin.Services
+namespace testXamarinXUnitTest
 {
 	public class MockCollarDataStore : IDataStore<Collar>
 	{
 		List<Collar> collars;
 
-		public MockCollarDataStore()
+		public MockCollarDataStore(List<Collar> mockCollars)
 		{
 			collars = new List<Collar>();
-			var mockCollars = new List<Collar>
-			{
-				new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 },
-				new Collar { CollarNumber = 2, Name="Hunter", IsConnected= false, IsGPSConnected = true,  Battery=50, Radio=20 },
-				new Collar { CollarNumber = 3, Name="Peppa2", IsConnected= true, IsGPSConnected= true, Battery=80, Radio=9 },
-				new Collar { CollarNumber = 4, Name="Peppa3", IsConnected= false, IsGPSConnected= false, Battery=20, Radio=90 },
-			};
-
 			foreach (var item in mockCollars)
 			{
 				collars.Add(item);

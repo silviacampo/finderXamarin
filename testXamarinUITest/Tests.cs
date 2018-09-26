@@ -25,6 +25,9 @@ namespace testXamarinUITest
 			app = AppInitializer.StartApp(platform);
 		}
 
+		//https://xamarinhelp.com/running-xamarin-uitests-locally/
+		//https://docs.microsoft.com/en-us/appcenter/test-cloud/uitest/
+
 		[Test]
 		public void AppLaunches()
 		{
