@@ -14,6 +14,7 @@ namespace testXamarin.Views
     {
         public User Item { get; set; }
 		ISharedLoginDataStore loginDataStore;
+		IWebSocketService webSocket;
 
 		public SettingsPage()
         {
@@ -21,13 +22,17 @@ namespace testXamarin.Views
 			loginDataStore = new SharedLoginDataStore();
 			Item = loginDataStore.GetCredentials();
 
-            BindingContext = this;
+			webSocket = new WebSocketService(loginDataStore);
+
+			BindingContext = this;
         }
 
         async void Save_Clicked(object sender, EventArgs e)
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
 			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
+			webSocket.Stop();
+			webSocket.Start();
 			await Navigation.PopModalAsync();
         }
 	}

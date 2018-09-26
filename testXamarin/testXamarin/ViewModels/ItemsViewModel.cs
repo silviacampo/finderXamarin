@@ -44,6 +44,7 @@ namespace testXamarin.ViewModels
 			//	Collars.Add(_item);
 			//	await CollarDataStore.AddItemAsync(_item);
 			//});
+
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
 				Bases = new ObservableCollection<Base>();
@@ -110,14 +111,14 @@ namespace testXamarin.ViewModels
 				found.Radio = b.Radio;
 			});
 
-			MessagingCenter.Subscribe<BLEService, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IBLEService, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 			{
 				Base b = item as Base;
 				Bases.RemoveAt(Bases.IndexOf(b));
 				Bases.Add(b);
 			});
 
-			MessagingCenter.Subscribe<BLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IBLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
 			{
 				Collar b = item as Collar;
 				Collars.RemoveAt(Collars.IndexOf(b));
