@@ -85,5 +85,25 @@ namespace testXamarinXUnitTest
 		{
 			MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), b);
 		}
+
+		public void SendCollars(List<Collar> b)
+		{
+			MessagingCenter.Send<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), b);
+		}
+
+		internal void SendCollar(Collar b)
+		{
+			MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), b);
+		}
+
+		internal void SendCollarCore(CollarCore b)
+		{
+			MessagingCenter.Send<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), b);
+		}
+
+		internal void SendCollarStatus(CollarStatus b)
+		{
+			MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), b);
+		}
 	}
 }

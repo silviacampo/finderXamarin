@@ -169,6 +169,106 @@ namespace testXamarinXUnitTest
 			Assert.True(itemsViewModel.Bases[0].IsConnected == false);
 		}
 
+		[Fact]
+		public void ReceiveCollarsMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>();
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>();
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			List<Collar> mockItems = new List<Collar>
+			{
+				new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 }
+			};
+			((MockWebSocketService)webSocket).SendCollars(mockItems);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Collars.Count == 1);
+		}
+
+		[Fact]
+		public void ReceiveCollarMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>();
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>();
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			Collar mockItem = new Collar { CollarNumber = 1, Name = "Peppa", IsConnected = true, IsGPSConnected = false, Battery = 100, Radio = 90 };
+			((MockWebSocketService)webSocket).SendCollar(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Collars.Count == 1);
+		}
+
+		[Fact]
+		public void ReceiveCollarCoreMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>
+			{
+				new Base { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50},
+			};
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>
+			{
+				new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 }
+			};
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+			itemsViewModel.LoadItemsCommand.Execute(null);
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			CollarCore mockItem = new CollarCore() { CollarNumber = 1, Name = "PeppaModified" };
+			((MockWebSocketService)webSocket).SendCollarCore(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Collars[0].Name == "PeppaModified");
+		}
+
+		[Fact]
+		public void ReceiveCollarStatusMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>
+			{
+				new Base { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50},
+			};
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>
+			{
+				new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 }
+			};
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+			itemsViewModel.LoadItemsCommand.Execute(null);
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			CollarStatus mockItem = new CollarStatus() { CollarNumber = 1, IsConnected = false,  Battery = 50, Radio = 100, IsGPSConnected = true };
+			((MockWebSocketService)webSocket).SendCollarStatus(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Collars[0].IsConnected == false);
+		}
+
+
 		//[Fact]
 		//public void InvalidEventNameShouldThrowArgumentExceptionText()
 		//{
