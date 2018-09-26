@@ -68,8 +68,22 @@ namespace testXamarinXUnitTest
 
 		public void SendBases(List<Base> b)
 		{
-			MessagingCenter.Send<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), b);
-			//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
+			MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), b);
+		}
+
+		internal void SendBase(Base b)
+		{
+			MessagingCenter.Send<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), b);
+		}
+
+		internal void SendBaseCore(BaseCore b)
+		{
+			MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), b);
+		}
+
+		internal void SendBaseStatus(BaseStatus b)
+		{
+			MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), b);
 		}
 	}
 }

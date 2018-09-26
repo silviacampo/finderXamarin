@@ -87,7 +87,7 @@ namespace testXamarinXUnitTest
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
-			Xamarin.Forms.MessagingCenter.Subscribe<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (s, e) =>
 			{
 				message = true;
 			});
@@ -98,6 +98,75 @@ namespace testXamarinXUnitTest
 			((MockWebSocketService)webSocket).SendBases(mockItems);
 			Assert.True(message);
 			Assert.True(itemsViewModel.Bases.Count == 1);
+		}
+
+		[Fact]
+		public void ReceiveBaseMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>();
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>();
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			Base mockItem = new Base() { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50};
+			((MockWebSocketService)webSocket).SendBase(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Bases.Count == 1);
+		}
+
+		[Fact]
+		public void ReceiveBaseCoreMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>
+			{
+				new Base { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50},
+			};
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>();
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+			itemsViewModel.LoadItemsCommand.Execute(null);
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			BaseCore mockItem = new BaseCore() { BaseNumber = 3, Name="test1Modified" };
+			((MockWebSocketService)webSocket).SendBaseCore(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Bases[0].Name == "test1Modified");
+		}
+
+		[Fact]
+		public void ReceiveBaseStatusMessageFromWebSocketItemsViewModelTest()
+		{
+			List<Base> MockItems = new List<Base>
+			{
+				new Base { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50},
+			};
+			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			var mockCollars = new List<Collar>();
+			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore);
+			itemsViewModel.LoadItemsCommand.Execute(null);
+			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+			BaseStatus mockItem = new BaseStatus() { BaseNumber = 3, IsConnected = false, IsPlugged = false, IsCharging = true, Battery = 50, HasBattery = true, Radio = 100 };
+			((MockWebSocketService)webSocket).SendBaseStatus(mockItem);
+			Assert.True(message);
+			Assert.True(itemsViewModel.Bases[0].IsConnected == false);
 		}
 
 		//[Fact]

@@ -44,7 +44,7 @@ namespace testXamarin.ViewModels
 			//	Collars.Add(_item);
 			//	await CollarDataStore.AddItemAsync(_item);
 			//});
-			MessagingCenter.Subscribe<object, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
 				Bases = new ObservableCollection<Base>();
 				foreach (Base b in items as List<Base>)
@@ -53,20 +53,20 @@ namespace testXamarin.ViewModels
 				}
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
 			{
 				Base b = item as Base;
 				Bases.Add(b);
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), (obj, item) =>
 			{
 				BaseCore bc = item as BaseCore;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.Name = bc.Name;
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 			{
 				BaseStatus bc = item as BaseStatus;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
@@ -78,7 +78,7 @@ namespace testXamarin.ViewModels
 				found.Radio = bc.Radio;
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
+			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
 			{
 				Collars = new ObservableCollection<Collar>();
 				foreach (Collar b in items as List<Collar>)
@@ -87,20 +87,20 @@ namespace testXamarin.ViewModels
 				}
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
 			{
 				Collar b = item as Collar;
 				Collars.Add(b);
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), (obj, item) =>
 			{
 				CollarCore b = item as CollarCore;
 				var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
 				found.Name = b.Name;
 			});
 
-			MessagingCenter.Subscribe<WebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
 			{
 				CollarStatus b = item as CollarStatus;
 				var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
