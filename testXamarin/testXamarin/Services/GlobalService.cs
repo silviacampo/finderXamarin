@@ -6,7 +6,7 @@ namespace testXamarin.Services
 {
     public class GlobalService
     {
-		public const string mapURL = "https://www.google.ca/maps/@45.5144908,-73.7346981,15z";
+		public const string mapURL = "https://test.whereisfinder.com/Pet/Map";
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
 
 	}

@@ -29,6 +29,9 @@ namespace testXamarin.Services
 
 		public bool Validate(string username, string password) {
 
+			// Todo: remove
+			username = "SilviaCampo"; password = "As!123456";
+
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
 				return false;

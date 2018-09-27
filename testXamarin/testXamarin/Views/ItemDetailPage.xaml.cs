@@ -20,8 +20,9 @@ namespace testXamarin.Views
             InitializeComponent();
 			loginDataStore = new SharedLoginDataStore();
 			var username = loginDataStore.GetCredentials().Username;
+			var password = loginDataStore.GetCredentials().Password;
 			var id = viewModel.Item.CollarNumber;
-			this.Browser.Source = GlobalService.mapURL;
+			Browser.Source = GlobalService.mapURL + $"?username={username}&password={password}&collarnumber={id}";
 
 			BindingContext = this.viewModel = viewModel;
         }

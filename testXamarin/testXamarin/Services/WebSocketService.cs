@@ -164,8 +164,6 @@ namespace testXamarin.Services
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
-				// Todo: remove
-				username = "SilviaCampo"; password = "As!123456";
 				string url = wssurl + "?u="+ username+"&p="+password+"&g=" + hwGuid;
 
 				await client.ConnectAsync(new Uri(url), cts.Token);
