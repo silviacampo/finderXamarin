@@ -31,8 +31,8 @@ namespace testXamarin.Views
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
 			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
-			webSocket.Stop();
-			webSocket.Start();
+			//webSocket.Stop();
+			//webSocket.Start();
 			await Navigation.PopModalAsync();
         }
 	}

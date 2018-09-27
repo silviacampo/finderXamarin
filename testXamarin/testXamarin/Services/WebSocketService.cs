@@ -12,7 +12,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public class WebSocketService: IWebSocketService
+	public class WebSocketService : IWebSocketService
 	{
 		static ClientWebSocket client;
 		static CancellationTokenSource cts;
@@ -38,7 +38,8 @@ namespace testXamarin.Services
 			return Connectivity.NetworkAccess == NetworkAccess.Internet;
 		}
 
-		public static void StartCheckingConnectivity() {
+		public static void StartCheckingConnectivity()
+		{
 			Connectivity.ConnectivityChanged += Connectivity_ConnectivityChanged;
 		}
 
@@ -81,7 +82,8 @@ namespace testXamarin.Services
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
 				SendMessageAsync(serialisedMessage);
 			}
-			else {
+			else
+			{
 				//show an error
 			}
 		}
@@ -154,113 +156,124 @@ namespace testXamarin.Services
 			}
 		}
 
-		public void Stop() {
+		public void Stop()
+		{
 			//Todo not working, check disconnected in the website client
 			//client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
 			//client.Dispose();
 		}
 
-		async Task<bool> ConnectToServerAsync(string username, string password,string hwGuid)
+		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
-				string url = wssurl + "?u="+ username+"&p="+password+"&g=" + hwGuid;
+				try
+				{
+					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + hwGuid;
 
-				await client.ConnectAsync(new Uri(url), cts.Token);
-				Console.WriteLine($"Websocket state {client.State}");
-				//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
-				if (hwGuid == string.Empty)
-				{
-					SendConnectedDeviceInfo();
-				}
-				await Task.Factory.StartNew(async () =>
-				{
-					while (true)
+					await client.ConnectAsync(new Uri(url), cts.Token);
+					Console.WriteLine($"Websocket state {client.State}");
+					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+					if (hwGuid == string.Empty)
 					{
-						WebSocketReceiveResult result;
-						var message = new ArraySegment<byte>(new byte[4096]);
-						do
+						SendConnectedDeviceInfo();
+					}
+					await Task.Factory.StartNew(async () =>
+					{
+						while (true)
 						{
-							result = await client.ReceiveAsync(message, cts.Token);
-
-							if (result.MessageType == WebSocketMessageType.Close)
+							WebSocketReceiveResult result;
+							var message = new ArraySegment<byte>(new byte[4096]);
+							do
 							{
+								result = await client.ReceiveAsync(message, cts.Token);
+
+								if (result.MessageType == WebSocketMessageType.Close)
+								{
 								//to test , how??
 								Console.WriteLine($"Websocket state {client.State}");
 								//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 								if (HasNetworkAccess())
-								{
-									await client.ConnectAsync(new Uri(wssurl), cts.Token);
-									Console.WriteLine($"Reconnecting - Websocket state {client.State}");
+									{
+										await client.ConnectAsync(new Uri(wssurl), cts.Token);
+										Console.WriteLine($"Reconnecting - Websocket state {client.State}");
+									}
+									return;
 								}
-								return; 
-							}
-							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
-							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
-							Console.WriteLine($"Received: {serialisedMessage}");
+								var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
+								string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
+								Console.WriteLine($"Received: {serialisedMessage}");
 
-                            try
-							{
-								var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
-								if (msg.Type == WSMessageType.Bases) { //initialization list from website
+								try
+								{
+									var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
+									if (msg.Type == WSMessageType.Bases)
+									{ //initialization list from website
 									SharedBaseDataStore.StoreBases(msg.Text);
-									MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.Base) { //add base in website
+										MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.Base)
+									{ //add base in website
 									SharedBaseDataStore.InsertBase(msg.Text);
-									MessagingCenter.Send<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), JsonConvert.DeserializeObject<Base>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.BaseCore) //edit base in website
+										MessagingCenter.Send<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), JsonConvert.DeserializeObject<Base>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.BaseCore) //edit base in website
 								{
-									SharedBaseDataStore.UpdateBaseCore(msg.Text);
-									MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), JsonConvert.DeserializeObject<BaseCore>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.BaseStatus) //base connected to other device
+										SharedBaseDataStore.UpdateBaseCore(msg.Text);
+										MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), JsonConvert.DeserializeObject<BaseCore>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.BaseStatus) //base connected to other device
 								{
-									SharedBaseDataStore.UpdateBaseStatus(msg.Text);
-									MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.Collars)	{ //initialization list from website
+										SharedBaseDataStore.UpdateBaseStatus(msg.Text);
+										MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.Collars)
+									{ //initialization list from website
 									SharedCollarDataStore.StoreCollars(msg.Text);
-									MessagingCenter.Send<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), JsonConvert.DeserializeObject<List<Collar>>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.Collar)	{  //add collar in website
+										MessagingCenter.Send<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), JsonConvert.DeserializeObject<List<Collar>>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.Collar)
+									{  //add collar in website
 									SharedCollarDataStore.InsertCollar(msg.Text);
-									MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), JsonConvert.DeserializeObject<Collar>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.CollarCore) //edit collar in website
+										MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), JsonConvert.DeserializeObject<Collar>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.CollarCore) //edit collar in website
 								{
-									SharedCollarDataStore.UpdateCollarCore(msg.Text);
-									MessagingCenter.Send<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), JsonConvert.DeserializeObject<CollarCore>(msg.Text));
-								}
-								else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
+										SharedCollarDataStore.UpdateCollarCore(msg.Text);
+										MessagingCenter.Send<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), JsonConvert.DeserializeObject<CollarCore>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
 								{
-									SharedCollarDataStore.UpdateCollarStatus(msg.Text);
-									MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
+										SharedCollarDataStore.UpdateCollarStatus(msg.Text);
+										MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.DeviceInfo)
+									{
+										string DevId = JsonConvert.DeserializeObject<ConnectedDevice>(msg.Text).DeviceId;
+										SharedDeviceInfoDataStore.StoreId(DevId);
+									}
+
 								}
-								else if (msg.Type == WSMessageType.DeviceInfo)
+								catch (Exception ex)
 								{
-									string DevId = JsonConvert.DeserializeObject<ConnectedDevice>(msg.Text).DeviceId;
-									SharedDeviceInfoDataStore.StoreId(DevId);
+									Console.WriteLine($"Invalide message format. {ex.Message}");
 								}
 
-							}
-							catch (Exception ex)
-							{
-								Console.WriteLine($"Invalide message format. {ex.Message}");
-							}
-
-							Console.WriteLine($"End of message: {result.EndOfMessage}");
-						} while (!result.EndOfMessage);
-					}
-				}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+								Console.WriteLine($"End of message: {result.EndOfMessage}");
+							} while (!result.EndOfMessage);
+						}
+					}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+				}
+				catch (Exception e) {
+					Console.WriteLine($"Websocket error {e.Message}");
+				}
 			}
 			return client.State == WebSocketState.Open;
 		}
 
 		public async void SendMessageAsync(string message)
 		{
-			string serialisedMessage = message; 
+			string serialisedMessage = message;
 
 			var byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segmnet = new ArraySegment<byte>(byteMessage);
