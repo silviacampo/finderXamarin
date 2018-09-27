@@ -17,15 +17,15 @@ using SkiaSharp;
 namespace testXamarin.Views
 {
 	[XamlCompilation(XamlCompilationOptions.Compile)]
-	public partial class ItemDetailPageOffline : ContentPage
+	public partial class ItemDetailOfflinePage : ContentPage
 	{
-		ItemDetailViewModel viewModel;
+		ItemDetailOfflineViewModel viewModel;
 		CompassService compass;
 		GPSService gps;
 		GPSPoint device;
 		GPSPoint collar;
 
-		public ItemDetailPageOffline(ItemDetailViewModel viewModel)
+		public ItemDetailOfflinePage(ItemDetailOfflineViewModel viewModel)
 		{
 			InitializeComponent();
 
@@ -132,7 +132,7 @@ namespace testXamarin.Views
 				};
 		}
 
-		public ItemDetailPageOffline ()
+		public ItemDetailOfflinePage ()
 		{
 			InitializeComponent ();
 		}

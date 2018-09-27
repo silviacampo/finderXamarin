@@ -52,9 +52,9 @@ namespace testXamarin.Views
             if (item == null)
                 return;
 			if ((new WebSocketService(new SharedLoginDataStore())).HasNetworkAccess())
-            await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item)));
+            await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, new SharedLoginDataStore())));
 			else
-			await Navigation.PushAsync(new ItemDetailPageOffline(new ItemDetailViewModel(item)));
+			await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(item)));
 
 			// Manually deselect item.
 			CollarsListView.SelectedItem = null;

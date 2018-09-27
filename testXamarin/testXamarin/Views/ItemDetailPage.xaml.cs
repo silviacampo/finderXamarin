@@ -17,12 +17,9 @@ namespace testXamarin.Views
 
 		public ItemDetailPage(ItemDetailViewModel viewModel)
         {
-            InitializeComponent();
-			loginDataStore = new SharedLoginDataStore();
-			var username = loginDataStore.GetCredentials().Username;
-			var password = loginDataStore.GetCredentials().Password;
-			var id = viewModel.Item.CollarNumber;
-			Browser.Source = GlobalService.mapURL + $"?username={username}&password={password}&collarnumber={id}";
+            InitializeComponent();			
+			
+			Browser.Source = viewModel.GetMapUrl();
 
 			BindingContext = this.viewModel = viewModel;
         }
@@ -36,7 +33,7 @@ namespace testXamarin.Views
                 Name = "Item 1"
             };
 
-			viewModel = new ItemDetailViewModel(item);
+			viewModel = new ItemDetailViewModel(item, new SharedLoginDataStore());
             BindingContext = viewModel;
         }
 
