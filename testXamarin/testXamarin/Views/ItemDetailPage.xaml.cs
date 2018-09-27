@@ -13,7 +13,6 @@ namespace testXamarin.Views
 	public partial class ItemDetailPage : ContentPage
 	{
         ItemDetailViewModel viewModel;
-		ISharedLoginDataStore loginDataStore;
 
 		public ItemDetailPage(ItemDetailViewModel viewModel)
         {
