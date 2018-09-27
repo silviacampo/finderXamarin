@@ -165,7 +165,7 @@ namespace testXamarin.Services
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
 				// Todo: remove
-				username = "system";password = "123456";
+				username = "SilviaCampo"; password = "As!123456";
 				string url = wssurl + "?u="+ username+"&p="+password+"&g=" + hwGuid;
 
 				await client.ConnectAsync(new Uri(url), cts.Token);
@@ -200,18 +200,6 @@ namespace testXamarin.Services
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
 							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessage}");
-                            if (serialisedMessage == "{\"success\":\"true\"}")
-                            {
-                                BaseCore bc = new BaseCore();
-                                bc.BaseNumber = 1;
-                                bc.Name = "Sweet Home";
-								SharedBaseDataStore.UpdateBaseCore(JsonConvert.SerializeObject(bc));
-
-								CollarCore cc = new CollarCore();
-                                cc.CollarNumber = 1;
-                                cc.Name = "Pepa";
-								SharedCollarDataStore.UpdateCollarCore(JsonConvert.SerializeObject(cc));
-							}
 
                             try
 							{
