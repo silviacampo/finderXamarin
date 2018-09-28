@@ -42,10 +42,10 @@ namespace testXamarin.Services
 				return true;
 			}
 			bool open = Task.Run(() => webSocket.OpenConnection(username, password).Result).Result;
-			if (open) {
+			if (open || webSocket.HasServerDown()) {
 				loginDataStore.StoreCreadentials(username, password);
 			}
-			return open;
+			return open || webSocket.HasServerDown();
 		}
 	}
 }
