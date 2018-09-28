@@ -51,8 +51,10 @@ namespace testXamarin.Views
             var item = args.SelectedItem as Collar;
             if (item == null)
                 return;
-			if ((new WebSocketService(new SharedLoginDataStore())).HasNetworkAccess())
-            await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, new SharedLoginDataStore())));
+			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginDataStore);
+			if (webSocket.HasNetworkAccess() && !webSocket.HasServerDown())
+            await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
 			else
 			await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(item)));
 

@@ -266,8 +266,13 @@ namespace testXamarin.Services
 				}
 				catch (Exception e) {
 					Console.WriteLine($"Websocket error {e.Message}");
-					if (e.Message == "Unable to connect to the remote server") {
+					if (e.Message == "Unable to connect to the remote server")
+					{
 						ServerDown = true;
+					}
+					else if (e.Message == "The WebSocket has already been started.") { //closed
+						client = new ClientWebSocket();
+						return await ConnectToServerAsync(username, password, hwGuid);
 					}
 				}
 			}
