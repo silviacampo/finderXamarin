@@ -170,7 +170,7 @@ namespace testXamarin.Services
 				try
 				{
 					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + hwGuid;
-
+					ServerDown = false;
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					Console.WriteLine($"Websocket state {client.State}");
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
@@ -278,7 +278,8 @@ namespace testXamarin.Services
 			}
 			return client.State == WebSocketState.Open;
 		}
- private bool ServerDown = false;
+
+		private static bool ServerDown = false;
 		public bool HasServerDown()
 		{
 			return ServerDown;
