@@ -8,7 +8,11 @@ namespace testXamarin.Droid
 [BroadcastReceiver]
 	public class BackgroundReceiver : BroadcastReceiver
 	{
-		Services.BackGroundSync backGroundTask= new Services.BackGroundSync();
+		static testXamarin.Services.BackGroundSync backGroundTask;
+
+		static BackgroundReceiver() {
+			backGroundTask = new testXamarin.Services.BackGroundSync();
+		}
 
 		public override void OnReceive(Context context, Intent intent)
 		{

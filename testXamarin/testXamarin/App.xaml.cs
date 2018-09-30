@@ -17,7 +17,7 @@ namespace testXamarin
 			//builder.RegisterInstance<ILoginService>(new LoginService()).SingleInstance();
 			//builder.Build();
 
-			if ((new LoginService()).IsValidated())
+			if ((new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore())).IsValidated())
 			{
 				MainPage = new MainPage();
 			}

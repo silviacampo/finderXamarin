@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace testXamarin.ViewModels
 {
-    class LoginViewModel : INotifyPropertyChanged
+    public class LoginViewModel : INotifyPropertyChanged
 	{
 		public Action DisplayInvalidLoginPrompt;
 		public event PropertyChangedEventHandler PropertyChanged = delegate { };

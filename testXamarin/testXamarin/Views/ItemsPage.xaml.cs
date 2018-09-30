@@ -51,10 +51,13 @@ namespace testXamarin.Views
             var item = args.SelectedItem as Collar;
             if (item == null)
                 return;
-			//if (WebSocketService.HasNetworkAccess())
-            //await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item)));
-			//else
-			await Navigation.PushAsync(new ItemDetailPageOffline(new ItemDetailViewModel(item)));
+			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginDataStore);
+
+			if (webSocket.HasNetworkAccess() && !webSocket.HasServerDown())
+            await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
+			else
+			await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(item)));
 
 			// Manually deselect item.
 			CollarsListView.SelectedItem = null;
@@ -72,8 +75,8 @@ namespace testXamarin.Views
             if (viewModel.Bases.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
 
-			BLE.basesAvailable = viewModel.Bases.ToList();
-			BLE.collarsAvailable = viewModel.Collars.ToList();
+			BLEService.basesAvailable = viewModel.Bases.ToList();
+			BLEService.collarsAvailable = viewModel.Collars.ToList();
 		}
     }
 }

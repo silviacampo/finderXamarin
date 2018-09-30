@@ -11,25 +11,29 @@ namespace testXamarin.Services
 		private static bool wssConnected;
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
-		WebSocketService webSocket;
+		IWebSocketService webSocket;
+		ISharedLoginDataStore loginDataStore;
+		IBLEService bleService;
 
 		public BackGroundSync()
 		{
-			webSocket = new WebSocketService();
+			loginDataStore = new SharedLoginDataStore();
+			webSocket = new WebSocketService(loginDataStore);
+			bleService = new BLEService();
 		}
 
 		public void Start()
 		{
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
 
-			User u = SharedLoginDataStore.GetCredentials();
+			User u = loginDataStore.GetCredentials();
 			if (!u.Away)
 			{
-				BLE.Start();
+				bleService.Start();
 				webSocket.Start();
 			}
 			else {
-				BLE.Stop();
+				bleService.Stop();
 				webSocket.Stop();
 			}
 			/*
@@ -45,16 +49,16 @@ namespace testXamarin.Services
 			*/
 		}
 
-		public static void UpdateWSSConnected(bool v)
+		public void UpdateWSSConnected(bool v)
 		{
 			wssConnected = v;
-			BLE.WSSConnected(v);
+			bleService.WSSConnected(v);
 		}
 
-		public static void UpdateDevicesConnected(Base b)
+		public void UpdateDevicesConnected(Base b)
 		{
 			Bases.Add(b);
-			WebSocketService.SendBaseConnected(b);
+			webSocket.SendBaseConnected(b);
 		}
 
 		public void UpdateCollarGPS()

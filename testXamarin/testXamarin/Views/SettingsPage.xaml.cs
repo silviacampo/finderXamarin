@@ -13,20 +13,26 @@ namespace testXamarin.Views
     public partial class SettingsPage : ContentPage
     {
         public User Item { get; set; }
+		ISharedLoginDataStore loginDataStore;
+		IWebSocketService webSocket;
 
-        public SettingsPage()
+		public SettingsPage()
         {
             InitializeComponent();
+			loginDataStore = new SharedLoginDataStore();
+			Item = loginDataStore.GetCredentials();
 
-			Item = SharedLoginDataStore.GetCredentials();
+			webSocket = new WebSocketService(loginDataStore);
 
-            BindingContext = this;
+			BindingContext = this;
         }
 
         async void Save_Clicked(object sender, EventArgs e)
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
-			SharedLoginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
+			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
+			//webSocket.Stop();
+			//webSocket.Start();
 			await Navigation.PopModalAsync();
         }
 	}

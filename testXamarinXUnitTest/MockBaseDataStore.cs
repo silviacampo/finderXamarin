@@ -4,27 +4,19 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using testXamarin.Models;
+using testXamarin.Services;
 
 //[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.MockBaseDataStore))]
-namespace testXamarin.Services
+namespace testXamarinXUnitTest
 {
     public class MockBaseDataStore : IDataStore<Base>
     {
         List<Base> items;
 
-        public MockBaseDataStore()
+		public MockBaseDataStore(List<Base> MockItems)
         {
             items = new List<Base>();
-			var mockItems = new List<Base>
-			{
-				new Base { BaseNumber = 1, Name="Bluegiga CR Demo", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50},
-				new Base { BaseNumber = 2, Name="[TV] Samsung 7 Series (55) 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, HasBattery = true, Radio=80},
-				new Base { BaseNumber = 3, Name="test1", IsConnected= true, IsPlugged = true, IsCharging = false, Battery=0, HasBattery = false, Radio=50},
-				new Base { BaseNumber = 4, Name="test2", IsConnected= true, IsPlugged = false, IsCharging = false, Battery=80, HasBattery = true, Radio=50},
-				new Base { BaseNumber = 5, Name="test3", IsConnected= false, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50},
-            };
-
-            foreach (var item in mockItems)
+            foreach (var item in MockItems)
             {
                 items.Add(item);
             }

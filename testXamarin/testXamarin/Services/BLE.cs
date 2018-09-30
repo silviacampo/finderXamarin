@@ -7,7 +7,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public class BLE
+	public class BLEService: IBLEService
 	{
 		public static List<Base> basesAvailable;
 		public static List<Collar> collarsAvailable;
@@ -15,7 +15,7 @@ namespace testXamarin.Services
 		private static bool wssConnected;
 		
 
-		public static void Start()
+		public void Start()
 		{
 			if (devicesConnected == null)
 				devicesConnected = new List<IDevice>();
@@ -42,7 +42,7 @@ namespace testXamarin.Services
 									{
 										devicesConnected.Add(device);
 										b.IsConnected = true;
-										BackGroundSync.UpdateDevicesConnected(b);
+										//BackGroundSync.UpdateDevicesConnected(b);
 										if (basesAvailable.Count == devicesConnected.Count)
 										{
 											CrossBleAdapter.Current.StopScan();
@@ -53,7 +53,7 @@ namespace testXamarin.Services
 										//notify interface
 										devicesConnected.Remove(device);
 										b.IsConnected = false;
-										BackGroundSync.UpdateDevicesConnected(b);
+										//BackGroundSync.UpdateDevicesConnected(b);
 										//rescan
 
 									}
@@ -70,8 +70,8 @@ namespace testXamarin.Services
 										characteristic.WhenNotificationReceived().Subscribe(newresult =>
 										{
 											//var test5 = result.Data;
-											Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
-											backGroundTask.UpdateCollarGPS();											
+											//Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
+											//backGroundTask.UpdateCollarGPS();											
 										});
 									});
 								}
@@ -94,7 +94,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void Stop() {
+		public void Stop() {
 			try
 			{
 				if (CrossBleAdapter.Current != null)
@@ -107,7 +107,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public static void WSSConnected(bool v)
+		public void WSSConnected(bool v)
 		{
 			wssConnected = v;
 			if (devicesConnected == null)
