@@ -209,13 +209,13 @@ namespace testXamarin.Services
                                 msg.Type = WSMessageType.BaseCore;
                                 serialisedMessage = JsonConvert.SerializeObject(msg);
 
-                                CollarCore cc = new CollarCore();
-                                cc.CollarNumber = 1;
-                                cc.Name = "Pepa";
-                                WSMessage msg1 = new WSMessage();
-                                msg1.Text = JsonConvert.SerializeObject(cc);
-                                msg1.Type = WSMessageType.CollarCore;
-                                serialisedMessage = JsonConvert.SerializeObject(msg1);
+                                //CollarCore cc = new CollarCore();
+                                //cc.CollarNumber = 1;
+                                //cc.Name = "Pepa";
+                                //WSMessage msg1 = new WSMessage();
+                                //msg1.Text = JsonConvert.SerializeObject(cc);
+                               // msg1.Type = WSMessageType.CollarCore;
+                                //serialisedMessage = JsonConvert.SerializeObject(msg1);
                             }
 
                             try

@@ -1,5 +1,5 @@
 ﻿using System;
-using Autofac;
+//using Autofac;
 using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
