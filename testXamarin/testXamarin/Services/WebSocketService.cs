@@ -198,9 +198,7 @@ namespace testXamarin.Services
 										await client.ConnectAsync(new Uri(wssurl), cts.Token);
 										Console.WriteLine($"Reconnecting - Websocket state {client.State}");
 									}
-									return;
-								}
-<<<<<<< HEAD
+									
 								return; 
 							}
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
@@ -224,12 +222,6 @@ namespace testXamarin.Services
                                // msg1.Type = WSMessageType.CollarCore;
                                 //serialisedMessage = JsonConvert.SerializeObject(msg1);
                             }
-=======
-								var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
-								string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
-								Console.WriteLine($"Received: {serialisedMessage}");
->>>>>>> 729ba10c483f09636267e0ae44d87641aebc12ff
-
 								try
 								{
 									var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
