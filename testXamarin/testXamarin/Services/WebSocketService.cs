@@ -22,7 +22,9 @@ namespace testXamarin.Services
 
 		public WebSocketService(ISharedLoginDataStore loginDataStore)
 		{
+            if (client == null)
 			client = new ClientWebSocket();
+            if (cts == null)
 			cts = new CancellationTokenSource();
 			wssurl = GlobalService.wssURL;
 			_loginDataStore = loginDataStore;
@@ -204,24 +206,6 @@ namespace testXamarin.Services
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
 							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessage}");
-                            if (serialisedMessage == "{\"success\":\"true\"}")
-                            {
-                                BaseCore bc = new BaseCore();
-                                bc.BaseNumber = 1;
-                                bc.Name = "Sweet Home";
-                                WSMessage msg = new WSMessage();
-                                msg.Text = JsonConvert.SerializeObject(bc);
-                                msg.Type = WSMessageType.BaseCore;
-                                serialisedMessage = JsonConvert.SerializeObject(msg);
-
-                                //CollarCore cc = new CollarCore();
-                                //cc.CollarNumber = 1;
-                                //cc.Name = "Pepa";
-                                //WSMessage msg1 = new WSMessage();
-                                //msg1.Text = JsonConvert.SerializeObject(cc);
-                               // msg1.Type = WSMessageType.CollarCore;
-                                //serialisedMessage = JsonConvert.SerializeObject(msg1);
-                            }
 								try
 								{
 									var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
@@ -267,7 +251,7 @@ namespace testXamarin.Services
 									}
 									else if (msg.Type == WSMessageType.DeviceInfo)
 									{
-										string DevId = JsonConvert.DeserializeObject<ConnectedDevice>(msg.Text).DeviceId;
+										string DevId = msg.Text;
 										SharedDeviceInfoDataStore.StoreId(DevId);
 									}
 
