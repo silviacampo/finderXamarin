@@ -105,5 +105,10 @@ namespace testXamarinXUnitTest
 		{
 			MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), b);
 		}
+
+		public bool HasServerDown()
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

@@ -19,13 +19,19 @@ namespace testXamarin.Services
 		static string wssurl;
 		static string username;
 		ISharedLoginDataStore _loginDataStore;
+		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		public WebSocketService(ISharedLoginDataStore loginDataStore)
 		{
-            if (client == null)
-			client = new ClientWebSocket();
-            if (cts == null)
-			cts = new CancellationTokenSource();
+			if (client == null)
+			{
+				logger.Debug("new client web socket");
+				client = new ClientWebSocket();
+			}
+			if (cts == null)
+			{
+				cts = new CancellationTokenSource();
+			}
 			wssurl = GlobalService.wssURL;
 			_loginDataStore = loginDataStore;
 		}
@@ -82,6 +88,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send base connected");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -103,6 +110,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send collar connected");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -134,6 +142,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send device info");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -173,6 +182,7 @@ namespace testXamarin.Services
 				{
 					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + hwGuid;
 					ServerDown = false;
+					logger.Debug("web socket connect");
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					Console.WriteLine($"Websocket state {client.State}");
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
@@ -188,21 +198,37 @@ namespace testXamarin.Services
 							var message = new ArraySegment<byte>(new byte[4096]);
 							do
 							{
-								result = await client.ReceiveAsync(message, cts.Token);
-
-								if (result.MessageType == WebSocketMessageType.Close)
+								try
 								{
-								//to test , how??
-								Console.WriteLine($"Websocket state {client.State}");
-								//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
-								if (HasNetworkAccess())
+									result = await client.ReceiveAsync(message, cts.Token);
+									if (result.MessageType == WebSocketMessageType.Close)
 									{
+										//to test , how??
+										Console.WriteLine($"Websocket state {client.State}");
+										//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+										if (HasNetworkAccess())
+										{
+											client = new ClientWebSocket();
+											await client.ConnectAsync(new Uri(wssurl), cts.Token);
+											Console.WriteLine($"Reconnecting - Websocket state {client.State}");
+										}
+
+										return;
+									}
+								}
+								catch (WebSocketException e) {
+									Console.WriteLine($"Websocket state {client.State}");
+									//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+									if (HasNetworkAccess())
+									{
+										client = new ClientWebSocket();
 										await client.ConnectAsync(new Uri(wssurl), cts.Token);
 										Console.WriteLine($"Reconnecting - Websocket state {client.State}");
 									}
-									
-								return; 
-							}
+
+									return;
+								}
+
 							var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
 							string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
 							Console.WriteLine($"Received: {serialisedMessage}");
@@ -270,9 +296,11 @@ namespace testXamarin.Services
 					Console.WriteLine($"Websocket error {e.Message}");
 					if (e.Message == "Unable to connect to the remote server")
 					{
+						logger.Debug("flag server down");
 						ServerDown = true;
 					}
 					else if (e.Message == "The WebSocket has already been started.") { //closed
+						logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
 						return await ConnectToServerAsync(username, password, hwGuid);
 					}
