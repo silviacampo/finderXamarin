@@ -6,7 +6,7 @@ namespace testXamarin.Models
 	{
 		public byte CollarNumber { get; set; }
 		public string HWId { get; set; }
-		public string Name { get; set; }
+
 		public byte BaseNumber { get; set; }
 		public bool IsConnected { get; set; }
 			public bool IsGPSConnected { get; set; }
@@ -24,7 +24,18 @@ namespace testXamarin.Models
 			}
 		}
 
-		public event PropertyChangedEventHandler PropertyChanged;
+		public event PropertyChangedEventHandler PropertyChanged = delegate { };
+
+		private string name;
+		public string Name
+		{
+			get { return name; }
+			set
+			{
+				name = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Name"));
+			}
+		}
 	}
 	}
 
