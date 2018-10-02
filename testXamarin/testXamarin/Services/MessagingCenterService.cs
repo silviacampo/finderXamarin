@@ -19,6 +19,8 @@ namespace testXamarin.Services
 			UpdateCompass,
 			UpdateCollarGPS,
 			UpdateLocalGPS,
+			RemoveCollar,
+			RemoveBase,
 		}
 
 		public enum Responses {

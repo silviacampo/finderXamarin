@@ -120,7 +120,7 @@ namespace testXamarin.Services
 			catch (Exception e) { }
 		}
 
-		internal static void UpdateCollarStatus(string text)
+		public static void UpdateCollarStatus(string text)
 		{
 			try
 			{
@@ -132,6 +132,24 @@ namespace testXamarin.Services
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
 
+				Preferences.Remove(PreferencesService.Items.collars.ToString());
+				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+			}
+			catch (Exception e) { }
+		}
+
+		public static void RemoveCollar(int number)
+		{
+			try
+			{
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				if (collars != null)
+				{
+					Collar found = collars.FirstOrDefault(c => c.CollarNumber == number);
+					if (found != null) {
+						collars.Remove(found);
+					}
+				}
 				Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}

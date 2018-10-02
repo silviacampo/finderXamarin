@@ -82,6 +82,12 @@ namespace testXamarin.ViewModels
 				found.Radio = bc.Radio;
 			});
 
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
+			{
+				var found = Bases.FirstOrDefault(x => x.BaseNumber == item);
+				Bases.Remove(found);
+			});
+
 			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
 			{
 				Collars = new ObservableCollection<Collar>();
@@ -112,6 +118,12 @@ namespace testXamarin.ViewModels
 				found.IsGPSConnected = b.IsGPSConnected;
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
+			{
+				var found = Collars.FirstOrDefault(x => x.CollarNumber == item);
+				Collars.Remove(found);
 			});
 
 			MessagingCenter.Subscribe<IBLEService, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>

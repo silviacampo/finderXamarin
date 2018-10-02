@@ -32,5 +32,7 @@ namespace testXamarin.Models
 		CollarCore,
 		BaseStatus,
 		CollarStatus,
+		RemoveBase,
+		RemoveCollar,
 	}
 }

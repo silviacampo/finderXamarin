@@ -251,9 +251,14 @@ namespace testXamarin.Services
 										MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), JsonConvert.DeserializeObject<BaseCore>(msg.Text));
 									}
 									else if (msg.Type == WSMessageType.BaseStatus) //base connected to other device
-								{
+									{
 										SharedBaseDataStore.UpdateBaseStatus(msg.Text);
 										MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.RemoveBase) //base deleted
+									{
+										SharedBaseDataStore.RemoveBase(int.Parse(msg.Text));
+										MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), int.Parse(msg.Text));
 									}
 									else if (msg.Type == WSMessageType.Collars)
 									{ //initialization list from website
@@ -274,6 +279,11 @@ namespace testXamarin.Services
 								{
 										SharedCollarDataStore.UpdateCollarStatus(msg.Text);
 										MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
+									}
+									else if (msg.Type == WSMessageType.RemoveCollar) //collar deleted
+									{
+										SharedCollarDataStore.RemoveCollar(int.Parse(msg.Text));
+										MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), int.Parse(msg.Text));
 									}
 									else if (msg.Type == WSMessageType.DeviceInfo)
 									{
