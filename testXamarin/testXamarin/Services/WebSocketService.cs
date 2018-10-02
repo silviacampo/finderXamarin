@@ -255,7 +255,7 @@ namespace testXamarin.Services
 										SharedBaseDataStore.UpdateBaseStatus(msg.Text);
 										MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
 									}
-									else if (msg.Type == WSMessageType.RemoveBase) //base deleted
+									else if (msg.Type == WSMessageType.DeletedBase) //base deleted
 									{
 										SharedBaseDataStore.RemoveBase(int.Parse(msg.Text));
 										MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), int.Parse(msg.Text));
@@ -280,7 +280,7 @@ namespace testXamarin.Services
 										SharedCollarDataStore.UpdateCollarStatus(msg.Text);
 										MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
 									}
-									else if (msg.Type == WSMessageType.RemoveCollar) //collar deleted
+									else if (msg.Type == WSMessageType.DeletedCollar) //collar deleted
 									{
 										SharedCollarDataStore.RemoveCollar(int.Parse(msg.Text));
 										MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), int.Parse(msg.Text));

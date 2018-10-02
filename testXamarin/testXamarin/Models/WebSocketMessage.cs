@@ -18,21 +18,20 @@ namespace testXamarin.Models
 
 	public enum WSMessageType
 	{
-		None,
-		Base,
-		Collar,
-		Bases,
-		Collars,
-		DeviceInfo,
-		LastGPS,
-		TrackingInfo,
-		DeletedBase,
-		DeletedCollar,
-		BaseCore,
-		CollarCore,
-		BaseStatus,
-		CollarStatus,
-		RemoveBase,
-		RemoveCollar,
+		None = 0,
+		Base = 1,
+		Collar = 2,
+		Bases = 3,
+		Collars = 4,
+		DeviceInfo = 5,
+		LastGPS = 6,
+		TrackingInfo = 7,
+		DeletedBase = 8,
+		DeletedCollar = 9,
+		BaseCore = 10,
+		CollarCore = 11,
+		BaseStatus = 12,
+		CollarStatus = 13,
+
 	}
 }
