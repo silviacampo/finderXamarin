@@ -4,27 +4,10 @@ namespace testXamarin.Models
 {
 		public class Collar: INotifyPropertyChanged
 	{
+		public event PropertyChangedEventHandler PropertyChanged = delegate { };
+
 		public byte CollarNumber { get; set; }
 		public string HWId { get; set; }
-
-		public byte BaseNumber { get; set; }
-		public bool IsConnected { get; set; }
-			public bool IsGPSConnected { get; set; }
-
-		public bool IsNotGPSConnected { get { return !IsGPSConnected; } }
-
-			public int Battery { get; set; }
-			public int Radio { get; set; }
-
-		public string RadioPercentage
-		{
-			get
-			{
-				return Radio.ToString() + "%";
-			}
-		}
-
-		public event PropertyChangedEventHandler PropertyChanged = delegate { };
 
 		private string name;
 		public string Name
@@ -36,6 +19,60 @@ namespace testXamarin.Models
 				PropertyChanged(this, new PropertyChangedEventArgs("Name"));
 			}
 		}
-	}
+
+		public byte BaseNumber { get; set; }
+
+		private bool isConnected;
+		public bool IsConnected
+		{
+			get { return isConnected; }
+			set
+			{
+				isConnected = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("IsConnected"));
+			}
+		}
+
+		private bool isGPSConnected;
+		public bool IsGPSConnected
+		{
+			get { return isGPSConnected; }
+			set
+			{
+				isGPSConnected = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("IsGPSConnected"));
+			}
+		}
+		public bool IsNotGPSConnected { get { return !IsGPSConnected; } }
+
+		private int battery;
+		public int Battery
+		{
+			get { return battery; }
+			set
+			{
+				battery = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Battery"));
+			}
+		}
+
+		private int radio;
+		public int Radio
+		{
+			get { return radio; }
+			set
+			{
+				radio = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Radio"));
+			}
+		}
+		public string RadioPercentage
+		{
+			get
+			{
+				return Radio.ToString() + "%";
+			}
+		}
+		}
 	}
 
