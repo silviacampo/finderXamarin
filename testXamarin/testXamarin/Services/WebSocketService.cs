@@ -268,7 +268,7 @@ namespace testXamarin.Services
 									else if (msg.Type == WSMessageType.Collar)
 									{  //add collar in website
 									SharedCollarDataStore.InsertCollar(msg.Text);
-										MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), JsonConvert.DeserializeObject<Collar>(msg.Text));
+										MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), JsonConvert.DeserializeObject<Collar>(msg.Text));
 									}
 									else if (msg.Type == WSMessageType.CollarCore) //edit collar in website
 								{
