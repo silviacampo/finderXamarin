@@ -5,6 +5,7 @@ using Xamarin.Forms.Xaml;
 using testXamarin.Models;
 using testXamarin.ViewModels;
 using testXamarin.Services;
+using System.Collections.Specialized;
 
 namespace testXamarin.Views
 {
@@ -68,15 +69,30 @@ namespace testXamarin.Views
             await Navigation.PushModalAsync(new NavigationPage(new SettingsPage()));
         }
 
-        protected override void OnAppearing()
-        {
-            base.OnAppearing();
+		protected override void OnAppearing()
+		{
+			base.OnAppearing();
 
-            if (viewModel.Bases.Count == 0)
+			if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
                 viewModel.LoadItemsCommand.Execute(null);
+
+			viewModel.Bases.CollectionChanged += Bases_CollectionChanged;
+			viewModel.Collars.CollectionChanged += Collars_CollectionChanged;
 
 			BLEService.basesAvailable = viewModel.Bases.ToList();
 			BLEService.collarsAvailable = viewModel.Collars.ToList();
 		}
-    }
+
+		private void Collars_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+		{
+			//this.CollarsListView.ItemsSource = null;
+			//this.CollarsListView.ItemsSource = viewModel.Collars;
+		}
+
+		private void Bases_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+		{
+			//this.ItemsListView.ItemsSource = null;
+			//this.ItemsListView.ItemsSource = viewModel.Bases;
+		}
+	}
 }

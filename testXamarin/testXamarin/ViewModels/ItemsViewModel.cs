@@ -9,6 +9,7 @@ using testXamarin.Models;
 using testXamarin.Services;
 using System.Collections.Generic;
 using System.Linq;
+using System.Collections.Specialized;
 
 namespace testXamarin.ViewModels
 {
@@ -65,6 +66,8 @@ namespace testXamarin.ViewModels
 				BaseCore bc = item as BaseCore;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.Name = bc.Name;
+				Bases.Remove(found);
+				Bases.Add(found);
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
@@ -126,7 +129,7 @@ namespace testXamarin.ViewModels
 			});
 		}
 
-        async Task ExecuteLoadItemsCommand()
+		async Task ExecuteLoadItemsCommand()
         {
             if (IsBusy)
                 return;
