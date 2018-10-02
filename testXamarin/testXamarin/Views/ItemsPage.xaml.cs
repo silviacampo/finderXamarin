@@ -85,14 +85,14 @@ namespace testXamarin.Views
 
 		private void Collars_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 		{
-			//this.CollarsListView.ItemsSource = null;
-			//this.CollarsListView.ItemsSource = viewModel.Collars;
+			this.CollarsListView.ItemsSource = null;
+			this.CollarsListView.ItemsSource = viewModel.Collars;
 		}
 
 		private void Bases_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 		{
-			//this.ItemsListView.ItemsSource = null;
-			//this.ItemsListView.ItemsSource = viewModel.Bases;
+			this.ItemsListView.ItemsSource = null;
+			this.ItemsListView.ItemsSource = viewModel.Bases;
 		}
 	}
 }

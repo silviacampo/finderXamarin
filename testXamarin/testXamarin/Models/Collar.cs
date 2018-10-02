@@ -1,7 +1,9 @@
-﻿namespace testXamarin.Models
+﻿using System.ComponentModel;
+
+namespace testXamarin.Models
 {
-		public class Collar
-		{
+		public class Collar: INotifyPropertyChanged
+	{
 		public byte CollarNumber { get; set; }
 		public string HWId { get; set; }
 		public string Name { get; set; }
@@ -21,6 +23,8 @@
 				return Radio.ToString() + "%";
 			}
 		}
-		}
+
+		public event PropertyChangedEventHandler PropertyChanged;
+	}
 	}
 

@@ -66,8 +66,8 @@ namespace testXamarin.ViewModels
 				BaseCore bc = item as BaseCore;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.Name = bc.Name;
-				Bases.Remove(found);
-				Bases.Add(found);
+				//Bases.Remove(found);
+				//Bases.Add(found);
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
