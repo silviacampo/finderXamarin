@@ -4,6 +4,7 @@ using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
 
+//https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/app-lifecycle
 namespace testXamarin
 {
 	public partial class App : Application
