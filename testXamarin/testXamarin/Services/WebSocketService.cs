@@ -28,6 +28,9 @@ namespace testXamarin.Services
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
 			}
+			else {
+				logger.Debug("reusing client web socket");
+			}
 			if (cts == null)
 			{
 				cts = new CancellationTokenSource();

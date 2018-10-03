@@ -1,17 +1,15 @@
-﻿using System;
-
+﻿
 using Android.App;
 using Android.Content.PM;
 using Android.Runtime;
-using Android.Views;
-using Android.Widget;
 using Android.OS;
 using Android.Content;
 using Android;
+using testXamarin.Services;
 
 namespace testXamarin.Droid
 {
-    [Activity(Label = "testXamarin", Icon = "@drawable/icon", Theme = "@style/MainTheme", MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
+	[Activity(Label = "testXamarin", Icon = "@drawable/icon", Theme = "@style/MainTheme", MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
     public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
     {
         protected override void OnCreate(Bundle bundle)
@@ -22,8 +20,12 @@ namespace testXamarin.Droid
             base.OnCreate(bundle);
 
             global::Xamarin.Forms.Forms.Init(this, bundle);
-            Xamarin.Essentials.Platform.Init(this, bundle);
+			//https://developer.xamarin.com/releases/android/xamarin.android_7/xamarin.android_7.0/
 
+			Xamarin.Essentials.Platform.Init(this, bundle);
+			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginInfo);
+			var test = 1;
 			LoadApplication(new App());
 
             this.RequestPermissions(new[]
@@ -36,15 +38,12 @@ namespace testXamarin.Droid
 				Manifest.Permission.Vibrate
 			}, 0);
 
-            //StartService(new Intent(this, typeof(PeriodicService)));
-            // or Alarm
             var alarmIntent = new Intent(this, typeof(BackgroundReceiver));
-            
-            var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
+			var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
             
             var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
-            alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime() + 3 * 100, 3 * 100, pending);
-        }
+            alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3 * 100, pending); // + 3 * 100
+		}
 
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
         {
