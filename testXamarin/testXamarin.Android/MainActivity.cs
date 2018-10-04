@@ -25,7 +25,8 @@ namespace testXamarin.Droid
 			Xamarin.Essentials.Platform.Init(this, bundle);
 			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
 			IWebSocketService webSocket = new WebSocketService(loginInfo);
-			var test = 1;
+			webSocket.Start();
+			webSocket.StartCheckingConnectivity();
 			LoadApplication(new App());
 
             this.RequestPermissions(new[]

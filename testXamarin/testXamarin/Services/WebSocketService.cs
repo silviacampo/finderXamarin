@@ -49,23 +49,27 @@ namespace testXamarin.Services
 			return Connectivity.NetworkAccess == NetworkAccess.Internet;
 		}
 
-		public static void StartCheckingConnectivity()
+		public void StartCheckingConnectivity()
 		{
-			Connectivity.ConnectivityChanged += Connectivity_ConnectivityChanged;
+			Connectivity.ConnectivityChanged += Connectivity_ConnectivityChangedAsync;
 		}
 
-		public static void StopCheckingConnectivity()
+		public void StopCheckingConnectivity()
 		{
-			Connectivity.ConnectivityChanged -= Connectivity_ConnectivityChanged;
+			Connectivity.ConnectivityChanged -= Connectivity_ConnectivityChangedAsync;
 		}
 
-		private static void Connectivity_ConnectivityChanged(object sender, ConnectivityChangedEventArgs e)
+		private void Connectivity_ConnectivityChangedAsync(object sender, ConnectivityChangedEventArgs e)
 		{
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)
 			{
 				VibrationService.VibrateLong();
 			}
+			logger.Debug("connectivity changed");
+			//Stop();
+			//client = new ClientWebSocket();
+			//Start();
 		}
 
 		public async Task<bool> OpenConnection(string u, string p)
@@ -173,8 +177,8 @@ namespace testXamarin.Services
 		public void Stop()
 		{
 			//Todo not working, check disconnected in the website client
-			//client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
-			//client.Dispose();
+			client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+			client.Dispose();
 		}
 
 		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)

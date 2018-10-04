@@ -19,7 +19,6 @@ namespace testXamarin.Services
 		void SendBaseConnected(Base b);
 		void SendCollarConnected(Collar c);
 		void SendConnectedDeviceInfo();
-
-
+		void StartCheckingConnectivity();
 	}
 }
