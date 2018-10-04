@@ -38,15 +38,20 @@ namespace testXamarin.Views
 
 			Password.Completed += (object sender, EventArgs e) =>
 			{
+				Away.Focus();
+			};
+
+			Away.Toggled += (object sender, ToggledEventArgs e) =>
+			{
 				//vm.SubmitCommand.Execute(null);
 			};
 		}
 
-        async void Save_Clicked(object sender, EventArgs e)
+		async void Save_Clicked(object sender, EventArgs e)
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
 			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
-			MessagingCenter.Send<SettingsPage, User>(this, MessagingCenterService.Items.NewCredentials.ToString(), Item);
+			//MessagingCenter.Send<SettingsPage, User>(this, MessagingCenterService.Items.NewCredentials.ToString(), Item);
 			await Navigation.PopModalAsync();
         }
 	}

@@ -27,7 +27,12 @@ namespace testXamarin.Services
 			return !webSocket.HasNetworkAccess() || webSocket.HasConnectionOpen();
 		}
 
-		public bool Validate(string username, string password) {
+		public void Logout()
+		{
+			webSocket.StopAsync();
+		}
+
+		public bool Validate(string username, string password, bool away = false) {
 
 			// Todo: remove
 			username = "SilviaCampo"; password = "As!123456";
@@ -38,7 +43,7 @@ namespace testXamarin.Services
 			}
 			if (!webSocket.HasNetworkAccess())
 			{
-				loginDataStore.StoreCreadentials(username, password);
+				loginDataStore.StoreCreadentials(username, password, away);
 				return true;
 			}
 			bool open = Task.Run(() => webSocket.OpenConnection(username, password).Result).Result;

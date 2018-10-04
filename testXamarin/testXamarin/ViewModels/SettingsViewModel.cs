@@ -34,8 +34,8 @@ namespace testXamarin.ViewModels
 			}
 		}
 
-		private string away;
-		public string Away
+		private bool away;
+		public bool Away
 		{
 			get { return away; }
 			set
@@ -56,11 +56,10 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
-			var result = _loginService.Validate(username, password);
+			_loginService.Logout();
+			var result = _loginService.Validate(Username, Password, Away);
 			if (result)
 			{
-				//loginDataStore.StoreCreadentials(Item.Username, Item.Password, Item.Away);
-				//MessagingCenter.Send<SettingsPage, User>(this, MessagingCenterService.Items.NewCredentials.ToString(), Item);
 				//await Navigation.PopModalAsync();
 			}
 			else
