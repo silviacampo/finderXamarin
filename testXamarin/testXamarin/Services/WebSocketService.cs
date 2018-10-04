@@ -16,6 +16,7 @@ namespace testXamarin.Services
 	{
 		static ClientWebSocket client;
 		static CancellationTokenSource cts;
+		static Task Listener;
 		static string wssurl;
 		static string username;
 		ISharedLoginDataStore _loginDataStore;
@@ -66,10 +67,17 @@ namespace testXamarin.Services
 			{
 				VibrationService.VibrateLong();
 			}
+			else {
+				Task.Run(async () =>
+				{
+					await StopAsync();
+					client = new ClientWebSocket();
+					cts = new CancellationTokenSource();
+					Start();
+				});
+			}
 			logger.Debug("connectivity changed");
-			//Stop();
-			//client = new ClientWebSocket();
-			//Start();
+
 		}
 
 		public async Task<bool> OpenConnection(string u, string p)
@@ -174,11 +182,22 @@ namespace testXamarin.Services
 			}
 		}
 
-		public void Stop()
+		public async Task StopAsync()
 		{
 			//Todo not working, check disconnected in the website client
-			client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
-			client.Dispose();
+			try
+			{
+				await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+			}
+			catch (Exception e)
+			{
+				var test = e.Message;
+			}
+			finally {
+				cts.Cancel();
+				client.Dispose();
+				cts.Dispose();
+			}
 		}
 
 		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)
@@ -197,7 +216,7 @@ namespace testXamarin.Services
 					{
 						SendConnectedDeviceInfo();
 					}
-					await Task.Factory.StartNew(async () =>
+					Listener = await Task.Factory.StartNew(async () =>
 					{
 						while (true)
 						{
