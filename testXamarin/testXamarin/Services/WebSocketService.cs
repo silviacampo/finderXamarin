@@ -77,7 +77,6 @@ namespace testXamarin.Services
 				});
 			}
 			logger.Debug("connectivity changed");
-
 		}
 
 		public async Task<bool> OpenConnection(string u, string p)
@@ -187,11 +186,12 @@ namespace testXamarin.Services
 			//Todo not working, check disconnected in the website client
 			try
 			{
-				await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+				//await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+				client.Abort();
 			}
 			catch (Exception e)
 			{
-				var test = e.Message;
+
 			}
 			finally {
 				cts.Cancel();
