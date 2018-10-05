@@ -41,6 +41,7 @@ namespace testXamarin.Models
 			{
 				isGPSConnected = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("IsGPSConnected"));
+				PropertyChanged(this, new PropertyChangedEventArgs("IsNotGPSConnected"));
 			}
 		}
 		public bool IsNotGPSConnected { get { return !IsGPSConnected; } }
@@ -64,6 +65,7 @@ namespace testXamarin.Models
 			{
 				radio = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("Radio"));
+				PropertyChanged(this, new PropertyChangedEventArgs("RadioPercentage"));
 			}
 		}
 		public string RadioPercentage

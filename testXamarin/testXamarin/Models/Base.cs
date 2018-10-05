@@ -37,9 +37,11 @@ namespace testXamarin.Models
 			{
 				isPlugged = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("IsPlugged"));
+				PropertyChanged(this, new PropertyChangedEventArgs("IsNotPlugged"));
 			}
 		}
 		public bool IsNotPlugged { get { return !IsPlugged; } }
+
 
 		private bool isCharging;
 		public bool IsCharging
@@ -71,6 +73,7 @@ namespace testXamarin.Models
 			{
 				hasBattery = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("HasBattery"));
+				PropertyChanged(this, new PropertyChangedEventArgs("IsMissingBattery"));
 			}
 		}
 		public bool IsMissingBattery { get { return !HasBattery; } }
@@ -83,6 +86,7 @@ namespace testXamarin.Models
 			{
 				radio = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("Radio"));
+				PropertyChanged(this, new PropertyChangedEventArgs("RadioPercentage"));
 			}
 		}
 		public string RadioPercentage { get {
