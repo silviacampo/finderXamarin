@@ -11,7 +11,7 @@ namespace testXamarin.Services
 		bool HasServerDown();
 
 		void Start();
-		void Stop();
+		Task StopAsync();
 		Task<bool> OpenConnection(string u, string p);
 		void SendMessageAsync(string message);
 		bool HasNetworkAccess();
@@ -19,7 +19,6 @@ namespace testXamarin.Services
 		void SendBaseConnected(Base b);
 		void SendCollarConnected(Collar c);
 		void SendConnectedDeviceInfo();
-
-
+		void StartCheckingConnectivity();
 	}
 }

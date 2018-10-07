@@ -96,7 +96,7 @@ namespace testXamarin.Services
 			{
 				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
 				BaseStatus b = JsonConvert.DeserializeObject<BaseStatus>(text);
-				Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
+				Base found = bases.FirstOrDefault(c => c.BaseNumber == b.BaseNumber);
 				found.IsConnected = b.IsConnected;
 				found.IsCharging = b.IsCharging;
 				found.IsPlugged = b.IsPlugged;
@@ -118,7 +118,7 @@ namespace testXamarin.Services
                 BaseCore b = JsonConvert.DeserializeObject<BaseCore>(text);
                 if (bases != null)
                 {
-                    Base found = bases.FirstOrDefault(c => c.BaseNumber == c.BaseNumber);
+                    Base found = bases.FirstOrDefault(c => c.BaseNumber == b.BaseNumber);
                     if (found != null)
                     {
                         found.Name = b.Name;

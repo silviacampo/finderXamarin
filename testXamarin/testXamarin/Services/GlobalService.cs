@@ -8,6 +8,6 @@ namespace testXamarin.Services
     {
 		public const string mapURL = "https://test.whereisfinder.com/Pet/Map";
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
-
+		public const int backgroundInterval = 30; //30 secs
 	}
 }

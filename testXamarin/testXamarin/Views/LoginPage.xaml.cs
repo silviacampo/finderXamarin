@@ -11,7 +11,7 @@ namespace testXamarin.Views
 	[XamlCompilation(XamlCompilationOptions.Compile)]
 	public partial class LoginPage : ContentPage
 	{
-		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+		//private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		public LoginPage ()
 		{
@@ -34,7 +34,7 @@ namespace testXamarin.Views
 				vm.SubmitCommand.Execute(null);
 			};
 
-			logger.Debug("Debug Clicked");
+			//logger.Debug("Debug Clicked");
 		}
 	}
 }

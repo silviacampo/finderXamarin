@@ -80,7 +80,7 @@ namespace testXamarin.Services
 			{
 				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
 				Collar b = JsonConvert.DeserializeObject<Collar>(text);
-				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+				Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
 				if (found != default(Collar))
 				{
 					collars.Remove(found);
@@ -101,7 +101,7 @@ namespace testXamarin.Services
 				CollarCore b = JsonConvert.DeserializeObject<CollarCore>(text);
 				if (collars != null)
                 {
-                    Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+                    Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
                     if (found != null)
                     {
                         found.Name = b.Name;
@@ -126,7 +126,7 @@ namespace testXamarin.Services
 			{
 				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
 				CollarStatus b = JsonConvert.DeserializeObject<CollarStatus>(text);
-				Collar found = collars.FirstOrDefault(c => c.CollarNumber == c.CollarNumber);
+				Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
 				found.IsConnected = b.IsConnected;
 				found.IsGPSConnected = b.IsGPSConnected;
 				found.Battery = b.Battery;

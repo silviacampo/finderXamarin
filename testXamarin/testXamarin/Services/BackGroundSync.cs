@@ -34,7 +34,7 @@ namespace testXamarin.Services
 			}
 			else {
 				bleService.Stop();
-				webSocket.Stop();
+				webSocket.StopAsync();
 			}
 			/*
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");

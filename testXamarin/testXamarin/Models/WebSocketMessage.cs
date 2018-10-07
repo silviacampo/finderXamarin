@@ -30,8 +30,9 @@ namespace testXamarin.Models
 		DeletedCollar = 9,
 		BaseCore = 10,
 		CollarCore = 11,
-		BaseStatus = 12,
-		CollarStatus = 13,
+		BaseStatus = 13,
+		CollarStatus = 12,
 
 	}
 }
+//todo: revert 13 12

@@ -73,8 +73,8 @@ namespace testXamarin.Views
 		{
 			base.OnAppearing();
 
-			if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
-                viewModel.LoadItemsCommand.Execute(null);
+			//if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
+            viewModel.LoadItemsCommand.Execute(null);
 
 			BLEService.basesAvailable = viewModel.Bases.ToList();
 			BLEService.collarsAvailable = viewModel.Collars.ToList();
