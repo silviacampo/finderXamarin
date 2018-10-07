@@ -61,11 +61,6 @@ namespace testXamarinXUnitTest
 			throw new System.NotImplementedException();
 		}
 
-		public void Stop()
-		{
-			throw new System.NotImplementedException();
-		}
-
 		public void SendBases(List<Base> b)
 		{
 			MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), b);
@@ -110,5 +105,15 @@ namespace testXamarinXUnitTest
 		{
 			throw new NotImplementedException();
 		}
-	}
+
+        public Task StopAsync()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void StartCheckingConnectivity()
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
