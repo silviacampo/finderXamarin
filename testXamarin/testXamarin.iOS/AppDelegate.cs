@@ -36,7 +36,7 @@ namespace testXamarin.iOS
 			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
 				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
 				// From shared code
-				backGroundTask.Start();
+				//backGroundTask.Start();
 
 			});
 			//UIApplication.SharedApplication.EndBackgroundTask(taskID);
@@ -44,7 +44,7 @@ namespace testXamarin.iOS
 			return base.FinishedLaunching(app, options);
         }
 
-		Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
+		
 
 		public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
 		{
@@ -56,6 +56,7 @@ namespace testXamarin.iOS
 
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS");
 			// From shared code
+            Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
 			backGroundTask.Start();
 			//wakeLock.Release();
 
