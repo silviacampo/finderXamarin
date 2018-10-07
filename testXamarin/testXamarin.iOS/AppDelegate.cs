@@ -5,6 +5,7 @@ using System.Linq;
 using Foundation;
 using UIKit;
 using Xamarin.Forms;
+using testXamarin.Services;
 
 namespace testXamarin.iOS
 {
@@ -24,6 +25,12 @@ namespace testXamarin.iOS
         public override bool FinishedLaunching(UIApplication app, NSDictionary options)
         {
             global::Xamarin.Forms.Forms.Init();
+
+            ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
+            IWebSocketService webSocket = new WebSocketService(loginInfo);
+            webSocket.Start();
+            webSocket.StartCheckingConnectivity();
+
             LoadApplication(new App());
 
 			//https://xamarinhelp.com/xamarin-background-tasks/
