@@ -327,9 +327,15 @@ namespace testXamarin.Services
 							}
 							else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
 							{
-								SharedCollarDataStore.UpdateCollarStatus(msg.Text);
-								MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
-							}
+                                try{
+                                    SharedCollarDataStore.UpdateCollarStatus(msg.Text);
+                                    MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
+
+                                }
+                                catch(Exception e){
+                                    logger.Error(e.Message);
+                                }
+                            }
 							else if (msg.Type == WSMessageType.DeletedCollar) //collar deleted
 							{
 								SharedCollarDataStore.RemoveCollar(int.Parse(msg.Text));

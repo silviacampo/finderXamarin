@@ -39,7 +39,7 @@ namespace testXamarin.iOS
 			//https://forums.xamarin.com/discussion/33499/call-function-in-background-thread-indefinitely-for-every-x-minute-foreground-background
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/introduction-to-backgrounding-in-ios
 
-			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(30); //30 sec // UIApplication.BackgroundFetchIntervalMinimum);
+			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
 			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
 				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
 				// From shared code

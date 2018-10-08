@@ -112,12 +112,17 @@ namespace testXamarin.ViewModels
 
 			MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
 			{
-				CollarStatus b = item as CollarStatus;
-				var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-				found.IsConnected = b.IsConnected;
-				found.IsGPSConnected = b.IsGPSConnected;
-				found.Battery = b.Battery;
-				found.Radio = b.Radio;
+                try{
+                    CollarStatus b = item as CollarStatus;
+                    var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+                    found.IsConnected = b.IsConnected;
+                    found.IsGPSConnected = b.IsGPSConnected;
+                    found.Battery = b.Battery;
+                    found.Radio = b.Radio; 
+                }
+                catch(Exception e){
+                }
+
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
