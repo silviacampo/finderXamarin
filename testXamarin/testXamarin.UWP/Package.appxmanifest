@@ -24,8 +24,6 @@
         <Extension Category="windows.backgroundTasks" EntryPoint="UWPRuntimeComponent.BackgroundTask">
           <BackgroundTasks>
             <Task Type="general" />
-            <Task Type="deviceConnectionChange" />
-            <Task Type="bluetooth" />
           </BackgroundTasks>
         </Extension>
       </Extensions>
@@ -33,7 +31,6 @@
   </Applications>
   <Capabilities>
     <Capability Name="internetClient" />
-    <uap:Capability Name="removableStorage" />
     <DeviceCapability Name="location" />
     <DeviceCapability Name="bluetooth" />
   </Capabilities>

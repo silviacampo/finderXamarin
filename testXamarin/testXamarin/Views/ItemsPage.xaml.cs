@@ -6,6 +6,7 @@ using testXamarin.Models;
 using testXamarin.ViewModels;
 using testXamarin.Services;
 using System.Collections.Specialized;
+using Xamarin.Essentials;
 
 namespace testXamarin.Views
 {
@@ -73,10 +74,11 @@ namespace testXamarin.Views
 		{
 			base.OnAppearing();
 
-			//if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
+			if (viewModel.Bases.Count == 0 && viewModel.Collars.Count == 0)
             viewModel.LoadItemsCommand.Execute(null);
 
-			BLEService.basesAvailable = viewModel.Bases.ToList();
+            this.BackgroundServiceLabel.Text = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
+            BLEService.basesAvailable = viewModel.Bases.ToList();
 			BLEService.collarsAvailable = viewModel.Collars.ToList();
 		}
 	}

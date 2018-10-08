@@ -16,10 +16,10 @@ namespace testXamarin.Droid
 
 		public override void OnReceive(Context context, Intent intent)
 		{
-			Toast.MakeText(context, "Received intent!", ToastLength.Short).Show();
-			PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
-			PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
-			wakeLock.Acquire();
+			//Toast.MakeText(context, "Received intent!", ToastLength.Short).Show();
+			//PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
+			//PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
+			//wakeLock.Acquire();
 
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
 			// From shared code
@@ -27,7 +27,7 @@ namespace testXamarin.Droid
 
 
 
-			wakeLock.Release();
+			//wakeLock.Release();
 		}
 	}
 }

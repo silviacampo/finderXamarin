@@ -16,7 +16,6 @@ namespace testXamarin.Services
 	{
 		static ClientWebSocket client;
 		static CancellationTokenSource cts;
-		static Task Listener;
 		static string wssurl;
 		static string username;
 		ISharedLoginDataStore _loginDataStore;
