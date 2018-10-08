@@ -43,7 +43,7 @@ namespace testXamarin.Droid
 			var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
             
             var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
-            alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3 * 100, pending); // + 3 * 100
+            alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3000 * 100, pending); // + 3 * 100
 		}
 
         public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)

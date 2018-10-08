@@ -117,7 +117,9 @@ namespace testXamarin.Services
                 Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+                Console.WriteLine($"Saving preferences: {e.Message}");
+            }
 		}
 
 		public static void UpdateCollarStatus(string text)
