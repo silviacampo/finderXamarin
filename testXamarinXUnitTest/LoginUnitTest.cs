@@ -108,7 +108,7 @@ namespace testXamarinXUnitTest
 				Username = "John"
 			};
 
-			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password);
+			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password, false);
 
 			Assert.False(isValid);
 		}
@@ -122,7 +122,7 @@ namespace testXamarinXUnitTest
 				Password = "123456"
 			};
 
-			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password);
+			bool isValid = loginService.Validate(LoginViewModel.Username, LoginViewModel.Password, false);
 
 			Assert.False(isValid);
 		}

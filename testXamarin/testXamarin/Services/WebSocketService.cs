@@ -137,9 +137,21 @@ namespace testXamarin.Services
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
-				ConnectedDevice d = new ConnectedDevice
+                string type = string.Empty;
+                try
+                {
+                    
+                    var test = DeviceInfo.Version;
+                    var test2 = DeviceInfo.DeviceType;
+                    type = DeviceInfo.Idiom;
+                }
+                catch (Exception e) {
+                    logger.Info(e.Message);
+                }
+
+                ConnectedDevice d = new ConnectedDevice
 				{
-					Type = DeviceInfo.Idiom,
+					Type = type,
 					Platform = DeviceInfo.Platform,
 					Name = DeviceInfo.Name,
 					Model = DeviceInfo.Model,

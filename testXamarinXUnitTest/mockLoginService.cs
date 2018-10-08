@@ -13,7 +13,12 @@ namespace testXamarinXUnitTest
 			throw new System.NotImplementedException();
 		}
 
-		public bool Validate(string username, string password)
+        public void Logout()
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public bool Validate(string username, string password, bool away)
 		{
 			return username == "John" && password == "123456";
 		}

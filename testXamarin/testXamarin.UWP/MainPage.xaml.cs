@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices.WindowsRuntime;
 using System.Threading.Tasks;
+using testXamarin.Services;
 using Windows.ApplicationModel.Background;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
@@ -23,7 +24,10 @@ namespace testXamarin.UWP
         public MainPage()
         {
             this.InitializeComponent();
-
+            ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
+            IWebSocketService webSocket = new WebSocketService(loginInfo);
+            webSocket.Start();
+            webSocket.StartCheckingConnectivity();
             LoadApplication(new testXamarin.App());
 
 			if (IsRegistered())
