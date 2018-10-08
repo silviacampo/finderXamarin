@@ -24,6 +24,8 @@
         <Extension Category="windows.backgroundTasks" EntryPoint="UWPRuntimeComponent.BackgroundTask">
           <BackgroundTasks>
             <Task Type="general" />
+            <Task Type="deviceConnectionChange" />
+            <Task Type="bluetooth" />
           </BackgroundTasks>
         </Extension>
       </Extensions>

@@ -70,7 +70,7 @@
     <OutputPath>bin\x86\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE;NETFX_CORE;WINDOWS_UWP</DefineConstants>
     <NoWarn>;2008</NoWarn>
-    <DebugType>pdbonly</DebugType>
+    <DebugType>full</DebugType>
     <PlatformTarget>x86</PlatformTarget>
     <UseVSHostingProcess>false</UseVSHostingProcess>
     <ErrorReport>prompt</ErrorReport>
@@ -181,7 +181,7 @@
       <Name>UWPRuntimeComponent</Name>
     </ProjectReference>
     <ProjectReference Include="..\testXamarin\testXamarin.csproj">
-      <Project>{7BB8A32F-1F07-47D1-A67A-2E9B0133B152}</Project>
+      <Project>{cf897e22-c131-4afb-b261-1cdebdea72a8}</Project>
       <Name>testXamarin</Name>
     </ProjectReference>
   </ItemGroup>
