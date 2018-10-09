@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using testXamarin.Models;
 using Xamarin.Forms;
 
@@ -13,11 +14,19 @@ namespace testXamarin.Services
 		public static List<Base> bases; //baseNumber, HWId, IsConnected
 		public static List<Collar> collars; //collarNumber, HWId, baseNumber, IsConnected
 		public static List<IDevice> devicesBLE;
+		IDataStore<Base> _baseDataStore;
+		IDataStore<Collar> _collarDataStore;
+
 		private static bool wssConnected;
 
-		public BLEService() {
+		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore) {
 			if (devicesBLE == null)
 				devicesBLE = new List<IDevice>();
+
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
+
+			LoadItems();
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
@@ -73,6 +82,11 @@ namespace testXamarin.Services
 				var found = collars.FirstOrDefault(x => x.CollarNumber == item);
 				collars.Remove(found);
 			});
+		}
+
+		private async Task LoadItems() {
+			bases = (await _baseDataStore.GetItemsAsync(true)).ToList();
+			collars = (await _collarDataStore.GetItemsAsync(true)).ToList();
 		}
 
 		public void Start()

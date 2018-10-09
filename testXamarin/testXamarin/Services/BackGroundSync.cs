@@ -23,7 +23,7 @@ namespace testXamarin.Services
 			baseDataStore = new SharedBaseDataStore();
 			collarDataStore = new SharedCollarDataStore();
 			webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
-			bleService = new BLEService();
+			bleService = new BLEService(baseDataStore, collarDataStore);
 		}
 
 		public void Start()

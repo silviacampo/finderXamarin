@@ -76,9 +76,6 @@ namespace testXamarin.Views
 
 			if (viewModel.Bases.Count == 0 && viewModel.Collars.Count == 0)
             viewModel.LoadItemsCommand.Execute(null);
-
-			BLEService.bases = viewModel.Bases.ToList();
-			BLEService.collars = viewModel.Collars.ToList();
 		}
 	}
 }
