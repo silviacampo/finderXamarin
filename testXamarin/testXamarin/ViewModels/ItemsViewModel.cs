@@ -34,7 +34,7 @@ namespace testXamarin.ViewModels
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
-				Bases = new ObservableCollection<Base>();
+				Bases.Clear();
 				foreach (Base b in items as List<Base>)
 				{
 					Bases.Add(b);
@@ -74,7 +74,7 @@ namespace testXamarin.ViewModels
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
 			{
-				Collars = new ObservableCollection<Collar>();
+				Collars.Clear();
 				foreach (Collar b in items as List<Collar>)
 				{
 					Collars.Add(b);

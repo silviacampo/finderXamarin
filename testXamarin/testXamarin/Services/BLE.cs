@@ -1,6 +1,7 @@
 ﻿using Plugin.BluetoothLE;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using testXamarin.Models;
 using Xamarin.Forms;
@@ -9,16 +10,73 @@ namespace testXamarin.Services
 {
 	public class BLEService: IBLEService
 	{
-		public static List<Base> basesAvailable;
-		public static List<Collar> collarsAvailable;
-		public static List<IDevice> devicesConnected;
+		public static List<Base> bases; //baseNumber, HWId, IsConnected
+		public static List<Collar> collars; //collarNumber, HWId, baseNumber, IsConnected
+		public static List<IDevice> devicesBLE;
 		private static bool wssConnected;
-		
+
+		public BLEService() {
+			if (devicesBLE == null)
+				devicesBLE = new List<IDevice>();
+
+			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+			{
+				bases = items;
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
+			{
+				Base b = item as Base;
+				bases.Add(b);
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			{
+				BaseStatus bc = item as BaseStatus;
+				var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+				found.IsConnected = bc.IsConnected;
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
+			{
+				var found = bases.FirstOrDefault(x => x.BaseNumber == item);
+				bases.Remove(found);
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
+			{
+				collars = items;
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
+			{
+				Collar b = item as Collar;
+				collars.Add(b);
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+			{
+				try
+				{
+					CollarStatus b = item as CollarStatus;
+					var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+					found.IsConnected = b.IsConnected;
+				}
+				catch (Exception e)
+				{
+				}
+
+			});
+
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
+			{
+				var found = collars.FirstOrDefault(x => x.CollarNumber == item);
+				collars.Remove(found);
+			});
+		}
 
 		public void Start()
 		{
-			if (devicesConnected == null)
-				devicesConnected = new List<IDevice>();
 			try
 			{
 				if (CrossBleAdapter.Current != null)
@@ -31,19 +89,20 @@ namespace testXamarin.Services
 						{
 							try
 							{
+								if (bases != null)
 								// Once finding the device/scanresult you want
-								if (basesAvailable.Exists(c=>c.Name == scanResult.Device.Name))
+								if (bases.Exists(c=>c.HWId == scanResult.Device.Name))
 								{
 									var device = scanResult.Device;
-									var b = basesAvailable.Find(c => c.Name == scanResult.Device.Name);
+									var b = bases.Find(c => c.HWId == scanResult.Device.Name);
 									device.Connect();
 									//notify interface
-									if (!devicesConnected.Contains(device))
+									if (!devicesBLE.Contains(device))
 									{
-										devicesConnected.Add(device);
+										devicesBLE.Add(device);
 										b.IsConnected = true;
-										//BackGroundSync.UpdateDevicesConnected(b);
-										if (basesAvailable.Count == devicesConnected.Count)
+										//send the messages with the status
+										if (bases.TrueForAll(a => a.IsConnected))
 										{
 											CrossBleAdapter.Current.StopScan();
 										}
@@ -51,9 +110,9 @@ namespace testXamarin.Services
 									device.WhenDisconnected().Subscribe(observer =>
 									{
 										//notify interface
-										devicesConnected.Remove(device);
+										devicesBLE.Remove(device);
 										b.IsConnected = false;
-										//BackGroundSync.UpdateDevicesConnected(b);
+										//send the messages with the status
 										//rescan
 
 									}
@@ -110,9 +169,9 @@ namespace testXamarin.Services
 		public void WSSConnected(bool v)
 		{
 			wssConnected = v;
-			if (devicesConnected == null)
+			if (devicesBLE == null)
 			{
-				//foreach (var d in devicesConnected)
+				//foreach (var d in devicesBLEConnected)
 				//{
 					// write de changement in a characteristic
 				//}
