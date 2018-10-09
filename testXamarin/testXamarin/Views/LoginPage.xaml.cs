@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Threading.Tasks;
+using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
 using Xamarin.Essentials;
@@ -16,7 +17,9 @@ namespace testXamarin.Views
 		public LoginPage ()
 		{
 			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
-			IWebSocketService _webSocket = new WebSocketService(_loginDataStore);			
+			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
+			IWebSocketService _webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);			
 			ILoginService _loginService = new LoginService(_webSocket, _loginDataStore);
 			var vm = new LoginViewModel(_loginService);
 			this.BindingContext = vm;

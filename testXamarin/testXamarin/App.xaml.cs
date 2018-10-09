@@ -1,4 +1,5 @@
 ﻿using System;
+using testXamarin.Models;
 //using Autofac;
 using testXamarin.Services;
 using testXamarin.Views;
@@ -17,8 +18,10 @@ namespace testXamarin
 			//var builder = new ContainerBuilder();
 			//builder.RegisterInstance<ILoginService>(new LoginService()).SingleInstance();
 			//builder.Build();
-
-			if ((new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore())).IsValidated())
+			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			if ((new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore)).IsValidated())
 			{
 				MainPage = new MainPage();
 			}

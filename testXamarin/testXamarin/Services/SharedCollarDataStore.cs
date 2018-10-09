@@ -12,55 +12,14 @@ namespace testXamarin.Services
 {
 	public class SharedCollarDataStore : IDataStore<Collar>
 	{
-		List<Collar> collars;
-
 		public SharedCollarDataStore()
 		{
-			collars = new List<Collar>();
-			var mockCollars = new List<Collar>
-			{
-			};
-
-			foreach (var item in mockCollars)
-			{
-				collars.Add(item);
-			}
-
-		}
-
-		public async Task<bool> AddItemAsync(Collar item)
-		{
-			collars.Add(item);
-
-			return await Task.FromResult(true);
-		}
-
-		public async Task<bool> UpdateItemAsync(Collar item)
-		{
-			var _item = collars.Where((Collar arg) => arg.CollarNumber == item.CollarNumber).FirstOrDefault();
-			collars.Remove(_item);
-			collars.Add(item);
-
-			return await Task.FromResult(true);
-		}
-
-		public async Task<bool> DeleteItemAsync(Collar item)
-		{
-			var _item = collars.Where((Collar arg) => arg.CollarNumber == item.CollarNumber).FirstOrDefault();
-			collars.Remove(_item);
-
-			return await Task.FromResult(true);
-		}
-
-		public async Task<Collar> GetItemAsync(byte id)
-		{
-			return await Task.FromResult(collars.FirstOrDefault(s => s.CollarNumber == id));
 		}
 
 		public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
 		{
 			var strCollars = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
-			collars = new List<Collar>();
+			List<Collar> collars = new List<Collar>();
 			if (!string.IsNullOrEmpty(strCollars))
 			{
 				collars = JsonConvert.DeserializeObject<List<Collar>>(strCollars);
@@ -68,13 +27,13 @@ namespace testXamarin.Services
 			return await Task.FromResult(collars);
 		}
 
-		public static void StoreCollars(string Text)
+		public void StoreItems(string Text)
 		{
 			Preferences.Remove(PreferencesService.Items.collars.ToString());
 			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
 		}
 
-		internal static void InsertCollar(string text)
+		public void InsertItem(string text)
 		{
 			try
 			{
@@ -93,7 +52,7 @@ namespace testXamarin.Services
 			catch (Exception e) { }
 		}
 
-		internal static void UpdateCollarCore(string text)
+		public void UpdateItemCore(string text)
 		{
 			try
 			{
@@ -122,7 +81,7 @@ namespace testXamarin.Services
             }
 		}
 
-		public static void UpdateCollarStatus(string text)
+		public void UpdateItemStatus(string text)
 		{
 			try
 			{
@@ -140,7 +99,7 @@ namespace testXamarin.Services
 			catch (Exception e) { }
 		}
 
-		public static void RemoveCollar(int number)
+		public void RemoveItem(int number)
 		{
 			try
 			{

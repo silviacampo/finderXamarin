@@ -19,9 +19,11 @@ namespace testXamarin.Services
 		static string wssurl;
 		static string username;
 		ISharedLoginDataStore _loginDataStore;
+		IDataStore<Base> _baseDataStore;
+		IDataStore<Collar> _collarDataStore;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
-		public WebSocketService(ISharedLoginDataStore loginDataStore)
+		public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (client == null)
 			{
@@ -37,6 +39,8 @@ namespace testXamarin.Services
 			}
 			wssurl = GlobalService.wssURL;
 			_loginDataStore = loginDataStore;
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
 		}
 
 		public bool HasConnectionOpen()
@@ -298,48 +302,48 @@ namespace testXamarin.Services
 							var msg = JsonConvert.DeserializeObject<WSMessage>(serialisedMessage);
 							if (msg.Type == WSMessageType.Bases)
 							{ //initialization list from website
-								SharedBaseDataStore.StoreBases(msg.Text);
+								_baseDataStore.StoreItems(msg.Text);
 								MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.Base)
 							{ //add base in website
-								SharedBaseDataStore.InsertBase(msg.Text);
+								_baseDataStore.InsertItem(msg.Text);
 								MessagingCenter.Send<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), JsonConvert.DeserializeObject<Base>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.BaseCore) //edit base in website
 							{
-								SharedBaseDataStore.UpdateBaseCore(msg.Text);
+								_baseDataStore.UpdateItemCore(msg.Text);
 								MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), JsonConvert.DeserializeObject<BaseCore>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.BaseStatus) //base connected to other device
 							{
-								SharedBaseDataStore.UpdateBaseStatus(msg.Text);
+								_baseDataStore.UpdateItemStatus(msg.Text);
 								MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), JsonConvert.DeserializeObject<BaseStatus>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.DeletedBase) //base deleted
 							{
-								SharedBaseDataStore.RemoveBase(int.Parse(msg.Text));
+								_baseDataStore.RemoveItem(int.Parse(msg.Text));
 								MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), int.Parse(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.Collars)
 							{ //initialization list from website
-								SharedCollarDataStore.StoreCollars(msg.Text);
+								_collarDataStore.StoreItems(msg.Text);
 								MessagingCenter.Send<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), JsonConvert.DeserializeObject<List<Collar>>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.Collar)
 							{  //add collar in website
-								SharedCollarDataStore.InsertCollar(msg.Text);
+								_collarDataStore.InsertItem(msg.Text);
 								MessagingCenter.Send<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), JsonConvert.DeserializeObject<Collar>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.CollarCore) //edit collar in website
 							{
-								SharedCollarDataStore.UpdateCollarCore(msg.Text);
+								_collarDataStore.UpdateItemCore(msg.Text);
 								MessagingCenter.Send<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), JsonConvert.DeserializeObject<CollarCore>(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
 							{
                                 try{
-                                    SharedCollarDataStore.UpdateCollarStatus(msg.Text);
+									_collarDataStore.UpdateItemStatus(msg.Text);
                                     MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
 
                                 }
@@ -349,7 +353,7 @@ namespace testXamarin.Services
                             }
 							else if (msg.Type == WSMessageType.DeletedCollar) //collar deleted
 							{
-								SharedCollarDataStore.RemoveCollar(int.Parse(msg.Text));
+								_collarDataStore.RemoveItem(int.Parse(msg.Text));
 								MessagingCenter.Send<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), int.Parse(msg.Text));
 							}
 							else if (msg.Type == WSMessageType.DeviceInfo)

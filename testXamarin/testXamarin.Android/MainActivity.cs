@@ -6,6 +6,7 @@ using Android.OS;
 using Android.Content;
 using Android;
 using testXamarin.Services;
+using testXamarin.Models;
 
 namespace testXamarin.Droid
 {
@@ -24,7 +25,9 @@ namespace testXamarin.Droid
 
 			Xamarin.Essentials.Platform.Init(this, bundle);
 			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
-			IWebSocketService webSocket = new WebSocketService(loginInfo);
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
 			webSocket.Start();
 			webSocket.StartCheckingConnectivity();
 			LoadApplication(new App());

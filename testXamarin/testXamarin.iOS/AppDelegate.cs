@@ -6,6 +6,7 @@ using Foundation;
 using UIKit;
 using Xamarin.Forms;
 using testXamarin.Services;
+using testXamarin.Models;
 
 namespace testXamarin.iOS
 {
@@ -26,9 +27,11 @@ namespace testXamarin.iOS
         {
             global::Xamarin.Forms.Forms.Init();
 
-            ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
-            IWebSocketService webSocket = new WebSocketService(loginInfo);
-            webSocket.Start();
+			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
+			webSocket.Start();
             webSocket.StartCheckingConnectivity();
 
             LoadApplication(new App());

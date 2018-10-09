@@ -10,58 +10,16 @@ using Xamarin.Essentials;
 [assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedBaseDataStore))]
 namespace testXamarin.Services
 {
-	class SharedBaseDataStore : IDataStore<Base>
+	public class SharedBaseDataStore : IDataStore<Base>
 	{
-		List<Base> items;
-		List<Base> bases;
-
 		public SharedBaseDataStore()
 		{
-			items = new List<Base>();
-			var mockItems = new List<Base>
-			{
-            };
-
-			foreach (var item in mockItems)
-			{
-				items.Add(item);
-			}
-
-		}
-
-		public async Task<bool> AddItemAsync(Base item)
-		{
-			items.Add(item);
-
-			return await Task.FromResult(true);
-		}
-
-		public async Task<bool> UpdateItemAsync(Base item)
-		{
-			var _item = bases.Where((Base arg) => arg.BaseNumber == item.BaseNumber).FirstOrDefault();
-			bases.Remove(_item);
-			bases.Add(item);
-			StoreBases(JsonConvert.SerializeObject(bases));
-			return await Task.FromResult(true);
-		}
-
-		public async Task<bool> DeleteItemAsync(Base item)
-		{
-			var _item = items.Where((Base arg) => arg.BaseNumber == item.BaseNumber).FirstOrDefault();
-			items.Remove(_item);
-
-			return await Task.FromResult(true);
-		}
-
-		public async Task<Base> GetItemAsync(byte id)
-		{
-			return await Task.FromResult(bases.FirstOrDefault(s => s.BaseNumber == id));
 		}
 
 		public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
 		{
 			var strBases = Preferences.Get(PreferencesService.Items.bases.ToString(), String.Empty);
-			bases = new List<Base>();
+			List<Base> bases = new List<Base>();
 			if (!string.IsNullOrEmpty(strBases))
 			{
 				bases = JsonConvert.DeserializeObject<List<Base>>(strBases);
@@ -69,13 +27,13 @@ namespace testXamarin.Services
 			return await Task.FromResult(bases);
 		}
 
-		public static void StoreBases(string Text)
+		public void StoreItems(string Text)
 		{
 			Preferences.Remove(PreferencesService.Items.bases.ToString());
 			Preferences.Set(PreferencesService.Items.bases.ToString(), Text);
 		}
 
-		public static void InsertBase(string Text)
+		public void InsertItem(string Text)
 		{			
 			try
 			{
@@ -90,7 +48,7 @@ namespace testXamarin.Services
 			
 		}
 
-		internal static void UpdateBaseStatus(string text)
+		public void UpdateItemStatus(string text)
 		{
 			try
 			{
@@ -110,7 +68,7 @@ namespace testXamarin.Services
 			catch (Exception e) { }
 		}
 
-		internal static void UpdateBaseCore(string text)
+		public void UpdateItemCore(string text)
 		{
             try
             {
@@ -136,7 +94,7 @@ namespace testXamarin.Services
 			catch (Exception e) { }
 		}
 
-		public static void RemoveBase(int number)
+		public void RemoveItem(int number)
 		{
 			try
 			{

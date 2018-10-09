@@ -56,5 +56,30 @@ namespace testXamarinXUnitTest
 		{
 			return await Task.FromResult(collars);
 		}
+
+		public void StoreItems(string Text)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void InsertItem(string text)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void UpdateItemCore(string text)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void UpdateItemStatus(string text)
+		{
+			throw new NotImplementedException();
+		}
+
+		public void RemoveItem(int number)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

@@ -25,7 +25,9 @@ namespace testXamarin.UWP
         {
             this.InitializeComponent();
             ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
-            IWebSocketService webSocket = new WebSocketService(loginInfo);
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
             webSocket.Start();
             webSocket.StartCheckingConnectivity();
             LoadApplication(new testXamarin.App());

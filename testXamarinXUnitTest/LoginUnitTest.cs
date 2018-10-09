@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
 using Xunit;
@@ -24,7 +25,10 @@ namespace testXamarinXUnitTest
 		public void SettingUsernamePropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			var loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()),new SharedLoginDataStore());
+			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -41,7 +45,10 @@ namespace testXamarinXUnitTest
 		public void SettingPasswordPropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			var loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
+			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -102,7 +109,10 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyUsernameHasDataTest()
 		{
-			ILoginService loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
+			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Username = "John"
@@ -116,7 +126,10 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyPasswordHasDataTest()
 		{
-			ILoginService loginService = new LoginService(new WebSocketService(new SharedLoginDataStore()), new SharedLoginDataStore());
+			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Password = "123456"

@@ -54,7 +54,9 @@ namespace testXamarin.Views
             if (item == null)
                 return;
 			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
-			IWebSocketService webSocket = new WebSocketService(loginDataStore);
+			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
+			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
+			IWebSocketService webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
 
 			if (webSocket.HasNetworkAccess() && !webSocket.HasServerDown())
             await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));

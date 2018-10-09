@@ -13,12 +13,16 @@ namespace testXamarin.Services
 		private static List<Collar> Collars { get; set; }
 		IWebSocketService webSocket;
 		ISharedLoginDataStore loginDataStore;
+		IDataStore<Base> baseDataStore;
+		IDataStore<Collar> collarDataStore;
 		IBLEService bleService;
 
 		public BackGroundSync()
 		{
 			loginDataStore = new SharedLoginDataStore();
-			webSocket = new WebSocketService(loginDataStore);
+			baseDataStore = new SharedBaseDataStore();
+			collarDataStore = new SharedCollarDataStore();
+			webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
 			bleService = new BLEService();
 		}
 
