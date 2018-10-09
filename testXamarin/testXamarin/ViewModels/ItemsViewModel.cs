@@ -32,20 +32,6 @@ namespace testXamarin.ViewModels
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
-			//MessagingCenter.Subscribe<SettingsPage, Base>(this, "AddItem", async (obj, item) =>
-			//{
-			//  var _item = item as Base;
-			//  Bases.Add(_item);
-			//  await BaseDataStore.AddItemAsync(_item);
-			//});
-
-			//MessagingCenter.Subscribe<SettingsPage, Collar>(this, "AddItem", async (obj, item) =>
-			//{
-			//	var _item = item as Collar;
-			//	Collars.Add(_item);
-			//	await CollarDataStore.AddItemAsync(_item);
-			//});
-
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
 				Bases = new ObservableCollection<Base>();
@@ -66,8 +52,6 @@ namespace testXamarin.ViewModels
 				BaseCore bc = item as BaseCore;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.Name = bc.Name;
-				//Bases.Remove(found);
-				//Bases.Add(found);
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>

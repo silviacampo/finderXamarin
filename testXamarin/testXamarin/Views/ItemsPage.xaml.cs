@@ -7,6 +7,7 @@ using testXamarin.ViewModels;
 using testXamarin.Services;
 using System.Collections.Specialized;
 using Xamarin.Essentials;
+using System.Collections.ObjectModel;
 
 namespace testXamarin.Views
 {
@@ -20,12 +21,7 @@ namespace testXamarin.Views
 
 		public ItemsPage()
         {
-            InitializeComponent();
-
-			BaseDataStore = DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
-		    CollarDataStore = DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
-
-		MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+            MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
@@ -34,9 +30,11 @@ namespace testXamarin.Views
                 });
             });
 
-			BindingContext = viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore);
+			BindingContext = viewModel;
 
-			
+			InitializeComponent();
+
 		}
 
 		async void OnBaseSelected(object sender, SelectedItemChangedEventArgs args)
