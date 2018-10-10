@@ -104,49 +104,57 @@ namespace testXamarin.Services
 							try
 							{
 								if (bases != null)
+								if (scanResult.Device.Name != null)
 								// Once finding the device/scanresult you want
 								if (bases.Exists(c=>c.HWId == scanResult.Device.Name))
 								{
 									var device = scanResult.Device;
-									var b = bases.Find(c => c.HWId == scanResult.Device.Name);
-									device.Connect();
-									//notify interface
 									if (!devicesBLE.Contains(device))
 									{
+										device.Connect();
+										
 										devicesBLE.Add(device);
+
+										var b = bases.Find(c => c.HWId == scanResult.Device.Name);
 										b.IsConnected = true;
 										//send the messages with the status
+
+										device.WhenDisconnected().Subscribe(observer =>
+										{
+											//notify interface
+											devicesBLE.Remove(device);
+											b.IsConnected = false;
+											//send the messages with the status
+											//rescan
+
+										});
+										device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
+										{
+											GattCharacteristic gc = new GattCharacteristic(characteristic);
+											if (characteristic.CanRead())
+											{
+												gc.DoReadAsync();
+											}
+											//var result = await characteristic.Read(); // use result.Data to see response
+
+											byte[] bytes = new byte[] { 1, 0, 1 };
+											characteristic.Write(bytes);
+
+											characteristic.EnableNotifications();
+											characteristic.WhenNotificationReceived().Subscribe(newresult =>
+											{
+												//var test5 = result.Data;
+												//Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
+												//backGroundTask.UpdateCollarGPS();											
+											});
+										});
+
 										if (bases.TrueForAll(a => a.IsConnected))
 										{
 											CrossBleAdapter.Current.StopScan();
 										}
 									}
-									device.WhenDisconnected().Subscribe(observer =>
-									{
-										//notify interface
-										devicesBLE.Remove(device);
-										b.IsConnected = false;
-										//send the messages with the status
-										//rescan
 
-									}
-									);
-									device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
-									{
-										// read, write, or subscribe to notifications here
-										var result = characteristic.Read(); // use result.Data to see response
-
-										byte[] bytes = new byte[] { 1, 0, 1 };
-										characteristic.Write(bytes);
-
-										characteristic.EnableNotifications();
-										characteristic.WhenNotificationReceived().Subscribe(newresult =>
-										{
-											//var test5 = result.Data;
-											//Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
-											//backGroundTask.UpdateCollarGPS();											
-										});
-									});
 								}
 							}
 							catch (Exception e)

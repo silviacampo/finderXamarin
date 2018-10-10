@@ -30,6 +30,10 @@ namespace testXamarin.Droid
 			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
 			webSocket.Start();
 			webSocket.StartCheckingConnectivity();
+
+			IBLEService bleService = new BLEService(baseDataStore, collarDataStore);
+			bleService.Start();
+
 			LoadApplication(new App());
 
             this.RequestPermissions(new[]
