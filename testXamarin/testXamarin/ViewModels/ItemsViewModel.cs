@@ -115,11 +115,16 @@ namespace testXamarin.ViewModels
 				Collars.Remove(found);
 			});
 
-			MessagingCenter.Subscribe<IBLEService, Base>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 			{
-				Base b = item as Base;
-				Bases.RemoveAt(Bases.IndexOf(b));
-				Bases.Add(b);
+				BaseStatus bc = item as BaseStatus;
+				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+				found.IsConnected = bc.IsConnected;
+				found.IsCharging = bc.IsCharging;
+				found.IsPlugged = bc.IsPlugged;
+				found.Battery = bc.Battery;
+				found.HasBattery = bc.HasBattery;
+				found.Radio = bc.Radio;
 			});
 
 			MessagingCenter.Subscribe<IBLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>

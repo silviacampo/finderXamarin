@@ -1,4 +1,5 @@
-﻿using Plugin.BluetoothLE;
+﻿using Newtonsoft.Json;
+using Plugin.BluetoothLE;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -117,36 +118,56 @@ namespace testXamarin.Services
 
 										var b = bases.Find(c => c.HWId == scanResult.Device.Name);
 										b.IsConnected = true;
-										//send the messages with the status
+										BaseStatus bs = new BaseStatus
+										{
+											BaseNumber = b.BaseNumber,
+											IsConnected = b.IsConnected,
+											IsCharging = false,
+											IsPlugged = false,
+											Battery = 0,
+											HasBattery = false,
+											Radio = 0
+											};
+										MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(),bs);
 
 										device.WhenDisconnected().Subscribe(observer =>
 										{
 											//notify interface
 											devicesBLE.Remove(device);
 											b.IsConnected = false;
-											//send the messages with the status
+											BaseStatus bst = new BaseStatus
+											{
+												BaseNumber = b.BaseNumber,
+												IsConnected = b.IsConnected,
+												IsCharging = false,
+												IsPlugged = false,
+												Battery = 0,
+												HasBattery = false,
+												Radio = 0
+											};
+											MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
 											//rescan
 
 										});
 										device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
 										{
 											GattCharacteristic gc = new GattCharacteristic(characteristic);
-											if (characteristic.CanRead())
-											{
-												gc.DoReadAsync();
-											}
+											//if (characteristic.CanRead())
+											//{
+											//	gc.DoReadAsync();
+											//}
 											//var result = await characteristic.Read(); // use result.Data to see response
 
 											byte[] bytes = new byte[] { 1, 0, 1 };
 											characteristic.Write(bytes);
 
-											characteristic.EnableNotifications();
-											characteristic.WhenNotificationReceived().Subscribe(newresult =>
-											{
+											//characteristic.EnableNotifications();
+											//characteristic.WhenNotificationReceived().Subscribe(newresult =>
+											//{
 												//var test5 = result.Data;
 												//Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
 												//backGroundTask.UpdateCollarGPS();											
-											});
+											//});
 										});
 
 										if (bases.TrueForAll(a => a.IsConnected))

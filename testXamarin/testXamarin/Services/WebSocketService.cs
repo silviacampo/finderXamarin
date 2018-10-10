@@ -41,6 +41,11 @@ namespace testXamarin.Services
 			_loginDataStore = loginDataStore;
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
+
+			MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+			{
+				SendBaseStatus(item);
+			});
 		}
 
 		public bool HasConnectionOpen()
@@ -92,14 +97,14 @@ namespace testXamarin.Services
 			return HasConnectionOpen();
 		}
 
-		public void SendBaseConnected(Base b)
+		public void SendBaseStatus(BaseStatus b)
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
 					MessagDateTime = DateTime.Now,
-					Type = WSMessageType.Base,
+					Type = WSMessageType.BaseStatus,
 					Text = JsonConvert.SerializeObject(b),
 					UserId = username
 				};

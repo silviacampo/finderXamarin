@@ -58,13 +58,6 @@ namespace testXamarin.Services
 			wssConnected = v;
 			bleService.WSSConnected(v);
 		}
-
-		public void UpdateDevicesConnected(Base b)
-		{
-			Bases.Add(b);
-			webSocket.SendBaseConnected(b);
-		}
-
 		public void UpdateCollarGPS()
 		{
 			MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
