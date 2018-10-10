@@ -76,7 +76,7 @@ namespace testXamarinXUnitTest
 			MessagingCenter.Send<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), b);
 		}
 
-		internal void SendBaseStatus(BaseStatus b)
+		public void SendBaseStatus(BaseStatus b)
 		{
 			MessagingCenter.Send<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), b);
 		}
