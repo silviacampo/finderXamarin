@@ -55,8 +55,8 @@ namespace testXamarin.Views
 			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
 			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
 			IWebSocketService webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
-
-			if (webSocket.HasNetworkAccess() && !webSocket.HasServerDown())
+			ILoginService loginservice = new LoginService(webSocket, loginDataStore);
+			if (webSocket.HasNetworkAccess() && loginservice.IsValidated()) // && !webSocket.HasServerDown())
             await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
 			else
 			await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(item)));
