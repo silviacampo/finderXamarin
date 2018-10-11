@@ -34,6 +34,9 @@ namespace testXamarin.iOS
 			webSocket.Start();
             webSocket.StartCheckingConnectivity();
 
+            IBLEService bleService = new BLEService(baseDataStore, collarDataStore);
+            bleService.Start();
+
             LoadApplication(new App());
 
 			//https://xamarinhelp.com/xamarin-background-tasks/

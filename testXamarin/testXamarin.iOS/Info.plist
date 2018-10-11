@@ -52,10 +52,11 @@
 	<array>
 		<string>location</string>
 		<string>bluetooth-central</string>
+		<string>bluetooth-peripheral</string>
 		<string>fetch</string>
 	</array>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>YOUR CUSTOM MESSAGE</string>
+	<string>finder application</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>This app needs access location when open.</string>
 	<key>CFBundleName</key>

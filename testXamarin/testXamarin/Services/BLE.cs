@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
+using Xamarin.Essentials;
 using Xamarin.Forms;
 
 namespace testXamarin.Services
@@ -98,101 +99,113 @@ namespace testXamarin.Services
 			{
 				if (CrossBleAdapter.Current != null)
 				{
-					CrossBleAdapter.Current.SetAdapterState(true);
+                    if (DeviceInfo.Platform != "iOS")
+                        CrossBleAdapter.Current.SetAdapterState(true);
 					if (!CrossBleAdapter.Current.IsScanning)
 					{
-						var scan = CrossBleAdapter.Current.Scan();
-						scan.Subscribe(scanResult =>
-						{
-							try
-							{
-								if (bases != null)
-									if (scanResult.Device.Name != null)
-										// Once finding the device/scanresult you want
-										if (bases.Exists(c => c.HWId == scanResult.Device.Name))
-										{
-											var device = scanResult.Device;
-											if (!devicesBLE.Contains(device))
-											{
-												device.Connect();
+                        CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer => 
+                        {
+                            if (CrossBleAdapter.Current.Status != AdapterStatus.Unknown)
+                            {
+                                var scan = CrossBleAdapter.Current.Scan();
+                                scan.Subscribe(scanResult =>
+                                {
+                                    try
+                                    {
+                                        if (bases != null)
+                                            if (scanResult.Device.Name != null)
+                                                // Once finding the device/scanresult you want
+                                                if (bases.Exists(c => c.HWId == scanResult.Device.Name))
+                                                {
+                                                    var device = scanResult.Device;
+                                                    if (!devicesBLE.Contains(device))
+                                                    {
+                                                        device.Connect();
 
-												devicesBLE.Add(device);
+                                                        devicesBLE.Add(device);
 
-												var b = bases.Find(c => c.HWId == scanResult.Device.Name);
-												b.IsConnected = true;
-												BaseStatus bs = new BaseStatus
-												{
-													BaseNumber = b.BaseNumber,
-													IsConnected = b.IsConnected,
-													IsCharging = false,
-													IsPlugged = false,
-													Battery = 0,
-													HasBattery = false,
-													Radio = 0
-												};
-												MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+                                                        var b = bases.Find(c => c.HWId == scanResult.Device.Name);
+                                                        b.IsConnected = true;
+                                                        BaseStatus bs = new BaseStatus
+                                                        {
+                                                            BaseNumber = b.BaseNumber,
+                                                            IsConnected = b.IsConnected,
+                                                            IsCharging = false,
+                                                            IsPlugged = false,
+                                                            Battery = 0,
+                                                            HasBattery = false,
+                                                            Radio = 0
+                                                        };
+                                                        MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
 
-												device.WhenDisconnected().Subscribe(observer =>
-												{
-													devicesBLE.Remove(device);
-													b.IsConnected = false;
-													BaseStatus bst = new BaseStatus
-													{
-														BaseNumber = b.BaseNumber,
-														IsConnected = b.IsConnected,
-														IsCharging = false,
-														IsPlugged = false,
-														Battery = 0,
-														HasBattery = false,
-														Radio = 0
-													};
-													MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
-													//rescan
-													if (!bases.TrueForAll(a => a.IsConnected))
-													{
-														scan = CrossBleAdapter.Current.Scan(); 
-													}
-												});
-												//device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
-												//{
-												//	GattCharacteristic gc = new GattCharacteristic(characteristic);
-												//	if (characteristic.CanRead())
-												//	{
-												//		gc.DoReadAsync();
-												//	}
-												//	if (characteristic.CanWrite()) {
-												//		byte[] bytes = new byte[] { 1, 0, 1 };
-												//		gc.DoWrite(bytes);
-												//	}
-												//	if (characteristic.CanNotify()) {
-												//		gc.ToggleNotify();
-												//	}
-												//	//var result = await characteristic.Read(); // use result.Data to see response
+                                                        device.WhenDisconnected().Subscribe(obs =>
+                                                        {
+                                                            devicesBLE.Remove(device);
+                                                            b.IsConnected = false;
+                                                            BaseStatus bst = new BaseStatus
+                                                            {
+                                                                BaseNumber = b.BaseNumber,
+                                                                IsConnected = b.IsConnected,
+                                                                IsCharging = false,
+                                                                IsPlugged = false,
+                                                                Battery = 0,
+                                                                HasBattery = false,
+                                                                Radio = 0
+                                                            };
+                                                            MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
+                                                            //rescan
+                                                    if (!bases.TrueForAll(a => a.IsConnected) && !CrossBleAdapter.Current.IsScanning)
+                                                            {
+                                                                scan = CrossBleAdapter.Current.Scan();
+                                                            }
+                                                        });
+                                                        //device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
+                                                        //{
+                                                        //  GattCharacteristic gc = new GattCharacteristic(characteristic);
+                                                        //  if (characteristic.CanRead())
+                                                        //  {
+                                                        //      gc.DoReadAsync();
+                                                        //  }
+                                                        //  if (characteristic.CanWrite()) {
+                                                        //      byte[] bytes = new byte[] { 1, 0, 1 };
+                                                        //      gc.DoWrite(bytes);
+                                                        //  }
+                                                        //  if (characteristic.CanNotify()) {
+                                                        //      gc.ToggleNotify();
+                                                        //  }
+                                                        //  //var result = await characteristic.Read(); // use result.Data to see response
 
 
 
-												//	//characteristic.EnableNotifications();
-												//	//characteristic.WhenNotificationReceived().Subscribe(newresult =>
-												//	//{
-												//		//var test5 = result.Data;
-												//		//Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
-												//		//backGroundTask.UpdateCollarGPS();											
-												//	//});
-												//});
+                                                        //  //characteristic.EnableNotifications();
+                                                        //  //characteristic.WhenNotificationReceived().Subscribe(newresult =>
+                                                        //  //{
+                                                        //      //var test5 = result.Data;
+                                                        //      //Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
+                                                        //      //backGroundTask.UpdateCollarGPS();                                         
+                                                        //  //});
+                                                        //});
 
-												if (bases.TrueForAll(a => a.IsConnected))
-												{
-													CrossBleAdapter.Current.StopScan();
-												}
-											}
+                                                        if (bases.TrueForAll(a => a.IsConnected))
+                                                        {
+                                                            CrossBleAdapter.Current.StopScan();
+                                                        }
+                                                    }
 
-										}
-							}
-							catch (Exception e)
-							{
-								var testerror = e.Message;
-							}
-						});
+                                                }
+                                    }
+                                    catch (Exception e)
+                                    {
+                                        var testerror = e.Message;
+                                    }
+                                });
+
+                            }
+                               
+                        }
+                                                                            );
+
+						
 					}
 
 					var test1 = CrossBleAdapter.Current.Status;
@@ -201,6 +214,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
+                var error = e;
 			}
 		}
 
