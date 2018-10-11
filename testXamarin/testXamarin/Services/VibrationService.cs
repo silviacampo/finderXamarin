@@ -12,7 +12,8 @@ namespace testXamarin.Services
 			try
 			{
 				// Use default vibration length
-				Vibration.Vibrate();
+				var duration = TimeSpan.FromSeconds(0.5);
+				Vibration.Vibrate(duration);
 			}
 			catch (FeatureNotSupportedException ex)
 			{
