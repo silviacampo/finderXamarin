@@ -15,7 +15,7 @@ namespace testXamarin.Services
 	{
 		public static List<Base> bases; //baseNumber, HWId, IsConnected
 		public static List<Collar> collars; //collarNumber, HWId, baseNumber, IsConnected
-		public static List<IDevice> devicesBLE;
+		public static List<string> devicesBLE;
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 
@@ -24,7 +24,7 @@ namespace testXamarin.Services
 		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (devicesBLE == null)
-				devicesBLE = new List<IDevice>();
+				devicesBLE = new List<string>();
 
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
@@ -117,12 +117,12 @@ namespace testXamarin.Services
                                                 // Once finding the device/scanresult you want
                                                 if (bases.Exists(c => c.HWId == scanResult.Device.Name))
                                                 {
-                                                    var device = scanResult.Device;
-                                                    if (!devicesBLE.Contains(device))
+                                                    IDevice device = scanResult.Device;
+                                                    if (!devicesBLE.Contains(device.Name))
                                                     {
                                                         device.Connect();
 
-                                                        devicesBLE.Add(device);
+                                                        devicesBLE.Add(device.Name);
 
                                                         var b = bases.Find(c => c.HWId == scanResult.Device.Name);
                                                         b.IsConnected = true;
@@ -140,27 +140,32 @@ namespace testXamarin.Services
 
                                                         device.WhenDisconnected().Subscribe(obs =>
                                                         {
-                                                            devicesBLE.Remove(device);
-                                                            b.IsConnected = false;
-                                                            BaseStatus bst = new BaseStatus
-                                                            {
-                                                                BaseNumber = b.BaseNumber,
-                                                                IsConnected = b.IsConnected,
-                                                                IsCharging = false,
-                                                                IsPlugged = false,
-                                                                Battery = 0,
-                                                                HasBattery = false,
-                                                                Radio = 0
-                                                            };
-                                                            MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
-                                                            //rescan
-                                                    if (!bases.TrueForAll(a => a.IsConnected) && !CrossBleAdapter.Current.IsScanning)
-                                                            {
-                                                                scan = CrossBleAdapter.Current.Scan();
-                                                            }
+															if (devicesBLE.Contains(obs.Name)) {
+																devicesBLE.Remove(obs.Name);
+																b.IsConnected = false;
+																BaseStatus bst = new BaseStatus
+																{
+																	BaseNumber = b.BaseNumber,
+																	IsConnected = b.IsConnected,
+																	IsCharging = false,
+																	IsPlugged = false,
+																	Battery = 0,
+																	HasBattery = false,
+																	Radio = 0
+																};
+																obs = null;
+																MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
+																//rescan
+																if (!bases.TrueForAll(a => a.IsConnected) && !CrossBleAdapter.Current.IsScanning)
+																{
+																	scan = CrossBleAdapter.Current.Scan();
+																}
+															}
+															
                                                         });
                                                         //device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
                                                         //{
+														// if (device.IsConnected())
                                                         //  GattCharacteristic gc = new GattCharacteristic(characteristic);
                                                         //  if (characteristic.CanRead())
                                                         //  {

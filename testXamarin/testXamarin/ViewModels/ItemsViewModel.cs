@@ -125,6 +125,7 @@ namespace testXamarin.ViewModels
 				found.Battery = bc.Battery;
 				found.HasBattery = bc.HasBattery;
 				found.Radio = bc.Radio;
+				VibrationService.Vibrate();
 			});
 
 			MessagingCenter.Subscribe<IBLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
@@ -132,6 +133,7 @@ namespace testXamarin.ViewModels
 				Collar b = item as Collar;
 				Collars.RemoveAt(Collars.IndexOf(b));
 				Collars.Add(b);
+				VibrationService.Vibrate();
 			});
 		}
 
