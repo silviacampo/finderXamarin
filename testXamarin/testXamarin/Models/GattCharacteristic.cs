@@ -26,12 +26,19 @@ namespace testXamarin.Models
 				);
 		}
 
-		public async Task DoReadAsync()
+		public void DoRead()
 		{
-			var result = await Characteristic.Read();
-			byte[] datainbytes = result.Data;
-			string dataStr = Encoding.UTF8.GetString(result.Data, 0, result.Data.Length);
+				try
+				{
+					Characteristic.Read().Subscribe(
+					x => SaveReadValue(x, true)
+				);
+				}
+				catch (Exception ex) {
+					var test = ex.Message;
+				}
 		}
+
 
 		string myvalue;
 		void SaveReadValue(CharacteristicGattResult result, bool fromUtf8)

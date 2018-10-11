@@ -168,33 +168,34 @@ namespace testXamarin.Services
 
 														});
 
-														//device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
-														//{
+														device.WhenAnyCharacteristicDiscovered().Subscribe( characteristic =>
+														{
 														// if (device.IsConnected())
-														//  GattCharacteristic gc = new GattCharacteristic(characteristic);
-														//  if (characteristic.CanRead())
-														//  {
-														//      gc.DoReadAsync();
-														//  }
-														//  if (characteristic.CanWrite()) {
-														//      byte[] bytes = new byte[] { 1, 0, 1 };
-														//      gc.DoWrite(bytes);
-														//  }
-														//  if (characteristic.CanNotify()) {
-														//      gc.ToggleNotify();
-														//  }
+														  GattCharacteristic gc = new GattCharacteristic(characteristic);
+														  if (characteristic.CanRead())
+														  {
+														     gc.DoRead();
+														  }
+														  if (characteristic.CanWrite()) {
+														      byte[] bytes = new byte[] { 1, 0, 1 };
+														      gc.DoWrite(bytes);
+														  }
+														  if (characteristic.CanNotify()) {
+
+																characteristic.EnableNotifications();
+																characteristic.WhenNotificationReceived().Subscribe(newresult =>
+																{
+																	var t = newresult.Data;
+																											                                      
+																});
+																gc.ToggleNotify();
+														  }
 														//  //var result = await characteristic.Read(); // use result.Data to see response
 
 
 
-														//  //characteristic.EnableNotifications();
-														//  //characteristic.WhenNotificationReceived().Subscribe(newresult =>
-														//  //{
-														//      //var test5 = result.Data;
-														//      //Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
-														//      //backGroundTask.UpdateCollarGPS();                                         
-														//  //});
-														//});
+														  
+														});
 
 														if (bases.TrueForAll(a => a.IsConnected))
                                                         {
