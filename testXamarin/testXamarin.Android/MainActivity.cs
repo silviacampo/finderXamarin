@@ -7,13 +7,17 @@ using Android.Content;
 using Android;
 using testXamarin.Services;
 using testXamarin.Models;
+//using Java.Lang;
 
 namespace testXamarin.Droid
 {
 	[Activity(Label = "testXamarin", Icon = "@drawable/icon", Theme = "@style/MainTheme", MainLauncher = true, ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation)]
     public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
     {
-        protected override void OnCreate(Bundle bundle)
+		private Intent ServiceIntent;
+		private PeriodicService Service;
+
+		protected override void OnCreate(Bundle bundle)
         {
             TabLayoutResource = Resource.Layout.Tabbar;
             ToolbarResource = Resource.Layout.Toolbar;
@@ -51,9 +55,37 @@ namespace testXamarin.Droid
             
             var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
             alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3000 * 100, pending); // + 3 * 100
+
+			Service = new PeriodicService();
+			ServiceIntent = new Intent(this, Service.Class);
+			if (!IsMyServiceRunning(Service.Class))
+			{
+				StartService(ServiceIntent);
+			}
 		}
 
-        public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
+
+
+		private bool IsMyServiceRunning(Java.Lang.Class serviceClass)
+		{
+			ActivityManager manager = (ActivityManager) GetSystemService(Context.ActivityService);
+			foreach (ActivityManager.RunningServiceInfo service in manager.GetRunningServices(int.MaxValue))
+			{
+				if (serviceClass.Name == service.Service.ClassName)
+				{
+					return true;
+				}
+			}
+			return false;
+		}
+
+		protected override void OnDestroy()
+		{
+			StopService(ServiceIntent);
+			base.OnDestroy();
+		}
+
+		public override void OnRequestPermissionsResult(int requestCode, string[] permissions, [GeneratedEnum] Android.Content.PM.Permission[] grantResults)
         {
             Xamarin.Essentials.Platform.OnRequestPermissionsResult(requestCode, permissions, grantResults);
 

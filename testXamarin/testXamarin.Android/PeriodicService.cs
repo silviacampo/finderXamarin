@@ -16,6 +16,7 @@ namespace testXamarin.Droid
 	[Service]
 	public class PeriodicService : Service
 	{
+
 		public override IBinder OnBind(Intent intent)
 		{
 			return null;
