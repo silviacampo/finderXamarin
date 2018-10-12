@@ -31,6 +31,10 @@ namespace testXamarin.UWP
 			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
             webSocket.Start();
             webSocket.StartCheckingConnectivity();
+
+            IBLEService bleService = new BLEService(baseDataStore, collarDataStore);
+            bleService.Start();
+
             LoadApplication(new testXamarin.App());
 
 			if (IsRegistered())

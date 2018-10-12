@@ -177,8 +177,8 @@ namespace testXamarin.Services
 														     gc.DoRead();
 														  }
 														  if (characteristic.CanWrite()) {
-														      byte[] bytes = new byte[] { 1, 0, 1 };
-														      gc.DoWrite(bytes);
+														      //byte[] bytes = new byte[] { 1, 0, 1 };
+														      //gc.DoWrite(bytes);
 														  }
 														  if (characteristic.CanNotify()) {
 
