@@ -40,7 +40,9 @@ namespace testXamarin.Droid
 
 			LoadApplication(new App());
 
-            this.RequestPermissions(new[]
+
+
+			this.RequestPermissions(new[]
            {
                 Manifest.Permission.AccessCoarseLocation,
                 Manifest.Permission.BluetoothPrivileged,
@@ -50,17 +52,17 @@ namespace testXamarin.Droid
 				Manifest.Permission.Vibrate
 			}, 0);
 
-            var alarmIntent = new Intent(this, typeof(BackgroundReceiver));
-			var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
+            //var alarmIntent = new Intent(this, typeof(BackgroundReceiver));
+			//var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
             
-            var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
-            alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3000 * 100, pending); // + 3 * 100
+            //var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
+            //alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3000 * 100, pending); // + 3 * 100
 
 			Service = new PeriodicService();
 			ServiceIntent = new Intent(this, Service.Class);
 			if (!IsMyServiceRunning(Service.Class))
 			{
-				StartService(ServiceIntent);
+				//StartService(ServiceIntent);
 			}
 		}
 
