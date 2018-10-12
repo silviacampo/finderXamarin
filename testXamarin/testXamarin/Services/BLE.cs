@@ -21,6 +21,9 @@ namespace testXamarin.Services
 
 		private static bool wssConnected;
 
+		public const string receivingService = "Generic Attribute";
+		public const string sendingService = "Link Loss";
+
 		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (devicesBLE == null)
@@ -172,29 +175,30 @@ namespace testXamarin.Services
 														{
 														// if (device.IsConnected())
 														  GattCharacteristic gc = new GattCharacteristic(characteristic);
-														  if (characteristic.CanRead())
-														  {
-														     gc.DoRead();
-														  }
-														  if (characteristic.CanWrite()) {
-														      //byte[] bytes = new byte[] { 1, 0, 1 };
-														      //gc.DoWrite(bytes);
-														  }
-														  if (characteristic.CanNotify()) {
-
-																characteristic.EnableNotifications();
-																characteristic.WhenNotificationReceived().Subscribe(newresult =>
+															if (characteristic.Service.Description == receivingService) {
+																if (characteristic.CanNotify())
 																{
-																	var t = newresult.Data;
-																											                                      
-																});
-																gc.ToggleNotify();
-														  }
-														//  //var result = await characteristic.Read(); // use result.Data to see response
+																	characteristic.EnableNotifications();
+																	characteristic.WhenNotificationReceived().Subscribe(res =>
+																	{
+																		var t = res.Data;
 
+																	});
+																	gc.ToggleNotify();
+																}
+															}
+															if (characteristic.Service.Description == sendingService)
+															{
+																byte[] bytes = new byte[] { 0 };
+																gc.DoWrite(bytes);
+															}
 
-
-														  
+															if (characteristic.Service.Description == "Generic Access") {
+																if (characteristic.CanRead())
+																{
+																	//gc.DoRead();
+																}
+															}
 														});
 
 														if (bases.TrueForAll(a => a.IsConnected))
