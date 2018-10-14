@@ -34,10 +34,7 @@ namespace testXamarin.Droid
 			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
 			webSocket.Start();
 			webSocket.StartCheckingConnectivity();
-
-			IBLEService bleService = new BLEService(baseDataStore, collarDataStore);
-			bleService.Start();
-
+            
 			LoadApplication(new App());
 
 
@@ -58,7 +55,7 @@ namespace testXamarin.Droid
             //var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
             //alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 3000 * 100, pending); // + 3 * 100
 
-			Service = new PeriodicService();
+			Service = new PeriodicService(this);
 			ServiceIntent = new Intent(this, Service.Class);
 			if (!IsMyServiceRunning(Service.Class))
 			{

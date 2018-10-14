@@ -33,9 +33,9 @@ namespace testXamarin.Services
 			User u = loginDataStore.GetCredentials();
 			if (!u.Away)
 			{
-				bleService.Start();
 				webSocket.Start();
-			}
+                bleService.Start();
+            }
 			else {
 				bleService.Stop();
 				webSocket.StopAsync();

@@ -10,6 +10,7 @@ using Android.Runtime;
 using Android.Views;
 using Android.Widget;
 using Java.Util;
+using testXamarin.Services;
 using Xamarin.Forms;
 
 namespace testXamarin.Droid
@@ -17,9 +18,18 @@ namespace testXamarin.Droid
 	[Service]
 	public class PeriodicService : Service
 	{
-		public int counter = 0;
+        private Context mainActivity;
 
-		public override IBinder OnBind(Intent intent)
+        public PeriodicService()
+        {
+        }
+
+        public PeriodicService(Context mainActivity)
+        {
+            this.mainActivity = mainActivity;
+        }
+
+        public override IBinder OnBind(Intent intent)
 		{
 			return null;
 		}
@@ -27,9 +37,20 @@ namespace testXamarin.Droid
 		public override StartCommandResult OnStartCommand(Intent intent, StartCommandFlags flags, int startId)
 		{
 			// From shared code or in your PCL
-			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
-			startTimer();
-			return StartCommandResult.NotSticky;
+
+            Toast.MakeText(this, "Received intent!", ToastLength.Short).Show();
+            MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
+            //PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
+            //PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
+            //wakeLock.Acquire();
+
+            MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
+            // From shared code
+            BackGroundSync backGroundTask = new BackGroundSync();
+            backGroundTask.Start();
+            //wakeLock.Release();
+
+            return StartCommandResult.NotSticky;
 		}
 
 		public override void OnDestroy()
@@ -37,30 +58,6 @@ namespace testXamarin.Droid
 			base.OnDestroy();
 			Intent broadcastIntent = new Intent(this, typeof(BackgroundReceiver));
 			SendBroadcast(broadcastIntent);
-			stoptimertask();
 		}
-
-		private Timer timer;
-		private TimerTask timerTask;
-		long oldTime = 0;
-		public void startTimer()
-		{
-			//set a new Timer
-			timer = new Timer();
-
-			//schedule the timer, to wake up every 1 second
-			timer.Schedule(timerTask, 1000, 1000); //
-		}
-
-	public void stoptimertask()
-	{
-		//stop the timer, if it's not already null
-		if (timer != null)
-		{
-			timer.Cancel();
-			timer = null;
-		}
-	}
-
 }
 }
