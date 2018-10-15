@@ -39,7 +39,7 @@ namespace testXamarin.Droid
 			// From shared code or in your PCL
 
             Toast.MakeText(this, "Received intent!", ToastLength.Short).Show();
-            MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
+            //MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
             //PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
             //PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
             //wakeLock.Acquire();
@@ -47,7 +47,7 @@ namespace testXamarin.Droid
             MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
             // From shared code
             BackGroundSync backGroundTask = new BackGroundSync();
-            backGroundTask.Start();
+            //backGroundTask.Start();
             //wakeLock.Release();
 
             return StartCommandResult.NotSticky;

@@ -59,7 +59,7 @@ namespace testXamarin.Droid
 			ServiceIntent = new Intent(this, Service.Class);
 			if (!IsMyServiceRunning(Service.Class))
 			{
-				//StartService(ServiceIntent);
+				StartService(ServiceIntent);
 			}
 		}
 
