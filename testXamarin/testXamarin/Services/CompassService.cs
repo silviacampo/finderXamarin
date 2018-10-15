@@ -6,7 +6,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public class CompassService
+	public class CompassService: ICompassService
     {
 		// Set speed delay for monitoring changes.
 		SensorSpeed speed = SensorSpeed.Normal;
