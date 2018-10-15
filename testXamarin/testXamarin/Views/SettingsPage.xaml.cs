@@ -25,7 +25,7 @@ namespace testXamarin.Views
 			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
 			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
 			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
-			IWebSocketService webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
+			webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
 			ILoginService _loginService = new LoginService(webSocket, _loginDataStore);
 			bleService = new BLEService(_baseDataStore, _collarDataStore);
 			vm = new SettingsViewModel(_loginService);

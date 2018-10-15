@@ -408,7 +408,7 @@ namespace testXamarin.Services
 				cts = new CancellationTokenSource();
 				var result = await OpenConnection(username, password);
 				return result;
-			}).Result;
+			}).Result;			
 		}
 	}
 }
