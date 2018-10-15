@@ -56,7 +56,6 @@ namespace testXamarin.Views
 
 		async void Save_Clicked(object sender, EventArgs e)
         {
-			//MessagingCenter.Send(this, "AddItem", Item);
 			if (string.IsNullOrEmpty(Item.Username) || string.IsNullOrEmpty(Item.Password))
 			{
 				vm.DisplayInvalidLoginPrompt();
@@ -67,6 +66,7 @@ namespace testXamarin.Views
 				bleService.Stop();
 				if (!Item.Away)
 					bleService.Start();
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
 				await Navigation.PopModalAsync();
 			}
 			else {

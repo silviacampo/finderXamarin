@@ -22,6 +22,7 @@ namespace testXamarin.Services
 			RemoveCollar,
 			RemoveBase,
 			NewCredentials,
+			UpdateLabel,
 		}
 
 		public enum Responses {
