@@ -7,7 +7,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public class GPSService
+	public class GPSService: IGPSService
     {
 		private bool mustStop = false;
 		private int gpsSleep = 30;
