@@ -390,15 +390,5 @@ namespace testXamarin.Services
 			await client.SendAsync(segmnet, WebSocketMessageType.Text, true, cts.Token);
 			Console.WriteLine($"Message sent");
 		}
-
-		public bool ReConnect(string username, string password, bool away)
-		{
-			return Task.Run(async () =>
-			{
-				await StopAsync();
-				var result = await OpenConnection(username, password);
-				return result;
-			}).Result;			
-		}
 	}
 }
