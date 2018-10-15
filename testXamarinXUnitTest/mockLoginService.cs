@@ -1,4 +1,5 @@
-﻿using testXamarin.Services;
+﻿using System.Threading.Tasks;
+using testXamarin.Services;
 
 namespace testXamarinXUnitTest
 {
@@ -10,15 +11,15 @@ namespace testXamarinXUnitTest
 
 		public bool IsValidated()
 		{
-			throw new System.NotImplementedException();
+			return true;
 		}
 
-        public void Logout()
-        {
-            throw new System.NotImplementedException();
-        }
-
         public bool Validate(string username, string password, bool away)
+		{
+			return username == "John" && password == "123456";
+		}
+
+		public bool ReValidate(string username, string password, bool away)
 		{
 			return username == "John" && password == "123456";
 		}

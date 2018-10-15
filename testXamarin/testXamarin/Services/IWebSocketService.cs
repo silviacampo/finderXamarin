@@ -8,8 +8,6 @@ namespace testXamarin.Services
 {
     public interface IWebSocketService
     {
-		bool HasServerDown();
-
 		void Start();
 		Task StopAsync();
 		Task<bool> OpenConnection(string u, string p);

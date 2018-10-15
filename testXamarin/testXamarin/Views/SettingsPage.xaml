@@ -9,11 +9,11 @@
     <ContentPage.Content>
         <StackLayout Spacing="20" Padding="15">
             <Label Text="Username" FontSize="Medium" />
-			<Entry x:Name="Username" Text="{Binding Item.Username}" FontSize="Small" />
+			<Entry x:Name="Username" Text="{Binding User.Username}" FontSize="Small" />
             <Label Text="Password" FontSize="Medium" />
-			<Entry x:Name="Password" Text="{Binding Item.Password}" FontSize="Small" IsPassword="True" />
+			<Entry x:Name="Password" Text="{Binding User.Password}" FontSize="Small" IsPassword="True" />
 			<Label Text="I'm away" FontSize="Medium" />
-			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding Item.Away}"></Switch>
+			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
 		</StackLayout>
     </ContentPage.Content>
 </ContentPage>

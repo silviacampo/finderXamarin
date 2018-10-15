@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace testXamarin.Services
 {
@@ -8,6 +9,6 @@ namespace testXamarin.Services
     {
 		bool IsValidated();
 		bool Validate(string username, string password, bool away);
-		void Logout();
+		bool ReValidate(string username, string password, bool away);
 	}
 }

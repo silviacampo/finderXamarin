@@ -1,13 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text;
 
 namespace testXamarin.Models
 {
-    public class User
-    {
-		public string Username { get; set; }
-		public string Password { get; set; }
-		public bool Away { get; set; }
+    public class User : INotifyPropertyChanged
+	{
+		public event PropertyChangedEventHandler PropertyChanged = delegate { };
+		private string username;
+		public string Username
+		{
+			get { return username; }
+			set
+			{
+				username = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Username"));
+			}
+		}
+
+		private string password;
+		public string Password
+		{
+			get { return password; }
+			set
+			{
+				password = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Password"));
+			}
+		}
+
+		private bool away;
+		public bool Away
+		{
+			get { return away; }
+			set
+			{
+				away = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Away"));
+			}
+		}
 	}
 }

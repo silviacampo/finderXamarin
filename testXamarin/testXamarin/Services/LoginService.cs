@@ -27,15 +27,33 @@ namespace testXamarin.Services
 			return !webSocket.HasNetworkAccess() || webSocket.HasConnectionOpen();
 		}
 
-		public void Logout()
+		public bool Validate(string username, string password, bool away = false)
 		{
-			webSocket.StopAsync();
+			return Task.Run(async () =>
+			{
+				var result = await Login(username, password, away);
+				if (result)
+					loginDataStore.StoreCreadentials(username, password, away);
+				return result;
+			}).Result;
 		}
 
-		public bool Validate(string username, string password, bool away = false) {
+		public bool ReValidate(string username, string password, bool away = false)
+		{
+			return Task.Run(async () =>
+			{
+				await Logout();
+				var result = await Login(username, password, away);
+				if (result)
+					loginDataStore.StoreCreadentials(username, password, away);
+				return result;
+			}).Result;
+		}
 
+		private async Task<bool> Login(string username, string password, bool away = false)
+		{
 			// Todo: remove
-			username = "SilviaCampo"; password = "As!123456";
+			//username = "SilviaCampo"; password = "As!123456";
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
@@ -43,14 +61,24 @@ namespace testXamarin.Services
 			}
 			if (!webSocket.HasNetworkAccess())
 			{
-				loginDataStore.StoreCreadentials(username, password, away);
 				return true;
 			}
-			bool open = Task.Run(() => webSocket.OpenConnection(username, password).Result).Result;
-			if (open || webSocket.HasServerDown()) {
-				loginDataStore.StoreCreadentials(username, password);
+			bool open = await webSocket.OpenConnection(username, password);
+			if (open)
+			{
+				return true;
 			}
-			return open || webSocket.HasServerDown();
+			else
+			{
+				return false;
+			}
+
 		}
+
+		private async Task Logout()
+		{
+			await webSocket.StopAsync();
+		}
+
 	}
 }

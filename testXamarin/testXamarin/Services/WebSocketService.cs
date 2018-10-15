@@ -79,8 +79,6 @@ namespace testXamarin.Services
 				Task.Run(async () =>
 				{
 					await StopAsync();
-					client = new ClientWebSocket();
-					cts = new CancellationTokenSource();
 					Start();
 				});
 			}
@@ -92,9 +90,9 @@ namespace testXamarin.Services
 			string hwGuid = SharedDeviceInfoDataStore.GetId();
 
 			username = u;
-			await ConnectToServerAsync(u, p, hwGuid);
+			bool result = await ConnectToServerAsync(u, p, hwGuid);
 
-			return HasConnectionOpen();
+			return result;
 		}
 
 		public void SendBaseStatus(BaseStatus b)
@@ -203,7 +201,6 @@ namespace testXamarin.Services
 
 		public async Task StopAsync()
 		{
-			//Todo not working, check disconnected in the website client
 			try
 			{
 				//await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
@@ -218,6 +215,8 @@ namespace testXamarin.Services
 				client.Dispose();
 				cts.Dispose();
 			}
+			client = new ClientWebSocket();
+			cts = new CancellationTokenSource();
 		}
 
 		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)
@@ -227,7 +226,6 @@ namespace testXamarin.Services
 				try
 				{
 					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + hwGuid;
-					ServerDown = false;
 					logger.Debug("web socket connect");
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					Console.WriteLine($"Websocket state {client.State}");
@@ -243,10 +241,10 @@ namespace testXamarin.Services
 				}
 				catch (Exception e) {
 					Console.WriteLine($"Websocket error {e.Message}");
-					if (e.Message == "Unable to connect to the remote server")
+					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
 					{
-						logger.Debug("flag server down");
-						ServerDown = true;
+						logger.Debug("wrong credentials or server down");
+						return false;
 					}
 					else if (e.Message == "The WebSocket has already been started.") { //closed
 						logger.Debug("new web socket from try catch");
@@ -382,12 +380,6 @@ namespace testXamarin.Services
 			}
 			}
 
-		private static bool ServerDown = false;
-		public bool HasServerDown()
-		{
-			return ServerDown;
-		}
-
 		public async void SendMessageAsync(string message)
 		{
 			string serialisedMessage = message;
@@ -404,8 +396,6 @@ namespace testXamarin.Services
 			return Task.Run(async () =>
 			{
 				await StopAsync();
-				client = new ClientWebSocket();
-				cts = new CancellationTokenSource();
 				var result = await OpenConnection(username, password);
 				return result;
 			}).Result;			

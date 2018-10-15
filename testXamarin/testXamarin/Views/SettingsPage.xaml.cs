@@ -14,10 +14,6 @@ namespace testXamarin.Views
     [XamlCompilation(XamlCompilationOptions.Compile)]
     public partial class SettingsPage : ContentPage
     {
-        public User Item { get; set; }
-		ISharedLoginDataStore loginDataStore;
-		IBLEService bleService;
-		IWebSocketService webSocket;
 		SettingsViewModel vm;
 
 		public SettingsPage()
@@ -25,19 +21,16 @@ namespace testXamarin.Views
 			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
 			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
 			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
-			webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
-			ILoginService _loginService = new LoginService(webSocket, _loginDataStore);
-			bleService = new BLEService(_baseDataStore, _collarDataStore);
-			vm = new SettingsViewModel(_loginService);
+			IWebSocketService webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
+			ILoginService loginService = new LoginService(webSocket, _loginDataStore);
+			IBLEService bleService = new BLEService(_baseDataStore, _collarDataStore);
+			
+			vm = new SettingsViewModel(loginService, bleService, _loginDataStore);
 			this.BindingContext = vm;
-			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Login, try again", "OK");
+			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Settings, try again", "OK");
 
 			InitializeComponent();
-			loginDataStore = new SharedLoginDataStore();
-			Item = loginDataStore.GetCredentials();
-
-			BindingContext = this;
-
+			
 			Username.Completed += (object sender, EventArgs e) =>
 			{
 				Password.Focus();
@@ -56,23 +49,8 @@ namespace testXamarin.Views
 
 		async void Save_Clicked(object sender, EventArgs e)
         {
-			if (string.IsNullOrEmpty(Item.Username) || string.IsNullOrEmpty(Item.Password))
-			{
-				vm.DisplayInvalidLoginPrompt();
-			}
-			else if (webSocket.ReConnect(Item.Username, Item.Password, Item.Away))
-			{
-				loginDataStore.StoreCreadentials(Item.Username, Item.Password, Item.Away);
-				bleService.Stop();
-				if (!Item.Away)
-					bleService.Start();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
+			if (vm.Submit())
 				await Navigation.PopModalAsync();
-			}
-			else {
-				vm.DisplayInvalidLoginPrompt();
-			}
-
         }
 	}
 }
