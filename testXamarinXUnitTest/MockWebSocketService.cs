@@ -115,5 +115,10 @@ namespace testXamarinXUnitTest
         {
             throw new NotImplementedException();
         }
-    }
+
+		public bool ReConnect(string username, string password, bool away)
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

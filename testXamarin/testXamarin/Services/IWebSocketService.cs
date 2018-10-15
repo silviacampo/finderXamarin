@@ -20,5 +20,6 @@ namespace testXamarin.Services
 		void SendCollarConnected(Collar c);
 		void SendConnectedDeviceInfo();
 		void StartCheckingConnectivity();
+		bool ReConnect(string username, string password, bool away);
 	}
 }

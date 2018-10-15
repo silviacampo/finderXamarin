@@ -7,6 +7,7 @@ using Xamarin.Forms.Xaml;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
+using System.Threading.Tasks;
 
 namespace testXamarin.Views
 {
@@ -15,15 +16,19 @@ namespace testXamarin.Views
     {
         public User Item { get; set; }
 		ISharedLoginDataStore loginDataStore;
+		IBLEService bleService;
+		IWebSocketService webSocket;
+		SettingsViewModel vm;
 
 		public SettingsPage()
         {
 			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
 			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
 			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
-			IWebSocketService _webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
-			ILoginService _loginService = new LoginService(_webSocket, _loginDataStore);
-			var vm = new SettingsViewModel(_loginService);
+			IWebSocketService webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
+			ILoginService _loginService = new LoginService(webSocket, _loginDataStore);
+			bleService = new BLEService(_baseDataStore, _collarDataStore);
+			vm = new SettingsViewModel(_loginService);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Login, try again", "OK");
 
@@ -52,9 +57,22 @@ namespace testXamarin.Views
 		async void Save_Clicked(object sender, EventArgs e)
         {
 			//MessagingCenter.Send(this, "AddItem", Item);
-			loginDataStore.StoreCreadentials(Item.Username,Item.Password, Item.Away);
-			//MessagingCenter.Send<SettingsPage, User>(this, MessagingCenterService.Items.NewCredentials.ToString(), Item);
-			await Navigation.PopModalAsync();
+			if (string.IsNullOrEmpty(Item.Username) || string.IsNullOrEmpty(Item.Password))
+			{
+				vm.DisplayInvalidLoginPrompt();
+			}
+			else if (webSocket.ReConnect(Item.Username, Item.Password, Item.Away))
+			{
+				loginDataStore.StoreCreadentials(Item.Username, Item.Password, Item.Away);
+				bleService.Stop();
+				if (!Item.Away)
+					bleService.Start();
+				await Navigation.PopModalAsync();
+			}
+			else {
+				vm.DisplayInvalidLoginPrompt();
+			}
+
         }
 	}
 }
