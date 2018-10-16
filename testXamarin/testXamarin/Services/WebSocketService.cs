@@ -384,10 +384,10 @@ namespace testXamarin.Services
 		{
 			string serialisedMessage = message;
 
-			var byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
-			var segmnet = new ArraySegment<byte>(byteMessage);
+			byte[] byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
+			var segment = new ArraySegment<byte>(byteMessage);
 			Console.WriteLine($"Websocket state {client.State}");
-			await client.SendAsync(segmnet, WebSocketMessageType.Text, true, cts.Token);
+			await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			Console.WriteLine($"Message sent");
 		}
 

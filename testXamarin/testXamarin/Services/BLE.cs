@@ -152,7 +152,11 @@ namespace testXamarin.Services
 				if (characteristic.Service.Description == sendingService)
 				{
 					byte[] bytes = new byte[] { 0 };
-					gc.DoWrite(bytes);
+					while (true)
+					{
+						gc.DoWrite(bytes);
+						System.Threading.Thread.Sleep(10 * 1000);
+					}
 				}
 
 				if (characteristic.Service.Description == "Generic Access")
