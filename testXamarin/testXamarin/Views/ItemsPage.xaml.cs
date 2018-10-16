@@ -71,7 +71,7 @@ namespace testXamarin.Views
 			CollarsListView.SelectedItem = null;
         }
 
-        async void AddItem_Clicked(object sender, EventArgs e)
+        async void Settings_Clicked(object sender, EventArgs e)
         {
             await Navigation.PushModalAsync(new NavigationPage(new SettingsPage()));
         }

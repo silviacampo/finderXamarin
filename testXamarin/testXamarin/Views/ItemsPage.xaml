@@ -6,40 +6,11 @@
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Add" Clicked="AddItem_Clicked" />
+		<ToolbarItem Text="Settings" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <StackLayout>
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-
-
-            <!--<Label Text="&#xf2a3;" 
-               FontSize="100"
-           TextColor="SeaGreen"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-                <Label.FontFamily>
-                    <OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-                </Label.FontFamily>
-            </Label>
-            <Label Text="&#xf0f9;" 
-               FontSize="100"
-           TextColor="GreenYellow"
-           VerticalOptions="Center" 
-           HorizontalOptions="Center" >
-                <Label.FontFamily>
-                    <OnPlatform 
-                        x:TypeArguments="x:String"
-                        Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-                        iOS="Font Awesome 5 Free Solid" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-                </Label.FontFamily>
-            </Label>-->
-            <!--<Label Text="Bases" x:Name="basesLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White"  />-->
             <Label Text="&#xf015;" 
            FontSize="Large"
            TextColor="White"
@@ -47,7 +18,7 @@
            VerticalTextAlignment="Center" 
            FontAttributes ="Bold"
            HorizontalOptions="Fill"  HeightRequest="75" >
-                <Label.FontFamily>
+            <Label.FontFamily>
                     <OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
                         iOS="FontAwesome5FreeSolid" 
@@ -192,7 +163,6 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-            <!--<Label Text="Collars" x:Name="collarsLabel"   VerticalOptions="Center" HorizontalOptions="Fill" FontSize="Large" BackgroundColor="SkyBlue" TextColor="White" />-->
             <Label Text="&#xf1b0;" 
            FontSize="Large"
            TextColor="White"
@@ -207,7 +177,6 @@
                         WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
                 </Label.FontFamily>
             </Label>
-
             <ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
@@ -323,7 +292,6 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>
