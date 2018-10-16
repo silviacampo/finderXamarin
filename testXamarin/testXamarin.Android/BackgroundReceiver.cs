@@ -10,8 +10,14 @@ namespace testXamarin.Droid
 	{
 		public override void OnReceive(Context context, Intent intent)
 		{
-            PeriodicService Service = new PeriodicService(context);
+			PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
+			PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
+			wakeLock.Acquire();
+
+			PeriodicService Service = new PeriodicService(context);
             context.StartService(new Intent(context, Service.Class));
-        }
+
+			wakeLock.Release();
+		}
 	}
 }

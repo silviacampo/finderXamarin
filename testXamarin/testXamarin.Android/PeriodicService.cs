@@ -37,22 +37,13 @@ namespace testXamarin.Droid
 
 		public override StartCommandResult OnStartCommand(Intent intent, StartCommandFlags flags, int startId)
 		{
-			// From shared code or in your PCL
-
             Toast.MakeText(this, "Received intent!", ToastLength.Short).Show();
-            //MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
-            //PowerManager pm = (PowerManager)context.GetSystemService(Context.PowerService);
-            //PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
-            //wakeLock.Acquire();
 
             MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
-            // From shared code
             BackGroundSync backGroundTask = new BackGroundSync();
-			//backGroundTask.Start();
-			//wakeLock.Release();
-
+			backGroundTask.Start();
+			
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
-			// Work has finished, now dispatch anotification to let the user know.
 			Notification.Builder notificationBuilder = new Notification.Builder(this)
 				.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
 				.SetDefaults(NotificationDefaults.Sound)

@@ -21,7 +21,12 @@ namespace testXamarin
 			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
 			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
 			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			if ((new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore)).IsValidated())
+			IWebSocketService webSocket = new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore);
+			webSocket.Start();
+			webSocket.StartCheckingConnectivity();
+			ILoginService loginService = new LoginService(webSocket, sharedLoginDataStore);
+
+			if (loginService.IsValidated())
 			{
 				MainPage = new MainPage();
 			}

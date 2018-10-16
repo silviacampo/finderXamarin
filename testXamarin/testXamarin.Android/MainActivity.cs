@@ -28,16 +28,8 @@ namespace testXamarin.Droid
 			//https://developer.xamarin.com/releases/android/xamarin.android_7/xamarin.android_7.0/
 
 			Xamarin.Essentials.Platform.Init(this, bundle);
-			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			IWebSocketService webSocket = new WebSocketService(loginInfo, baseDataStore, collarDataStore);
-			webSocket.Start();
-			webSocket.StartCheckingConnectivity();
-            
+           
 			LoadApplication(new App());
-
-
 
 			this.RequestPermissions(new[]
            {
@@ -62,8 +54,6 @@ namespace testXamarin.Droid
 				StartService(ServiceIntent);
 			}
 		}
-
-
 
 		private bool IsMyServiceRunning(Java.Lang.Class serviceClass)
 		{

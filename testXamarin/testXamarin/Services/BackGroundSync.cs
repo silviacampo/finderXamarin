@@ -36,21 +36,6 @@ namespace testXamarin.Services
 				webSocket.Start();
                 bleService.Start();
             }
-			else {
-				bleService.Stop();
-				webSocket.StopAsync();
-			}
-			/*
-			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android");
-			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
-			{
-				Device.BeginInvokeOnMainThread(() =>
-				{
-					this.BackgroundServiceLabel.Text = e;
-
-				});
-			});
-			*/
 		}
 
 		public void UpdateWSSConnected(bool v)
