@@ -55,15 +55,17 @@ namespace testXamarin.Views
             if (item == null)
                 return;
 			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			IWebSocketService webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
-			ILoginService loginservice = new LoginService(webSocket, loginDataStore);
-			IGPSService gpsService = new GPSService();
-			//if (webSocket.HasNetworkAccess() && loginservice.IsValidated()) // && !webSocket.HasServerDown())
-            //await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
-			//else
-			await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(gpsService, item)));
+			IWebSocketService webSocket = new WebSocketService(loginDataStore, this.BaseDataStore, this.CollarDataStore);
+			if (webSocket.HasNetworkAccess())
+			{
+				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
+			}
+			else
+			{
+				IGPSService gpsService = new GPSService();
+				ICompassService compassService = new CompassService();
+				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(gpsService, compassService, item)));
+			}
 
 			// Manually deselect item.
 			CollarsListView.SelectedItem = null;

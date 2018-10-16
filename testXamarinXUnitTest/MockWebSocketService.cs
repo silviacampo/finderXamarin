@@ -120,5 +120,10 @@ namespace testXamarinXUnitTest
 		{
 			throw new NotImplementedException();
 		}
+
+		public void ResetDeviceInfo(string username)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }
