@@ -390,5 +390,13 @@ namespace testXamarin.Services
 			await client.SendAsync(segmnet, WebSocketMessageType.Text, true, cts.Token);
 			Console.WriteLine($"Message sent");
 		}
+
+		public void ResetDeviceInfo(string u)
+		{
+			SharedDeviceInfoDataStore.StoreId(string.Empty);
+			username = u;
+			SendConnectedDeviceInfo();
+
+		}
 	}
 }

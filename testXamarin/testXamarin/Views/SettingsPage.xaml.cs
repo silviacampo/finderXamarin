@@ -25,7 +25,7 @@ namespace testXamarin.Views
 			ILoginService loginService = new LoginService(webSocket, _loginDataStore);
 			IBLEService bleService = new BLEService(_baseDataStore, _collarDataStore);
 			
-			vm = new SettingsViewModel(loginService, bleService, _loginDataStore);
+			vm = new SettingsViewModel(loginService, bleService, webSocket, _loginDataStore);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Settings, try again", "OK");
 

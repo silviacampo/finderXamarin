@@ -11,20 +11,27 @@ namespace testXamarin.ViewModels
 		//public ICommand SubmitCommand { protected set; get; }
 
 		public User User { get; set; }
+		string oldUsername;
 		ILoginService _loginService;
 		IBLEService _bleService;
+		IWebSocketService _webSocket;
 
-		public SettingsViewModel(ILoginService loginService, IBLEService bleService, ISharedLoginDataStore _loginDataStore)
+		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ISharedLoginDataStore _loginDataStore)
 		{
 			//SubmitCommand = new Command(OnSubmit);
 			_loginService = loginService;
 			_bleService = bleService;
+			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
+			oldUsername = User.Username;
 		}
 		public bool Submit()
 		{
 			if (_loginService.ReValidate(User.Username, User.Password, User.Away))
 			{
+				if (oldUsername != User.Username) {
+					_webSocket.ResetDeviceInfo(User.Username);
+				}
 				_bleService.Stop();
 				if (!User.Away)
 					_bleService.Start();
