@@ -25,10 +25,7 @@ namespace testXamarinXUnitTest
 		public void SettingUsernamePropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
+			ILoginService loginService = new MockLoginService();
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -45,10 +42,7 @@ namespace testXamarinXUnitTest
 		public void SettingPasswordPropertyShouldRaisePropertyChanged()
 		{
 			bool invoked = false;
-			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
+			ILoginService loginService = new MockLoginService();
 			var loginViewModel = new LoginViewModel(loginService);
 
 			loginViewModel.PropertyChanged += (sender, e) =>
@@ -109,10 +103,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyUsernameHasDataTest()
 		{
-			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
+			ILoginService loginService = new MockLoginService();
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Username = "John"
@@ -126,10 +117,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidationFailsWhenOnlyPasswordHasDataTest()
 		{
-			ISharedLoginDataStore sharedLoginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> collarDataStore = new SharedCollarDataStore();
-			ILoginService loginService = new LoginService(new WebSocketService(sharedLoginDataStore, baseDataStore, collarDataStore), sharedLoginDataStore);
+			ILoginService loginService = new MockLoginService();
 			var LoginViewModel = new LoginViewModel(loginService)
 			{
 				Password = "123456"
