@@ -44,7 +44,7 @@ namespace testXamarin.Services
 
 			MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 			{
-				//SendBaseStatus(item);
+				SendBaseStatus(item);
 			});
 		}
 

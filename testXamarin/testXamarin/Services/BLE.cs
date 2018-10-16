@@ -117,30 +117,19 @@ namespace testXamarin.Services
 
 			device.WhenDisconnected().Subscribe(obs =>
 			{
-				if (devicesBLE.Contains(obs.Name))
+				var b1 = bases.Find(c => c.HWId == obs.Name);
+				b1.IsConnected = false;
+				BaseStatus bst = new BaseStatus
 				{
-					//devicesBLE.Remove(obs.Name);
-					var b1 = bases.Find(c => c.HWId == obs.Name);
-					b1.IsConnected = false;
-					BaseStatus bst = new BaseStatus
-					{
-						BaseNumber = b1.BaseNumber,
-						IsConnected = b1.IsConnected,
-						IsCharging = false,
-						IsPlugged = false,
-						Battery = 0,
-						HasBattery = false,
-						Radio = 0
-					};
-
-					MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
-					//rescan
-					//if (!bases.TrueForAll(a => a.IsConnected) && !CrossBleAdapter.Current.IsScanning)
-					//{
-					//	scan = CrossBleAdapter.Current.Scan();
-					//}
-				}
-
+					BaseNumber = b1.BaseNumber,
+					IsConnected = b1.IsConnected,
+					IsCharging = false,
+					IsPlugged = false,
+					Battery = 0,
+					HasBattery = false,
+					Radio = 0
+				};
+				MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
 			});
 
 			device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
