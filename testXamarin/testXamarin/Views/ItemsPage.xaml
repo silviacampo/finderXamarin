@@ -6,13 +6,13 @@
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
     <ContentPage.ToolbarItems>
+		<ToolbarItem Text="{Binding WebSocketStatus}"/>
+		<ToolbarItem Text="{Binding BLEStatus}"/>
 		<ToolbarItem Text="Settings" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <StackLayout>
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-			<Label Text="{Binding WebSocketStatus}" x:Name="websokectLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-			<Label Text="{Binding BLEStatus}" x:Name="bleLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
             <Label Text="&#xf015;" 
            FontSize="Large"
            TextColor="White"

@@ -91,6 +91,7 @@
     <Compile Include="NLogLogger.cs" />
     <Compile Include="NLogManager.cs" />
     <Compile Include="PeriodicService.cs" />
+    <Compile Include="Renderers\FANavigationPageRenderer.cs" />
     <Compile Include="Resources\Resource.Designer.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
