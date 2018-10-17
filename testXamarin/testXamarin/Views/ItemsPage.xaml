@@ -8,7 +8,7 @@
     <ContentPage.ToolbarItems>
 		<ToolbarItem Text="{Binding WebSocketStatus}"/>
 		<ToolbarItem Text="{Binding BLEStatus}"/>
-		<ToolbarItem Text="Settings" Clicked="Settings_Clicked"/>
+		<ToolbarItem Text="&#xf015;" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <StackLayout>
