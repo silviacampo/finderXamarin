@@ -30,7 +30,8 @@ namespace testXamarin.Views
                 });
             });
 
-            viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore);
+			IBLEService bleService = new BLEService(BaseDataStore, CollarDataStore);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, bleService);
 			BindingContext = viewModel;
 
 			InitializeComponent();

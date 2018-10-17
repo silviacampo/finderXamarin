@@ -24,7 +24,7 @@ namespace testXamarin.ViewModels
 		public IDataStore<Collar> _collarDataStore;
 		public IBLEService _bleService;
 
-		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IBLEService bleService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();
@@ -32,7 +32,7 @@ namespace testXamarin.ViewModels
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 
-			_bleService = new BLEService(_baseDataStore, _collarDataStore);
+			_bleService =bleService;
 			_bleService.Start();
 
 			LoadWebSocketStatus();
