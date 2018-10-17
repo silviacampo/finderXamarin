@@ -32,7 +32,7 @@ namespace testXamarin.Models
 		CollarCore = 11,
 		BaseStatus = 12,
 		CollarStatus = 13,
-
+		DiscoverBases = 14,
 	}
 }
 //todo: revert 13 12

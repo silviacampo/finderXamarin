@@ -25,6 +25,7 @@ namespace testXamarin.Services
 			UpdateLabel,
 			WSStatus,
 			BLEStatus,
+			BLEDiscoverDevices,
 		}
 
 		public enum Responses {

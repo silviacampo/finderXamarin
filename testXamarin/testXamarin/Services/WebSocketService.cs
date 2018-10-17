@@ -46,6 +46,33 @@ namespace testXamarin.Services
 			{
 				SendBaseStatus(item);
 			});
+
+			MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+			{
+				SendDiscoverBases(item);
+			});
+		}
+
+		private void SendDiscoverBases(List<string> bases)
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.DiscoverBases,
+					Text = JsonConvert.SerializeObject(bases),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send discover bases");
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
 		}
 
 		public bool HasConnectionOpen()
