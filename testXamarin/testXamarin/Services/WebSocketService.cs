@@ -205,6 +205,7 @@ namespace testXamarin.Services
 			{
 				//await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
 				client.Abort();
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
 			}
 			catch (Exception e)
 			{
@@ -229,6 +230,13 @@ namespace testXamarin.Services
 					logger.Debug("web socket connect");
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					Console.WriteLine($"Websocket state {client.State}");
+					if (client.State == WebSocketState.Open)
+					{
+						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket open");
+					}
+					else {
+						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
+					}
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 					if (hwGuid == string.Empty)
 					{
@@ -243,10 +251,12 @@ namespace testXamarin.Services
 					Console.WriteLine($"Websocket error {e.Message}");
 					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
 					{
+						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
 						logger.Debug("wrong credentials or server down");
 						return false;
 					}
 					else if (e.Message == "The WebSocket has already been started.") { //closed
+						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
 						logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
 						return await ConnectToServerAsync(username, password, hwGuid);

@@ -22,9 +22,11 @@ namespace testXamarin.ViewModels
 
 		public IDataStore<Base> _baseDataStore;
 		public IDataStore<Collar> _collarDataStore;
+
+		public IWebSocketService _wsService;
 		public IBLEService _bleService;
 
-		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IBLEService bleService)
+		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IWebSocketService wsService, IBLEService bleService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();
@@ -32,6 +34,7 @@ namespace testXamarin.ViewModels
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 
+			_wsService = wsService;
 			_bleService =bleService;
 			_bleService.Start();
 
@@ -162,7 +165,7 @@ namespace testXamarin.ViewModels
 
 		private void LoadWebSocketStatus()
 		{
-			
+			WebSocketStatus = _wsService.HasConnectionOpen()? "web socket open":"web socket closed";
 		}
 
 		async Task ExecuteLoadItemsCommand()

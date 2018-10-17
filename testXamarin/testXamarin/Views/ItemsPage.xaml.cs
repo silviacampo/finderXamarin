@@ -29,9 +29,10 @@ namespace testXamarin.Views
                      
                 });
             });
-
+			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
+			IWebSocketService wsService = new WebSocketService(loginDataStore,BaseDataStore, CollarDataStore);
 			IBLEService bleService = new BLEService(BaseDataStore, CollarDataStore);
-			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, bleService);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, wsService, bleService);
 			BindingContext = viewModel;
 
 			InitializeComponent();
