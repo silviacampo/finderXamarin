@@ -23,6 +23,8 @@ namespace testXamarin.Services
 			RemoveBase,
 			NewCredentials,
 			UpdateLabel,
+			WSStatus,
+			BLEStatus,
 		}
 
 		public enum Responses {

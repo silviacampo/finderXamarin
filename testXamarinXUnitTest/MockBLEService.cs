@@ -7,6 +7,15 @@ namespace testXamarinXUnitTest
 {
 	class MockBLEService : IBLEService
 	{
+		public MockBLEService()
+		{
+		}
+
+		public string IsScanning()
+		{
+			throw new NotImplementedException();
+		}
+
 		public void Start()
 		{
 			throw new NotImplementedException();

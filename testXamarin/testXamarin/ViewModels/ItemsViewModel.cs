@@ -10,17 +10,19 @@ using testXamarin.Services;
 using System.Collections.Generic;
 using System.Linq;
 using System.Collections.Specialized;
+using System.ComponentModel;
 
 namespace testXamarin.ViewModels
 {
 	public class ItemsViewModel : BaseViewModel
-    {
+	{
         public ObservableCollection<Base> Bases { get; set; }
 		public ObservableCollection<Collar> Collars { get; set; }
 		public Command LoadItemsCommand { get; set; }
 
 		public IDataStore<Base> _baseDataStore;
 		public IDataStore<Collar> _collarDataStore;
+		public IBLEService _bleService;
 
 		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
         {
@@ -30,7 +32,23 @@ namespace testXamarin.ViewModels
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 
+			_bleService = new BLEService(_baseDataStore, _collarDataStore);
+			_bleService.Start();
+
+			LoadWebSocketStatus();
+			LoadBLEStatus();
+
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
+
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
+			{
+				WebSocketStatus = e;
+			});
+
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
+			{
+				BLEStatus = e;
+			});
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
 			{
@@ -135,6 +153,16 @@ namespace testXamarin.ViewModels
 				Collars.Add(b);
 				VibrationService.Vibrate();
 			});
+		}
+
+		private void LoadBLEStatus()
+		{
+			BLEStatus = _bleService.IsScanning();
+		}
+
+		private void LoadWebSocketStatus()
+		{
+			
 		}
 
 		async Task ExecuteLoadItemsCommand()

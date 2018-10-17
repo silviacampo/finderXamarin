@@ -26,7 +26,21 @@ namespace testXamarin.ViewModels
             set { SetProperty(ref title, value); }
         }
 
-        protected bool SetProperty<T>(ref T backingStore, T value,
+		string bleStatus = string.Empty;
+		public string BLEStatus
+		{
+			get { return bleStatus; }
+			set { SetProperty(ref bleStatus, value); }
+		}
+
+		string webSocketStatus = string.Empty;
+		public string WebSocketStatus
+		{
+			get { return webSocketStatus; }
+			set { SetProperty(ref webSocketStatus, value); }
+		}
+
+		protected bool SetProperty<T>(ref T backingStore, T value,
             [CallerMemberName]string propertyName = "",
             Action onChanged = null)
         {

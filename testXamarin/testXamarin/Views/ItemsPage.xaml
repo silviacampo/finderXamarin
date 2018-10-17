@@ -11,6 +11,8 @@
     <ContentPage.Content>
         <StackLayout>
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+			<Label Text="{Binding WebSocketStatus}" x:Name="websokectLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
+			<Label Text="{Binding BLEStatus}" x:Name="bleLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
             <Label Text="&#xf015;" 
            FontSize="Large"
            TextColor="White"
