@@ -55,16 +55,16 @@ namespace testXamarin.Views
                 return;
 			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
 			IWebSocketService webSocket = new WebSocketService(loginDataStore, this.BaseDataStore, this.CollarDataStore);
-			if (webSocket.HasNetworkAccess())
-			{
-				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
-			}
-			else
-			{
+			//if (webSocket.HasNetworkAccess())
+			//{
+			//	await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
+			//}
+			//else
+			//{
 				IGPSService gpsService = new GPSService();
 				ICompassService compassService = new CompassService();
 				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(gpsService, compassService, item)));
-			}
+			//}
 
 			// Manually deselect item.
 			CollarsListView.SelectedItem = null;
