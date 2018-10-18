@@ -11,7 +11,7 @@ namespace testXamarinXUnitTest
 		{
 		}
 
-		public string IsScanning()
+		public bool IsScanning()
 		{
 			throw new NotImplementedException();
 		}
