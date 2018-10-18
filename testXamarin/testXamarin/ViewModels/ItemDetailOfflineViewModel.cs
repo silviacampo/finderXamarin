@@ -134,7 +134,7 @@ namespace testXamarin.ViewModels
 			_gpsService.Stop();
 		}
 
-		internal void CanvasPaintSurface(SKPaintSurfaceEventArgs args)
+		public void CanvasPaintSurface(SKPaintSurfaceEventArgs args)
 		{
 			//https://forums.xamarin.com/discussion/91436/how-to-achieve-advanced-performance
 

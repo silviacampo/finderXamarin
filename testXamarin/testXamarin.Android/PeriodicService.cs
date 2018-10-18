@@ -40,7 +40,10 @@ namespace testXamarin.Droid
             Toast.MakeText(this, "Received intent!", ToastLength.Short).Show();
 
             MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
-            BackGroundSync backGroundTask = new BackGroundSync();
+
+			Forms.Init(this, null);
+
+			BackGroundSync backGroundTask = new BackGroundSync();
 			backGroundTask.Start();
 			
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
