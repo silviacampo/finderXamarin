@@ -177,7 +177,7 @@ namespace testXamarin.Services
 			{
 				if (CrossBleAdapter.Current != null)
 				{
-					if (DeviceInfo.Platform != "iOS")
+					if (DeviceInfo.Platform != "iOS" && DeviceInfo.Platform != "UWP")
 						CrossBleAdapter.Current.SetAdapterState(true);
 					if (!CrossBleAdapter.Current.IsScanning)
 					{
