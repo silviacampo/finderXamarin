@@ -232,7 +232,7 @@ namespace testXamarin.Services
 			{
 				//await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
 				client.Abort();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
+				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 			}
 			catch (Exception e)
 			{
@@ -259,10 +259,10 @@ namespace testXamarin.Services
 					Console.WriteLine($"Websocket state {client.State}");
 					if (client.State == WebSocketState.Open)
 					{
-						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket open");
+						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
 					}
 					else {
-						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
+						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 					}
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 					if (hwGuid == string.Empty)
@@ -278,12 +278,12 @@ namespace testXamarin.Services
 					Console.WriteLine($"Websocket error {e.Message}");
 					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
 					{
-						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
+						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						logger.Debug("wrong credentials or server down");
 						return false;
 					}
 					else if (e.Message == "The WebSocket has already been started.") { //closed
-						MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), "web socket closed");
+						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
 						return await ConnectToServerAsync(username, password, hwGuid);

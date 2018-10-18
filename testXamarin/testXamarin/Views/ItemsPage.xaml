@@ -6,9 +6,9 @@
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
     <ContentPage.ToolbarItems>
-		<ToolbarItem Text="{Binding WebSocketStatus}"/>
-		<ToolbarItem Text="{Binding BLEStatus}"/>
-		<ToolbarItem Text="&#xf015;" Clicked="Settings_Clicked"/>
+		<ToolbarItem Icon="{Binding WebSocketStatus}"/>
+		<ToolbarItem Icon="{Binding BLEStatus}"/>
+		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <StackLayout>

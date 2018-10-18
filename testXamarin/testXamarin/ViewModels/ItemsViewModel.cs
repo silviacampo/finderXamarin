@@ -26,6 +26,12 @@ namespace testXamarin.ViewModels
 		public IWebSocketService _wsService;
 		public IBLEService _bleService;
 
+		string bleScanningIcon = "bluetoothsearching.png";
+		string bleStopIcon = "bluetoothdisabled.png";
+
+		string wsOpenIcon = "link.png";
+		string wsClosedIcon = "unlink.png";
+
 		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IWebSocketService wsService, IBLEService bleService)
         {
             Title = "Finder";
@@ -43,14 +49,14 @@ namespace testXamarin.ViewModels
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
-			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
 			{
-				WebSocketStatus = e;
+				WebSocketStatus = e? wsOpenIcon : wsClosedIcon;
 			});
 
-			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
 			{
-				BLEStatus = e;
+				BLEStatus = e? bleScanningIcon : bleStopIcon; ;
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
@@ -160,12 +166,12 @@ namespace testXamarin.ViewModels
 
 		private void LoadBLEStatus()
 		{
-			BLEStatus = _bleService.IsScanning();
+			BLEStatus = _bleService.IsScanning()? bleScanningIcon:bleStopIcon;
 		}
 
 		private void LoadWebSocketStatus()
 		{
-			WebSocketStatus = _wsService.HasConnectionOpen()? "web socket open":"web socket closed";
+			WebSocketStatus = _wsService.HasConnectionOpen()? wsOpenIcon : wsClosedIcon;
 		}
 
 		async Task ExecuteLoadItemsCommand()

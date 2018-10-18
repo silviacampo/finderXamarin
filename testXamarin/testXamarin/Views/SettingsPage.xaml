@@ -4,7 +4,7 @@
              x:Class="testXamarin.Views.SettingsPage"
 		     Title="Settings">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Save" Clicked="Save_Clicked" />
+        <ToolbarItem Icon="save.png" Clicked="Save_Clicked" />
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <StackLayout Spacing="20" Padding="15">

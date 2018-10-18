@@ -18,7 +18,6 @@ namespace testXamarin.Views
 		public IDataStore<Base> BaseDataStore = DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
 		public IDataStore<Collar> CollarDataStore = DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
 
-
 		public ItemsPage()
         {
             MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>

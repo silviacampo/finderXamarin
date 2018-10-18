@@ -186,7 +186,7 @@ namespace testXamarin.Services
 							if (CrossBleAdapter.Current.Status != AdapterStatus.Unknown)
 							{
 								var scan = CrossBleAdapter.Current.Scan();
-								MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), "ble scanning");
+								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
 								scan.Subscribe(scanResult =>
 								{
 									try
@@ -213,7 +213,7 @@ namespace testXamarin.Services
 														if (bases.TrueForAll(a => a.IsConnected))
 														{
 															CrossBleAdapter.Current.StopScan();
-															MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), "ble stop");
+															MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
 														}
 													}
 												}
@@ -225,10 +225,10 @@ namespace testXamarin.Services
 								});
 							}
 							if (CrossBleAdapter.Current.IsScanning) {
-								MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), "ble scanning");
+								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
 							}
 							else {
-								MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.BLEStatus.ToString(), "ble stop");
+								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
 							}
 						});
 					}
@@ -272,9 +272,9 @@ namespace testXamarin.Services
 			}
 		}
 
-		public string IsScanning()
+		public bool IsScanning()
 		{
-			return (CrossBleAdapter.Current.IsScanning)? "ble scanning": "ble stop";
+			return CrossBleAdapter.Current.IsScanning;
 		}
 	}
 }
