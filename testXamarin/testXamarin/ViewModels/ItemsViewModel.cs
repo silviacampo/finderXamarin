@@ -22,9 +22,11 @@ namespace testXamarin.ViewModels
 
 		public IDataStore<Base> _baseDataStore;
 		public IDataStore<Collar> _collarDataStore;
+		public ISharedLoginDataStore _loginDataStore;
 
 		public IWebSocketService _wsService;
 		public IBLEService _bleService;
+		public ILoginService _loginService;
 
 		string bleScanningIcon = "bluetoothsearching.png";
 		string bleStopIcon = "bluetoothdisabled.png";
@@ -32,20 +34,27 @@ namespace testXamarin.ViewModels
 		string wsOpenIcon = "link.png";
 		string wsClosedIcon = "unlink.png";
 
-		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IWebSocketService wsService, IBLEService bleService)
+		public User User { get; set; }
+
+		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ISharedLoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();
 			Collars = new ObservableCollection<Collar>();
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
+			_loginDataStore = loginDataStore;
 
 			_wsService = wsService;
 			_bleService =bleService;
+			_loginService = loginService;
 			_bleService.Start();
 
 			LoadWebSocketStatus();
 			LoadBLEStatus();
+
+			User = _loginDataStore.GetCredentials();
+
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
@@ -162,6 +171,20 @@ namespace testXamarin.ViewModels
 				Collars.Add(b);
 				VibrationService.Vibrate();
 			});
+		}
+
+		public void ResetWS()
+		{
+			_loginService.ReValidate(User.Username, User.Password, User.Away);
+			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");
+		}
+
+		public void ResetBLE()
+		{
+			_bleService.Stop();
+			if (!User.Away)
+				_bleService.Start();
+			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
 		}
 
 		private void LoadBLEStatus()

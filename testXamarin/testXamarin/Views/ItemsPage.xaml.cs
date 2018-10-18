@@ -31,14 +31,15 @@ namespace testXamarin.Views
 			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
 			IWebSocketService wsService = new WebSocketService(loginDataStore,BaseDataStore, CollarDataStore);
 			IBLEService bleService = new BLEService(BaseDataStore, CollarDataStore);
-			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, wsService, bleService);
+			ILoginService loginService = new LoginService(wsService,loginDataStore);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, loginDataStore, wsService, bleService, loginService);
 			BindingContext = viewModel;
 
 			InitializeComponent();
 
 		}
 
-		async void OnBaseSelected(object sender, SelectedItemChangedEventArgs args)
+		void OnBaseSelected(object sender, SelectedItemChangedEventArgs args)
 		{
 			var item = args.SelectedItem as Base;
 			if (item == null)
@@ -73,6 +74,15 @@ namespace testXamarin.Views
         {
             await Navigation.PushModalAsync(new NavigationPage(new SettingsPage()));
         }
+
+		void WebSocketStatus_Clicked(object sender, EventArgs e)
+		{
+			viewModel.ResetWS();
+		}
+		void BLEStatus_Clicked(object sender, EventArgs e)
+		{
+			viewModel.ResetBLE();
+		}
 
 		protected override void OnAppearing()
 		{
