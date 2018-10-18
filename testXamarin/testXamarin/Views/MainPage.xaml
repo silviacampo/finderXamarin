@@ -4,10 +4,8 @@
             xmlns:views="clr-namespace:testXamarin.Views"
             x:Class="testXamarin.Views.MainPage">
     <TabbedPage.Children>
-        <NavigationPage >
-            <!--
-			Title="Browse"
-			<NavigationPage.Icon>
+		<NavigationPage Title="Browse">
+			<!--<NavigationPage.Icon>
                 <OnPlatform x:TypeArguments="FileImageSource">
                     <On Platform="iOS" Value="tab_feed.png"/>
                 </OnPlatform>
@@ -17,15 +15,15 @@
             </x:Arguments>
         </NavigationPage>
         
-        <!--<NavigationPage Title="About">
-            <NavigationPage.Icon>
+        <NavigationPage Title="About">
+            <!--<NavigationPage.Icon>
                 <OnPlatform x:TypeArguments="FileImageSource">
                     <On Platform="iOS" Value="tab_about.png"/>
                 </OnPlatform>
-            </NavigationPage.Icon>
+            </NavigationPage.Icon>-->
             <x:Arguments>
                 <views:AboutPage />
             </x:Arguments>
-        </NavigationPage>-->
+        </NavigationPage>
     </TabbedPage.Children>
 </TabbedPage>
