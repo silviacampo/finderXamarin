@@ -40,7 +40,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore,wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 5);
@@ -57,7 +58,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 0);
@@ -92,7 +94,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -119,7 +122,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -146,7 +150,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -173,7 +178,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -197,7 +203,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -224,7 +231,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -254,7 +262,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -284,7 +293,8 @@ namespace testXamarinXUnitTest
 			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, wsService, bleService);
+			ILoginService loginService = new MockLoginService();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;

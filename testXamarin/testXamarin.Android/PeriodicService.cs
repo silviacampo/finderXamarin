@@ -41,7 +41,7 @@ namespace testXamarin.Droid
 
             MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
 
-			Forms.Init(this, null);
+			//Forms.Init(this, null);
 
 			BackGroundSync backGroundTask = new BackGroundSync();
 			backGroundTask.Start();
