@@ -28,7 +28,7 @@ namespace testXamarin
 
 			if (loginService.IsValidated())
 			{
-				MainPage = new MainPage();
+				MainPage = new NavigationPage(new ItemsPage());
 			}
 			else
 			{
