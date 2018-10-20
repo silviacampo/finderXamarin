@@ -52,7 +52,7 @@ namespace testXamarin.ViewModels
 				//TODO	
 				Task.Run(() => (new GPSService()).GetLastLocation());
 
-				Application.Current.MainPage = new MainPage();
+                Application.Current.MainPage = new NavigationPage(new ItemsPage());
 			}
 			else
 			{
