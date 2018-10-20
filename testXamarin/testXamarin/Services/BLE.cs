@@ -179,59 +179,58 @@ namespace testXamarin.Services
 				{
 					if (DeviceInfo.Platform == "Android")
 						CrossBleAdapter.Current.SetAdapterState(true);
-					if (!CrossBleAdapter.Current.IsScanning)
+
+					CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
 					{
-						CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
+                        if (!CrossBleAdapter.Current.IsScanning && CrossBleAdapter.Current.Status != AdapterStatus.Unknown)
 						{
-							if (CrossBleAdapter.Current.Status != AdapterStatus.Unknown)
+							var scan = CrossBleAdapter.Current.Scan();
+							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
+							scan.Subscribe(scanResult =>
 							{
-								var scan = CrossBleAdapter.Current.Scan();
-								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
-								scan.Subscribe(scanResult =>
+								try
 								{
-									try
-									{
-										if (bases != null)
-											if (scanResult.Device.Name != null)
-												if (bases.Exists(c => c.HWId == scanResult.Device.Name))
+									if (bases != null)
+										if (scanResult.Device.Name != null)
+											if (bases.Exists(c => c.HWId == scanResult.Device.Name))
+											{
+												IDevice device = scanResult.Device;
+												if (!devicesBLE.Contains(device.Name) && device.IsDisconnected())
 												{
-													IDevice device = scanResult.Device;
-													if (!devicesBLE.Contains(device.Name) && device.IsDisconnected())
+													ConnectionConfig config = new ConnectionConfig
 													{
-														ConnectionConfig config = new ConnectionConfig
-														{
-															AutoConnect = true,
-															AndroidConnectionPriority = ConnectionPriority.High
-														};
+														AutoConnect = true,
+														AndroidConnectionPriority = ConnectionPriority.High
+													};
 
-														device.Connect(config);
+													device.Connect(config);
 
-														devicesBLE.Add(device.Name);
+													devicesBLE.Add(device.Name);
 
-														AttachHandlers(device);
+													AttachHandlers(device);
 
-														if (bases.TrueForAll(a => a.IsConnected))
-														{
-															CrossBleAdapter.Current.StopScan();
-															MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
-														}
+													if (bases.TrueForAll(a => a.IsConnected))
+													{
+														CrossBleAdapter.Current.StopScan();
+														MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
 													}
 												}
-									}
-									catch (Exception e)
-									{
-										var testerror = e.Message;
-									}
-								});
-							}
-							if (CrossBleAdapter.Current.IsScanning) {
-								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
-							}
-							else {
-								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
-							}
-						});
-					}
+											}
+								}
+								catch (Exception e)
+								{
+									var testerror = e.Message;
+								}
+							});
+						}
+						if (CrossBleAdapter.Current.IsScanning) {
+							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
+						}
+						else {
+							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
+						}
+					});
+
 				}
 			}
 			catch (Exception e)
@@ -246,7 +245,8 @@ namespace testXamarin.Services
 			{
 				if (CrossBleAdapter.Current != null)
 				{
-					CrossBleAdapter.Current.StopScan();
+                    CrossBleAdapter.Current.StopScan();
+                    MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
 					List<IDevice> devices = CrossBleAdapter.Current.GetConnectedDevices().ToList();
 					foreach (var device in devices)
 					{
