@@ -23,7 +23,9 @@ namespace testXamarin.Services
 		IDataStore<Collar> _collarDataStore;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
-		public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+        static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+
+        public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (client == null)
 			{
@@ -424,7 +426,15 @@ namespace testXamarin.Services
 			byte[] byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segment = new ArraySegment<byte>(byteMessage);
 			Console.WriteLine($"Websocket state {client.State}");
-			await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
+            await _semaphore.WaitAsync();
+            try
+            {
+                await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
+            }
+            finally
+            {
+                _semaphore.Release();
+            }            
 			Console.WriteLine($"Message sent");
 		}
 
