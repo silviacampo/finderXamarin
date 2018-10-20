@@ -31,6 +31,16 @@ namespace testXamarin.Services
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
+
+                MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+                {
+                    SendBaseStatus(item);
+                });
+
+                MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+                {
+                    SendDiscoverBases(item);
+                });
 			}
 			else {
 				logger.Debug("reusing client web socket");
@@ -44,15 +54,7 @@ namespace testXamarin.Services
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 
-			MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-			{
-				SendBaseStatus(item);
-			});
 
-			MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
-			{
-				SendDiscoverBases(item);
-			});
 		}
 
 		private void SendDiscoverBases(List<string> bases)

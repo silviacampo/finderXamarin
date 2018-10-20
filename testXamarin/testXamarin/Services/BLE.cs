@@ -27,6 +27,7 @@ namespace testXamarin.Services
 
 		private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
 		{
+            Console.WriteLine($"discover devices change {devicesBLE.Count()}");
 			MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.ToList());
 		}
 
