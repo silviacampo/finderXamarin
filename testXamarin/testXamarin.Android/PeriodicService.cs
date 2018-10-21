@@ -47,18 +47,18 @@ namespace testXamarin.Droid
 			backGroundTask.Start();
 			
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
-			//Notification.Builder notificationBuilder = new Notification.Builder(this)
-			//	.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
-			//	.SetDefaults(NotificationDefaults.Sound)
-			//	.SetSound(RingtoneManager.GetDefaultUri(RingtoneType.Notification))
-			//	.SetLargeIcon(Android.Graphics.BitmapFactory.DecodeResource(Resources, Resource.Drawable.ic_audiotrack_dark))
-			//	.SetContentTitle("Finder") //Resources.GetString(Resource.String.notification_content_title))
-			//	.SetContentText("Service running"); // Resources.GetString(Resource.String.notification_content_text));
+			Notification.Builder notificationBuilder = new Notification.Builder(this)
+				.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
+				.SetDefaults(NotificationDefaults.Sound)
+				.SetSound(RingtoneManager.GetDefaultUri(RingtoneType.Notification))
+				.SetLargeIcon(Android.Graphics.BitmapFactory.DecodeResource(Resources, Resource.Drawable.ic_audiotrack_dark))
+				.SetContentTitle("Finder") //Resources.GetString(Resource.String.notification_content_title))
+				.SetContentText("Service running"); // Resources.GetString(Resource.String.notification_content_text));
 
-			//var notificationManager = (NotificationManager)GetSystemService(NotificationService);
-			//notificationManager.Notify(NOTIFICATION_ID, notificationBuilder.Build());
+			var notificationManager = (NotificationManager)GetSystemService(NotificationService);
+			notificationManager.Notify(NOTIFICATION_ID, notificationBuilder.Build());
 
-			//UpdateNotification("update...");
+			UpdateNotification("update...");
 
 			return StartCommandResult.NotSticky;
 		}
