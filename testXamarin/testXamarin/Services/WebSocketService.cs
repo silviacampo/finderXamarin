@@ -25,23 +25,29 @@ namespace testXamarin.Services
 
         static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
+        private ClientWebSocket CreateNewClientWebSocket() {
+           ClientWebSocket client = new ClientWebSocket();
+
+            MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+            {
+                SendBaseStatus(item);
+            });
+
+            MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+            {
+                SendDiscoverBases(item);
+            });
+            return client;
+        }
+
         public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (client == null)
 			{
 				logger.Debug("new client web socket");
-				client = new ClientWebSocket();
+                client = CreateNewClientWebSocket();
 
-                MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-                {
-                    SendBaseStatus(item);
-                });
-
-                MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
-                {
-                    SendDiscoverBases(item);
-                });
-			}
+            }
 			else {
 				logger.Debug("reusing client web socket");
 			}
@@ -247,8 +253,8 @@ namespace testXamarin.Services
 				client.Dispose();
 				cts.Dispose();
 			}
-			client = new ClientWebSocket();
-			cts = new CancellationTokenSource();
+            client = CreateNewClientWebSocket();
+            cts = new CancellationTokenSource();
 		}
 
 		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)
@@ -289,7 +295,7 @@ namespace testXamarin.Services
 					else if (e.Message == "The WebSocket has already been started.") { //closed
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						logger.Debug("new web socket from try catch");
-						client = new ClientWebSocket();
+						client = CreateNewClientWebSocket();
 						return await ConnectToServerAsync(username, password, hwGuid);
 					}
 				}
@@ -316,7 +322,7 @@ namespace testXamarin.Services
 								//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 								if (HasNetworkAccess())
 								{
-									client = new ClientWebSocket();
+									client = CreateNewClientWebSocket();
 									await client.ConnectAsync(new Uri(wssurl), cts.Token);
 									Console.WriteLine($"Reconnecting - Websocket state {client.State}");
 								}
@@ -330,7 +336,7 @@ namespace testXamarin.Services
 							//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
 							if (HasNetworkAccess())
 							{
-								client = new ClientWebSocket();
+								client = CreateNewClientWebSocket();
 								await client.ConnectAsync(new Uri(wssurl), cts.Token);
 								Console.WriteLine($"Reconnecting - Websocket state {client.State}");
 							}
