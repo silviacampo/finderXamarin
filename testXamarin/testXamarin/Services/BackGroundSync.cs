@@ -28,7 +28,7 @@ namespace testXamarin.Services
 
 		public void Start()
 		{
-			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
+			//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
 
 			User u = loginDataStore.GetCredentials();
 			if (!u.Away)
