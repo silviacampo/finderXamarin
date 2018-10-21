@@ -234,7 +234,7 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				await client.CloseAsync(WebSocketCloseStatus.Empty, null, cts.Token);
+				await client.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing from client", cts.Token);
 				//client.Abort();
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 			}
