@@ -5,9 +5,6 @@ using Android.Runtime;
 using Android.OS;
 using Android.Content;
 using Android;
-using testXamarin.Services;
-using testXamarin.Models;
-//using Java.Lang;
 
 namespace testXamarin.Droid
 {
