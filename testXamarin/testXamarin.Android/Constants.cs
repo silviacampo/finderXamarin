@@ -10,7 +10,6 @@
 
 		public const string ACTION_START_SERVICE = "testXamarin.action.START_SERVICE";
 		public const string ACTION_STOP_SERVICE = "testXamarin.action.STOP_SERVICE";
-		public const string ACTION_RESTART_TIMER = "testXamarin.action.RESTART_TIMER";
 		public const string ACTION_MAIN_ACTIVITY = "testXamarin.action.MAIN_ACTIVITY";
 	}
 }

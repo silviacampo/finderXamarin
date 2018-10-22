@@ -53,21 +53,21 @@ namespace testXamarin.Droid
 			StartForegroundServiceComapt<PeriodicService>(this, null);
 		}
 
-		public static void StartForegroundServiceComapt<T>(Context context, Bundle args = null) where T : Service
+		public void StartForegroundServiceComapt<T>(Context context, Bundle args = null) where T : Service
 		{
-			var intent = new Intent(context, typeof(T));
+			ServiceIntent = new Intent(context, typeof(T));
 			if (args != null)
 			{
-				intent.PutExtras(args);
+				ServiceIntent.PutExtras(args);
 			}
-			intent.SetAction(Constants.ACTION_START_SERVICE);
+			ServiceIntent.SetAction(Constants.ACTION_START_SERVICE);
 			if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
 			{
-				context.StartForegroundService(intent);
+				context.StartForegroundService(ServiceIntent);
 			}
 			else
 			{
-				context.StartService(intent);
+				context.StartService(ServiceIntent);
 			}
 		}
 

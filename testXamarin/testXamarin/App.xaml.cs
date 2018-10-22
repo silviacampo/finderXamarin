@@ -44,14 +44,14 @@ namespace testXamarin
 		protected override void OnSleep ()
 		{
             // Handle when your app sleeps
-            BackGroundSync background = new BackGroundSync();
-            background.Start();
+            //BackGroundSync background = new BackGroundSync();
+            //background.Start();
 		}
 
 		protected override void OnResume ()
 		{
             // Handle when your app resumes
-            VibrationService.VibrateLong();
+            //VibrationService.VibrateLong();
 		}
 	}
 }
