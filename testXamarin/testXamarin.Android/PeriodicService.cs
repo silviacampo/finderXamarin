@@ -43,23 +43,30 @@ namespace testXamarin.Droid
 
 			//Forms.Init(this, null);
 
+			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/foreground-services
+
 			BackGroundSync backGroundTask = new BackGroundSync();
 			backGroundTask.Start();
-			
-			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
-			//Notification.Builder notificationBuilder = new Notification.Builder(this)
-			//	.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
-			//	.SetDefaults(NotificationDefaults.Sound)
-			//	.SetSound(RingtoneManager.GetDefaultUri(RingtoneType.Notification))
-			//	.SetLargeIcon(Android.Graphics.BitmapFactory.DecodeResource(Resources, Resource.Drawable.ic_audiotrack_dark))
-			//	.SetContentTitle("Finder") //Resources.GetString(Resource.String.notification_content_title))
-			//	.SetContentText("Service running"); // Resources.GetString(Resource.String.notification_content_text));
 
+			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
+			//https://developer.android.com/reference/android/app/Notification.Builder#setPriority(int)
+			var notification = new Notification.Builder(this)
+				.SetPriority(3)
+				.SetOngoing(true)
+				.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
+				//.SetDefaults(NotificationDefaults.Sound)
+				//.SetSound(RingtoneManager.GetDefaultUri(RingtoneType.Notification))
+				.SetLargeIcon(Android.Graphics.BitmapFactory.DecodeResource(Resources, Resource.Drawable.ic_audiotrack_dark))
+				.SetContentTitle("Finder") //Resources.GetString(Resource.String.notification_content_title))
+				.SetContentText("Service running") // Resources.GetString(Resource.String.notification_content_text));
+					//.AddAction(BuildRestartTimerAction())
+		//.AddAction(BuildStopServiceAction())
+				.Build();
 			//var notificationManager = (NotificationManager)GetSystemService(NotificationService);
-			//notificationManager.Notify(NOTIFICATION_ID, notificationBuilder.Build());
+			//notificationManager.Notify(NOTIFICATION_ID, notification.Build());
 
 			//UpdateNotification("update...");
-
+			StartForeground(NOTIFICATION_ID, notification);
 			return StartCommandResult.NotSticky;
 		}
 		const int NOTIFICATION_ID = 13;

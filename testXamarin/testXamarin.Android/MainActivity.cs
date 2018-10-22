@@ -41,17 +41,36 @@ namespace testXamarin.Droid
 				Manifest.Permission.Vibrate
 			}, 0);
 
-            //var alarmIntent = new Intent(this, typeof(BackgroundReceiver));
+			//var alarmIntent = new Intent(this, typeof(BackgroundReceiver));
 			//var pending = PendingIntent.GetBroadcast(this, 0, alarmIntent, PendingIntentFlags.UpdateCurrent);
-            
-            //var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
-           // alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 300 * 1000, pending); // 5 mins
 
-			Service = new PeriodicService(this);
-			ServiceIntent = new Intent(this, Service.Class);
-			if (!IsMyServiceRunning(Service.Class))
+			//var alarmManager = GetSystemService(AlarmService).JavaCast<AlarmManager>();
+			// alarmManager.SetRepeating(AlarmType.ElapsedRealtimeWakeup, SystemClock.ElapsedRealtime(), 300 * 1000, pending); // 5 mins
+
+			//Service = new PeriodicService(this);
+			//ServiceIntent = new Intent(this, Service.Class);
+			//if (!IsMyServiceRunning(Service.Class))
+			//{
+			//StartService(ServiceIntent); // or StartForegroundService
+			//}
+			StartForegroundServiceComapt<PeriodicService>(this, null);
+		}
+
+		public static void StartForegroundServiceComapt<T>(Context context, Bundle args = null) where T : Service
+		{
+			var intent = new Intent(context, typeof(T));
+			if (args != null)
 			{
-				StartService(ServiceIntent);
+				intent.PutExtras(args);
+			}
+
+			if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
+			{
+				context.StartForegroundService(intent);
+			}
+			else
+			{
+				context.StartService(intent);
 			}
 		}
 
