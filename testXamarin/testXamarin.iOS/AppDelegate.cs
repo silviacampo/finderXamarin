@@ -28,6 +28,8 @@ namespace testXamarin.iOS
         {
             global::Xamarin.Forms.Forms.Init();
 
+
+
 			//CBCentralManager
 			//https://developer.apple.com/library/archive/samplecode/HeartRateMonitor/Listings/HeartRateMonitor_HeartRateMonitorAppDelegate_m.html#//apple_ref/doc/uid/DTS40011322-HeartRateMonitor_HeartRateMonitorAppDelegate_m-DontLinkElementID_4
 
@@ -42,6 +44,36 @@ namespace testXamarin.iOS
             bleService.Start();
 
             LoadApplication(new App());
+
+			var notificationSettings = UIUserNotificationSettings.GetSettingsForTypes(
+UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound, null
+);
+			app.RegisterUserNotificationSettings(notificationSettings);
+
+			UILocalNotification notification = new UILocalNotification();
+			NSDate.FromTimeIntervalSinceNow(15);
+			//notification.AlertTitle = "Alert Title"; // required for Apple Watch notifications
+			notification.AlertAction = "View Alert";
+			notification.AlertBody = "Your 15 second alert has fired!";
+			UIApplication.SharedApplication.ScheduleLocalNotification(notification);
+
+			notification.ApplicationIconBadgeNumber = 1;
+
+			// check for a local notification
+			if (options.ContainsKey(UIApplication.LaunchOptionsLocalNotificationKey))
+			{
+				var localNotification = options[UIApplication.LaunchOptionsLocalNotificationKey] as UILocalNotification;
+				if (localNotification != null)
+				{
+					UIAlertController okayAlertController = UIAlertController.Create(localNotification.AlertAction, localNotification.AlertBody, UIAlertControllerStyle.Alert);
+					okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
+
+					Window.RootViewController.PresentViewController(okayAlertController, true, null);
+
+					// reset our badge
+					UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
+				}
+			}
 
 			//https://xamarinhelp.com/xamarin-background-tasks/
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/ios-backgrounding-with-tasks
@@ -61,7 +93,17 @@ namespace testXamarin.iOS
 			return base.FinishedLaunching(app, options);
         }
 
-		
+		public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
+		{
+			// show an alert
+			UIAlertController okayAlertController = UIAlertController.Create(notification.AlertAction, notification.AlertBody, UIAlertControllerStyle.Alert);
+			okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
+
+			Window.RootViewController.PresentViewController(okayAlertController, true, null);
+
+			// reset our badge
+			UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
+		}
 
 		public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
 		{
