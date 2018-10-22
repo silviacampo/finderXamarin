@@ -59,6 +59,7 @@ namespace testXamarin.Droid
 			//Forms.Init(this, null);
 
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/foreground-services
+			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/creating-a-service/bound-services
 			//https://github.com/xamarin/monodroid-samples/blob/master/ApplicationFundamentals/ServiceSamples/ForegroundServiceDemo/TimestampService.cs
 
 			BackGroundSync backGroundTask = new BackGroundSync();

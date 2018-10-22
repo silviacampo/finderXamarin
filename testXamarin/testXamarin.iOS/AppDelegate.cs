@@ -7,6 +7,7 @@ using UIKit;
 using Xamarin.Forms;
 using testXamarin.Services;
 using testXamarin.Models;
+using CoreBluetooth;
 
 namespace testXamarin.iOS
 {
@@ -15,7 +16,7 @@ namespace testXamarin.iOS
     // application events from iOS.
     [Register("AppDelegate")]
     public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
-    {
+	{
         //
         // This method is invoked when the application has loaded and is ready to run. In this 
         // method you should instantiate the window, load the UI into it and then make the window
@@ -26,6 +27,9 @@ namespace testXamarin.iOS
         public override bool FinishedLaunching(UIApplication app, NSDictionary options)
         {
             global::Xamarin.Forms.Forms.Init();
+
+			//CBCentralManager
+			//https://developer.apple.com/library/archive/samplecode/HeartRateMonitor/Listings/HeartRateMonitor_HeartRateMonitorAppDelegate_m.html#//apple_ref/doc/uid/DTS40011322-HeartRateMonitor_HeartRateMonitorAppDelegate_m-DontLinkElementID_4
 
 			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
 			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
