@@ -60,7 +60,7 @@ namespace testXamarin.Droid
 			{
 				intent.PutExtras(args);
 			}
-
+			intent.SetAction(Constants.ACTION_START_SERVICE);
 			if (Build.VERSION.SdkInt >= BuildVersionCodes.O)
 			{
 				context.StartForegroundService(intent);

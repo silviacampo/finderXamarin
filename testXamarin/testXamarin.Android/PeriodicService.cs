@@ -21,15 +21,19 @@ namespace testXamarin.Droid
 	public class PeriodicService : Service
 	{
         private Context mainActivity;
+		static BackGroundSync backGroundTask;
 
-        public PeriodicService()
+
+		public PeriodicService()
         {
-        }
+			backGroundTask = new BackGroundSync();
+		}
 
         public PeriodicService(Context mainActivity)
         {
             this.mainActivity = mainActivity;
-        }
+			backGroundTask = new BackGroundSync();
+		}
 
         public override IBinder OnBind(Intent intent)
 		{
@@ -41,7 +45,12 @@ namespace testXamarin.Droid
 			return base.OnUnbind(intent);
 		}
 
-		public override StartCommandResult OnStartCommand(Intent intent, StartCommandFlags flags, int startId)
+		public override void OnCreate()
+		{
+			base.OnCreate();
+		}
+
+		public StartCommandResult OnStartCommand1(Intent intent, StartCommandFlags flags, int startId)
 		{
             Toast.MakeText(this, "Received intent!", ToastLength.Short).Show();
 
@@ -75,6 +84,60 @@ namespace testXamarin.Droid
 			//UpdateNotification("update...");
 			StartForeground(NOTIFICATION_ID, notification);
 			return StartCommandResult.NotSticky;
+		}
+
+		public override StartCommandResult OnStartCommand(Intent intent, StartCommandFlags flags, int startId)
+		{
+			if (intent.Action.Equals(Constants.ACTION_START_SERVICE))
+			{
+				if (isStarted)
+				{
+				}
+				else
+				{
+					RegisterForegroundService();					
+					backGroundTask.Start();
+					isStarted = true;
+				}
+			}
+			else if (intent.Action.Equals(Constants.ACTION_STOP_SERVICE))
+			{
+				backGroundTask.Stop();
+				StopForeground(true);
+				StopSelf();
+				isStarted = false;
+
+			}
+			// This tells Android not to restart the service if it is killed to reclaim resources.
+			return StartCommandResult.Sticky;
+		}
+
+		void RegisterForegroundService()
+		{
+			var notification = new Notification.Builder(this)
+				.SetPriority(NotificationCompat.PriorityHigh)
+				.SetContentTitle("Finder")
+				.SetContentText("Service running")
+				.SetSmallIcon(Resource.Drawable.ic_vol_type_speaker_dark)
+				.SetContentIntent(BuildIntentToShowMainActivity())
+				.SetOngoing(true)
+				.AddAction(BuildStopServiceAction())
+				.Build();
+
+
+			// Enlist this instance of the service as a foreground service
+			StartForeground(Constants.SERVICE_RUNNING_NOTIFICATION_ID, notification);
+		}
+
+		PendingIntent BuildIntentToShowMainActivity()
+		{
+			var notificationIntent = new Intent(this, typeof(MainActivity));
+			notificationIntent.SetAction(Constants.ACTION_MAIN_ACTIVITY);
+			notificationIntent.SetFlags(ActivityFlags.SingleTop | ActivityFlags.ClearTask);
+			notificationIntent.PutExtra(Constants.SERVICE_STARTED_KEY, true);
+
+			var pendingIntent = PendingIntent.GetActivity(this, 0, notificationIntent, PendingIntentFlags.UpdateCurrent);
+			return pendingIntent;
 		}
 
 		private Notification.Action BuildStopServiceAction()
@@ -119,12 +182,18 @@ namespace testXamarin.Droid
 					.SetContentIntent(pendingIntent).Build();
 		}
 
+		bool isStarted;
+
 		public override void OnDestroy()
 		{
-			base.OnDestroy();
+			// Remove the notification from the status bar.
+			var notificationManager = (NotificationManager)GetSystemService(NotificationService);
+			notificationManager.Cancel(Constants.SERVICE_RUNNING_NOTIFICATION_ID);
+
+			isStarted = false;
 			Intent broadcastIntent = new Intent(this, typeof(BackgroundReceiver));
-			UpdateNotification("Service stopping");
 			SendBroadcast(broadcastIntent);
+			base.OnDestroy();
 		}
 }
 }

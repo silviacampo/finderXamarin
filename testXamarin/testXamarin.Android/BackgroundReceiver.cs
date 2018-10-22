@@ -15,7 +15,9 @@ namespace testXamarin.Droid
 			wakeLock.Acquire();
 
 			PeriodicService Service = new PeriodicService(context);
-            context.StartService(new Intent(context, Service.Class));
+			var serviceIntent = new Intent(context, Service.Class);
+			serviceIntent.SetAction(Constants.ACTION_START_SERVICE);
+			context.StartService(serviceIntent);
 
 			wakeLock.Release();
 		}

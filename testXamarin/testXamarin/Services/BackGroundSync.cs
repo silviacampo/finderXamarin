@@ -47,5 +47,11 @@ namespace testXamarin.Services
 		{
 			MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
 		}
+
+		public void Stop()
+		{
+			webSocket.StopAsync();
+			bleService.Stop();
+		}
 	}
 }
