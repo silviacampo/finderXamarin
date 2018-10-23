@@ -114,9 +114,8 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 			//wakeLock.Acquire();
 
 			MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS");
-			// From shared code
-            Services.BackGroundSync backGroundTask = new Services.BackGroundSync();
-			backGroundTask.Start();
+
+			BackGroundSync.Start();
 			//wakeLock.Release();
 
 			// Inform system of fetch results
