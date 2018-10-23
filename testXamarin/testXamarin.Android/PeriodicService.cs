@@ -46,7 +46,7 @@ namespace testXamarin.Droid
 
             MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from Android Service");
 
-			//Forms.Init(this, null);
+			Forms.Init(this, null);
 
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/foreground-services
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/creating-a-service/bound-services
