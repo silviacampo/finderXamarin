@@ -16,11 +16,11 @@ namespace testXamarin.Views
 
 		public LoginPage ()
 		{
-			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
-			IWebSocketService _webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);			
-			ILoginService _loginService = new LoginService(_webSocket, _loginDataStore);
+			ISharedLoginDataStore _loginDataStore = DIContainer.LoginDataStore;
+			IDataStore<Base> _baseDataStore = DIContainer.BaseDataStore;
+			IDataStore<Collar> _collarDataStore = DIContainer.CollarDataStore;
+			IWebSocketService _webSocket = DIContainer.WSService;			
+			ILoginService _loginService = DIContainer.LoginService;
 			var vm = new LoginViewModel(_loginService);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Login, try again", "OK");

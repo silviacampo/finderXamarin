@@ -18,12 +18,12 @@ namespace testXamarin.Views
 
 		public SettingsPage()
         {
-			ISharedLoginDataStore _loginDataStore = new SharedLoginDataStore();
-			IDataStore<Base> _baseDataStore = new SharedBaseDataStore();
-			IDataStore<Collar> _collarDataStore = new SharedCollarDataStore();
-			IWebSocketService webSocket = new WebSocketService(_loginDataStore, _baseDataStore, _collarDataStore);
-			ILoginService loginService = new LoginService(webSocket, _loginDataStore);
-			IBLEService bleService = new BLEService(_baseDataStore, _collarDataStore);
+			ISharedLoginDataStore _loginDataStore = DIContainer.LoginDataStore;
+			IDataStore<Base> _baseDataStore = DIContainer.BaseDataStore;
+			IDataStore<Collar> _collarDataStore = DIContainer.CollarDataStore;
+			IWebSocketService webSocket = DIContainer.WSService;
+			ILoginService loginService = DIContainer.LoginService;
+			IBLEService bleService = DIContainer.BleService;
 			
 			vm = new SettingsViewModel(loginService, bleService, webSocket, _loginDataStore);
 			this.BindingContext = vm;
