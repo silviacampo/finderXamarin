@@ -25,7 +25,7 @@ namespace testXamarin.Droid
 			//https://developer.xamarin.com/releases/android/xamarin.android_7/xamarin.android_7.0/
 
 			Xamarin.Essentials.Platform.Init(this, bundle);
-           
+
 			LoadApplication(new App());
 
 			this.RequestPermissions(new[]
@@ -50,6 +50,7 @@ namespace testXamarin.Droid
 			//{
 			//StartService(ServiceIntent); // or StartForegroundService
 			//}
+			
 			StartForegroundServiceComapt<PeriodicService>(this, null);
 		}
 
@@ -71,22 +72,8 @@ namespace testXamarin.Droid
 			}
 		}
 
-		private bool IsMyServiceRunning(Java.Lang.Class serviceClass)
-		{
-			ActivityManager manager = (ActivityManager) GetSystemService(Context.ActivityService);
-			foreach (ActivityManager.RunningServiceInfo service in manager.GetRunningServices(int.MaxValue))
-			{
-				if (serviceClass.Name == service.Service.ClassName)
-				{
-					return true;
-				}
-			}
-			return false;
-		}
-
 		protected override void OnDestroy()
 		{
-			StopService(ServiceIntent);
 			base.OnDestroy();
 		}
 

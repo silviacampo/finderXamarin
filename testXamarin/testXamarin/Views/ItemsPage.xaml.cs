@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Linq;
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 using testXamarin.Models;
 using testXamarin.ViewModels;
 using testXamarin.Services;
-using System.Collections.Specialized;
-using Xamarin.Essentials;
-using System.Collections.ObjectModel;
+using Autofac;
 
 namespace testXamarin.Views
 {
@@ -15,12 +12,18 @@ namespace testXamarin.Views
 	public partial class ItemsPage : ContentPage
 	{
         ItemsViewModel viewModel;
-		public IDataStore<Base> BaseDataStore = DependencyService.Get<IDataStore<Base>>() ?? new SharedBaseDataStore();
-		public IDataStore<Collar> CollarDataStore = DependencyService.Get<IDataStore<Collar>>() ?? new SharedCollarDataStore();
+		public IDataStore<Base> BaseDataStore;
+		public IDataStore<Collar> CollarDataStore;
+		ISharedLoginDataStore LoginDataStore;
+		IWebSocketService WSService;
+		IBLEService BLEService;
+		ILoginService LoginService;
+		IGPSService GPSService;
+		ICompassService CompassService;
 
 		public ItemsPage()
         {
-            MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
@@ -28,11 +31,13 @@ namespace testXamarin.Views
                      
                 });
             });
-			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
-			IWebSocketService wsService = new WebSocketService(loginDataStore,BaseDataStore, CollarDataStore);
-			IBLEService bleService = new BLEService(BaseDataStore, CollarDataStore);
-			ILoginService loginService = new LoginService(wsService,loginDataStore);
-			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, loginDataStore, wsService, bleService, loginService);
+			BaseDataStore = App.BaseDataStore;
+			CollarDataStore = App.CollarDataStore;
+			LoginDataStore = App.LoginDataStore;
+			WSService = App.WSService;
+			BLEService = App.BleService;
+			LoginService = App.LoginService;
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
 			BindingContext = viewModel;
 
 			InitializeComponent();
@@ -53,17 +58,16 @@ namespace testXamarin.Views
             var item = args.SelectedItem as Collar;
             if (item == null)
                 return;
-			ISharedLoginDataStore loginDataStore = new SharedLoginDataStore();
-			IWebSocketService webSocket = new WebSocketService(loginDataStore, this.BaseDataStore, this.CollarDataStore);
-			if (webSocket.HasNetworkAccess())
+			
+			if (WSService.HasNetworkAccess())
 			{
-				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, loginDataStore)));
+				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore)));
 			}
 			else
 			{
-				IGPSService gpsService = new GPSService();
-				ICompassService compassService = new CompassService();
-				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(gpsService, compassService, item)));
+				GPSService = App.GPSService;
+				CompassService = App.CompassService;
+				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
 			}
 
 			// Manually deselect item.

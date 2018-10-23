@@ -19,11 +19,11 @@ namespace testXamarin.Services
 
 		public BackGroundSync()
 		{
-			loginDataStore = new SharedLoginDataStore();
-			baseDataStore = new SharedBaseDataStore();
-			collarDataStore = new SharedCollarDataStore();
-			webSocket = new WebSocketService(loginDataStore, baseDataStore, collarDataStore);
-			bleService = new BLEService(baseDataStore, collarDataStore);
+			loginDataStore = App.LoginDataStore;
+			baseDataStore = App.BaseDataStore;
+			collarDataStore = App.CollarDataStore;
+			webSocket = App.WSService;
+			bleService = App.BleService;
 		}
 
 		public void Start()
