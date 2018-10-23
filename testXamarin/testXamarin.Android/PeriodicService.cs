@@ -20,19 +20,9 @@ namespace testXamarin.Droid
 	[Service]
 	public class PeriodicService : Service
 	{
-        private Context mainActivity;
-		static BackGroundSync backGroundTask;
-
-
 		public PeriodicService()
-        {
-			backGroundTask = new BackGroundSync();
-		}
+        {			
 
-        public PeriodicService(Context mainActivity)
-        {
-            this.mainActivity = mainActivity;
-			backGroundTask = new BackGroundSync();
 		}
 
         public override IBinder OnBind(Intent intent)
@@ -62,8 +52,7 @@ namespace testXamarin.Droid
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/creating-a-service/bound-services
 			//https://github.com/xamarin/monodroid-samples/blob/master/ApplicationFundamentals/ServiceSamples/ForegroundServiceDemo/TimestampService.cs
 
-			BackGroundSync backGroundTask = new BackGroundSync();
-			backGroundTask.Start();
+			BackGroundSync.Start();
 
 			//https://docs.microsoft.com/en-us/xamarin/android/app-fundamentals/services/service-notifications
 			//https://developer.android.com/reference/android/app/Notification.Builder#setPriority(int)
@@ -96,14 +85,14 @@ namespace testXamarin.Droid
 				}
 				else
 				{
-					RegisterForegroundService();					
-					backGroundTask.Start();
+					RegisterForegroundService();
+					BackGroundSync.Start();
 					isStarted = true;
 				}
 			}
 			else if (intent.Action.Equals(Constants.ACTION_STOP_SERVICE))
 			{
-				backGroundTask.Stop();
+				BackGroundSync.Stop();
 				StopForeground(true);
 				StopSelf();
 				isStarted = false;

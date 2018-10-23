@@ -11,22 +11,24 @@ namespace testXamarin.Services
 		private static bool wssConnected;
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
-		IWebSocketService webSocket;
-		ISharedLoginDataStore loginDataStore;
-		IDataStore<Base> baseDataStore;
-		IDataStore<Collar> collarDataStore;
-		IBLEService bleService;
+		private static IWebSocketService webSocket;
+		private static ISharedLoginDataStore loginDataStore;
+		private static IDataStore<Base> baseDataStore;
+		private static IDataStore<Collar> collarDataStore;
+		private static IBLEService bleService;
 
-		public BackGroundSync()
+		static BackGroundSync()
 		{
-			loginDataStore = App.LoginDataStore;
-			baseDataStore = App.BaseDataStore;
-			collarDataStore = App.CollarDataStore;
-			webSocket = App.WSService;
-			bleService = App.BleService;
+			DIContainer.Initialize();
+
+			loginDataStore = DIContainer.LoginDataStore;
+			baseDataStore = DIContainer.BaseDataStore;
+			collarDataStore = DIContainer.CollarDataStore;
+			webSocket = DIContainer.WSService;
+			bleService = DIContainer.BleService;
 		}
 
-		public void Start()
+		public static void Start()
 		{
 			//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
 
@@ -38,17 +40,17 @@ namespace testXamarin.Services
             }
 		}
 
-		public void UpdateWSSConnected(bool v)
+		public static void UpdateWSSConnected(bool v)
 		{
 			wssConnected = v;
 			bleService.WSSConnected(v);
 		}
-		public void UpdateCollarGPS()
+		public static void UpdateCollarGPS()
 		{
-			MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
+			//MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
 		}
 
-		public void Stop()
+		public static void Stop()
 		{
 			webSocket.StopAsync();
 			bleService.Stop();

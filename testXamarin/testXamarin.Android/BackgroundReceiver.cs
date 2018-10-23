@@ -14,7 +14,7 @@ namespace testXamarin.Droid
 			PowerManager.WakeLock wakeLock = pm.NewWakeLock(WakeLockFlags.Partial, "BackgroundReceiver");
 			wakeLock.Acquire();
 
-			PeriodicService Service = new PeriodicService(context);
+			PeriodicService Service = new PeriodicService();
 			var serviceIntent = new Intent(context, Service.Class);
 			serviceIntent.SetAction(Constants.ACTION_START_SERVICE);
 			context.StartService(serviceIntent);

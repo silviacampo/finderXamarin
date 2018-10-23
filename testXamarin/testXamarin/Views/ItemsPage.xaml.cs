@@ -31,12 +31,12 @@ namespace testXamarin.Views
                      
                 });
             });
-			BaseDataStore = App.BaseDataStore;
-			CollarDataStore = App.CollarDataStore;
-			LoginDataStore = App.LoginDataStore;
-			WSService = App.WSService;
-			BLEService = App.BleService;
-			LoginService = App.LoginService;
+			BaseDataStore = DIContainer.BaseDataStore;
+			CollarDataStore = DIContainer.CollarDataStore;
+			LoginDataStore = DIContainer.LoginDataStore;
+			WSService = DIContainer.WSService;
+			BLEService = DIContainer.BleService;
+			LoginService = DIContainer.LoginService;
 			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
 			BindingContext = viewModel;
 
@@ -65,8 +65,8 @@ namespace testXamarin.Views
 			}
 			else
 			{
-				GPSService = App.GPSService;
-				CompassService = App.CompassService;
+				GPSService = DIContainer.GPSService;
+				CompassService = DIContainer.CompassService;
 				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
 			}
 
