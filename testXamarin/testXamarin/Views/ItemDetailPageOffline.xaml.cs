@@ -101,11 +101,6 @@ namespace testXamarin.Views
 			BindingContext = this.viewModel = viewModel;
 		}
 
-		public ItemDetailOfflinePage ()
-		{
-			InitializeComponent ();
-		}
-
 		protected override void OnAppearing()
 		{
 			base.OnAppearing();

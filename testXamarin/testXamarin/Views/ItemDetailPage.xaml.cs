@@ -23,19 +23,6 @@ namespace testXamarin.Views
 			BindingContext = this.viewModel = viewModel;
         }
 
-        public ItemDetailPage()
-        {
-            InitializeComponent();
-
-            var item = new Collar
-            {
-                Name = "Item 1"
-            };
-
-			viewModel = new ItemDetailViewModel(item, new SharedLoginDataStore());
-            BindingContext = viewModel;
-        }
-
 		private void BackClicked(object sender, EventArgs e)
 		{
 			// Check to see if there is anywhere to go back to
