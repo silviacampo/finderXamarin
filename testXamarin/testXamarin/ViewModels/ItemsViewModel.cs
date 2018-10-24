@@ -48,13 +48,14 @@ namespace testXamarin.ViewModels
 			_wsService = wsService;
 			_bleService =bleService;
 			_loginService = loginService;
-			_bleService.Start();
-
-			LoadWebSocketStatus();
-			LoadBLEStatus();
 
 			User = _loginDataStore.GetCredentials();
 
+			if (!User.Away)
+				_bleService.Start();
+
+			LoadWebSocketStatus();
+			LoadBLEStatus();
 
 			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
 
