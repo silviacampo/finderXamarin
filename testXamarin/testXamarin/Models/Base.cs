@@ -29,6 +29,17 @@ namespace testXamarin.Models
 			}
 		}
 
+		private string connectedTo;
+		public string ConnectedTo
+		{
+			get { return connectedTo; }
+			set
+			{
+				connectedTo = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("ConnectedTo"));
+			}
+		}
+
 		private bool isPlugged;
 		public bool IsPlugged
 		{
