@@ -56,6 +56,7 @@ namespace testXamarin.Services
 				BaseStatus b = JsonConvert.DeserializeObject<BaseStatus>(text);
 				Base found = bases.FirstOrDefault(c => c.BaseNumber == b.BaseNumber);
 				found.IsConnected = b.IsConnected;
+				found.ConnectedTo = b.ConnectedTo;
 				found.IsCharging = b.IsCharging;
 				found.IsPlugged = b.IsPlugged;
 				found.HasBattery = b.HasBattery;

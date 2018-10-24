@@ -9,6 +9,7 @@ namespace testXamarin.Models
 		public byte BaseNumber { get; set; }
 
 		public bool IsConnected { get; set; }
+		public string ConnectedTo { get; set; }
 		public bool IsPlugged { get; set; }
 		public bool IsCharging { get; set; }
 		public int Battery { get; set; }

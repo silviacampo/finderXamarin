@@ -73,7 +73,8 @@ namespace testXamarin.Services
                     BaseStatus bc = item as BaseStatus;
                     var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
                     found.IsConnected = bc.IsConnected;
-                });
+					found.ConnectedTo = bc.ConnectedTo;
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
                 {
@@ -97,7 +98,8 @@ namespace testXamarin.Services
                     CollarStatus b = item as CollarStatus;
                     var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
                     found.IsConnected = b.IsConnected;
-                });
+					found.ConnectedTo = b.ConnectedTo;
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
                 {
@@ -123,6 +125,7 @@ namespace testXamarin.Services
                 {
                     BaseNumber = b.BaseNumber,
                     IsConnected = b.IsConnected,
+					ConnectedTo = "Me",
                     IsCharging = false,
                     IsPlugged = false,
                     Battery = 0,
@@ -140,7 +143,8 @@ namespace testXamarin.Services
                 {
                     BaseNumber = b1.BaseNumber,
                     IsConnected = b1.IsConnected,
-                    IsCharging = false,
+					ConnectedTo = string.Empty,
+					IsCharging = false,
                     IsPlugged = false,
                     Battery = 0,
                     HasBattery = false,

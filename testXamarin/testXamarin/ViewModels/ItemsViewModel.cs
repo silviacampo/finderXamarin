@@ -96,6 +96,7 @@ namespace testXamarin.ViewModels
 				BaseStatus bc = item as BaseStatus;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.IsConnected = bc.IsConnected;
+				found.ConnectedTo = bc.ConnectedTo;
 				found.IsCharging = bc.IsCharging;
 				found.IsPlugged = bc.IsPlugged;
 				found.Battery = bc.Battery;
@@ -137,7 +138,8 @@ namespace testXamarin.ViewModels
                     CollarStatus b = item as CollarStatus;
                     var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
                     found.IsConnected = b.IsConnected;
-                    found.IsGPSConnected = b.IsGPSConnected;
+					found.ConnectedTo = b.ConnectedTo;
+					found.IsGPSConnected = b.IsGPSConnected;
                     found.Battery = b.Battery;
                     found.Radio = b.Radio; 
                 }
@@ -157,6 +159,7 @@ namespace testXamarin.ViewModels
 				BaseStatus bc = item as BaseStatus;
 				var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
 				found.IsConnected = bc.IsConnected;
+				found.ConnectedTo = bc.ConnectedTo;
 				found.IsCharging = bc.IsCharging;
 				found.IsPlugged = bc.IsPlugged;
 				found.Battery = bc.Battery;

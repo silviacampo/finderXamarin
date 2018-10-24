@@ -187,7 +187,7 @@ namespace testXamarinXUnitTest
 			{
 				message = true;
 			});
-			BaseStatus mockItem = new BaseStatus() { BaseNumber = 3, IsConnected = false, IsPlugged = false, IsCharging = true, Battery = 50, HasBattery = true, Radio = 100 };
+			BaseStatus mockItem = new BaseStatus() { BaseNumber = 3, IsConnected = false, ConnectedTo="Me", IsPlugged = false, IsCharging = true, Battery = 50, HasBattery = true, Radio = 100 };
 			((MockWebSocketService)webSocket).SendBaseStatus(mockItem);
 			Assert.True(message);
 			Assert.True(itemsViewModel.Bases[0].IsConnected == false);
@@ -302,7 +302,7 @@ namespace testXamarinXUnitTest
 			{
 				message = true;
 			});
-			CollarStatus mockItem = new CollarStatus() { CollarNumber = 1, IsConnected = false,  Battery = 50, Radio = 100, IsGPSConnected = true };
+			CollarStatus mockItem = new CollarStatus() { CollarNumber = 1, IsConnected = false, ConnectedTo="Me",  Battery = 50, Radio = 100, IsGPSConnected = true };
 			((MockWebSocketService)webSocket).SendCollarStatus(mockItem);
 			Assert.True(message);
 			Assert.True(itemsViewModel.Collars[0].IsConnected == false);

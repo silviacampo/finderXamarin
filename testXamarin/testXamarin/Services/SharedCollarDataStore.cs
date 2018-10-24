@@ -89,6 +89,7 @@ namespace testXamarin.Services
 				CollarStatus b = JsonConvert.DeserializeObject<CollarStatus>(text);
 				Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
 				found.IsConnected = b.IsConnected;
+				found.ConnectedTo = b.ConnectedTo;
 				found.IsGPSConnected = b.IsGPSConnected;
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
