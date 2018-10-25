@@ -52,7 +52,7 @@ namespace testXamarin.Services
 
 		public static void Stop()
 		{
-			webSocket.StopAsync();
+			//webSocket.StopAsync();
 			bleService.Stop();
 		}
 	}

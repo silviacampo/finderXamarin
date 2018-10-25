@@ -181,8 +181,8 @@ namespace testXamarin.Droid
 			notificationManager.Cancel(Constants.SERVICE_RUNNING_NOTIFICATION_ID);
 
 			isStarted = false;
-			Intent broadcastIntent = new Intent(this, typeof(BackgroundReceiver));
-			SendBroadcast(broadcastIntent);
+			//Intent broadcastIntent = new Intent(this, typeof(BackgroundReceiver));
+			//SendBroadcast(broadcastIntent);
 			base.OnDestroy();
 		}
 }
