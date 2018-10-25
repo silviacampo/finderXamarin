@@ -173,6 +173,9 @@ namespace testXamarin.Services
             {
                 // if (device.IsConnected())
                 GattCharacteristic gc = new GattCharacteristic(characteristic);
+				var test = characteristic.Service.Uuid;
+				var test1 = characteristic.Service.Description;
+				Console.WriteLine(test + " - " + test1);
                 if (characteristic.Service.Description == receivingService)
                 {
                     if (characteristic.CanNotify())
