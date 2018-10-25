@@ -51,7 +51,8 @@ namespace testXamarin.Packet
             CollarIDs = new List<uint>();
         }
         public override string ToString()
-        {
+        { 
+			//StringBuilder?
             string ret = "Base: " + UnitID + "\r\n";
             ret += "Elapsed = " + ElapsedTime + "seconds, connected with:\r\n";
             foreach (var collar in CollarIDs)
@@ -80,7 +81,8 @@ namespace testXamarin.Packet
     {
         public UInt32 BaseID = 0;                          //Base UnitID to whom is connected
         public byte AssignedID = 0;                        //Local Address (starting from 1 to 126), for example first collar =1, second collar =2
-        public Collar(UInt32 unitID, string name) : base(UnitTypeEnum.collar, unitID, name)
+		//AssignedId is not the same that the base.unitID
+		public Collar(UInt32 unitID, string name) : base(UnitTypeEnum.collar, unitID, name)
         {
         }
         public override string ToString()
@@ -137,6 +139,7 @@ namespace testXamarin.Packet
             return false;
         }
 
+		//these two methods together: ref instead of out, check if assignedId not null
         public bool AddCollarGetAddress(UInt32 collarID, UInt32 baseID, string name, out byte assignedID)
         {
             Base baseUnit = BaseTable.Find(x => x.UnitID == baseID);
@@ -177,6 +180,8 @@ namespace testXamarin.Packet
             assignedID = 0;
             return false;
         }
+
+		//FindById, FindByAddress, returning null or found
         public bool IsInDatabaseWithID(UInt32 collarID, out Collar collarUnit)
         {
             collarUnit = CollarTable.Find(x => x.UnitID == collarID);
@@ -199,6 +204,7 @@ namespace testXamarin.Packet
         }
         public bool DeleteCollar(UInt32 collarID)
         {
+			//return all the collar, later is used the baseId
             int collarIndex = CollarTable.FindIndex(x => x.UnitID == collarID);
             if (collarIndex >= 0)
             {
@@ -268,6 +274,7 @@ namespace testXamarin.Packet
                         Collar collarUnit = CollarTable.Find(x => x.UnitID == collarIDs[i]);
                         if (collarUnit != null && collarUnit.BaseID == baseID)
                         {
+							//encrypted - decrypted
                             UnlockBle unlockPacket = new UnlockBle();
                             unlockPacket.data.UnitId = collarUnit.UnitID;
                             unlockPacket.data.Hash = 0; //TODO: Generate a hash here
