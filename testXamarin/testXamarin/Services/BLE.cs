@@ -14,8 +14,8 @@ namespace testXamarin.Services
 {
     public class BLEService : IBLEService
     {
-        public static List<Base> bases; //baseNumber, HWId, IsConnected
-        public static List<Collar> collars; //collarNumber, HWId, baseNumber, IsConnected
+        public static List<BLEModels.Base> bases; 
+        public static List<BLEModels.Collar> collars; 
         public static ObservableCollection<string> devicesBLE;
         IDataStore<Base> _baseDataStore;
         IDataStore<Collar> _collarDataStore;
@@ -59,12 +59,17 @@ namespace testXamarin.Services
 
                 MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
                 {
-                    bases = items;
-                });
+					bases = new List<BLEModels.Base>();
+					foreach (Base mb in items)
+					{
+						BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+						bases.Add(bb);
+					}
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
                 {
-                    Base b = item as Base;
+                    BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
                     bases.Add(b);
                 });
 
@@ -72,8 +77,7 @@ namespace testXamarin.Services
                 {
                     BaseStatus bc = item as BaseStatus;
                     var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-                    found.IsConnected = bc.IsConnected;
-					found.ConnectedTo = bc.ConnectedTo;
+                    found.IsConnected = bc.IsConnected; //to another base
 				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
@@ -84,12 +88,17 @@ namespace testXamarin.Services
 
                 MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
                 {
-                    collars = items;
-                });
+					collars = new List<BLEModels.Collar>();
+					foreach (Collar mc in items)
+					{
+						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+						collars.Add(bc);
+					}
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
                 {
-                    Collar b = item as Collar;
+                    BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
                     collars.Add(b);
                 });
 
@@ -98,7 +107,6 @@ namespace testXamarin.Services
                     CollarStatus b = item as CollarStatus;
                     var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
                     found.IsConnected = b.IsConnected;
-					found.ConnectedTo = b.ConnectedTo;
 				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
@@ -111,8 +119,16 @@ namespace testXamarin.Services
 
         private async Task LoadItems()
         {
-            bases = (await _baseDataStore.GetItemsAsync(true)).ToList();
-            collars = (await _collarDataStore.GetItemsAsync(true)).ToList();
+			bases = new List<BLEModels.Base>();
+			foreach (Base mb in (await _baseDataStore.GetItemsAsync(true)).ToList()) {
+				BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+				bases.Add(bb);
+			}
+            collars = new List<BLEModels.Collar>();
+			foreach (Collar mc in (await _collarDataStore.GetItemsAsync(true)).ToList()) {
+				BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+				collars.Add(bc);
+			}
         }
 
         private void AttachHandlers(IDevice device)
