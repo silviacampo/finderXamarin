@@ -54,7 +54,10 @@ namespace testXamarin.Models
 
 		public void DoWrite(byte[] bytes)
 		{
-			this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe();
+			this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
+
+
+			});
 		}
 		IDisposable watcher;
 

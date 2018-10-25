@@ -169,7 +169,7 @@ namespace testXamarin.Services
                 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
             });
 
-            device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
+			device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
             {
                 // if (device.IsConnected())
                 GattCharacteristic gc = new GattCharacteristic(characteristic);
@@ -191,12 +191,7 @@ namespace testXamarin.Services
                 }
                 if (characteristic.Service.Description == sendingService)
                 {
-                    byte[] bytes = new byte[] { 0 };
-                    //while (true)
-                    //{
-                    gc.DoWrite(bytes);
-                    //	System.Threading.Thread.Sleep(10 * 1000);
-                    //}
+					SendCollars(sendingService);
                 }
 
                 if (characteristic.Service.Description == "Generic Access")
@@ -208,7 +203,21 @@ namespace testXamarin.Services
                 }
             });
         }
-        private int bleSleep = 30;
+
+		private void SendCollars(string sendingCharacteristics)
+		{
+
+			//GattCharacteristic gc = new GattCharacteristic(characteristic);
+
+			//byte[] bytes = new byte[] { 0 };
+			//while (true)
+			//{
+			//gc.DoWrite(bytes);
+			//	System.Threading.Thread.Sleep(10 * 1000);
+			//}
+		}
+
+		private int bleSleep = 30;
         private bool mustStop = false;
         public void Start()
         {
