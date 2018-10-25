@@ -29,17 +29,20 @@ namespace testXamarin
 
 		public static void Initialize()
 		{
-			var builder = new ContainerBuilder();
-			builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
-			builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
-			builder.RegisterType<SharedBaseDataStore>().As<IDataStore<Base>>().SingleInstance();
-			builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
-			builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
-			builder.RegisterType<SharedLoginDataStore>().As<ISharedLoginDataStore>().SingleInstance();
-			builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
-			builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
+			if (_container == null)
+			{
+				var builder = new ContainerBuilder();
+				builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
+				builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
+				builder.RegisterType<SharedBaseDataStore>().As<IDataStore<Base>>().SingleInstance();
+				builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
+				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
+				builder.RegisterType<SharedLoginDataStore>().As<ISharedLoginDataStore>().SingleInstance();
+				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
+				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 
-			_container = builder.Build();
+				_container = builder.Build();
+			}
 		}
 	}
 }
