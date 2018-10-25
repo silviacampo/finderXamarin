@@ -64,11 +64,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("UnitType", UnitTypeEnum.Base.ToString()));
-            values.Add(Tuple.Create("UnitID", UnitID.ToString()));
-            values.Add(Tuple.Create("ElapsedTime", ElapsedTime.ToString()));
-            for (int i = 0; i < CollarIDs.Count; i++)
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("UnitType", UnitTypeEnum.Base.ToString()),
+				Tuple.Create("UnitID", UnitID.ToString()),
+				Tuple.Create("ElapsedTime", ElapsedTime.ToString())
+			};
+			for (int i = 0; i < CollarIDs.Count; i++)
             {
                 values.Add(Tuple.Create("CollarID[" + i + "]", CollarIDs[i].ToString()));
             }
@@ -95,13 +97,15 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("UnitType", UnitTypeEnum.collar.ToString()));
-            values.Add(Tuple.Create("UnitID", UnitID.ToString()));
-            values.Add(Tuple.Create("ElapsedTime", ElapsedTime.ToString()));
-            values.Add(Tuple.Create("ParentBase", BaseID.ToString()));
-            values.Add(Tuple.Create("Address", AssignedID.ToString()));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("UnitType", UnitTypeEnum.collar.ToString()),
+				Tuple.Create("UnitID", UnitID.ToString()),
+				Tuple.Create("ElapsedTime", ElapsedTime.ToString()),
+				Tuple.Create("ParentBase", BaseID.ToString()),
+				Tuple.Create("Address", AssignedID.ToString())
+			};
+			return values;
         }
     }
 
@@ -148,10 +152,12 @@ namespace testXamarin.Packet
                 Collar collarUnit = CollarTable.Find(x => x.UnitID == collarID);
                 if (collarUnit == null && GetNextAvailableAddress(out assignedID))
                 {
-                    collarUnit = new Collar(collarID, name);
-                    collarUnit.AssignedID = assignedID;
-                    collarUnit.BaseID = baseID;
-                    baseUnit.CollarIDs.Add(collarID);
+					collarUnit = new Collar(collarID, name)
+					{
+						AssignedID = assignedID,
+						BaseID = baseID
+					};
+					baseUnit.CollarIDs.Add(collarID);
                     CollarTable.Add(collarUnit);
                     Log("Added: " + collarUnit.ToString());
                     return true;
@@ -168,10 +174,12 @@ namespace testXamarin.Packet
                 Collar collarUnit = CollarTable.Find(x => x.UnitID == collarID);
                 if (collarUnit == null)
                 {
-                    collarUnit = new Collar(collarID, name);
-                    collarUnit.AssignedID = assignedID;
-                    collarUnit.BaseID = baseID;
-                    baseUnit.CollarIDs.Add(collarID);
+					collarUnit = new Collar(collarID, name)
+					{
+						AssignedID = assignedID,
+						BaseID = baseID
+					};
+					baseUnit.CollarIDs.Add(collarID);
                     CollarTable.Add(collarUnit);
                     Log("Added: " + collarUnit.ToString());
                     return true;
@@ -303,12 +311,11 @@ namespace testXamarin.Packet
             }
             else
             {
-                Collar collarUnit;
-                if (IsInDatabaseWithAddr(packet.GetCollar(), out collarUnit))
-                {
-                    values.AddRange(collarUnit.GetValues());
-                }
-            }
+				if (IsInDatabaseWithAddr(packet.GetCollar(), out Collar collarUnit))
+				{
+					values.AddRange(collarUnit.GetValues());
+				}
+			}
             return true;
         }
 
@@ -323,74 +330,72 @@ namespace testXamarin.Packet
             }
             else if (collarAddr < Packet.CollarNone)
             {
-                //Packet from collar
-                //check if is in database
-                Collar collarUnit;
-                if (IsInDatabaseWithAddr(collarAddr, out collarUnit))
-                {
-                    if (baseID != collarUnit.BaseID)
-                    {
-                        //TODO: Collar through anouther base... What to do?
-                        Log("Collar on differend base! " + collarUnit.ToString());
-                    }
-                    else
-                    {
-                        CollarTable.Find(x => x.AssignedID == collarAddr).ResetElapsedTime();     //received from collar. reset age timer
-                    }
-                }
-                else
-                {
-                    //TODO, not in database. Not sure, but for the moment query the collar for connection info
-                    if (packetIn.header.Command == Header.CommandType.ConnectionInfo)
-                    {
-                        ConnectionInfo connectionInfo = (ConnectionInfo)packetIn;
-                        string name = "Collar";//TODO: add real collar name here
-                        if (AddCollarWithAddress(connectionInfo.data.UnitId, baseID, name, connectionInfo.data.CollarNumber))
-                        {
-                            //added to database. TODO: not sure if this is a security issue
-                        }
-                    }
-                    else
-                    {
-                        Query query = new Query();
-                        query.data.Command = (byte)Header.CommandType.ConnectionInfo;
-                        query.data.CollarNumber = collarAddr;
-                        packetOut = query;
-                        return true;
-                    }
-                }
+				//Packet from collar
+				//check if is in database
+				if (IsInDatabaseWithAddr(collarAddr, out Collar collarUnit))
+				{
+					if (baseID != collarUnit.BaseID)
+					{
+						//TODO: Collar through anouther base... What to do?
+						Log("Collar on differend base! " + collarUnit.ToString());
+					}
+					else
+					{
+						CollarTable.Find(x => x.AssignedID == collarAddr).ResetElapsedTime();     //received from collar. reset age timer
+					}
+				}
+				else
+				{
+					//TODO, not in database. Not sure, but for the moment query the collar for connection info
+					if (packetIn.Header.Command == Header.CommandType.ConnectionInfo)
+					{
+						ConnectionInfo connectionInfo = (ConnectionInfo)packetIn;
+						string name = "Collar";//TODO: add real collar name here
+						if (AddCollarWithAddress(connectionInfo.data.UnitId, baseID, name, connectionInfo.data.CollarNumber))
+						{
+							//added to database. TODO: not sure if this is a security issue
+						}
+					}
+					else
+					{
+						Query query = new Query();
+						query.data.Command = (byte)Header.CommandType.ConnectionInfo;
+						query.data.CollarNumber = collarAddr;
+						packetOut = query;
+						return true;
+					}
+				}
 
-            }
+			}
 
-            switch (packetIn.header.Command)
+            switch (packetIn.Header.Command)
             {
                 case Header.CommandType.ConnectionInfo:
                     ConnectionInfo connectionInfo = (ConnectionInfo)packetIn;
                     if (connectionInfo.data.CollarNumber == Packet.CollarNone)
                     {
-                        //collar does not have an address. check if is in database
-                        Collar collarUnit;
-                        if (IsInDatabaseWithID(connectionInfo.data.UnitId, out collarUnit))
-                        {
-                            if (baseID != collarUnit.BaseID)
-                            {
-                                //Collar packet came from other base
-                                // TODO: Ignore or re-assign????? for the moment, ignore
-                                Log("Collar on differend base! " + collarUnit.ToString());
-                            }
-                            else
-                            {
-                                UnlockBle unlockPacket = new UnlockBle();
-                                unlockPacket.data.UnitId = connectionInfo.data.UnitId;
-                                unlockPacket.data.Hash = 0; //TODO: Generate a hash here
-                                unlockPacket.data.CollarNumber = collarUnit.AssignedID;
-                                packetOut = unlockPacket;   //Generate packet to send back to Ble
-                                return true;
-                            }
-                        }
-                        else
-                        {
-                            /*
+						//collar does not have an address. check if is in database
+						if (IsInDatabaseWithID(connectionInfo.data.UnitId, out Collar collarUnit))
+						{
+							if (baseID != collarUnit.BaseID)
+							{
+								//Collar packet came from other base
+								// TODO: Ignore or re-assign????? for the moment, ignore
+								Log("Collar on differend base! " + collarUnit.ToString());
+							}
+							else
+							{
+								UnlockBle unlockPacket = new UnlockBle();
+								unlockPacket.data.UnitId = connectionInfo.data.UnitId;
+								unlockPacket.data.Hash = 0; //TODO: Generate a hash here
+								unlockPacket.data.CollarNumber = collarUnit.AssignedID;
+								packetOut = unlockPacket;   //Generate packet to send back to Ble
+								return true;
+							}
+						}
+						else
+						{
+							/*
                             //TODO: Not in database. DO we assign an address here? For the moment, yes
                             byte assignedID = 0;
                             string name = "Collar";     //TODO: add real collar name here
@@ -403,8 +408,8 @@ namespace testXamarin.Packet
                                 packetOut = unlockPacket;   //Generate packet to send back to Ble
                                 return true;
                             }*/
-                        }
-                    }
+						}
+					}
                     else
                     {
 
@@ -431,7 +436,7 @@ namespace testXamarin.Packet
         public bool ParseEchoPacket(Packet packetIn, out string echo)
         {
             echo = "";
-            if (packetIn != null && packetIn.header.Command == Header.CommandType.Loopback)
+            if (packetIn != null && packetIn.Header.Command == Header.CommandType.Loopback)
             {
                 echo = Encoding.UTF8.GetString(((Loopback)packetIn).data.Echo);
                 return true;

@@ -28,7 +28,7 @@ namespace testXamarin.Packet
         public abstract byte GetCollar();
         public virtual bool GetKeepAlive() { return false; }
         public virtual void SetKeepAlive(bool keepAlive) { }
-        public Header header { get; private set; }
+        public Header Header { get; private set; }
 
         Packet()
         {
@@ -42,7 +42,7 @@ namespace testXamarin.Packet
         /// </param>
         protected Packet(Header.CommandType command)
         {
-            header = new Header(command);
+            Header = new Header(command);
         }
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace testXamarin.Packet
         /// </param>
         protected Packet(Header hdr)
         {
-            header = hdr;
+            Header = hdr;
         }
 
         public byte[] Serialize()
@@ -66,7 +66,7 @@ namespace testXamarin.Packet
             payload = this.SerializePayload();
 
             // Adjust deserialized header using actual payload length
-            hdr = header.Serialize((byte)(payload.Length));
+            hdr = Header.Serialize((byte)(payload.Length));
 
             // Assemble the whole datagram
             datagram = new byte[payload.Length + Header.Size + Crc8.Size];
@@ -554,18 +554,20 @@ namespace testXamarin.Packet
 
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "Unit ID = " + data.UnitId + "\r\n";
             ret += "CollarNumber = " + GetCollar() + "\r\n";
             return ret;
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("UnitID", data.UnitId.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("UnitID", data.UnitId.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString())
+			};
+			return values;
         }
 
         public override byte GetCollar()
@@ -602,7 +604,7 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "Unit ID = " + data.UnitId + "\r\n";
             ret += "CollarNumber = " + GetCollar() + "\r\n";
             ret += "Hash = 0x" + data.Hash.ToString("X16") + "\r\n";
@@ -610,12 +612,14 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("UnitID", data.UnitId.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            values.Add(Tuple.Create("Hash", data.Hash.ToString("X16")));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("UnitID", data.UnitId.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString()),
+				Tuple.Create("Hash", data.Hash.ToString("X16"))
+			};
+			return values;
         }
         public override byte GetCollar()
         {
@@ -650,8 +654,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 if (info.Name == "CollarNumber")
@@ -665,11 +669,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            //TODO: mising values
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString())
+			};
+			//TODO: mising values
+			return values;
         }
         public override byte GetCollar()
         {
@@ -707,7 +713,7 @@ namespace testXamarin.Packet
          */
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "Epoch = " + (DataConverter.UnixTimeStampToDateTime(Convert.ToUInt32(data.Epoch)).ToString() + "\r\n");
             ret += "Latitude = " + (Convert.ToDouble(data.Latitude) / 10000000f).ToString() + "\r\n";
             ret += "Longitude = " + (Convert.ToDouble(data.Longitude) / 10000000f).ToString() + "\r\n";
@@ -720,12 +726,14 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("Epoch", (DataConverter.UnixTimeStampToDateTime(Convert.ToUInt32(data.Epoch)).ToString())));//TODO chose your preferred format
-            values.Add(Tuple.Create("Latitude", (Convert.ToDouble(data.Latitude) / 10000000f).ToString()));
-            values.Add(Tuple.Create("Longitude", (Convert.ToDouble(data.Longitude) / 10000000f).ToString()));
-            byte flags = Convert.ToByte(data.Flags);
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("Epoch", (DataConverter.UnixTimeStampToDateTime(Convert.ToUInt32(data.Epoch)).ToString())),//TODO chose your preferred format
+				Tuple.Create("Latitude", (Convert.ToDouble(data.Latitude) / 10000000f).ToString()),
+				Tuple.Create("Longitude", (Convert.ToDouble(data.Longitude) / 10000000f).ToString())
+			};
+			byte flags = Convert.ToByte(data.Flags);
             values.Add(Tuple.Create("Valid", ((flags & ValidGps) == ValidGps).ToString()));
             values.Add(Tuple.Create("Activity", (flags & ActivityMask).ToString()));
             byte errorSats = Convert.ToByte(data.ErrorSats);
@@ -763,7 +771,7 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "CollarNumber = " + GetCollar() + "\r\n";
             bool loraFail = (Convert.ToByte(data.Flags) & LoraFail) == LoraFail;
             bool gpsFail = (Convert.ToByte(data.Flags) & GpsFail) == GpsFail;
@@ -772,10 +780,12 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            bool loraFail = (Convert.ToByte(data.Flags) & LoraFail) == LoraFail;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString())
+			};
+			bool loraFail = (Convert.ToByte(data.Flags) & LoraFail) == LoraFail;
             bool gpsFail = (Convert.ToByte(data.Flags) & GpsFail) == GpsFail;
             values.Add(Tuple.Create("LoraFail", loraFail.ToString()));
             values.Add(Tuple.Create("GpsFail", gpsFail.ToString()));
@@ -814,8 +824,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 ret += info.Name + " = " + (info.GetValue(data) ?? "").ToString() + "\r\n";
@@ -824,11 +834,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
@@ -859,8 +871,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 ret += info.Name + " = " + (info.GetValue(data) ?? "").ToString() + "\r\n";
@@ -869,11 +881,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
@@ -904,8 +918,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 ret += info.Name + " = " + (info.GetValue(data) ?? "").ToString() + "\r\n";
@@ -914,11 +928,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
@@ -949,7 +965,7 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "CollarNumber = " + GetCollar() + "\r\n";
             ret += "Command = " + Header.GetCommand(data.Command) + "\r\n";
             ret += "Param1 = " + data.Param1 + "\r\n";
@@ -958,13 +974,15 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            values.Add(Tuple.Create("Query", Header.GetCommand(data.Command).ToString()));
-            values.Add(Tuple.Create("Param1", data.Param1.ToString()));
-            values.Add(Tuple.Create("Param2", data.Param2.ToString()));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString()),
+				Tuple.Create("Query", Header.GetCommand(data.Command).ToString()),
+				Tuple.Create("Param1", data.Param1.ToString()),
+				Tuple.Create("Param2", data.Param2.ToString())
+			};
+			return values;
         }
         public override byte GetCollar()
         {
@@ -1007,7 +1025,7 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "CollarNumber = " + GetCollar() + "\r\n";
             ret += "Command = " + Header.GetCommand(data.Command) + "\r\n";
             ret += "Return = " + data.Return + "\r\n";
@@ -1017,14 +1035,16 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("CollarNumber", GetCollar().ToString()));
-            values.Add(Tuple.Create("Ack", Header.GetCommand(data.Command).ToString()));
-            values.Add(Tuple.Create("Return", data.Return.ToString()));
-            values.Add(Tuple.Create("Index", data.Index.ToString()));
-            values.Add(Tuple.Create("Error", data.ErrorNumber.ToString()));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("CollarNumber", GetCollar().ToString()),
+				Tuple.Create("Ack", Header.GetCommand(data.Command).ToString()),
+				Tuple.Create("Return", data.Return.ToString()),
+				Tuple.Create("Index", data.Index.ToString()),
+				Tuple.Create("Error", data.ErrorNumber.ToString())
+			};
+			return values;
         }
         public override byte GetCollar()
         {
@@ -1058,8 +1078,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 ret += info.Name + " = " + (info.GetValue(data) ?? "").ToString() + "\r\n";
@@ -1068,11 +1088,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
@@ -1115,7 +1137,7 @@ namespace testXamarin.Packet
             if ((data.Flags & ConnectedMask) == ConnectedMask) { events += "Ble Connected "; }
             if ((data.Flags & DisconnectedMask) == DisconnectedMask) { events += "Ble Disonnected "; }
             if ((data.Flags & TimeoutMask) == TimeoutMask) { events += "Ble Indication timed out "; }
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "Command = " + Header.GetCommand(data.Command) + "\r\n";
             ret += "Rssi = " + DataConverter.SignedByte2Int(data.Rssi) + " dBm\r\n";
             ret += "Connection = " + data.Connection + "\r\n";
@@ -1124,11 +1146,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
@@ -1178,7 +1202,7 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             ret += "Type = " + data.type + "\r\n";
             ret += "Echo(hex) = 0x" + BitConverter.ToString(data.Echo).Replace("-", string.Empty) + "\r\n";
             ret += "Echo(utf8) = \"" + Encoding.UTF8.GetString(data.Echo) + "\"\r\n";
@@ -1186,12 +1210,14 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            values.Add(Tuple.Create("Type", data.type.ToString()));
-            values.Add(Tuple.Create("Echo(hex)", BitConverter.ToString(data.Echo).Replace("-", string.Empty)));
-            values.Add(Tuple.Create("Echo(utf8)", Encoding.UTF8.GetString(data.Echo)));
-            return values;
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString()),
+				Tuple.Create("Type", data.type.ToString()),
+				Tuple.Create("Echo(hex)", BitConverter.ToString(data.Echo).Replace("-", string.Empty)),
+				Tuple.Create("Echo(utf8)", Encoding.UTF8.GetString(data.Echo))
+			};
+			return values;
         }
         public override byte GetCollar()
         {
@@ -1218,8 +1244,8 @@ namespace testXamarin.Packet
         }
         public override string ToString()
         {
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+            FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 ret += info.Name + " = " + (info.GetValue(data) ?? "").ToString() + "\r\n";
@@ -1228,11 +1254,13 @@ namespace testXamarin.Packet
         }
         public override List<Tuple<string, string>> GetValues()
         {
-            List<Tuple<string, string>> values = new List<Tuple<string, string>>();
-            values.Add(Tuple.Create("Command", header.Command.ToString()));
-            //Generic GetValues TODO: do it better
-            FieldInfo[] fi = Payload.GetFieldInfo(header.Command);
-            string ret = "Packet: " + header.Command.ToString() + "\r\n";
+			List<Tuple<string, string>> values = new List<Tuple<string, string>>
+			{
+				Tuple.Create("Command", Header.Command.ToString())
+			};
+			//Generic GetValues TODO: do it better
+			FieldInfo[] fi = Payload.GetFieldInfo(Header.Command);
+            string ret = "Packet: " + Header.Command.ToString() + "\r\n";
             foreach (FieldInfo info in fi)
             {
                 values.Add(Tuple.Create(info.Name, (info.GetValue(data) ?? "").ToString()));
