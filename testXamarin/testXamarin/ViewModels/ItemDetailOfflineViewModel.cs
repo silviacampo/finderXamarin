@@ -157,9 +157,9 @@ namespace testXamarin.ViewModels
 				//big circle
 				canvas.DrawCircle(info.Width / 2, info.Height / 2, minsize / 2, paint);
 				//vertical line
-				canvas.DrawLine(info.Width / 2, Math.Abs(info.Height - minsize) / 2, info.Width / 2, info.Height - Math.Abs(info.Height - minsize) / 2, paint);
+				canvas.DrawLine(info.Width / 2, (info.Height - minsize) / 2, info.Width / 2, info.Height - (info.Height - minsize) / 2, paint);
 				//horizontal line
-				canvas.DrawLine(Math.Abs(info.Width - minsize) / 2, info.Height / 2, info.Width - Math.Abs(info.Width - minsize) / 2, info.Height / 2, paint);
+				canvas.DrawLine((info.Width - minsize) / 2, info.Height / 2, info.Width - (info.Width - minsize) / 2, info.Height / 2, paint);
 			}
 			//device
 			using (SKPaint paintDevice = new SKPaint
