@@ -210,17 +210,18 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-				byte[] bytes = new byte[] { 0 };
+				foreach (BLEModels.Collar collar in b) {
+					Packet.Payload.CollarStatusStruct css = new Packet.Payload.CollarStatusStruct
+					{
+						CollarNumber = collar.CollarNumber
+					};
+
+					Packet.CollarStatus pcs = new Packet.CollarStatus(css);
+				}
+				string collarStr = JsonConvert.SerializeObject(b);
+				byte[] bytes = Encoding.UTF8.GetBytes(collarStr);
 				gc.DoWrite(bytes);
 			}
-			//GattCharacteristic gc = new GattCharacteristic(characteristic);
-
-			//byte[] bytes = new byte[] { 0 };
-			//while (true)
-			//{
-			//gc.DoWrite(bytes);
-			//	System.Threading.Thread.Sleep(10 * 1000);
-			//}
 		}
 
 		private int bleSleep = 30;
