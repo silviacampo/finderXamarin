@@ -32,7 +32,7 @@ namespace testXamarin.BLEModels
 
 		public static string StripNonNumeric(string str)
 		{
-			return new string(str.Where(c => (Char.IsDigit(c))).ToArray()); 
+			return "123456"; // new string(str.Where(c => (Char.IsDigit(c))).ToArray())?? "0"; 
 
 		}
 	}
