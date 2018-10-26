@@ -22,10 +22,13 @@ namespace testXamarin.Services
 
         private static bool wssConnected;
 
-        public const string receivingService = "Generic Attribute";
-        public const string sendingService = "Link Loss";
+        public const string receivingCharacteristic = "0000ffe2-0000-1000-8000-00805f9b34fb";
+        public const string sendingCharacteristic = "0000ffe1-0000-1000-8000-00805f9b34fb";
 
-        private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+		GattCharacteristic receivingGC;
+		GattCharacteristic sendingGC;
+
+		private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             Console.WriteLine($"discover devices change {devicesBLE.Count()}");
             MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.ToList());
@@ -100,6 +103,7 @@ namespace testXamarin.Services
                 {
                     BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
                     collars.Add(b);
+					SendCollars(sendingGC, new List<BLEModels.Collar>() { b });
                 });
 
                 MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
@@ -171,14 +175,10 @@ namespace testXamarin.Services
 
 			device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
             {
-                // if (device.IsConnected())
-                GattCharacteristic gc = new GattCharacteristic(characteristic);
-				var test = characteristic.Service.Uuid;
-				var test1 = characteristic.Service.Description;
-				Console.WriteLine(test + " - " + test1);
-                if (characteristic.Service.Description == receivingService)
+                if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
-                    if (characteristic.CanNotify())
+					receivingGC = new GattCharacteristic(characteristic);
+					if (characteristic.CanNotify())
                     {
                         characteristic.EnableNotifications();
                         characteristic.WhenNotificationReceived().Subscribe(res =>
@@ -186,17 +186,19 @@ namespace testXamarin.Services
                             var t = res.Data;
 
                         });
-                        gc.ToggleNotify();
+                        //gc.ToggleNotify();
                     }
                 }
-                if (characteristic.Service.Description == sendingService)
+                if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
-					SendCollars(sendingService);
-                }
+					sendingGC = new GattCharacteristic(characteristic);
+					SendCollars(sendingGC, collars);
+				}
 
                 if (characteristic.Service.Description == "Generic Access")
                 {
-                    if (characteristic.CanRead())
+					GattCharacteristic gc = new GattCharacteristic(characteristic);
+					if (characteristic.CanRead())
                     {
                         //gc.DoRead();
                     }
@@ -204,9 +206,13 @@ namespace testXamarin.Services
             });
         }
 
-		private void SendCollars(string sendingCharacteristics)
+		private void SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
 		{
-
+			if (gc.Characteristic.CanWrite())
+			{
+				byte[] bytes = new byte[] { 0 };
+				gc.DoWrite(bytes);
+			}
 			//GattCharacteristic gc = new GattCharacteristic(characteristic);
 
 			//byte[] bytes = new byte[] { 0 };
