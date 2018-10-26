@@ -211,12 +211,17 @@ namespace testXamarin.Services
 			if (gc.Characteristic.CanWrite())
 			{
 				foreach (BLEModels.Collar collar in b) {
-					Packet.Payload.CollarStatusStruct css = new Packet.Payload.CollarStatusStruct
+					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
 					{
-						CollarNumber = collar.CollarNumber
+						CollarNumber = collar.CollarNumber,
+						//UnitId = collar.HWId
+						//hwid
 					};
 
-					Packet.CollarStatus pcs = new Packet.CollarStatus(css);
+					Packet.UnlockBle pcs = new Packet.UnlockBle
+					{
+						data = css
+					};
 				}
 				string collarStr = JsonConvert.SerializeObject(b);
 				byte[] bytes = Encoding.UTF8.GetBytes(collarStr);
