@@ -7,7 +7,7 @@ namespace testXamarin.BLEModels
     public class Base
 	{
 		public byte BaseNumber { get; set; }
-		public string HWId { get; set; }
+		public string HWId { get; set; } //when the device name is correctly set, should be int
 		public bool IsConnected { get; set; }
 		public bool IsPlugged { get; set; }
 		public bool IsCharging { get; set; }

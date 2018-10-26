@@ -44,7 +44,7 @@ namespace testXamarin.Services
                 _baseDataStore = baseDataStore;
                 _collarDataStore = collarDataStore;
 
-                Task.Run(() => LoadItems());
+                LoadItems();
 
                 if (CrossBleAdapter.Current != null)
                 {
@@ -103,7 +103,8 @@ namespace testXamarin.Services
                 {
                     BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
                     collars.Add(b);
-					SendCollars(sendingGC, new List<BLEModels.Collar>() { b });
+					Task.Run(async () => { await SendCollars(sendingGC, new List<BLEModels.Collar>() { b });});
+					
                 });
 
                 MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
@@ -192,7 +193,7 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
 					sendingGC = new GattCharacteristic(characteristic);
-					SendCollars(sendingGC, collars);
+					Task.Run(async () =>{ await SendCollars(sendingGC, collars);});
 				}
 
                 if (characteristic.Service.Description == "Generic Access")
@@ -206,7 +207,7 @@ namespace testXamarin.Services
             });
         }
 
-		private void SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
+		private async Task SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
 		{
 			if (gc.Characteristic.CanWrite())
 			{
@@ -214,18 +215,19 @@ namespace testXamarin.Services
 					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
 					{
 						CollarNumber = collar.CollarNumber,
-						//UnitId = collar.HWId
-						//hwid
+						UnitId = collar.HWId,
+						Hash = 0 
 					};
-
 					Packet.UnlockBle pcs = new Packet.UnlockBle
 					{
 						data = css
 					};
+					byte[] bytes = pcs.SerializePayload();
+					await gc.DoWrite(bytes);
 				}
-				string collarStr = JsonConvert.SerializeObject(b);
-				byte[] bytes = Encoding.UTF8.GetBytes(collarStr);
-				gc.DoWrite(bytes);
+				//string collarStr = JsonConvert.SerializeObject(b);
+				//byte[] bytes = Encoding.UTF8.GetBytes(collarStr);
+				//gc.DoWrite(bytes);
 			}
 		}
 

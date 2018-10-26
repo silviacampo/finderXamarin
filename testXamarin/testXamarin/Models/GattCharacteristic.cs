@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Reactive.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Plugin.BluetoothLE;
 
@@ -51,13 +52,13 @@ namespace testXamarin.Models
 					? Encoding.UTF8.GetString(result.Data, 0, result.Data.Length)
 					: BitConverter.ToString(result.Data);
 		}
-
-		public void DoWrite(byte[] bytes)
+		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+		public async Task DoWrite(byte[] bytes)
 		{
-			this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
-
-
-			});
+			await _semaphore.WaitAsync();
+				this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
+					_semaphore.Release();
+				});
 		}
 		IDisposable watcher;
 

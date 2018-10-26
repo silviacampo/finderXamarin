@@ -14,7 +14,7 @@ namespace testXamarin.BLEModels.Packet
 	{
 		None = 0,
 		ConnectionInfo = 1,
-		UnlockBle = 2,
+		InitCollar = 2,
 		GpsCount = 3,
 		GpsPoint = 4,
 		CollarStatus = 5,
