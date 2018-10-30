@@ -1,15 +1,24 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using testXamarin.Packet;
 
 namespace testXamarin.BLEModels.Packet
 {
-    class Packet
-    {
+    class Packet<T> where T : struct
+	{
 		PacketType Type { get; set; }
-		Object Data { get; set; }
-	}
+		T Data { get; set; }
 
+		public byte[] SerializePayload()
+		{
+			return DataConverter.Serialize<T>(Data);
+		}
+		public void DeserializePayload(byte[] b)
+		{
+			Data = DataConverter.Deserialize<T>(b);
+		}
+	}
 	public enum PacketType : byte
 	{
 		None = 0,

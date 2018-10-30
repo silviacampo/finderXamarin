@@ -32,6 +32,7 @@ namespace testXamarin.iOS
 
 			//CBCentralManager
 			//https://developer.apple.com/library/archive/samplecode/HeartRateMonitor/Listings/HeartRateMonitor_HeartRateMonitorAppDelegate_m.html#//apple_ref/doc/uid/DTS40011322-HeartRateMonitor_HeartRateMonitorAppDelegate_m-DontLinkElementID_4
+			//https://stackoverflow.com/questions/11044095/ios-keep-an-app-running-like-a-service
 
 			ISharedLoginDataStore loginInfo = new SharedLoginDataStore();
 			IDataStore<Base> baseDataStore = new SharedBaseDataStore();
