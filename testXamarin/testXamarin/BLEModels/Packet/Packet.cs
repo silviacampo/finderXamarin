@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
 using System.Text;
 using testXamarin.Packet;
 
@@ -17,6 +18,47 @@ namespace testXamarin.BLEModels.Packet
 		public void DeserializePayload(byte[] b)
 		{
 			Data = DataConverter.Deserialize<T>(b);
+		}
+
+		public override string ToString()
+		{
+			Type type = Data.GetType();
+			FieldInfo[] fields = type.GetFields();
+			PropertyInfo[] properties = type.GetProperties();
+
+			Dictionary<string, object> values = new Dictionary<string, object>();
+			values.Add("Packet: ", this.Type.ToString());
+			Array.ForEach(fields, (field) => values.Add(field.Name, field.GetValue(Data)));
+			Array.ForEach(properties, (property) =>
+			{
+				if (property.CanRead)
+					values.Add(property.Name, property.GetValue(Data, null));
+			});
+
+			return String.Join(", ", values);
+		}
+
+		public List<Tuple<string, string>> GetValues() {
+			Type type = Data.GetType();
+			FieldInfo[] fields = type.GetFields();
+			PropertyInfo[] properties = type.GetProperties();
+
+			Dictionary<string, object> values = new Dictionary<string, object>
+			{
+				{ "Command ", this.Type.ToString() }
+			};
+			Array.ForEach(fields, (field) => values.Add(field.Name, field.GetValue(Data)));
+			Array.ForEach(properties, (property) =>
+			{
+				if (property.CanRead)
+					values.Add(property.Name, property.GetValue(Data, null));
+			});
+
+			List<Tuple<string, string>> items = new List<Tuple<string, string>>();
+			foreach (var property in values) {
+				items.Add(Tuple.Create(property.Key, property.Value.ToString()));
+			}
+			return items;
 		}
 	}
 	public enum PacketType : byte
