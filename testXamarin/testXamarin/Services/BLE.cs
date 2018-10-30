@@ -179,44 +179,32 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
 					receivingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanNotifyOrIndicate())
+					if (characteristic.CanIndicate())
                     {
-						characteristic.EnableNotifications(true);
-						characteristic.RegisterAndNotify(true).Subscribe(res =>
-						{
-							byte[] test = res.Data;
-							Packet.UnlockBle pcs = new Packet.UnlockBle();
-							pcs.DeserializePayload(test);
+						characteristic.EnableNotifications(true).Subscribe(observer=> {
+							observer.Characteristic.WhenNotificationReceived().Subscribe(r =>
+							{
+								byte[] tt = r.Data;
+								Packet.UnlockBle pcs1 = new Packet.UnlockBle();
+								pcs1.DeserializePayload(tt);
 
-						});
-						characteristic.WhenNotificationReceived().Subscribe(res =>
-						{
-							byte[] test = res.Data;
-							Packet.UnlockBle pcs = new Packet.UnlockBle();
-							pcs.DeserializePayload(test);
-
+							});
 						});
 					}
 				}
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
 					sendingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanNotifyOrIndicate())
+					if (characteristic.CanIndicate())
 					{
-						characteristic.EnableNotifications(true);
-						characteristic.RegisterAndNotify(true).Subscribe(res =>
-						{
-							byte[] test = res.Data;
-							Packet.UnlockBle pcs = new Packet.UnlockBle();
-							pcs.DeserializePayload(test);
+						characteristic.EnableNotifications(true).Subscribe(observer => {
+							observer.Characteristic.WhenNotificationReceived().Subscribe(r =>
+							{
+								byte[] tt = r.Data;
+								Packet.UnlockBle pcs1 = new Packet.UnlockBle();
+								pcs1.DeserializePayload(tt);
 
-						});
-						characteristic.WhenNotificationReceived().Subscribe(res =>
-						{
-							byte[] test = res.Data;
-							Packet.UnlockBle pcs = new Packet.UnlockBle();
-							pcs.DeserializePayload(test);
-
+							});
 						});
 					}
 					Task.Run(async () =>{ await SendCollars(sendingGC, collars);});
