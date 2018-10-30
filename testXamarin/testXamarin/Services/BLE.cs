@@ -179,18 +179,26 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
 					receivingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanIndicate())
-                    {
-						characteristic.EnableNotifications(true).Subscribe(observer=> {
-							observer.Characteristic.WhenNotificationReceived().Subscribe(r =>
-							{
-								byte[] tt = r.Data;
-								Packet.UnlockBle pcs1 = new Packet.UnlockBle();
-								pcs1.DeserializePayload(tt);
-
-							});
+					if (characteristic.CanNotify())
+					{
+						var wnr = characteristic.RegisterAndNotify(true).Subscribe(obj =>
+						{
+							Console.WriteLine("Charateristic Indicate Event From : " + characteristic.Service.Device.Uuid.ToString());
 						});
 					}
+/*
+					if (characteristic.CanIndicate())
+                    {
+						characteristic.WhenNotificationReceived().Subscribe(r =>
+						{
+							byte[] tt = r.Data;
+							Packet.UnlockBle pcs1 = new Packet.UnlockBle();
+							pcs1.DeserializePayload(tt);
+
+						});
+
+						characteristic.EnableNotifications(true);
+					}*/
 				}
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
