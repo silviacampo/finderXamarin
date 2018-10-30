@@ -179,20 +179,46 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
 					receivingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanIndicate())
+					if (characteristic.CanNotifyOrIndicate())
                     {
-                        characteristic.EnableNotifications();
-                        characteristic.WhenNotificationReceived().Subscribe(res =>
-                        {
-                            var t = res.Data;
+						characteristic.EnableNotifications(true);
+						characteristic.RegisterAndNotify(true).Subscribe(res =>
+						{
+							byte[] test = res.Data;
+							Packet.UnlockBle pcs = new Packet.UnlockBle();
+							pcs.DeserializePayload(test);
 
-                        });
-                        //gc.ToggleNotify();
-                    }
-                }
+						});
+						characteristic.WhenNotificationReceived().Subscribe(res =>
+						{
+							byte[] test = res.Data;
+							Packet.UnlockBle pcs = new Packet.UnlockBle();
+							pcs.DeserializePayload(test);
+
+						});
+					}
+				}
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
 					sendingGC = new GattCharacteristic(characteristic);
+					if (characteristic.CanNotifyOrIndicate())
+					{
+						characteristic.EnableNotifications(true);
+						characteristic.RegisterAndNotify(true).Subscribe(res =>
+						{
+							byte[] test = res.Data;
+							Packet.UnlockBle pcs = new Packet.UnlockBle();
+							pcs.DeserializePayload(test);
+
+						});
+						characteristic.WhenNotificationReceived().Subscribe(res =>
+						{
+							byte[] test = res.Data;
+							Packet.UnlockBle pcs = new Packet.UnlockBle();
+							pcs.DeserializePayload(test);
+
+						});
+					}
 					Task.Run(async () =>{ await SendCollars(sendingGC, collars);});
 				}
 
