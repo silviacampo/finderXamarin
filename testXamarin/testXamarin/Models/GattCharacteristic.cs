@@ -57,6 +57,9 @@ namespace testXamarin.Models
 		{
 			await _semaphore.WaitAsync();
 				this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
+					byte[] test = observer.Data;
+					Packet.UnlockBle pcs = new Packet.UnlockBle();
+					pcs.DeserializePayload(test);
 					_semaphore.Release();
 				});
 		}

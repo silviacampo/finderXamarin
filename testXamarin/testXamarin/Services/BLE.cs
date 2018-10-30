@@ -179,7 +179,7 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
 					receivingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanNotify())
+					if (characteristic.CanIndicate())
                     {
                         characteristic.EnableNotifications();
                         characteristic.WhenNotificationReceived().Subscribe(res =>
@@ -211,6 +211,8 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
+				var test = gc.Characteristic.CanIndicate();
+				var test1 = gc.Characteristic.CanWriteWithResponse();
 				foreach (BLEModels.Collar collar in b) {
 					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
 					{
