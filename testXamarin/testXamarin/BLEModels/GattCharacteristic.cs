@@ -57,7 +57,7 @@ namespace testXamarin.BLEModels
 		{
 			await _semaphore.WaitAsync();
 			this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
-					//_semaphore.Release();
+					_semaphore.Release();
 				});
 		}
 

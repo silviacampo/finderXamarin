@@ -13,11 +13,13 @@ namespace testXamarin.BLEModels
 		public IDisposable whenanycharacteristicdiscoveredSubscribe { get; set; }
 
 		public void Remove() {
-			whenanycharacteristicdiscoveredSubscribe.Dispose();
-			whenconnectedSubscribe.Dispose();
-			whendisconnectedSubscribe.Dispose();
-			ReceivingGC.registerandnotifySubscribe.Dispose();
-			SendingGC.registerandnotifySubscribe.Dispose();
+			whenanycharacteristicdiscoveredSubscribe?.Dispose();
+			whenconnectedSubscribe?.Dispose();
+			whendisconnectedSubscribe?.Dispose();
+            if (ReceivingGC.registerandnotifySubscribe != null)
+			    ReceivingGC.registerandnotifySubscribe?.Dispose();
+            if (SendingGC.registerandnotifySubscribe != null)
+                SendingGC.registerandnotifySubscribe?.Dispose();
 		}
 	}
 }
