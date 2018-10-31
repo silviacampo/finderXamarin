@@ -1,4 +1,6 @@
-﻿namespace testXamarin.BLEModels
+﻿using System;
+
+namespace testXamarin.BLEModels
 {
     public class ConnectedBLEDevice
     {
@@ -6,5 +8,16 @@
 
 		public GattCharacteristic ReceivingGC { get; set; }
 		public GattCharacteristic SendingGC { get; set; }
+		public IDisposable whenconnectedSubscribe { get; set; }
+		public IDisposable whendisconnectedSubscribe { get; set; }
+		public IDisposable whenanycharacteristicdiscoveredSubscribe { get; set; }
+
+		public void Remove() {
+			whenanycharacteristicdiscoveredSubscribe.Dispose();
+			whenconnectedSubscribe.Dispose();
+			whendisconnectedSubscribe.Dispose();
+			ReceivingGC.registerandnotifySubscribe.Dispose();
+			SendingGC.registerandnotifySubscribe.Dispose();
+		}
 	}
 }

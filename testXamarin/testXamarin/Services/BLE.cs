@@ -30,7 +30,7 @@ namespace testXamarin.Services
             Console.WriteLine($"discover devices change {devicesBLE.Count()}");
             MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d=>d.Name).ToList());
         }
-
+		IDisposable whenstatuschangedSubscribe;
         public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
         {
             if (devicesBLE == null)
@@ -48,7 +48,7 @@ namespace testXamarin.Services
                     if (DeviceInfo.Platform == "Android")
                         CrossBleAdapter.Current.SetAdapterState(true);
 
-                    CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
+					whenstatuschangedSubscribe = CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
                     {
                         if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
                     {
@@ -136,7 +136,7 @@ namespace testXamarin.Services
 
         private void AttachHandlers(IDevice device, BLEModels.ConnectedBLEDevice connectedDevice)
         {
-            device.WhenConnected().Subscribe(obs =>
+           connectedDevice.whenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
             {
                 var b = bases.Find(c => c.HWId == obs.Name);
                 b.IsConnected = true;
@@ -154,7 +154,7 @@ namespace testXamarin.Services
                 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
             });
 
-            device.WhenDisconnected().Subscribe(obs =>
+		   connectedDevice.whendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
             {
                 var b1 = bases.Find(c => c.HWId == obs.Name);
                 b1.IsConnected = false;
@@ -172,7 +172,7 @@ namespace testXamarin.Services
                 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
             });
 
-			device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
+		   connectedDevice.whenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
             {
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
@@ -192,7 +192,7 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanNotify())
 			{
-				var wnr = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
 					byte[] bytes = obj.Data;
 					var pq = Packet.Packet.DeserializeAndValidate(bytes);
@@ -214,7 +214,7 @@ namespace testXamarin.Services
         {
             if (gc.Characteristic.CanNotify())
             {
-                var wnr = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
                 {
                     gc.ReleaseSemaphore();
 					UpdateLastMessage(HWId);
@@ -255,7 +255,7 @@ namespace testXamarin.Services
                 return !mustStop;
             }
         }
-
+		IDisposable scanSubscribe;
         public void Scan()
         {
             try
@@ -264,7 +264,7 @@ namespace testXamarin.Services
                     {
                         var scan = CrossBleAdapter.Current.Scan();
                         MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
-                        scan.Subscribe(scanResult =>
+					    scanSubscribe = scan.Subscribe(scanResult =>
                         {
                             try
                             {
@@ -328,13 +328,18 @@ namespace testXamarin.Services
                 if (CrossBleAdapter.Current != null)
                 {
                     CrossBleAdapter.Current.StopScan();
+					scanSubscribe.Dispose();
                     MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
                     List<IDevice> devices = CrossBleAdapter.Current.GetConnectedDevices().ToList();
                     foreach (var device in devices)
                     {
                         device.CancelConnection();
                     }
-                    devicesBLE.Clear();
+					foreach (var device in devicesBLE)
+					{
+						device.Remove();
+					}
+					devicesBLE.Clear();
                 }
             }
             catch (Exception e)

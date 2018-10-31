@@ -72,6 +72,8 @@ namespace testXamarin.BLEModels
 			get => this.notifying;
 			private set => this.notifying = value;
 		}
+		public IDisposable registerandnotifySubscribe { get; set; }
+
 		public async void ToggleNotify()
 		{
 			if (this.Characteristic.IsNotifying)
