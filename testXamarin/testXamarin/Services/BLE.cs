@@ -184,7 +184,9 @@ namespace testXamarin.Services
 						var wnr = characteristic.RegisterAndNotify(true).Subscribe(obj =>
 						{
 							Console.WriteLine("Charateristic Indicate Event From : " + characteristic.Service.Device.Uuid.ToString());
-						});
+                            byte[] test = obj.Data;
+                            var pq = Packet.Packet.DeserializeAndValidate(test);
+                        });
 					}
 /*
 					if (characteristic.CanIndicate())
@@ -203,18 +205,7 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
 					sendingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanIndicate())
-					{
-						characteristic.EnableNotifications(true).Subscribe(observer => {
-							observer.Characteristic.WhenNotificationReceived().Subscribe(r =>
-							{
-								byte[] tt = r.Data;
-								Packet.UnlockBle pcs1 = new Packet.UnlockBle();
-								pcs1.DeserializePayload(tt);
-
-							});
-						});
-					}
+                    ListenReception(sendingGC);
 					Task.Run(async () =>{ await SendCollars(sendingGC, collars);});
 				}
 
@@ -229,7 +220,18 @@ namespace testXamarin.Services
             });
         }
 
-		private async Task SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
+        private void ListenReception(GattCharacteristic gc)
+        {
+            if (gc.Characteristic.CanNotify())
+            {
+                var wnr = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+                {
+                    gc.ReleaseSemaphore();
+                });
+            }
+        }
+
+        private async Task SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
 		{
 			if (gc.Characteristic.CanWrite())
 			{
@@ -246,12 +248,9 @@ namespace testXamarin.Services
 					{
 						data = css
 					};
-					byte[] bytes = pcs.SerializePayload();
+					byte[] bytes = pcs.Serialize();
 					await gc.DoWrite(bytes);
 				}
-				//string collarStr = JsonConvert.SerializeObject(b);
-				//byte[] bytes = Encoding.UTF8.GetBytes(collarStr);
-				//gc.DoWrite(bytes);
 			}
 		}
 
