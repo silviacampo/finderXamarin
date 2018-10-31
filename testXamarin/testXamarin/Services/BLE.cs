@@ -238,12 +238,10 @@ namespace testXamarin.Services
 				var test = gc.Characteristic.CanIndicate();
 				var test1 = gc.Characteristic.CanWriteWithResponse();
 				foreach (BLEModels.Collar collar in b) {
-					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
-					{
-						CollarNumber = collar.CollarNumber,
-						UnitId = collar.HWId,
-						Hash = 0 
-					};
+                    Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct();
+                    css.CollarNumber = collar.CollarNumber;
+                    css.UnitId = collar.HWId;
+                    css.Hash = 0;
 					Packet.UnlockBle pcs = new Packet.UnlockBle
 					{
 						data = css
