@@ -16,7 +16,7 @@ namespace testXamarin.Services
     {
         public static List<BLEModels.Base> bases; 
         public static List<BLEModels.Collar> collars; 
-        public static ObservableCollection<string> devicesBLE;
+        public static ObservableCollection<BLEModels.ConnectedBLEDevice> devicesBLE;
         IDataStore<Base> _baseDataStore;
         IDataStore<Collar> _collarDataStore;
 
@@ -25,20 +25,17 @@ namespace testXamarin.Services
         public const string receivingCharacteristic = "0000ffe2-0000-1000-8000-00805f9b34fb";
         public const string sendingCharacteristic = "0000ffe1-0000-1000-8000-00805f9b34fb";
 
-		GattCharacteristic receivingGC;
-		GattCharacteristic sendingGC;
-
 		private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             Console.WriteLine($"discover devices change {devicesBLE.Count()}");
-            MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.ToList());
+            MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d=>d.Name).ToList());
         }
 
         public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
         {
             if (devicesBLE == null)
             {
-                devicesBLE = new ObservableCollection<string>();
+                devicesBLE = new ObservableCollection<BLEModels.ConnectedBLEDevice>();
                 devicesBLE.CollectionChanged += DevicesBLE_CollectionChanged;
 
                 _baseDataStore = baseDataStore;
@@ -103,8 +100,9 @@ namespace testXamarin.Services
                 {
                     BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
                     collars.Add(b);
-					Task.Run(async () => { await SendCollars(sendingGC, new List<BLEModels.Collar>() { b });});
-					
+					foreach (var dev in devicesBLE) {
+						Task.Run(async () => { await SendCollars(dev.SendingGC, new List<BLEModels.Collar>() { b }); });
+					}					
                 });
 
                 MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
@@ -136,7 +134,7 @@ namespace testXamarin.Services
 			}
         }
 
-        private void AttachHandlers(IDevice device)
+        private void AttachHandlers(IDevice device, BLEModels.ConnectedBLEDevice connectedDevice)
         {
             device.WhenConnected().Subscribe(obs =>
             {
@@ -178,49 +176,31 @@ namespace testXamarin.Services
             {
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
-					receivingGC = new GattCharacteristic(characteristic);
-					if (characteristic.CanNotify())
-					{
-						var wnr = characteristic.RegisterAndNotify(true).Subscribe(obj =>
-						{
-							//Console.WriteLine("Charateristic Indicate Event From : " + characteristic.Service.Device.Uuid.ToString());
-                            byte[] test = obj.Data;
-                            var pq = Packet.Packet.DeserializeAndValidate(test);
-                        });
-					}
-/*
-					if (characteristic.CanIndicate())
-                    {
-						characteristic.WhenNotificationReceived().Subscribe(r =>
-						{
-							byte[] tt = r.Data;
-							Packet.UnlockBle pcs1 = new Packet.UnlockBle();
-							pcs1.DeserializePayload(tt);
-
-						});
-
-						characteristic.EnableNotifications(true);
-					}*/
+					connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
+					Listen(connectedDevice.ReceivingGC);					
 				}
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
-					sendingGC = new GattCharacteristic(characteristic);
-                    ListenReception(sendingGC);
-					Task.Run(async () =>{ await SendCollars(sendingGC, collars);});
+					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
+                    ListenReception(connectedDevice.SendingGC);
+					Task.Run(async () =>{ await SendCollars(connectedDevice.SendingGC, collars);});
 				}
-
-                if (characteristic.Service.Description == "Generic Access")
-                {
-					GattCharacteristic gc = new GattCharacteristic(characteristic);
-					if (characteristic.CanRead())
-                    {
-                        //gc.DoRead();
-                    }
-                }
             });
         }
 
-        private void ListenReception(GattCharacteristic gc)
+		private void Listen(BLEModels.GattCharacteristic gc)
+		{
+			if (gc.Characteristic.CanNotify())
+			{
+				var wnr = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+				{
+					byte[] bytes = obj.Data;
+					var pq = Packet.Packet.DeserializeAndValidate(bytes);
+				});
+			}
+		}
+
+		private void ListenReception(BLEModels.GattCharacteristic gc)
         {
             if (gc.Characteristic.CanNotify())
             {
@@ -231,7 +211,7 @@ namespace testXamarin.Services
             }
         }
 
-        private async Task SendCollars(GattCharacteristic gc, List<BLEModels.Collar> b)
+        private async Task SendCollars(BLEModels.GattCharacteristic gc, List<BLEModels.Collar> b)
 		{
 			if (gc.Characteristic.CanWrite())
 			{
@@ -282,7 +262,7 @@ namespace testXamarin.Services
                                         if (bases.Exists(c => c.HWId == scanResult.Device.Name))
                                         {
                                             IDevice device = scanResult.Device;
-                                            if (!devicesBLE.Contains(device.Name) && device.IsDisconnected())
+                                            if (devicesBLE.FirstOrDefault(d=>d.Name == device.Name) != null && device.IsDisconnected())
                                             {
                                                 ConnectionConfig config = new ConnectionConfig
                                                 {
@@ -292,9 +272,13 @@ namespace testXamarin.Services
 
                                                 device.Connect(config);
 
-                                                devicesBLE.Add(device.Name);
+												var connectedDevice = new BLEModels.ConnectedBLEDevice
+												{
+													Name = device.Name
+												};
+												devicesBLE.Add(connectedDevice);
 
-                                                AttachHandlers(device);
+                                                AttachHandlers(device, connectedDevice);
 
                                                 if (bases.TrueForAll(a => a.IsConnected))
                                                 {

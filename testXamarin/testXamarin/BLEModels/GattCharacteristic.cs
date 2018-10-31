@@ -6,9 +6,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Plugin.BluetoothLE;
 
-namespace testXamarin.Models
+namespace testXamarin.BLEModels
 {
-    class GattCharacteristic
+    public class GattCharacteristic
     {
 		public IGattCharacteristic Characteristic { get; }
 
