@@ -183,7 +183,7 @@ namespace testXamarin.Services
 					{
 						var wnr = characteristic.RegisterAndNotify(true).Subscribe(obj =>
 						{
-							Console.WriteLine("Charateristic Indicate Event From : " + characteristic.Service.Device.Uuid.ToString());
+							//Console.WriteLine("Charateristic Indicate Event From : " + characteristic.Service.Device.Uuid.ToString());
                             byte[] test = obj.Data;
                             var pq = Packet.Packet.DeserializeAndValidate(test);
                         });
