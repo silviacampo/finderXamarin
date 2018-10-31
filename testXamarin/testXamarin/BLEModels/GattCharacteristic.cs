@@ -52,7 +52,7 @@ namespace testXamarin.BLEModels
 					? Encoding.UTF8.GetString(result.Data, 0, result.Data.Length)
 					: BitConverter.ToString(result.Data);
 		}
-		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+		SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 		public async Task DoWrite(byte[] bytes)
 		{
 			await _semaphore.WaitAsync();
