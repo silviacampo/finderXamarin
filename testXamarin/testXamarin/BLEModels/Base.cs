@@ -16,6 +16,8 @@ namespace testXamarin.BLEModels
 		public int Radio { get; set; }
 		public List<Collar> Collars { get; set; }
 
+		public DateTime LastMessage { get; set; }
+
 		public static Base FromModelBase(Models.Base @base)
 		{
 			Base b = new Base

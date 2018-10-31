@@ -15,6 +15,8 @@ namespace testXamarin.BLEModels
 		public int Battery { get; set; }
 		public int Radio { get; set; }
 
+		public DateTime LastMessage { get; set; }
+
 		public static Collar FromModelCollar(Models.Collar collar)
 		{
 			Collar c = new Collar

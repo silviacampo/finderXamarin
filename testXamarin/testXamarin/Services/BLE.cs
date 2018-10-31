@@ -177,18 +177,18 @@ namespace testXamarin.Services
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {
 					connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
-					Listen(connectedDevice.ReceivingGC);					
+					Listen(connectedDevice.ReceivingGC, device.Name);					
 				}
                 if (characteristic.Uuid.ToString() == sendingCharacteristic)
                 {
 					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
-                    ListenReception(connectedDevice.SendingGC);
+                    ListenReception(connectedDevice.SendingGC, device.Name);
 					Task.Run(async () =>{ await SendCollars(connectedDevice.SendingGC, collars);});
 				}
             });
         }
 
-		private void Listen(BLEModels.GattCharacteristic gc)
+		private void Listen(BLEModels.GattCharacteristic gc, string HWId)
 		{
 			if (gc.Characteristic.CanNotify())
 			{
@@ -196,18 +196,29 @@ namespace testXamarin.Services
 				{
 					byte[] bytes = obj.Data;
 					var pq = Packet.Packet.DeserializeAndValidate(bytes);
+					UpdateLastMessage(HWId);
 				});
 			}
 		}
 
-		private void ListenReception(BLEModels.GattCharacteristic gc)
+		private void UpdateLastMessage(string HWId)
+		{
+			var ba = bases.FirstOrDefault(b => b.HWId == HWId);
+			if (ba != null)
+			{
+				ba.LastMessage = DateTime.Now;
+			}
+		}
+
+		private void ListenReception(BLEModels.GattCharacteristic gc, string HWId)
         {
             if (gc.Characteristic.CanNotify())
             {
                 var wnr = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
                 {
                     gc.ReleaseSemaphore();
-                });
+					UpdateLastMessage(HWId);
+				});
             }
         }
 

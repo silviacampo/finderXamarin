@@ -8,8 +8,14 @@ namespace testXamarin.BLEModels.Packet
 {
     class Packet<T> where T : struct
 	{
+		private Header Header { get; set; }
 		PacketType Type { get; set; }
 		T Data { get; set; }
+
+		protected Packet(Header hdr)
+		{
+			Header = hdr;
+		}
 
 		public byte[] SerializePayload()
 		{
@@ -18,6 +24,94 @@ namespace testXamarin.BLEModels.Packet
 		public void DeserializePayload(byte[] b)
 		{
 			Data = DataConverter.Deserialize<T>(b);
+		}
+
+		public byte[] Serialize()
+		{
+			byte[] hdr;
+			byte[] payload;
+			byte[] datagram;
+
+			// Generate Payload portion
+			payload = SerializePayload();
+
+			// Adjust deserialized header using actual payload length
+			hdr = Header.Serialize((byte)(payload.Length));
+
+			// Assemble the whole datagram
+			datagram = new byte[payload.Length + Header.Size + Crc8.Size];
+			hdr.CopyTo(datagram, 0);
+			payload.CopyTo(datagram, Header.Size);
+
+			// Compute and append a CRC-8 at the end
+			byte checkSum;
+			if ((datagram[2] == (byte)PacketType.PacketReceived) || (datagram[2] == (byte)PacketType.Loopback))
+			{
+				checkSum = DataConverter.ComputeChecksum(datagram, datagram.Length - 1);    //simplified checksum
+			}
+			else
+			{
+				checkSum = Crc8.ComputeCrc8(datagram, datagram.Length - 1);
+			}
+
+			datagram[datagram.Length - 1] = checkSum;
+
+			return datagram;
+		}
+
+		public static Packet<T> DeserializeAndValidate(byte[] datagram)
+		{
+			Packet<T> pkt;
+			Header hdr = new Header();
+			byte[] payload;
+
+			if (datagram == null)
+			{
+				throw new Exception("Packet.DeserializeAndValidate: null datagram");
+			}
+
+			// First attempt to extract Header contents
+			try
+			{
+				hdr.DeserializeAndValidate(datagram);
+			}
+			catch (Exception)
+			{
+				throw new Exception("Packet.DeserializeAndValidate: bad header");
+			}
+
+			// Verify remaining packet length against what was
+			// announced in the Header
+			if (datagram.Length != Header.Size + hdr.PayloadLength + Crc8.Size)
+			{
+				throw new Exception("Packet.DeserializeAndValidate: wrong payload length");
+			}
+
+			// Compute and verify CRC-8
+			byte checkSum;
+			if ((datagram[2] == (byte)PacketType.PacketReceived) || (datagram[2] == (byte)PacketType.Loopback))
+			{
+				checkSum = DataConverter.ComputeChecksum(datagram, datagram.Length - 1);    //simplified checksum
+			}
+			else
+			{
+				checkSum = Crc8.ComputeCrc8(datagram, datagram.Length - 1);
+			}
+
+			if (datagram[datagram.Length - 1] != checkSum)
+			{
+				throw new Exception("Packet.DeserializeAndValidate: bad CRC-8");
+			}
+
+			// Construct an empty Packet based on the Operation code in the header.
+			// Use already deserialized the Header for this.
+			pkt = new Packet<T>(hdr);
+
+			// Deserialize payload
+			payload = new byte[hdr.PayloadLength];
+			Array.Copy(datagram, Header.Size, payload, 0, hdr.PayloadLength);
+			pkt.DeserializePayload(payload);
+			return pkt;
 		}
 
 		public override string ToString()
@@ -59,6 +153,11 @@ namespace testXamarin.BLEModels.Packet
 				items.Add(Tuple.Create(property.Key, property.Value.ToString()));
 			}
 			return items;
+		}
+
+		public static PacketType GetCommand(byte command)
+		{
+			return (PacketType)Enum.ToObject(typeof(PacketType), command);
 		}
 	}
 	public enum PacketType : byte
