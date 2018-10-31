@@ -194,10 +194,47 @@ namespace testXamarin.Services
 			{
 				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
-					byte[] bytes = obj.Data;
-					var pq = Packet.Packet.DeserializeAndValidate(bytes);
 					UpdateLastMessage(HWId);
+					HandleMessages(obj.Data);
 				});
+			}
+		}
+
+		private void HandleMessages(byte[] data)
+		{
+			byte[] bytes = data;
+			var pq = Packet.Packet.DeserializeAndValidate(bytes);
+			var values = new List<Tuple<string, string>>();
+			values = pq.GetValues();
+			byte addr = pq.GetCollar();
+			if (addr == 0)
+			{
+				//base info
+			}
+			else
+			{
+				//collar info
+				switch ((byte)pq.Header.Command)
+				{
+					case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
+						Packet.ConnectionInfo connectionInfo = (Packet.ConnectionInfo)pq;
+						var hwid = int.Parse(connectionInfo.GetValues().First(d=>d.Item1 == "UnitId").Item2);
+						var b = collars.Find(c => c.HWId == hwid);
+						b.IsConnected = true;
+						CollarStatus bs = new CollarStatus
+						{
+							CollarNumber = b.CollarNumber,
+							IsConnected = b.IsConnected,
+							ConnectedTo = "Me",
+							IsGPSConnected = false,
+							Battery = 0,
+							Radio = 0
+						};
+						MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
+						break;
+					default:
+						break;
+				}
 			}
 		}
 
@@ -216,8 +253,8 @@ namespace testXamarin.Services
             {
 				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
                 {
-                    gc.ReleaseSemaphore();
 					UpdateLastMessage(HWId);
+					gc.ReleaseSemaphore();					
 				});
             }
         }
