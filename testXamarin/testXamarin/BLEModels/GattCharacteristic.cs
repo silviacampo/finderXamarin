@@ -6,9 +6,9 @@ using System.Threading;
 using System.Threading.Tasks;
 using Plugin.BluetoothLE;
 
-namespace testXamarin.Models
+namespace testXamarin.BLEModels
 {
-    class GattCharacteristic
+    public class GattCharacteristic
     {
 		public IGattCharacteristic Characteristic { get; }
 
@@ -52,14 +52,18 @@ namespace testXamarin.Models
 					? Encoding.UTF8.GetString(result.Data, 0, result.Data.Length)
 					: BitConverter.ToString(result.Data);
 		}
-		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+		SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 		public async Task DoWrite(byte[] bytes)
 		{
 			await _semaphore.WaitAsync();
-				this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
+			this.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
 					_semaphore.Release();
 				});
 		}
+
+        public void ReleaseSemaphore() {
+            _semaphore.Release();
+        }
 		IDisposable watcher;
 
 		bool notifying;
@@ -68,6 +72,8 @@ namespace testXamarin.Models
 			get => this.notifying;
 			private set => this.notifying = value;
 		}
+		public IDisposable registerandnotifySubscribe { get; set; }
+
 		public async void ToggleNotify()
 		{
 			if (this.Characteristic.IsNotifying)
