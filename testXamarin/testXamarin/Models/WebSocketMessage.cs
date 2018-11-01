@@ -33,6 +33,7 @@ namespace testXamarin.Models
 		BaseStatus = 12,
 		CollarStatus = 13,
 		DiscoverBases = 14,
+		DeviceBanned = 15
 	}
 }
-//todo: revert 13 12
+//{"Text":"DeviceBanned","MessagDateTime":"2018-11-01T13:58:05.6234109+00:00","IsIncoming":true,"UserId":"system","Type":15}

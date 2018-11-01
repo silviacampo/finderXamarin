@@ -120,8 +120,10 @@ namespace testXamarin.BLEModels.Packet
 			FieldInfo[] fields = type.GetFields();
 			PropertyInfo[] properties = type.GetProperties();
 
-			Dictionary<string, object> values = new Dictionary<string, object>();
-			values.Add("Packet: ", this.Type.ToString());
+			Dictionary<string, object> values = new Dictionary<string, object>
+			{
+				{ "Packet: ", this.Type.ToString() }
+			};
 			Array.ForEach(fields, (field) => values.Add(field.Name, field.GetValue(Data)));
 			Array.ForEach(properties, (property) =>
 			{

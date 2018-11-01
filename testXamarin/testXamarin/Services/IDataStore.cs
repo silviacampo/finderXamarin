@@ -12,6 +12,6 @@ namespace testXamarin.Services
 		void UpdateItemCore(string text);
 		void UpdateItemStatus(string text);
 		void RemoveItem(int number);
-
+		void RemoveItems();
 	}
 }

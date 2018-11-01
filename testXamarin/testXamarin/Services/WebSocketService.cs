@@ -386,15 +386,17 @@ namespace testXamarin.Services
 							}
 							else if (msg.Type == WSMessageType.CollarStatus) //collar connected to other device
 							{
-                                try{
+								try
+								{
 									_collarDataStore.UpdateItemStatus(msg.Text);
-                                    MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
+									MessagingCenter.Send<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), JsonConvert.DeserializeObject<CollarStatus>(msg.Text));
 
-                                }
-                                catch(Exception e){
-                                    logger.Error(e.Message);
-                                }
-                            }
+								}
+								catch (Exception e)
+								{
+									logger.Error(e.Message);
+								}
+							}
 							else if (msg.Type == WSMessageType.DeletedCollar) //collar deleted
 							{
 								_collarDataStore.RemoveItem(int.Parse(msg.Text));
@@ -404,6 +406,13 @@ namespace testXamarin.Services
 							{
 								string DevId = msg.Text;
 								SharedDeviceInfoDataStore.StoreId(DevId);
+							}
+							else if (msg.Type == WSMessageType.DeviceBanned)
+							{
+								string DevId = msg.Text;
+								_baseDataStore.RemoveItems();
+								_collarDataStore.RemoveItems();
+								_loginDataStore.RemoveCredentials();
 							}
 
 						}

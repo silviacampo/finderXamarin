@@ -52,9 +52,6 @@ namespace testXamarin.Services
 
 		private async Task<bool> Login(string username, string password, bool away = false)
 		{
-			// Todo: remove
-			//username = "SilviaCampo"; password = "As!123456";
-
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
 				return false;

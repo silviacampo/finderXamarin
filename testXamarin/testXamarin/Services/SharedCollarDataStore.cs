@@ -117,5 +117,10 @@ namespace testXamarin.Services
 			}
 			catch (Exception e) { }
 		}
+
+		public void RemoveItems()
+		{
+			Preferences.Remove(PreferencesService.Items.collars.ToString());
+		}
 	}
 }

@@ -192,7 +192,7 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanNotify())
 			{
-				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+				gc.RegisterandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
 					UpdateLastMessage(HWId);
 					HandleMessages(obj.Data);
@@ -215,11 +215,13 @@ namespace testXamarin.Services
                 else
                 {
                     //collar info
-                    /*	switch ((byte)pq.Header.Command)
+                    	switch ((byte)pq.Header.Command)
                         {
                             case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
                                 Packet.ConnectionInfo connectionInfo = (Packet.ConnectionInfo)pq;
-                                var hwid = int.Parse(connectionInfo.GetValues().First(d=>d.Item1 == "UnitId").Item2);
+								List<Tuple<string, string>> connectioninfovalues = connectionInfo.GetValues();
+								string unitid = connectioninfovalues.First(v => v.Item1 == "UnitID").Item2;
+								var hwid = int.Parse(unitid);
                                 var b = collars.Find(c => c.HWId == hwid);
                                 b.IsConnected = true;
                                 CollarStatus bs = new CollarStatus
@@ -233,15 +235,41 @@ namespace testXamarin.Services
                                 };
                                 MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
                                 break;
-                            default:
+						case (byte)BLEModels.Packet.PacketType.CollarStatus:
+							Packet.CollarStatus collarStatus = (Packet.CollarStatus)pq;
+							List<Tuple<string, string>> collarstatusvalues = collarStatus.GetValues();
+							string collarn = collarstatusvalues.First(v => v.Item1 == "CollarNumber").Item2;
+							var collarnumber = byte.Parse(collarn);
+							var co = collars.Find(c => c.CollarNumber == collarnumber);
+							co.IsGPSConnected = !bool.Parse(collarstatusvalues.First(v => v.Item1 == "GpsFail").Item2);
+							co.Radio = bool.Parse(collarstatusvalues.First(v => v.Item1 == "LoraFail").Item2)? 0: 100;
+							CollarStatus cs = new CollarStatus
+							{
+								CollarNumber = co.CollarNumber,
+								IsConnected = true,
+								ConnectedTo = "Me",
+								IsGPSConnected = co.IsGPSConnected,
+								Battery = 0,
+								Radio = co.Radio
+							};
+							MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
+							break;
+						case (byte)BLEModels.Packet.PacketType.GpsPoint:
+							Packet.GpsPoint gpspoint = (Packet.GpsPoint)pq;
+							List<Tuple<string, string>> gpspointvalues = gpspoint.GetValues();
+							string collarnu = gpspointvalues.First(v => v.Item1 == "CollarNumber").Item2;
+							string datenu = gpspointvalues.First(v => v.Item1 == "Epoch").Item2;
+							string latitudenu = gpspointvalues.First(v => v.Item1 == "Latitude").Item2;
+							string longitudenu = gpspointvalues.First(v => v.Item1 == "Longitude").Item2;
+							Console.WriteLine($"{collarnu} - {datenu} - {latitudenu} - {longitudenu}");
+							MessagingCenter.Send<IBLEService, object>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), gpspoint);
+							break;
+						default:
                                 break;
                         }
-                    */
                 }
             } catch (Exception e) {
-
             }
-
 		}
 
 		private void UpdateLastMessage(string HWId)
@@ -257,7 +285,7 @@ namespace testXamarin.Services
         {
             if (gc.Characteristic.CanNotify())
             {
-				gc.registerandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
+				gc.RegisterandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
                 {
 					UpdateLastMessage(HWId);
 					gc.ReleaseSemaphore();					
@@ -272,11 +300,36 @@ namespace testXamarin.Services
 				var test = gc.Characteristic.CanIndicate();
 				var test1 = gc.Characteristic.CanWriteWithResponse();
 				foreach (BLEModels.Collar collar in b) {
-                    Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct();
-                    css.CollarNumber = collar.CollarNumber;
-                    css.UnitId = collar.HWId;
-                    css.Hash = 0;
+					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
+					{
+						CollarNumber = collar.CollarNumber,
+						UnitId = collar.HWId,
+						Hash = 0
+					};
 					Packet.UnlockBle pcs = new Packet.UnlockBle
+					{
+						data = css
+					};
+					byte[] bytes = pcs.Serialize();
+					await gc.DoWrite(bytes);
+				}
+			}
+		}
+
+		private async Task SendRequest(BLEModels.GattCharacteristic gc, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
+		{
+			if (gc.Characteristic.CanWrite())
+			{
+				foreach (BLEModels.Collar collar in b)
+				{
+					Packet.Payload.QueryStruct css = new Packet.Payload.QueryStruct
+					{
+						CollarNumber = collar.CollarNumber,
+						Command = command,
+						Param1 = param1,
+						Param2 = param2
+					};
+					Packet.Query pcs = new Packet.Query
 					{
 						data = css
 					};

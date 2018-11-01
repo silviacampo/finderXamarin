@@ -25,5 +25,12 @@ namespace testXamarin.Services
 			bool away = Preferences.Get(PreferencesService.Items.away.ToString(), false);
 			return new User() { Username = username, Password = password, Away = away};
 		}
+
+		public void RemoveCredentials()
+		{
+			Preferences.Remove(PreferencesService.Items.username.ToString());
+			Preferences.Remove(PreferencesService.Items.password.ToString());
+			Preferences.Remove(PreferencesService.Items.away.ToString());
+		}
 	}
 }

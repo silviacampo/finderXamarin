@@ -17,9 +17,9 @@ namespace testXamarin.BLEModels
 			WhenconnectedSubscribe?.Dispose();
 			WhendisconnectedSubscribe?.Dispose();
             if (ReceivingGC != null)
-			    ReceivingGC.registerandnotifySubscribe?.Dispose();
+			    ReceivingGC.RegisterandnotifySubscribe?.Dispose();
             if (SendingGC != null)
-                SendingGC.registerandnotifySubscribe?.Dispose();
+                SendingGC.RegisterandnotifySubscribe?.Dispose();
 		}
 	}
 }

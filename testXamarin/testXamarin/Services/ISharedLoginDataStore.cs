@@ -6,5 +6,6 @@ namespace testXamarin.Services
     {
 		void StoreCreadentials(string username, string password, bool away = false);
 		User GetCredentials();
+		void RemoveCredentials();
 	}
 }
