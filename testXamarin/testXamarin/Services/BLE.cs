@@ -136,7 +136,7 @@ namespace testXamarin.Services
 
         private void AttachHandlers(IDevice device, BLEModels.ConnectedBLEDevice connectedDevice)
         {
-           connectedDevice.whenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
+           connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
             {
                 var b = bases.Find(c => c.HWId == obs.Name);
                 b.IsConnected = true;
@@ -154,7 +154,7 @@ namespace testXamarin.Services
                 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
             });
 
-		   connectedDevice.whendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
+		   connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
             {
                 var b1 = bases.Find(c => c.HWId == obs.Name);
                 b1.IsConnected = false;
@@ -172,7 +172,7 @@ namespace testXamarin.Services
                 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
             });
 
-		   connectedDevice.whenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
+		   connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
             {
                 if (characteristic.Uuid.ToString() == receivingCharacteristic)
                 {

@@ -8,18 +8,18 @@ namespace testXamarin.BLEModels
 
 		public GattCharacteristic ReceivingGC { get; set; }
 		public GattCharacteristic SendingGC { get; set; }
-		public IDisposable whenconnectedSubscribe { get; set; }
-		public IDisposable whendisconnectedSubscribe { get; set; }
-		public IDisposable whenanycharacteristicdiscoveredSubscribe { get; set; }
+		public IDisposable WhenconnectedSubscribe { get; set; }
+		public IDisposable WhendisconnectedSubscribe { get; set; }
+		public IDisposable WhenanycharacteristicdiscoveredSubscribe { get; set; }
 
 		public void Remove() {
-			/*whenanycharacteristicdiscoveredSubscribe?.Dispose();
-			whenconnectedSubscribe?.Dispose();
-			whendisconnectedSubscribe?.Dispose();
-            if (ReceivingGC.registerandnotifySubscribe != null)
+			WhenanycharacteristicdiscoveredSubscribe?.Dispose();
+			WhenconnectedSubscribe?.Dispose();
+			WhendisconnectedSubscribe?.Dispose();
+            if (ReceivingGC != null)
 			    ReceivingGC.registerandnotifySubscribe?.Dispose();
-            if (SendingGC.registerandnotifySubscribe != null)
-                SendingGC.registerandnotifySubscribe?.Dispose();*/
+            if (SendingGC != null)
+                SendingGC.registerandnotifySubscribe?.Dispose();
 		}
 	}
 }
