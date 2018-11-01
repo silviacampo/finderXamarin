@@ -9,8 +9,6 @@ namespace testXamarin.Models
 		public string Text { get; set; }
 		public DateTime MessagDateTime { get; set; }
 
-		public bool IsIncoming => UserId == "system";
-
 		public string UserId { get; set; }
 
 		public WSMessageType Type { get; set; }
@@ -36,4 +34,4 @@ namespace testXamarin.Models
 		DeviceBanned = 15
 	}
 }
-//{"Text":"DeviceBanned","MessagDateTime":"2018-11-01T13:58:05.6234109+00:00","IsIncoming":true,"UserId":"system","Type":15}
+
