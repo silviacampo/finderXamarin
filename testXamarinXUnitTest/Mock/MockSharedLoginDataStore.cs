@@ -19,6 +19,11 @@ namespace testXamarinXUnitTest
 			return new User { Username = this.username, Password = this.password, Away = false };
 		}
 
+		public void RemoveCredentials()
+		{
+			throw new System.NotImplementedException();
+		}
+
 		public void StoreCreadentials(string username, string password, bool away = false)
 		{
 			

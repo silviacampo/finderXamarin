@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using Newtonsoft.Json;
 
 namespace testXamarin.Models
 {
@@ -6,10 +7,13 @@ namespace testXamarin.Models
 	{
 		public event PropertyChangedEventHandler PropertyChanged = delegate { };
 
+		[JsonProperty(PropertyName = "cn")]
 		public byte CollarNumber { get; set; }
+		[JsonProperty(PropertyName = "hw")]
 		public string HWId { get; set; }
 
 		private string name;
+		[JsonProperty(PropertyName = "n")]
 		public string Name
 		{
 			get { return name; }
@@ -19,10 +23,11 @@ namespace testXamarin.Models
 				PropertyChanged(this, new PropertyChangedEventArgs("Name"));
 			}
 		}
-
+		[JsonProperty(PropertyName = "bn")]
 		public byte BaseNumber { get; set; }
 
 		private bool isConnected;
+		[JsonProperty(PropertyName = "co")]
 		public bool IsConnected
 		{
 			get { return isConnected; }
@@ -34,6 +39,7 @@ namespace testXamarin.Models
 		}
 
 		private string connectedTo;
+		[JsonProperty("cot")]
 		public string ConnectedTo
 		{
 			get { return connectedTo; }
@@ -45,6 +51,7 @@ namespace testXamarin.Models
 		}
 
 		private bool isGPSConnected;
+		[JsonProperty(PropertyName = "gps")]
 		public bool IsGPSConnected
 		{
 			get { return isGPSConnected; }
@@ -58,6 +65,7 @@ namespace testXamarin.Models
 		public bool IsNotGPSConnected { get { return !IsGPSConnected; } }
 
 		private int battery;
+		[JsonProperty(PropertyName = "bt")]
 		public int Battery
 		{
 			get { return battery; }
@@ -69,6 +77,7 @@ namespace testXamarin.Models
 		}
 
 		private int radio;
+		[JsonProperty(PropertyName = "r")]
 		public int Radio
 		{
 			get { return radio; }

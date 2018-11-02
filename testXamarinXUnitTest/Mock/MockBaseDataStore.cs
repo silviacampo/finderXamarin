@@ -81,5 +81,10 @@ namespace testXamarinXUnitTest
 		{
 			throw new NotImplementedException();
 		}
+
+		public void RemoveItems()
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

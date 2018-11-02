@@ -1,16 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using Newtonsoft.Json;
 
 namespace testXamarin.Models
 {
     class WSMessage
     {
+		[JsonProperty(PropertyName = "m")]
 		public string Text { get; set; }
+
+		[JsonProperty(PropertyName = "d")]
+		[JsonConverter(typeof(Newtonsoft.Json.Converters.UnixDateTimeConverter))]
 		public DateTime MessagDateTime { get; set; }
 
+		[JsonProperty(PropertyName = "u")]
 		public string UserId { get; set; }
 
+		[JsonProperty(PropertyName = "t")]
 		public WSMessageType Type { get; set; }
 	}
 
