@@ -323,21 +323,39 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-					Packet.Payload.GpsPointStruct css = new Packet.Payload.GpsPointStruct
+				Packet.Payload.GpsPointStruct css = new Packet.Payload.GpsPointStruct
+				{
+					CollarNumber = 1,
+					Latitude = 455130250,
+					Longitude = -737208630,
+					Epoch = (uint)DateTime.Now.Ticks
+				};
+				Packet.GpsPoint pcs = new Packet.GpsPoint
+				{
+					data = css
+				};
+				byte[] bytes = pcs.Serialize();
+				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
+
+				Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
+				bool loop()
+				{
+					Packet.Payload.GpsPointStruct css1 = new Packet.Payload.GpsPointStruct
 					{
 						CollarNumber = 1,
 						Latitude = 455130250,
 						Longitude = -737208630,
 						Epoch = (uint)DateTime.Now.Ticks
 					};
-					Packet.GpsPoint pcs = new Packet.GpsPoint
+					Packet.GpsPoint pcs1 = new Packet.GpsPoint
 					{
-						data = css
+						data = css1
 					};
-					byte[] bytes = pcs.Serialize();
-				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
-					
-				});
+					byte[] bytes1 = pcs1.Serialize();
+					gc.Characteristic.Write(bytes1).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
+
+					return true;
+				}
 			}
 		}
 
