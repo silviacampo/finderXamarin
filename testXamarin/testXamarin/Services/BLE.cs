@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Reactive.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
@@ -183,7 +184,7 @@ namespace testXamarin.Services
                 {
 					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
                     ListenReception(connectedDevice.SendingGC, device.Name);
-					Task.Run(async () =>{ await SendCollars(connectedDevice.SendingGC, collars);});
+					Task.Run(async () =>{ await SendCollars(connectedDevice.SendingGC, collars); await Sendtest(connectedDevice.SendingGC); });					
 				}
             });
         }
@@ -257,12 +258,14 @@ namespace testXamarin.Services
 						case (byte)BLEModels.Packet.PacketType.GpsPoint:
 							Packet.GpsPoint gpspoint = (Packet.GpsPoint)pq;
 							List<Tuple<string, string>> gpspointvalues = gpspoint.GetValues();
-							string collarnu = gpspointvalues.First(v => v.Item1 == "CollarNumber").Item2;
-							string datenu = gpspointvalues.First(v => v.Item1 == "Epoch").Item2;
-							string latitudenu = gpspointvalues.First(v => v.Item1 == "Latitude").Item2;
-							string longitudenu = gpspointvalues.First(v => v.Item1 == "Longitude").Item2;
-							Console.WriteLine($"{collarnu} - {datenu} - {latitudenu} - {longitudenu}");
-							MessagingCenter.Send<IBLEService, object>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), gpspoint);
+							GPSPoint point = new GPSPoint
+							{
+								CollarNumber = byte.Parse(gpspointvalues.First(v => v.Item1 == "CollarNumber").Item2),
+								CreatedDate = DateTime.Parse(gpspointvalues.First(v => v.Item1 == "Epoch").Item2),
+								Latitude = double.Parse(gpspointvalues.First(v => v.Item1 == "Latitude").Item2),
+								Longitude = double.Parse(gpspointvalues.First(v => v.Item1 == "Longitude").Item2)
+							};
+							MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
 							break;
 						default:
                                 break;
@@ -313,6 +316,28 @@ namespace testXamarin.Services
 					byte[] bytes = pcs.Serialize();
 					await gc.DoWrite(bytes);
 				}
+			}
+		}
+
+		private async Task Sendtest(BLEModels.GattCharacteristic gc)
+		{
+			if (gc.Characteristic.CanWrite())
+			{
+					Packet.Payload.GpsPointStruct css = new Packet.Payload.GpsPointStruct
+					{
+						CollarNumber = 1,
+						Latitude = 455130250,
+						Longitude = -737208630,
+						Epoch = (uint)DateTime.Now.Ticks
+					};
+					Packet.GpsPoint pcs = new Packet.GpsPoint
+					{
+						data = css
+					};
+					byte[] bytes = pcs.Serialize();
+				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => {
+					
+				});
 			}
 		}
 

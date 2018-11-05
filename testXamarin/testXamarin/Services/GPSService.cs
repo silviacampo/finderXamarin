@@ -53,7 +53,7 @@ namespace testXamarin.Services
 			GPSPoint point = await GetNewLocation();
 			point.CreatedDate = DateTime.Now;
 			logger.Debug($"GPS Point: ({point.Latitude},{point.Longitude})");
-			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), JsonConvert.SerializeObject(point));
+			MessagingCenter.Send<IGPSService, GPSPoint>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), point);
 		}
 
 		private async Task<GPSPoint> GetLocationAsync()
@@ -74,13 +74,13 @@ namespace testXamarin.Services
 			}
 			catch (FeatureNotSupportedException fnsEx)
 			{
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), MessagingCenterService.Responses.FeatureNotSupported.ToString());
+				//MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), MessagingCenterService.Responses.FeatureNotSupported.ToString());
 				logger.Error("GPS Feature not supported: " + fnsEx.Message);
 
 			}
 			catch (PermissionException pEx)
 			{
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), MessagingCenterService.Responses.PermissionMissing.ToString());
+				//MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLocalGPS.ToString(), MessagingCenterService.Responses.PermissionMissing.ToString());
 				logger.Error("Permissing missing: " + pEx.Message);
 			}
 			catch (Exception ex)

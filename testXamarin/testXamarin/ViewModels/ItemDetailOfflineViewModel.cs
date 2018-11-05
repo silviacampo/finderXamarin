@@ -117,8 +117,13 @@ namespace testXamarin.ViewModels
 			};
 		}
 
-		public double CalculateCollarDistance() {
-			return _gpsService.CalculateDistance(device, collar);
+		public double CalculateCollarDistance()
+		{
+			if (device != null && collar != null)
+			{
+				return _gpsService.CalculateDistance(device, collar);
+			}
+			else return 0;
 		}
 
 		public void StartServices()

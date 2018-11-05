@@ -43,7 +43,7 @@
 					WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
 				</Label.FontFamily>
 			</Label>
-			<Label Text="(45.1,-73.0)" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
+			<Label Text="Unknown collar location" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<Label Text="" x:Name="DistanceLabel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<!--<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
 		</Grid>

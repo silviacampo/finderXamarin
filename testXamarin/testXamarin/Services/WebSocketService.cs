@@ -23,26 +23,35 @@ namespace testXamarin.Services
 		IDataStore<Collar> _collarDataStore;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
-        static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-        public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+		public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			if (client == null)
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
 
-                MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-                {
-                    SendBaseStatus(item);
-                });
+				MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+				{
+					SendBaseStatus(item);
+				});
 
-                MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
-                {
-                    SendDiscoverBases(item);
-                });
+				MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+				{
+					SendDiscoverBases(item);
+				});
+				MessagingCenter.Subscribe<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (s, item) =>
+				{
+					SendCollarStatus(item);
+				});
+				MessagingCenter.Subscribe<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, item) =>
+				{
+					SendCollarGPS(item);
+				});
 			}
-			else {
+			else
+			{
 				logger.Debug("reusing client web socket");
 			}
 			if (cts == null)
@@ -55,6 +64,50 @@ namespace testXamarin.Services
 			_collarDataStore = collarDataStore;
 
 
+		}
+
+		public void SendCollarGPS(GPSPoint item)
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.TrackingInfo,
+					Text = JsonConvert.SerializeObject(item),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send gps point");
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
+		}
+
+		private void SendCollarStatus(CollarStatus item)
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.CollarStatus,
+					Text = JsonConvert.SerializeObject(item),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send collar status");
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
 		}
 
 		private void SendDiscoverBases(List<string> bases)
@@ -106,7 +159,8 @@ namespace testXamarin.Services
 			{
 				VibrationService.VibrateLong();
 			}
-			else {
+			else
+			{
 				Task.Run(async () =>
 				{
 					await StopAsync();
@@ -174,19 +228,20 @@ namespace testXamarin.Services
 		{
 			if (!string.IsNullOrEmpty(username))
 			{
-                string type = string.Empty;
-                try
-                {
-                    
-                    var test = DeviceInfo.Version;
-                    var test2 = DeviceInfo.DeviceType;
-                    type = DeviceInfo.Idiom;
-                }
-                catch (Exception e) {
-                    logger.Info(e.Message);
-                }
+				string type = string.Empty;
+				try
+				{
 
-                ConnectedDevice d = new ConnectedDevice
+					var test = DeviceInfo.Version;
+					var test2 = DeviceInfo.DeviceType;
+					type = DeviceInfo.Idiom;
+				}
+				catch (Exception e)
+				{
+					logger.Info(e.Message);
+				}
+
+				ConnectedDevice d = new ConnectedDevice
 				{
 					Type = type,
 					Platform = DeviceInfo.Platform,
@@ -242,7 +297,8 @@ namespace testXamarin.Services
 			{
 
 			}
-			finally {
+			finally
+			{
 				cts.Cancel();
 				client.Dispose();
 				cts.Dispose();
@@ -265,7 +321,8 @@ namespace testXamarin.Services
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
 					}
-					else {
+					else
+					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 					}
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
@@ -278,7 +335,8 @@ namespace testXamarin.Services
 						await Listen(client);
 					}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 				}
-				catch (Exception e) {
+				catch (Exception e)
+				{
 					Console.WriteLine($"Websocket error {e.Message}");
 					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
 					{
@@ -286,7 +344,8 @@ namespace testXamarin.Services
 						logger.Debug("wrong credentials or server down");
 						return false;
 					}
-					else if (e.Message == "The WebSocket has already been started.") { //closed
+					else if (e.Message == "The WebSocket has already been started.")
+					{ //closed
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
@@ -297,7 +356,8 @@ namespace testXamarin.Services
 			return client.State == WebSocketState.Open;
 		}
 
-		private async Task Listen(ClientWebSocket client) {
+		private async Task Listen(ClientWebSocket client)
+		{
 			try
 			{
 				while (true)
@@ -425,10 +485,11 @@ namespace testXamarin.Services
 					} while (!result.EndOfMessage);
 				}
 			}
-			catch (Exception e) {
+			catch (Exception e)
+			{
 				logger.Error("Listen: " + e);
 			}
-			}
+		}
 
 		public async void SendMessageAsync(string message)
 		{
@@ -437,15 +498,15 @@ namespace testXamarin.Services
 			byte[] byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segment = new ArraySegment<byte>(byteMessage);
 			Console.WriteLine($"Websocket state {client.State}");
-            await _semaphore.WaitAsync();
-            try
-            {
-                await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
-            }
-            finally
-            {
-                _semaphore.Release();
-            }            
+			await _semaphore.WaitAsync();
+			try
+			{
+				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
+			}
+			finally
+			{
+				_semaphore.Release();
+			}
 			Console.WriteLine($"Message sent");
 		}
 
