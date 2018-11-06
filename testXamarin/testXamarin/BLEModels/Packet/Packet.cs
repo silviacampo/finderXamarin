@@ -8,8 +8,6 @@ namespace testXamarin.BLEModels.Packet
 {
     public class Packet<T> : BasicPacket where T : struct
 	{
-		private Header Header { get; set; }
-		public PacketType Type { get; set; }
 		public T Data { get; set; }
 
 		public Packet(Header hdr)
@@ -169,6 +167,9 @@ namespace testXamarin.BLEModels.Packet
 	}
 
 	public class BasicPacket {
+		protected Header Header { get; set; }
+		public PacketType Type { get; set; }
+
 		public static PacketType GetCommand(byte command)
 		{
 			return (PacketType)Enum.ToObject(typeof(PacketType), command);
