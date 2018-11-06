@@ -207,8 +207,8 @@ namespace testXamarin.Services
             try {
                 byte[] bytes = data;
                 var pq = Packet.Packet.DeserializeAndValidate(bytes);
-                var values = new List<Tuple<string, string>>();
-                values = pq.GetValues();
+                //var values = new List<Tuple<string, string>>();
+                //values = pq.GetValues();
                 byte addr = pq.GetCollar();
                 if (addr == 0)
                 {
@@ -324,16 +324,16 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-				Packet.Payload.GpsPointStruct css = new Packet.Payload.GpsPointStruct
+				BLEModels.Packet.GpsPointStruct css = new BLEModels.Packet.GpsPointStruct
 				{
 					CollarNumber = 1,
 					Latitude = 455130250,
 					Longitude = -737208630,
 					Epoch = (uint)DateTime.Now.Ticks
 				};
-				Packet.GpsPoint pcs = new Packet.GpsPoint
+				BLEModels.Packet.Packet<BLEModels.Packet.GpsPointStruct> pcs = new BLEModels.Packet.Packet<BLEModels.Packet.GpsPointStruct>(BLEModels.Packet.PacketType.GpsPoint)
 				{
-					data = css
+					Data = css
 				};
 				byte[] bytes = pcs.Serialize();
 				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
@@ -341,19 +341,7 @@ namespace testXamarin.Services
 				Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
 				bool loop()
 				{
-					Packet.Payload.GpsPointStruct css1 = new Packet.Payload.GpsPointStruct
-					{
-						CollarNumber = 1,
-						Latitude = 455130250,
-						Longitude = -737208630,
-						Epoch = (uint)DateTime.Now.Ticks
-					};
-					Packet.GpsPoint pcs1 = new Packet.GpsPoint
-					{
-						data = css1
-					};
-					byte[] bytes1 = pcs1.Serialize();
-					gc.Characteristic.Write(bytes1).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
+					gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
 
 					return true;
 				}

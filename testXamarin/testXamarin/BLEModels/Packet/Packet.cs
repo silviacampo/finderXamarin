@@ -6,15 +6,20 @@ using testXamarin.Packet;
 
 namespace testXamarin.BLEModels.Packet
 {
-    class Packet<T> where T : struct
+    public class Packet<T> where T : struct
 	{
 		private Header Header { get; set; }
-		PacketType Type { get; set; }
-		T Data { get; set; }
+		public PacketType Type { get; set; }
+		public T Data { get; set; }
 
-		protected Packet(Header hdr)
+		public Packet(Header hdr)
 		{
 			Header = hdr;
+		}
+
+		public Packet(PacketType type)
+		{
+			Header = new Header(type);
 		}
 
 		public byte[] SerializePayload()
