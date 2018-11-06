@@ -47,6 +47,17 @@ namespace testXamarin.Models
 			{
 				connectedTo = value;
 				PropertyChanged(this, new PropertyChangedEventArgs("ConnectedTo"));
+				PropertyChanged(this, new PropertyChangedEventArgs("ConnectedToLabel"));
+			}
+		}
+		public string ConnectedToLabel
+		{
+			get
+			{
+				if (connectedTo != null)
+					return "to " + ConnectedTo;
+				else
+					return string.Empty;
 			}
 		}
 
