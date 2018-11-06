@@ -311,17 +311,16 @@ namespace testXamarin.Services
 				var test1 = gc.Characteristic.CanWriteWithResponse();
 				foreach (BLEModels.Collar collar in b)
 				{
-					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
+					BLEModels.Packet.Packet<BLEModels.Packet.InitCollarStruct> p = new BLEModels.Packet.Packet<BLEModels.Packet.InitCollarStruct>(BLEModels.Packet.PacketType.InitCollar)
 					{
-						CollarNumber = collar.CollarNumber,
-						UnitId = collar.HWId,
-						Hash = 0
+						Data = new BLEModels.Packet.InitCollarStruct
+						{
+							CollarNumber = collar.CollarNumber,
+							UnitId = collar.HWId,
+							Hash = 0
+						}
 					};
-					Packet.UnlockBle pcs = new Packet.UnlockBle
-					{
-						data = css
-					};
-					byte[] bytes = pcs.Serialize();
+					byte[] bytes = p.Serialize();
 					await gc.DoWrite(bytes);
 				}
 			}
