@@ -6,7 +6,7 @@ using testXamarin.Packet;
 
 namespace testXamarin.BLEModels.Packet
 {
-    public class Packet<T> where T : struct
+    public class Packet<T> : BasicPacket where T : struct
 	{
 		private Header Header { get; set; }
 		public PacketType Type { get; set; }
@@ -64,7 +64,7 @@ namespace testXamarin.BLEModels.Packet
 			return datagram;
 		}
 
-		public static Packet<T> DeserializeAndValidate(byte[] datagram)
+		public static Packet<T> DeserializeAndValidate1(byte[] datagram)
 		{
 			
 			Header hdr = new Header();
@@ -162,13 +162,18 @@ namespace testXamarin.BLEModels.Packet
 			return items;
 		}
 
-		public static PacketType GetCommand(byte command)
+		public static PacketType GetCommand1(byte command)
 		{
 			return (PacketType)Enum.ToObject(typeof(PacketType), command);
 		}
 	}
 
-	public class PacketUnwrapper {
+	public class BasicPacket {
+		public static PacketType GetCommand(byte command)
+		{
+			return (PacketType)Enum.ToObject(typeof(PacketType), command);
+		}
+
 		public static void DeserializeAndValidateDatagram(byte[] datagram, ref Header hdr, ref byte[] payload)
 		{
 			if (datagram == null)
@@ -214,7 +219,7 @@ namespace testXamarin.BLEModels.Packet
 			Array.Copy(datagram, Header.Size, payload, 0, hdr.PayloadLength);
 		}
 
-		public static Packet<T> DeserializePayload<T>(Type t, byte[] payload) where T : struct
+		public static BasicPacket DeserializePayload<T>(Type t, byte[] payload) where T : struct
 		{
 			Type GenericPacketType = typeof(Packet<>).MakeGenericType(t);
 			Packet<T> pkt = (Packet<T>)Activator.CreateInstance(GenericPacketType);
