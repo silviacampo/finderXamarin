@@ -22,7 +22,7 @@ namespace testXamarin.BLEModels
 			Collar c = new Collar
 			{
 				CollarNumber = collar.CollarNumber,
-				HWId = uint.Parse(StripNonNumeric(collar.HWId)),
+				HWId = StripNonNumeric(collar.HWId),
 				BaseNumber = collar.BaseNumber,
 				IsConnected = collar.IsConnected,
 				IsGPSConnected = collar.IsGPSConnected,
@@ -32,10 +32,14 @@ namespace testXamarin.BLEModels
 			return c;
 		}
 
-		public static string StripNonNumeric(string str)
+		public static uint StripNonNumeric(string str)
 		{
-			return "123456"; // new string(str.Where(c => (Char.IsDigit(c))).ToArray())?? "0"; 
-
+			try {
+				return uint.Parse(new string(str.Where(c => (Char.IsDigit(c))).ToArray()));
+			}
+			catch {
+				return 0;
+			}
 		}
 	}
 }
