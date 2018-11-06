@@ -6,6 +6,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using Xamarin.Essentials;
@@ -382,27 +383,44 @@ namespace testXamarin.Services
 			}
 		}
 
-		private int bleSleep = 30;
+		private int bleActive = 30;
+		private int bleSleep = 60;
         private bool mustStop = false;
         public void Start()
         {
             Scan();
-            Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
-            bool loop()
-            {
-                Scan();
-                return !mustStop;
-            }
-        }
+			Task.Run(async () => {
+				await Task.Delay(bleActive * 1000);
+				CrossBleAdapter.Current.StopScan();
+				scanSubscribe.Dispose();
+				MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+			});
+			Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
+			bool loop()
+			{
+				Scan();
+				Task.Run(async () => {
+					await Task.Delay(bleActive * 1000);
+					CrossBleAdapter.Current.StopScan();
+					scanSubscribe.Dispose();
+					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+				});
+				return !mustStop;
+			}
+		}
 		IDisposable scanSubscribe;
-        public void Scan()
+		const int bleStop = 0;
+		const int bleNotScanning = 1;
+		const int bleScanning =2;
+
+		public void Scan()
         {
             try
             {
                 if (CrossBleAdapter.Current != null && CrossBleAdapter.Current.Status == AdapterStatus.PoweredOn && !CrossBleAdapter.Current.IsScanning)
                     {
                         var scan = CrossBleAdapter.Current.Scan();
-                        MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
+                        MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
 					    scanSubscribe = scan.Subscribe(scanResult =>
                         {
                             try
@@ -433,7 +451,7 @@ namespace testXamarin.Services
                                                 if (bases.TrueForAll(a => a.IsConnected))
                                                 {
                                                     CrossBleAdapter.Current.StopScan();
-                                                    MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
+                                                    MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
                                                 }
                                             }
                                         }
@@ -446,11 +464,11 @@ namespace testXamarin.Services
                     }
                     if (CrossBleAdapter.Current.IsScanning)
                     {
-                        MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), true);
+                        MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
                     }
                     else
                     {
-                        MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
+                        MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
                     }
      
             }
@@ -468,7 +486,7 @@ namespace testXamarin.Services
                 {
                     CrossBleAdapter.Current.StopScan();
 					scanSubscribe.Dispose();
-                    MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), false);
+                    MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
                     List<IDevice> devices = CrossBleAdapter.Current.GetConnectedDevices().ToList();
                     foreach (var device in devices)
                     {

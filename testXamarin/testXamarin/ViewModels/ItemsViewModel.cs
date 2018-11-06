@@ -29,6 +29,7 @@ namespace testXamarin.ViewModels
 		public ILoginService _loginService;
 
 		string bleScanningIcon = "bluetoothsearching.png";
+		string bleNotScanningIcon = "bluetooth.png";
 		string bleStopIcon = "bluetoothdisabled.png";
 
 		string wsOpenIcon = "link.png";
@@ -64,9 +65,9 @@ namespace testXamarin.ViewModels
 				WebSocketStatus = e? wsOpenIcon : wsClosedIcon;
 			});
 
-			MessagingCenter.Subscribe<object, bool>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
 			{
-				BLEStatus = e? bleScanningIcon : bleStopIcon; ;
+				BLEStatus = e==2? bleScanningIcon : (e==1? bleNotScanningIcon: bleStopIcon); 
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
