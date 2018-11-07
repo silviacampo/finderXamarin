@@ -10,10 +10,12 @@ namespace testXamarin.Models
 		[JsonProperty(PropertyName = "cn")]
 		public byte CollarNumber { get; set; }
 		[JsonProperty(PropertyName = "co")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsConnected { get; set; }
 		[JsonProperty("cot")]
 		public string ConnectedTo { get; set; }
 		[JsonProperty(PropertyName = "gps")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsGPSConnected { get; set; }
 		[JsonProperty(PropertyName = "bt")]
 		public int Battery { get; set; }

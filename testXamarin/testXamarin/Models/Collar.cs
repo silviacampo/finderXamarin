@@ -28,6 +28,7 @@ namespace testXamarin.Models
 
 		private bool isConnected;
 		[JsonProperty(PropertyName = "co")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsConnected
 		{
 			get { return isConnected; }
@@ -63,6 +64,7 @@ namespace testXamarin.Models
 
 		private bool isGPSConnected;
 		[JsonProperty(PropertyName = "gps")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsGPSConnected
 		{
 			get { return isGPSConnected; }

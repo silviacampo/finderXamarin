@@ -25,6 +25,7 @@ namespace testXamarin.Models
 
 		private bool isConnected;
 		[JsonProperty(PropertyName = "co")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsConnected {
 			get { return isConnected; }
 			set {
@@ -58,6 +59,7 @@ namespace testXamarin.Models
 
 		private bool isPlugged;
 		[JsonProperty(PropertyName = "pl")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsPlugged
 		{
 			get { return isPlugged; }
@@ -73,6 +75,7 @@ namespace testXamarin.Models
 
 		private bool isCharging;
 		[JsonProperty(PropertyName = "ch")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool IsCharging
 		{
 			get { return isCharging; }
@@ -97,6 +100,7 @@ namespace testXamarin.Models
 
 		private bool hasBattery;
 		[JsonProperty(PropertyName = "hbt")]
+		[JsonConverter(typeof(BoolConverter))]
 		public bool HasBattery
 		{
 			get { return hasBattery; }
