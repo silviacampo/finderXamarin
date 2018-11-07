@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using testXamarin.Packet;
@@ -158,6 +159,20 @@ namespace testXamarin.BLEModels.Packet
 				items.Add(Tuple.Create(property.Key, property.Value.ToString()));
 			}
 			return items;
+		}
+
+		public byte GetCollar()
+		{
+			List<Tuple<string, string>> values = GetValues();
+			Tuple<string, string> collarnumber = values.FirstOrDefault(v => v.Item1 == "CollarNumber");
+			if (collarnumber != null)
+			{
+
+				return (byte)(byte.Parse(collarnumber.Item2) & Constants.CollarNumberMask);
+			}
+			else {
+				return 0;
+			}
 		}
 
 		public static PacketType GetCommand1(byte command)
