@@ -7,9 +7,11 @@ using testXamarin.Packet;
 
 namespace testXamarin.BLEModels.Packet
 {
-    public class Packet<T> : BasicPacket where T : struct
+    public class Packet
 	{
-		public T Data { get; set; }
+		public Header Header { get; set; }
+		public PacketType Type { get; set; }
+		public object Data { get; set; }
 
 		public Packet(Header hdr)
 		{
@@ -22,12 +24,90 @@ namespace testXamarin.BLEModels.Packet
 		}
 
 		public byte[] SerializePayload()
-		{
-			return DataConverter.Serialize<T>(Data);
+		{ 
+			switch (Header.Command)
+			{
+				case PacketType.ConnectionInfo:
+					return DataConverter.Serialize((CollarConnectedStruct)Data);
+				case PacketType.InitCollar:
+					return DataConverter.Serialize((InitCollarStruct)Data);
+				case PacketType.GpsCount:
+					return DataConverter.Serialize((GpsCountStruct)Data);
+				case PacketType.GpsPoint:
+					return DataConverter.Serialize((GpsPointStruct)Data);
+				case PacketType.BaseStatus:
+					return DataConverter.Serialize((BaseStatusStruct)Data);
+				case PacketType.CollarStatus:
+					return DataConverter.Serialize((CollarStatusStruct)Data);
+				case PacketType.SendFile:
+					return DataConverter.Serialize((SendFileStruct)Data);
+				case PacketType.FileData:
+					return DataConverter.Serialize((FileDataStruct)Data);
+				case PacketType.Query:
+					return DataConverter.Serialize((QueryStruct) Data);
+				case PacketType.Acknowledge:
+					return DataConverter.Serialize((AcknowledgeStruct)Data);
+				case PacketType.CollarMode:
+					return DataConverter.Serialize((CollarModeStruct)Data);
+				case PacketType.PacketReceived:
+					return DataConverter.Serialize((PacketReceivedStruct)Data);
+				//case PacketType.Loopback:
+				//	return DataConverter.Serialize(Data);
+				default:
+					return new byte[0];
+			}
+
+			
 		}
 		public void DeserializePayload(byte[] b)
 		{
-			Data = DataConverter.Deserialize<T>(b);
+			switch (Header.Command)
+			{
+				case PacketType.ConnectionInfo:
+					Data = DataConverter.Deserialize<CollarConnectedStruct>(b);
+					break;
+				case PacketType.InitCollar:
+					Data = DataConverter.Deserialize<InitCollarStruct>(b);
+					break;
+				case PacketType.GpsCount:
+					Data = DataConverter.Deserialize<GpsCountStruct>(b);
+					break;
+				case PacketType.GpsPoint:
+					Data = DataConverter.Deserialize<GpsPointStruct>(b);
+					break;
+				case PacketType.BaseStatus:
+					Data = DataConverter.Deserialize<BaseStatusStruct>(b);
+					break;
+				case PacketType.CollarStatus:
+					Data = DataConverter.Deserialize<CollarStatusStruct>(b);
+					break;
+				case PacketType.SendFile:
+					Data = DataConverter.Deserialize<SendFileStruct>(b);
+					break;
+				case PacketType.FileData:
+					Data = DataConverter.Deserialize<FileDataStruct>(b);
+					break;
+				case PacketType.Query:
+					Data = DataConverter.Deserialize<QueryStruct>(b);
+					break;
+				case PacketType.Acknowledge:
+					Data = DataConverter.Deserialize<AcknowledgeStruct>(b);
+					break;
+				case PacketType.CollarMode:
+					Data = DataConverter.Deserialize<CollarModeStruct>(b);
+					break;
+				case PacketType.PacketReceived:
+					Data = DataConverter.Deserialize<PacketReceivedStruct>(b);
+					break;
+				//case PacketType.Loopback:
+				//	Data = DataConverter.Deserialize<T>(b);
+				//  break;
+				default:
+					Data = b;
+					break;
+			}
+
+					
 		}
 
 		public byte[] Serialize()
@@ -63,7 +143,7 @@ namespace testXamarin.BLEModels.Packet
 			return datagram;
 		}
 
-		public static Packet<T> DeserializeAndValidate1(byte[] datagram)
+		public static Packet DeserializeAndValidate(byte[] datagram)
 		{
 			
 			Header hdr = new Header();
@@ -109,7 +189,7 @@ namespace testXamarin.BLEModels.Packet
 
 			// Construct an empty Packet based on the Operation code in the header.
 			// Use already deserialized the Header for this.
-			Packet<T> pkt = new Packet<T>(hdr);
+			Packet pkt = new Packet(hdr);
 
 			// Deserialize payload
 			payload = new byte[hdr.PayloadLength];
@@ -175,115 +255,9 @@ namespace testXamarin.BLEModels.Packet
 			}
 		}
 
-		public static PacketType GetCommand1(byte command)
-		{
-			return (PacketType)Enum.ToObject(typeof(PacketType), command);
-		}
-	}
-
-	public class BasicPacket {
-		protected Header Header { get; set; }
-		public PacketType Type { get; set; }
-
 		public static PacketType GetCommand(byte command)
 		{
 			return (PacketType)Enum.ToObject(typeof(PacketType), command);
-		}
-
-		public static void DeserializeAndValidateDatagram(byte[] datagram, ref Header hdr, ref byte[] payload)
-		{
-			if (datagram == null)
-			{
-				throw new Exception("Packet.DeserializeAndValidate: null datagram");
-			}
-
-			// First attempt to extract Header contents
-			try
-			{
-				hdr.DeserializeAndValidate(datagram);
-			}
-			catch (Exception)
-			{
-				throw new Exception("Packet.DeserializeAndValidate: bad header");
-			}
-
-			// Verify remaining packet length against what was
-			// announced in the Header
-			if (datagram.Length != Header.Size + hdr.PayloadLength + Crc8.Size)
-			{
-				throw new Exception("Packet.DeserializeAndValidate: wrong payload length");
-			}
-
-			// Compute and verify CRC-8
-			byte checkSum;
-			if ((datagram[2] == (byte)PacketType.PacketReceived) || (datagram[2] == (byte)PacketType.Loopback))
-			{
-				checkSum = DataConverter.ComputeChecksum(datagram, datagram.Length - 1);    //simplified checksum
-			}
-			else
-			{
-				checkSum = Crc8.ComputeCrc8(datagram, datagram.Length - 1);
-			}
-
-			if (datagram[datagram.Length - 1] != checkSum)
-			{
-				throw new Exception("Packet.DeserializeAndValidate: bad CRC-8");
-			}
-
-			// Deserialize payload
-			payload = new byte[hdr.PayloadLength];
-			Array.Copy(datagram, Header.Size, payload, 0, hdr.PayloadLength);
-		}
-
-		public static BasicPacket DeserializePayload<T>(Type t, byte[] payload) where T : struct
-		{
-			Type GenericPacketType = typeof(Packet<>).MakeGenericType(t);
-			Packet<T> pkt = (Packet<T>)Activator.CreateInstance(GenericPacketType);
-			pkt.DeserializePayload(payload);
-			return pkt;
-		}
-
-		public static object DeserializeAndValidate(byte[] datagram) {
-			Header hdr = new Header();
-			byte[] payload = new byte[10];
-			DeserializeAndValidateDatagram(datagram, ref hdr, ref payload);
-
-			// Construct an empty Packet based on the Operation code in the header.
-			// Use already deserialized the Header for this.
-
-			Type t;
-			switch (hdr.Command)
-			{
-				case PacketType.ConnectionInfo:
-					return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);					
-				case PacketType.InitCollar:
-					return DeserializePayload<Packet.InitCollarStruct>(typeof(Packet.InitCollarStruct), payload);
-				//case PacketType.GpsCount:
-				//	t = typeof(Packet.CollarConnectedStruct);
-				//	break;
-				case PacketType.GpsPoint:
-					return DeserializePayload<Packet.GpsPointStruct>(typeof(Packet.GpsPointStruct), payload);
-				case PacketType.BaseStatus:
-					return DeserializePayload<Packet.BaseStatusStruct>(typeof(Packet.BaseStatusStruct), payload);
-				case PacketType.CollarStatus:
-					return DeserializePayload<Packet.CollarStatusStruct>(typeof(Packet.CollarStatusStruct), payload);
-				//case PacketType.SendFile:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				//case PacketType.FileData:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				case PacketType.Query:
-					return DeserializePayload<Packet.QueryStruct>(typeof(Packet.QueryStruct), payload);
-				//case PacketType.Acknowledge:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				//case PacketType.CollarMode:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				//case PacketType.PacketReceived:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				//case PacketType.Loopback:
-				//	return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-				default:
-					return DeserializePayload<Packet.CollarConnectedStruct>(typeof(Packet.CollarConnectedStruct), payload);
-			}			
 		}
 	}
 

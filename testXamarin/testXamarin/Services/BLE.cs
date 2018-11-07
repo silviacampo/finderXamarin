@@ -313,7 +313,7 @@ namespace testXamarin.Services
 				var test1 = gc.Characteristic.CanWriteWithResponse();
 				foreach (BLEModels.Collar collar in b)
 				{
-					BLEModels.Packet.Packet<BLEModels.Packet.InitCollarStruct> p = new BLEModels.Packet.Packet<BLEModels.Packet.InitCollarStruct>(BLEModels.Packet.PacketType.InitCollar)
+					BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.InitCollar)
 					{
 						Data = new BLEModels.Packet.InitCollarStruct
 						{
@@ -322,7 +322,18 @@ namespace testXamarin.Services
 							Hash = 0
 						}
 					};
-					byte[] bytes = p.Serialize();
+					byte[] bytes1 = p.Serialize();
+					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
+					{
+						CollarNumber = collar.CollarNumber,
+						UnitId = collar.HWId,
+						Hash = 0
+					};
+					Packet.UnlockBle pcs = new Packet.UnlockBle
+					{
+						data = css
+					};
+					byte[] bytes = pcs.Serialize();
 					await gc.DoWrite(bytes);
 				}
 			}
@@ -332,7 +343,7 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-				BLEModels.Packet.Packet<BLEModels.Packet.GpsPointStruct> p = new BLEModels.Packet.Packet<BLEModels.Packet.GpsPointStruct>(BLEModels.Packet.PacketType.GpsPoint)
+				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.GpsPoint)
 				{
 					Data = new BLEModels.Packet.GpsPointStruct
 					{
@@ -361,7 +372,7 @@ namespace testXamarin.Services
 			{
 				foreach (BLEModels.Collar collar in b)
 				{
-					BLEModels.Packet.Packet<BLEModels.Packet.QueryStruct> p = new BLEModels.Packet.Packet<BLEModels.Packet.QueryStruct>(BLEModels.Packet.PacketType.Query)
+					BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.Query)
 					{
 						Data = new BLEModels.Packet.QueryStruct
 						{
