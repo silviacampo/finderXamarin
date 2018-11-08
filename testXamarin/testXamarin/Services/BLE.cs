@@ -189,7 +189,7 @@ namespace testXamarin.Services
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
 					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);
-						 //await Sendtest(connectedDevice.SendingGC);
+						 await Sendtest(connectedDevice.SendingGC);
 					 });
 				 }
 			 });
@@ -336,26 +336,27 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.GpsPoint)
+				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.ConnectionInfo)
 				{
-					Data = new BLEModels.Packet.GpsPointStruct
+					Data = new BLEModels.Packet.CollarConnectedStruct
 					{
-						CollarNumber = 1,
-						Latitude = 455130250,
-						Longitude = -737208630,
-						Epoch = (uint)(DateTime.Now.Ticks >> 10)
+						CollarNumber = 1, UnitId = 78,
+
+						//Latitude = 455130250,
+						//Longitude = -737208630,
+						//Epoch = (uint)(DateTime.Now.Ticks >> 10)
 					}
 				};
 				byte[] bytes = p.Serialize();
 				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
 
-				Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
-				bool loop()
-				{
-					gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
+				//Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
+				//bool loop()
+				//{
+				//	gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
 
-					return true;
-				}
+				//	return true;
+				//}
 			}
 		}
 
