@@ -231,9 +231,6 @@ namespace testXamarin.Services
 				string type = string.Empty;
 				try
 				{
-
-					var test = DeviceInfo.Version;
-					var test2 = DeviceInfo.DeviceType;
 					type = DeviceInfo.Idiom;
 				}
 				catch (Exception e)

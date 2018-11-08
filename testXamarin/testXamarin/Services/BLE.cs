@@ -388,8 +388,8 @@ namespace testXamarin.Services
 			}
 		}
 
-		private int bleActive = 30;
-		private int bleSleep = 60;
+		private int bleActive = 60;
+		private int bleSleep = 300;
 		private bool mustStop = false;
 		public void Start()
 		{
