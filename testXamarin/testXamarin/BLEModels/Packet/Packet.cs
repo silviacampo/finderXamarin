@@ -189,8 +189,10 @@ namespace testXamarin.BLEModels.Packet
 
 			// Construct an empty Packet based on the Operation code in the header.
 			// Use already deserialized the Header for this.
-			Packet pkt = new Packet(hdr);
-			pkt.Type = hdr.Command;
+			Packet pkt = new Packet(hdr)
+			{
+				Type = hdr.Command
+			};
 			// Deserialize payload
 			payload = new byte[hdr.PayloadLength];
 			Array.Copy(datagram, Header.Size, payload, 0, hdr.PayloadLength);
