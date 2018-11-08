@@ -212,9 +212,8 @@ namespace testXamarin.Services
 			try
 			{
 				byte[] bytes = data;
-				var pq = Packet.Packet.DeserializeAndValidate(bytes);
-				//var values = new List<Tuple<string, string>>();
-				//values = pq.GetValues();
+				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
+				List<Tuple<string, string>>  values = pq.GetValues();
 				byte addr = pq.GetCollar();
 				if (addr == 0)
 				{
@@ -226,9 +225,7 @@ namespace testXamarin.Services
 					switch ((byte)pq.Header.Command)
 					{
 						case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-							Packet.ConnectionInfo connectionInfo = (Packet.ConnectionInfo)pq;
-							List<Tuple<string, string>> connectioninfovalues = connectionInfo.GetValues();
-							string unitid = connectioninfovalues.First(v => v.Item1 == "UnitID").Item2;
+							string unitid = values.First(v => v.Item1 == "UnitID").Item2;
 							var hwid = int.Parse(unitid);
 							var b = collars.Find(c => c.HWId == hwid);
 							b.IsConnected = true;
@@ -244,13 +241,11 @@ namespace testXamarin.Services
 							MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
 							break;
 						case (byte)BLEModels.Packet.PacketType.CollarStatus:
-							Packet.CollarStatus collarStatus = (Packet.CollarStatus)pq;
-							List<Tuple<string, string>> collarstatusvalues = collarStatus.GetValues();
-							string collarn = collarstatusvalues.First(v => v.Item1 == "CollarNumber").Item2;
+							string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
 							var collarnumber = byte.Parse(collarn);
 							var co = collars.Find(c => c.CollarNumber == collarnumber);
-							co.IsGPSConnected = !bool.Parse(collarstatusvalues.First(v => v.Item1 == "GpsFail").Item2);
-							co.Radio = bool.Parse(collarstatusvalues.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+							co.IsGPSConnected = !bool.Parse(values.First(v => v.Item1 == "GpsFail").Item2);
+							co.Radio = bool.Parse(values.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
 							CollarStatus cs = new CollarStatus
 							{
 								CollarNumber = co.CollarNumber,
@@ -263,14 +258,12 @@ namespace testXamarin.Services
 							MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
 							break;
 						case (byte)BLEModels.Packet.PacketType.GpsPoint:
-							Packet.GpsPoint gpspoint = (Packet.GpsPoint)pq;
-							List<Tuple<string, string>> gpspointvalues = gpspoint.GetValues();
 							GPSPoint point = new GPSPoint
 							{
-								CollarNumber = byte.Parse(gpspointvalues.First(v => v.Item1 == "CollarNumber").Item2),
-								CreatedDate = DateTime.Parse(gpspointvalues.First(v => v.Item1 == "Epoch").Item2),
-								Latitude = double.Parse(gpspointvalues.First(v => v.Item1 == "Latitude").Item2),
-								Longitude = double.Parse(gpspointvalues.First(v => v.Item1 == "Longitude").Item2)
+								CollarNumber = byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2),
+								CreatedDate = DateTime.Parse(values.First(v => v.Item1 == "Epoch").Item2),
+								Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2),
+								Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2)
 							};
 							MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
 							break;
@@ -334,7 +327,7 @@ namespace testXamarin.Services
 						data = css
 					};
 					byte[] bytes = pcs.Serialize();
-					await gc.DoWrite(bytes);
+					await gc.DoWrite(bytes1);
 				}
 			}
 		}
