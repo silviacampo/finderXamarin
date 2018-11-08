@@ -40,9 +40,9 @@ namespace testXamarin.iOS
 UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound, null
 );
 			app.RegisterUserNotificationSettings(notificationSettings);
-
+			//toast
 			UILocalNotification notification = new UILocalNotification();
-			NSDate.FromTimeIntervalSinceNow(15);
+			NSDate d = NSDate.FromTimeIntervalSinceNow(15);
 			//notification.AlertTitle = "Alert Title"; // required for Apple Watch notifications
 			notification.AlertAction = "View Alert";
 			notification.AlertBody = "Your 15 second alert has fired!";
@@ -50,21 +50,30 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 
 			notification.ApplicationIconBadgeNumber = 1;
 
-			// check for a local notification
-			//if (options.ContainsKey(UIApplication.LaunchOptionsLocalNotificationKey))
-			//{
-				//var localNotification = options[UIApplication.LaunchOptionsLocalNotificationKey] as UILocalNotification;
-				//if (localNotification != null)
-				//{
-				//	UIAlertController okayAlertController = UIAlertController.Create(localNotification.AlertAction, localNotification.AlertBody, UIAlertControllerStyle.Alert);
-				//	okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
+			UILocalNotification notification2 = new UILocalNotification();
+			notification2.AlertTitle = "test";
+			notification2.AlertAction = "Do something";
+			notification2.FireDate = d;
+			UIApplication.SharedApplication.ScheduleLocalNotification(notification2);
 
-				//	Window.RootViewController.PresentViewController(okayAlertController, true, null);
+			if (options != null)
+			{
+				// check for a local notification
+				if (options.ContainsKey(UIApplication.LaunchOptionsLocalNotificationKey))
+				{
+					var localNotification = options[UIApplication.LaunchOptionsLocalNotificationKey] as UILocalNotification;
+					if (localNotification != null)
+					{
+						UIAlertController okayAlertController = UIAlertController.Create(localNotification.AlertAction, localNotification.AlertBody, UIAlertControllerStyle.Alert);
+						okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
 
-					// reset our badge
-				//	UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
-				//}
-			//}
+						Window.RootViewController.PresentViewController(okayAlertController, true, null);
+
+						// reset our badge
+						UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
+					}
+				}
+			}
 
 			//https://xamarinhelp.com/xamarin-background-tasks/
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/ios-backgrounding-techniques/ios-backgrounding-with-tasks
@@ -73,12 +82,12 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/introduction-to-backgrounding-in-ios
 
 			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
-			nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
-				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
+			//nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
+				//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
 				// From shared code
 				//backGroundTask.Start();
 
-			});
+			//});
 			//UIApplication.SharedApplication.EndBackgroundTask(taskID);
 
 			return base.FinishedLaunching(app, options);
@@ -90,7 +99,7 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 			UIAlertController okayAlertController = UIAlertController.Create(notification.AlertAction, notification.AlertBody, UIAlertControllerStyle.Alert);
 			okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
 
-			//Window.RootViewController.PresentViewController(okayAlertController, true, null);
+			UIApplication.SharedApplication.KeyWindow.RootViewController.PresentViewController(okayAlertController, true, null);
 
 			// reset our badge
 			UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
