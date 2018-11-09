@@ -40,10 +40,13 @@ namespace testXamarin.Views
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{
-					this.CollarGPSLabel.Text = $"{{ \"Latitude\":{e.Latitude},\"Longitude\":{e.Longitude},\"CreatedDate\":\"{e.CreatedDate}\"}}";
-					viewModel.collar = e;
-					this.DistanceLabel.Text = $"{viewModel.CalculateCollarDistance()} km";
-					this.CanvasBase.InvalidateSurface();
+					if (viewModel.Item.CollarNumber == e.CollarNumber)
+					{
+						this.CollarGPSLabel.Text = $"{{ \"Latitude\":{e.Latitude},\"Longitude\":{e.Longitude},\"CreatedDate\":\"{e.CreatedDate}\"}}";
+						viewModel.collar = e;
+						this.DistanceLabel.Text = $"{viewModel.CalculateCollarDistance()} km";
+						this.CanvasBase.InvalidateSurface();
+					}
 				});
 			});
 
