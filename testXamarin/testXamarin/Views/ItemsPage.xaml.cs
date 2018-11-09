@@ -59,16 +59,16 @@ namespace testXamarin.Views
             if (item == null)
                 return;
 			
-			//if (WSService.HasNetworkAccess())
-			//{
-			//	await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore)));
-			//}
-			//else
-			//{
+			if (WSService.HasNetworkAccess())
+			{
+				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore)));
+			}
+			else
+			{
 				GPSService = DIContainer.GPSService;
 				CompassService = DIContainer.CompassService;
 				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
-			//}
+			}
 
 			// Manually deselect item.
 			CollarsListView.SelectedItem = null;
