@@ -117,6 +117,7 @@
     <Content Include="Assets\settings.png" />
     <Content Include="Assets\unlink.png" />
     <Content Include="Assets\xamarin_logo.png" />
+    <Content Include="bluetooth.png" />
     <Content Include="bluetoothdisabled.png" />
     <Content Include="bluetoothsearching.png" />
     <Content Include="icon.png" />

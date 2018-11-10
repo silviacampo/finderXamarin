@@ -64,10 +64,10 @@
     <Reference Include="NLog">
       <HintPath>..\packages\NLog.4.5.11\lib\netstandard2.0\NLog.dll</HintPath>
     </Reference>
-	<PackageReference Include="Autofac">
+    <PackageReference Include="Autofac">
       <Version>4.8.1</Version>
     </PackageReference>
-	<PackageReference Include="Xamarin.Essentials">
+    <PackageReference Include="Xamarin.Essentials">
       <Version>0.10.0-preview</Version>
     </PackageReference>
   </ItemGroup>
@@ -113,6 +113,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <BundleResource Include="Resources\bluetooth.png" />
     <Content Include="Resources\bluetoothdisabled.png" />
     <Content Include="Resources\bluetoothsearching.png" />
     <Content Include="Resources\Default%402x.png" />
