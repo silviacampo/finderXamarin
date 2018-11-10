@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\Xamarin.Forms.2.5.0.121934\build\netstandard1.0\Xamarin.Forms.props" Condition="Exists('..\packages\Xamarin.Forms.2.5.0.121934\build\netstandard1.0\Xamarin.Forms.props')" />
   <PropertyGroup>
@@ -28,15 +28,19 @@
     <IncludeMonoRuntime>false</IncludeMonoRuntime>
     <UseSGen>true</UseSGen>
     <UseRefCounting>true</UseRefCounting>
-    <HttpClientHandler></HttpClientHandler>
-    <LinkMode></LinkMode>
-    <XamMacArch></XamMacArch>
+    <HttpClientHandler>
+    </HttpClientHandler>
+    <LinkMode>
+    </LinkMode>
+    <XamMacArch>
+    </XamMacArch>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release</OutputPath>
-    <DefineConstants></DefineConstants>
+    <DefineConstants>
+    </DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <EnableCodeSigning>false</EnableCodeSigning>
@@ -46,8 +50,10 @@
     <UseSGen>true</UseSGen>
     <UseRefCounting>true</UseRefCounting>
     <LinkMode>SdkOnly</LinkMode>
-    <HttpClientHandler></HttpClientHandler>
-    <XamMacArch></XamMacArch>
+    <HttpClientHandler>
+    </HttpClientHandler>
+    <XamMacArch>
+    </XamMacArch>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -80,13 +86,15 @@
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\AppIcon-512%402x.png" />
     <ImageAsset Include="Assets.xcassets\Contents.json" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="Info.plist" />
     <None Include="Entitlements.plist" />
     <None Include="packages.config" />
+    <None Include="Resources\Font Awesome 5 Brands-Regular-400.otf" />
+    <None Include="Resources\Font Awesome 5 Free-Regular-400.otf" />
+    <None Include="Resources\Font Awesome 5 Free-Solid-900.otf" />
+    <None Include="Resources\LaunchScreen.storyboard" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Main.cs" />
@@ -104,6 +112,41 @@
       <Project>{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}</Project>
       <Name>testXamarin</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\bluetoothdisabled.png" />
+    <Content Include="Resources\bluetoothsearching.png" />
+    <Content Include="Resources\Default%402x.png" />
+    <Content Include="Resources\Default-568h%402x.png" />
+    <Content Include="Resources\Default-Portrait%402x.png" />
+    <Content Include="Resources\Default-Portrait.png" />
+    <Content Include="Resources\Default.png" />
+    <Content Include="Resources\gears.png" />
+    <Content Include="Resources\Icon-60%402x.png" />
+    <Content Include="Resources\Icon-60%403x.png" />
+    <Content Include="Resources\Icon-76%402x.png" />
+    <Content Include="Resources\Icon-76.png" />
+    <Content Include="Resources\Icon-Small%402x.png" />
+    <Content Include="Resources\Icon-Small%403x.png" />
+    <Content Include="Resources\Icon-Small-40%402x.png" />
+    <Content Include="Resources\Icon-Small-40%403x.png" />
+    <Content Include="Resources\Icon-Small-40.png" />
+    <Content Include="Resources\Icon-Small.png" />
+    <Content Include="Resources\icon.png" />
+    <Content Include="Resources\icon1.png" />
+    <Content Include="Resources\link.png" />
+    <Content Include="Resources\save.png" />
+    <Content Include="Resources\settings.png" />
+    <Content Include="Resources\tab_about%402x.png" />
+    <Content Include="Resources\tab_about%403x.png" />
+    <Content Include="Resources\tab_about.png" />
+    <Content Include="Resources\tab_feed%402x.png" />
+    <Content Include="Resources\tab_feed%403x.png" />
+    <Content Include="Resources\tab_feed.png" />
+    <Content Include="Resources\unlink.png" />
+    <Content Include="Resources\xamarin_logo%402x.png" />
+    <Content Include="Resources\xamarin_logo%403x.png" />
+    <Content Include="Resources\xamarin_logo.png" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Mac\Xamarin.Mac.CSharp.targets" />
   <Import Project="..\packages\Xamarin.Forms.2.5.0.121934\build\netstandard1.0\Xamarin.Forms.targets" Condition="Exists('..\packages\Xamarin.Forms.2.5.0.121934\build\netstandard1.0\Xamarin.Forms.targets')" />
