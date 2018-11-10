@@ -8,6 +8,10 @@ namespace testXamarin.Services
 {
     public class SharedLoginDataStore:ISharedLoginDataStore
     {
+        public SharedLoginDataStore()
+        {
+        }
+
 		public void StoreCreadentials(string username, string password, bool away=false)
 		{
 			//Todo: think...when coming from login: always store away a false
