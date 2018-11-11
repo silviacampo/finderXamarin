@@ -18,7 +18,8 @@ namespace testXamarin
 
 			IWebSocketService webSocket = DIContainer.WSService;
 			webSocket.Start();
-			webSocket.StartCheckingConnectivity();
+            if (Device.RuntimePlatform != "WPF")
+                webSocket.StartCheckingConnectivity();
 			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
 
 			if (loginService.IsValidated())

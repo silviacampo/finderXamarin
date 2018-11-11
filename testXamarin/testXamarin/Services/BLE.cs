@@ -189,7 +189,7 @@ namespace testXamarin.Services
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
 					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);
-						 await Sendtest(connectedDevice.SendingGC);
+						 //await Sendtest(connectedDevice.SendingGC);
 					 });
 				 }
 			 });
@@ -207,7 +207,15 @@ namespace testXamarin.Services
 			}
 		}
 
-		private void HandleMessages(byte[] data)
+        public static DateTime UnixTimestampToDateTime(string time)
+        {
+            double unixTime = double.Parse(time);
+            DateTime unixStart = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+            long unixTimeStampInTicks = (long)(unixTime * TimeSpan.TicksPerSecond);
+            return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
+        }
+
+        private void HandleMessages(byte[] data)
 		{
 			try
 			{
@@ -225,7 +233,7 @@ namespace testXamarin.Services
 					switch ((byte)pq.Header.Command)
 					{
 						case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-							string unitid = values.First(v => v.Item1 == "UnitID").Item2;
+							string unitid = values.First(v => v.Item1 == "UnitId").Item2;
 							var hwid = int.Parse(unitid);
 							var b = collars.Find(c => c.HWId == hwid);
 							b.IsConnected = true;
@@ -261,10 +269,10 @@ namespace testXamarin.Services
 							GPSPoint point = new GPSPoint
 							{
 								CollarNumber = byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2),
-								CreatedDate = DateTime.Parse(values.First(v => v.Item1 == "Epoch").Item2),
-								Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2),
-								Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2)
-							};
+								CreatedDate = UnixTimestampToDateTime(values.First(v => v.Item1 == "Epoch").Item2),
+								Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2) / 10000000f,
+								Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2) / 10000000f
+                            };
 							MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
 							break;
 						default:
