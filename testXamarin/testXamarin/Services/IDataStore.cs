@@ -6,7 +6,7 @@ namespace testXamarin.Services
 {
     public interface IDataStore<T>
     {
-        Task<IEnumerable<T>> GetItemsAsync(bool forceRefresh = false);
+        IEnumerable<T> GetItemsAsync(bool forceRefresh = false);
 		void StoreItems(string Text);
 		void InsertItem(string text);
 		void UpdateItemCore(string text);

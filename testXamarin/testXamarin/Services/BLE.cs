@@ -127,13 +127,13 @@ namespace testXamarin.Services
 		private async Task LoadItems()
 		{
 			bases = new List<BLEModels.Base>();
-			foreach (Base mb in (await _baseDataStore.GetItemsAsync(true)).ToList())
+			foreach (Base mb in _baseDataStore.GetItemsAsync(true).ToList())
 			{
 				BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
 				bases.Add(bb);
 			}
 			collars = new List<BLEModels.Collar>();
-			foreach (Collar mc in (await _collarDataStore.GetItemsAsync(true)).ToList())
+			foreach (Collar mc in _collarDataStore.GetItemsAsync(true).ToList())
 			{
 				BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
 				collars.Add(bc);

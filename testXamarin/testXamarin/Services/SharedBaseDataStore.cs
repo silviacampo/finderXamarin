@@ -16,7 +16,7 @@ namespace testXamarin.Services
 		{
 		}
 
-		public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
+		public IEnumerable<Base> GetItemsAsync(bool forceRefresh = false)
 		{
 			var strBases = Preferences.Get(PreferencesService.Items.bases.ToString(), String.Empty);
 			List<Base> bases = new List<Base>();
@@ -24,7 +24,7 @@ namespace testXamarin.Services
 			{
 				bases = JsonConvert.DeserializeObject<List<Base>>(strBases);
 			}
-			return await Task.FromResult(bases);
+			return bases;
 		}
 
 		public void StoreItems(string Text)

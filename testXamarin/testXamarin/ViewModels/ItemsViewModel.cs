@@ -58,7 +58,7 @@ namespace testXamarin.ViewModels
 			LoadWebSocketStatus();
 			LoadBLEStatus();
 
-			LoadItemsCommand = new Command(async () => await ExecuteLoadItemsCommand());
+			LoadItemsCommand = new Command(() => ExecuteLoadItemsCommand());
 
 			MessagingCenter.Subscribe<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
 			{
@@ -203,7 +203,7 @@ namespace testXamarin.ViewModels
 			WebSocketStatus = _wsService.HasConnectionOpen()? wsOpenIcon : wsClosedIcon;
 		}
 
-		async Task ExecuteLoadItemsCommand()
+		void ExecuteLoadItemsCommand()
         {
             if (IsBusy)
                 return;
@@ -213,14 +213,14 @@ namespace testXamarin.ViewModels
             try
             {
                 Bases.Clear();
-                var items = await _baseDataStore.GetItemsAsync(true);
+                var items = _baseDataStore.GetItemsAsync(true);
                 foreach (var item in items)
                 {
                     Bases.Add(item);
                 }
 
 				Collars.Clear();
-				var collars = await _collarDataStore.GetItemsAsync(true);
+				var collars = _collarDataStore.GetItemsAsync(true);
 				foreach (var item in collars)
 				{
 					Collars.Add(item);
