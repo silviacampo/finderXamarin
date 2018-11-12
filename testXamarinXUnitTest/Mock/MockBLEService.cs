@@ -13,17 +13,17 @@ namespace testXamarinXUnitTest
 
 		public bool IsScanning()
 		{
-			throw new NotImplementedException();
+			return true;
 		}
 
 		public void Start()
 		{
-			throw new NotImplementedException();
+
 		}
 
 		public void Stop()
 		{
-			throw new NotImplementedException();
+			
 		}
 
 		public void WSSConnected(bool v)

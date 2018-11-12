@@ -52,9 +52,9 @@ namespace testXamarinXUnitTest
             return await Task.FromResult(items.FirstOrDefault(s => s.BaseNumber == id));
         }
 
-        public async Task<IEnumerable<Base>> GetItemsAsync(bool forceRefresh = false)
+        public IEnumerable<Base> GetItemsAsync(bool forceRefresh = false)
         {
-            return await Task.FromResult(items);
+            return items;
         }
 
 		public void StoreItems(string Text)

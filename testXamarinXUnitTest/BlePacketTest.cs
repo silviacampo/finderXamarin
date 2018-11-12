@@ -105,7 +105,7 @@ namespace testXamarinXUnitTest
 					CollarNumber = 1,
 					Latitude = 455130250,
 					Longitude = -737208630,
-					Epoch = (uint)(DateTime.Now.Ticks >> 10),
+					Epoch = (uint)(new DateTime(2018,07,10).Ticks >> 10),
 					Flags = 7,
 					ErrorSats = 8,
 					reserved = 1
@@ -114,7 +114,7 @@ namespace testXamarinXUnitTest
 			byte[] bytes = p.Serialize();
 			Assert.NotNull(bytes);
 			string serialisedMessage = BitConverter.ToString(bytes);
-			Assert.Equal("55-10-04-8A-BC-20-1B-CA-16-0F-D4-54-F0-25-2A-07-08-01-01-F8", serialisedMessage);
+			Assert.Equal("55-10-04-8A-BC-20-1B-CA-16-0F-D4-C0-1A-05-7E-07-08-01-01-CE", serialisedMessage);
 
 			//valider the value in bytes for this special collar
 			var pq = testXamarin.BLEModels.Packet.Packet.DeserializeAndValidate(bytes);

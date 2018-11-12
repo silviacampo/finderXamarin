@@ -52,9 +52,9 @@ namespace testXamarinXUnitTest
 			return await Task.FromResult(collars.FirstOrDefault(s => s.CollarNumber == id));
 		}
 
-		public async Task<IEnumerable<Collar>> GetItemsAsync(bool forceRefresh = false)
+		public IEnumerable<Collar> GetItemsAsync(bool forceRefresh = false)
 		{
-			return await Task.FromResult(collars);
+			return collars;
 		}
 
 		public void StoreItems(string Text)
