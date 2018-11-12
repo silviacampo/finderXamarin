@@ -138,6 +138,7 @@ namespace testXamarin.ViewModels
                 try{
                     CollarStatus b = item as CollarStatus;
                     var found = Collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+					found.BaseNumber = b.BaseNumber;
                     found.IsConnected = b.IsConnected;
 					found.ConnectedTo = b.ConnectedTo;
 					found.IsGPSConnected = b.IsGPSConnected;

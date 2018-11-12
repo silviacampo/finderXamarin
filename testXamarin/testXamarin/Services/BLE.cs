@@ -113,6 +113,7 @@ namespace testXamarin.Services
 					CollarStatus b = item as CollarStatus;
 					var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
 					found.IsConnected = b.IsConnected;
+					found.BaseNumber = b.BaseNumber;
 				});
 
 				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
@@ -189,7 +190,7 @@ namespace testXamarin.Services
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
 					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);
-						 //await Sendtest(connectedDevice.SendingGC);
+						 await Sendtest(connectedDevice.SendingGC);
 					 });
 				 }
 			 });
@@ -202,7 +203,7 @@ namespace testXamarin.Services
 				gc.RegisterandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
 					UpdateLastMessage(HWId);
-					HandleMessages(obj.Data);
+					HandleMessages(obj.Data, HWId);
 				});
 			}
 		}
@@ -215,7 +216,7 @@ namespace testXamarin.Services
             return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
         }
 
-        private void HandleMessages(byte[] data)
+        private void HandleMessages(byte[] data, string HWId)
 		{
 			try
 			{
@@ -240,6 +241,7 @@ namespace testXamarin.Services
 							CollarStatus bs = new CollarStatus
 							{
 								CollarNumber = b.CollarNumber,
+								BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
 								IsConnected = b.IsConnected,
 								ConnectedTo = "Me",
 								IsGPSConnected = false,
@@ -257,6 +259,7 @@ namespace testXamarin.Services
 							CollarStatus cs = new CollarStatus
 							{
 								CollarNumber = co.CollarNumber,
+								BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
 								IsConnected = true,
 								ConnectedTo = "Me",
 								IsGPSConnected = co.IsGPSConnected,
@@ -346,10 +349,12 @@ namespace testXamarin.Services
 			{
 				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.ConnectionInfo)
 				{
-					Data = new BLEModels.Packet.CollarConnectedStruct
+					Data = new BLEModels.Packet.CollarStatusStruct
 					{
-						CollarNumber = 1, UnitId = 78,
-
+						CollarNumber = 1,
+						BatVoltage= 50,
+						LoraRxPower= 30,
+						//UnitId = 78,
 						//Latitude = 455130250,
 						//Longitude = -737208630,
 						//Epoch = (uint)(DateTime.Now.Ticks >> 10)

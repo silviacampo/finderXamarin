@@ -9,6 +9,8 @@ namespace testXamarin.Models
     {
 		[JsonProperty(PropertyName = "cn")]
 		public byte CollarNumber { get; set; }
+		[JsonProperty(PropertyName = "bn")]
+		public byte BaseNumber { get; set; }
 		[JsonProperty(PropertyName = "co")]
 		[JsonConverter(typeof(BoolConverter))]
 		public bool IsConnected { get; set; }
