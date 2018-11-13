@@ -14,19 +14,18 @@ namespace testXamarin.WPF
 {
 	public class WPFLoginDataStore : ISharedLoginDataStore
 	{
+		Configuration configFile;
+		KeyValueConfigurationCollection settings;
+
 		public WPFLoginDataStore()
 		{
 		}
 
 		public void StoreCreadentials(string username, string password, bool away = false)
 		{
-			//Todo: think...when coming from login: always store away a false
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.username.ToString());
-			ConfigurationManager.AppSettings.Add(PreferencesService.Items.username.ToString(), username);
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.password.ToString());
-			ConfigurationManager.AppSettings.Add(PreferencesService.Items.password.ToString(), password);
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.away.ToString());
-			ConfigurationManager.AppSettings.Add(PreferencesService.Items.away.ToString(), away.ToString());
+			AddUpdateAppSettings(PreferencesService.Items.username.ToString(), username);
+			AddUpdateAppSettings(PreferencesService.Items.password.ToString(), password);
+			AddUpdateAppSettings(PreferencesService.Items.away.ToString(), away.ToString());
 		}
 
 		public User GetCredentials()
@@ -40,9 +39,32 @@ namespace testXamarin.WPF
 
 		public void RemoveCredentials()
 		{
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.username.ToString());
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.password.ToString());
-			ConfigurationManager.AppSettings.Remove(PreferencesService.Items.away.ToString());
+			AddUpdateAppSettings(PreferencesService.Items.username.ToString(), string.Empty);
+			AddUpdateAppSettings(PreferencesService.Items.password.ToString(), string.Empty);
+			AddUpdateAppSettings(PreferencesService.Items.away.ToString(), string.Empty);
+		}
+
+		private void AddUpdateAppSettings(string key, string value)
+		{
+			try
+			{
+				configFile = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+				settings = configFile.AppSettings.Settings;
+				if (settings[key] == null)
+				{
+					settings.Add(key, value);
+				}
+				else
+				{
+					settings[key].Value = value;
+				}
+				configFile.Save(ConfigurationSaveMode.Modified);
+				ConfigurationManager.RefreshSection(configFile.AppSettings.SectionInformation.Name);
+			}
+			catch (ConfigurationErrorsException)
+			{
+				Console.WriteLine("Error writing app settings");
+			}
 		}
 	}
 }
