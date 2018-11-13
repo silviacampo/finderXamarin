@@ -142,6 +142,11 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="DataStore.cs" />
+    <Compile Include="WPFBaseDataStore.cs" />
+    <Compile Include="WPFCollarDataStore.cs" />
+    <Compile Include="WPFDeviceInfoDataStore.cs" />
+    <Compile Include="WPFGPSPointDataStore.cs" />
     <Compile Include="WPFLoginDataStore.cs" />
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
