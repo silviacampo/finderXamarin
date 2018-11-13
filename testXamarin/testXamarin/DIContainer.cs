@@ -4,6 +4,7 @@ using System.Text;
 using Autofac;
 using testXamarin.Models;
 using testXamarin.Services;
+using Xamarin.Forms;
 
 namespace testXamarin
 {
@@ -29,6 +30,8 @@ namespace testXamarin
 
 		public static void Initialize()
 		{
+			//https://kalcik.net/2015/09/10/xamarin-and-autofac-how-dependencyservice-and-dependency-injection-are-working-together/
+
 			if (_container == null)
 			{
 				var builder = new ContainerBuilder();
@@ -37,7 +40,15 @@ namespace testXamarin
 				builder.RegisterType<SharedBaseDataStore>().As<IDataStore<Base>>().SingleInstance();
 				builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
 				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
-				builder.RegisterType<SharedLoginDataStore>().As<ISharedLoginDataStore>().SingleInstance();
+
+				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
+				{
+					builder.RegisterType<SharedLoginDataStore>().AsImplementedInterfaces().SingleInstance();
+				}
+				else
+				{
+					builder.RegisterType<SharedLoginDataStore>().As<ISharedLoginDataStore>().SingleInstance();
+				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 

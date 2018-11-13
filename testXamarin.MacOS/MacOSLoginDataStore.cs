@@ -2,11 +2,12 @@
 using System.Collections.Generic;
 using System.Text;
 using CoreFoundation;
+using testXamarin.MacOS;
 using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
 
-[assembly: Dependency(typeof(ISharedLoginDataStore))]
+[assembly: Dependency(typeof(MacOSLoginDataStore))]
 namespace testXamarin.MacOS
 {
 	public class MacOSLoginDataStore : ISharedLoginDataStore
