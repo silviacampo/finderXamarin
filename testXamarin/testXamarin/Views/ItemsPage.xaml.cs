@@ -59,7 +59,7 @@ namespace testXamarin.Views
             if (item == null)
                 return;
 			
-			if (WSService.HasNetworkAccess())
+			if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || WSService.HasNetworkAccess())
 			{
 				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore)));
 			}

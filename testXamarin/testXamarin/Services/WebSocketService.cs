@@ -372,7 +372,7 @@ namespace testXamarin.Services
 								//to test , how??
 								Console.WriteLine($"Websocket state {client.State}");
 								//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
-								if (HasNetworkAccess())
+								if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) ||HasNetworkAccess())
 								{
 									client = new ClientWebSocket();
 									await client.ConnectAsync(new Uri(wssurl), cts.Token);
@@ -386,7 +386,7 @@ namespace testXamarin.Services
 						{
 							Console.WriteLine($"Websocket state {client.State}");
 							//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
-							if (HasNetworkAccess())
+							if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
 							{
 								client = new ClientWebSocket();
 								await client.ConnectAsync(new Uri(wssurl), cts.Token);

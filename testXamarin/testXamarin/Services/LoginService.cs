@@ -24,7 +24,7 @@ namespace testXamarin.Services
 				return false;
 			}
 
-			return !webSocket.HasNetworkAccess() || webSocket.HasConnectionOpen();
+			return (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !webSocket.HasNetworkAccess()) || webSocket.HasConnectionOpen();
 		}
 
 		public bool Validate(string username, string password, bool away = false)
@@ -56,7 +56,7 @@ namespace testXamarin.Services
 			{
 				return false;
 			}
-			if (!webSocket.HasNetworkAccess())
+			if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !webSocket.HasNetworkAccess())
 			{
 				return true;
 			}
