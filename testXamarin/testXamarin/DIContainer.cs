@@ -43,7 +43,7 @@ namespace testXamarin
 
 				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
 				{
-					builder.RegisterType<SharedLoginDataStore>().AsImplementedInterfaces().SingleInstance();
+					builder.RegisterInstance(DependencyService.Get<ISharedLoginDataStore>()).AsImplementedInterfaces().SingleInstance();
 				}
 				else
 				{
