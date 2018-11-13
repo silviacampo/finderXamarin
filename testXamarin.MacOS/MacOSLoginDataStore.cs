@@ -4,7 +4,9 @@ using System.Text;
 using CoreFoundation;
 using testXamarin.Models;
 using testXamarin.Services;
+using Xamarin.Forms;
 
+[assembly: Dependency(typeof(ISharedLoginDataStore))]
 namespace testXamarin.MacOS
 {
 	public class MacOSLoginDataStore : ISharedLoginDataStore

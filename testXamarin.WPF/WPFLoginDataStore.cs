@@ -6,7 +6,9 @@ using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
+using Xamarin.Forms;
 
+[assembly: Dependency(typeof(ISharedLoginDataStore))]
 namespace testXamarin.WPF
 {
 	public class WPFLoginDataStore : ISharedLoginDataStore
