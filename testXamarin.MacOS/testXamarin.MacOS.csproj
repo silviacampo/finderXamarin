@@ -114,6 +114,10 @@
     </Compile>
     <Compile Include="NLogLogger.cs" />
     <Compile Include="NLogManager.cs" />
+    <Compile Include="MacOSBaseDataStore.cs" />
+    <Compile Include="MacOSCollarDataStore.cs" />
+    <Compile Include="MacOSDeviceInfoDataStore.cs" />
+    <Compile Include="MacOSGPSPointDataStore.cs" />
   </ItemGroup>
   <ItemGroup>
     <InterfaceDefinition Include="Main.storyboard" />
