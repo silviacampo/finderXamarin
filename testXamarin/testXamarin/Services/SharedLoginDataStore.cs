@@ -7,7 +7,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-    public class SharedLoginDataStore : ISharedLoginDataStore
+    public class SharedLoginDataStore : ILoginDataStore
     {
         public SharedLoginDataStore()
         {

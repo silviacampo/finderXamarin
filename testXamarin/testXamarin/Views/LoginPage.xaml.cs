@@ -16,7 +16,7 @@ namespace testXamarin.Views
 
 		public LoginPage ()
 		{
-			ISharedLoginDataStore _loginDataStore = DIContainer.LoginDataStore;
+			ILoginDataStore _loginDataStore = DIContainer.LoginDataStore;
 			IDataStore<Base> _baseDataStore = DIContainer.BaseDataStore;
 			IDataStore<Collar> _collarDataStore = DIContainer.CollarDataStore;
 			IWebSocketService _webSocket = DIContainer.WSService;			

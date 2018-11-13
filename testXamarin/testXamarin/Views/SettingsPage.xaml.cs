@@ -18,7 +18,7 @@ namespace testXamarin.Views
 
 		public SettingsPage()
         {
-			ISharedLoginDataStore _loginDataStore = DIContainer.LoginDataStore;
+			ILoginDataStore _loginDataStore = DIContainer.LoginDataStore;
 			IDataStore<Base> _baseDataStore = DIContainer.BaseDataStore;
 			IDataStore<Collar> _collarDataStore = DIContainer.CollarDataStore;
 			IWebSocketService webSocket = DIContainer.WSService;

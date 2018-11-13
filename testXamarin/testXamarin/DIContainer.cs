@@ -16,11 +16,13 @@ namespace testXamarin
 
 		public static ICompassService CompassService { get { return _container.Resolve<ICompassService>(); } }
 
-		public static ISharedLoginDataStore LoginDataStore { get { return _container.Resolve<ISharedLoginDataStore>(); } }
+		public static ILoginDataStore LoginDataStore { get { return _container.Resolve<ILoginDataStore>(); } }
 
 		public static IDataStore<Base> BaseDataStore { get { return _container.Resolve<IDataStore<Base>>(); } }
 
 		public static IDataStore<Collar> CollarDataStore { get { return _container.Resolve<IDataStore<Collar>>(); } }
+
+		public static IDeviceInfoDataStore DeviceInfoDataStore { get { return _container.Resolve<IDeviceInfoDataStore>(); } }
 
 		public static IWebSocketService WSService { get { return _container.Resolve<IWebSocketService>(); } }
 
@@ -43,11 +45,20 @@ namespace testXamarin
 
 				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
 				{
-					builder.RegisterInstance(DependencyService.Get<ISharedLoginDataStore>()).AsImplementedInterfaces().SingleInstance();
+					builder.RegisterInstance(DependencyService.Get<ILoginDataStore>()).AsImplementedInterfaces().SingleInstance();
 				}
 				else
 				{
-					builder.RegisterType<SharedLoginDataStore>().As<ISharedLoginDataStore>().SingleInstance();
+					builder.RegisterType<SharedLoginDataStore>().As<ILoginDataStore>().SingleInstance();
+				}
+
+				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
+				{
+					builder.RegisterInstance(DependencyService.Get<IDeviceInfoDataStore>()).AsImplementedInterfaces().SingleInstance();
+				}
+				else
+				{
+					builder.RegisterType<SharedDeviceInfoDataStore>().As<IDeviceInfoDataStore>().SingleInstance();
 				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();

@@ -14,7 +14,7 @@ namespace testXamarin.Views
         ItemsViewModel viewModel;
 		public IDataStore<Base> BaseDataStore;
 		public IDataStore<Collar> CollarDataStore;
-		ISharedLoginDataStore LoginDataStore;
+		ILoginDataStore LoginDataStore;
 		IWebSocketService WSService;
 		IBLEService BLEService;
 		ILoginService LoginService;

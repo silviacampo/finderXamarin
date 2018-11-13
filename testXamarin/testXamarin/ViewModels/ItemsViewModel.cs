@@ -22,7 +22,7 @@ namespace testXamarin.ViewModels
 
 		public IDataStore<Base> _baseDataStore;
 		public IDataStore<Collar> _collarDataStore;
-		public ISharedLoginDataStore _loginDataStore;
+		public ILoginDataStore _loginDataStore;
 
 		public IWebSocketService _wsService;
 		public IBLEService _bleService;
@@ -37,7 +37,7 @@ namespace testXamarin.ViewModels
 
 		public User User { get; set; }
 
-		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ISharedLoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService)
+		public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();

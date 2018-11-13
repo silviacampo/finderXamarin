@@ -10,16 +10,16 @@ using Xamarin.Essentials;
 [assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedDeviceInfoDataStore))]
 namespace testXamarin.Services
 {
-	public class SharedDeviceInfoDataStore
+	public class SharedDeviceInfoDataStore: IDeviceInfoDataStore
 	{
 
-		public static void StoreId(string guid)
+		public void StoreId(string guid)
 		{
 			Preferences.Remove(PreferencesService.Items.hardwareGuid.ToString());
 			Preferences.Set(PreferencesService.Items.hardwareGuid.ToString(), guid);
 		}
 
-		public static string GetId()
+		public string GetId()
 		{
 			return Preferences.Get(PreferencesService.Items.hardwareGuid.ToString(), String.Empty);
 		}

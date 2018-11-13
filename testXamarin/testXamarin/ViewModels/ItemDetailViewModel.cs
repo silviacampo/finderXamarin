@@ -9,9 +9,9 @@ namespace testXamarin.ViewModels
     public class ItemDetailViewModel : BaseViewModel
     {
         public Collar Item { get; set; }
-		public ISharedLoginDataStore loginDataStore;
+		public ILoginDataStore loginDataStore;
 
-        public ItemDetailViewModel(Collar item, ISharedLoginDataStore _loginDataStore)
+        public ItemDetailViewModel(Collar item, ILoginDataStore _loginDataStore)
         {
             Title = item.Name;
 			loginDataStore = _loginDataStore;

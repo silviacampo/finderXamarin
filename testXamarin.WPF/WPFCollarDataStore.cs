@@ -1,24 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Newtonsoft.Json;
 using testXamarin.Models;
-using Xamarin.Essentials;
+using testXamarin.Services;
+using testXamarin.WPF;
 
-[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedCollarDataStore))]
-namespace testXamarin.Services
+[assembly: Xamarin.Forms.Dependency(typeof(WPFCollarDataStore))]
+namespace testXamarin.WPF
 {
-	public class SharedCollarDataStore : IDataStore<Collar>
+	public class WPFCollarDataStore : DataStore, IDataStore<Collar>
 	{
-		public SharedCollarDataStore()
+		public WPFCollarDataStore()
 		{
 		}
 
 		public IEnumerable<Collar> GetItemsAsync(bool forceRefresh = false)
 		{
-			var strCollars = Preferences.Get(PreferencesService.Items.collars.ToString(), String.Empty);
+			var strCollars = ReadAppSettings(PreferencesService.Items.collars.ToString()) ?? String.Empty;
 			List<Collar> collars = new List<Collar>();
 			if (!string.IsNullOrEmpty(strCollars))
 			{
@@ -29,15 +28,14 @@ namespace testXamarin.Services
 
 		public void StoreItems(string Text)
 		{
-			Preferences.Remove(PreferencesService.Items.collars.ToString());
-			Preferences.Set(PreferencesService.Items.collars.ToString(), Text);
+			StoreAppSettings(PreferencesService.Items.collars.ToString(), Text);
 		}
 
 		public void InsertItem(string text)
 		{
 			try
 			{
-				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(ReadAppSettings(PreferencesService.Items.collars.ToString()) ?? string.Empty);
 				Collar b = JsonConvert.DeserializeObject<Collar>(text);
 				Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
 				if (found != default(Collar))
@@ -46,8 +44,7 @@ namespace testXamarin.Services
 				}
 				collars.Add(b);
 
-				Preferences.Remove(PreferencesService.Items.collars.ToString());
-				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+				StoreAppSettings(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
 		}
@@ -56,7 +53,7 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(ReadAppSettings(PreferencesService.Items.collars.ToString()) ?? string.Empty);
 				CollarCore b = JsonConvert.DeserializeObject<CollarCore>(text);
 				if (collars != null)
                 {
@@ -73,8 +70,7 @@ namespace testXamarin.Services
 						new Collar() { BaseNumber = b.CollarNumber, Name = b.Name }
 					};
 				}
-                Preferences.Remove(PreferencesService.Items.collars.ToString());
-				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+                StoreAppSettings(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) {
                 Console.WriteLine($"Saving preferences: {e.Message}");
@@ -85,7 +81,7 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(ReadAppSettings(PreferencesService.Items.collars.ToString()) ?? string.Empty);
 				CollarStatus b = JsonConvert.DeserializeObject<CollarStatus>(text);
 				Collar found = collars.FirstOrDefault(c => c.CollarNumber == b.CollarNumber);
 				found.BaseNumber = b.BaseNumber;
@@ -95,8 +91,7 @@ namespace testXamarin.Services
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
 
-				Preferences.Remove(PreferencesService.Items.collars.ToString());
-				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+				StoreAppSettings(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
 		}
@@ -105,7 +100,7 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(ReadAppSettings(PreferencesService.Items.collars.ToString()) ?? string.Empty);
 				if (collars != null)
 				{
 					Collar found = collars.FirstOrDefault(c => c.CollarNumber == number);
@@ -113,15 +108,14 @@ namespace testXamarin.Services
 						collars.Remove(found);
 					}
 				}
-				Preferences.Remove(PreferencesService.Items.collars.ToString());
-				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+				StoreAppSettings(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
 		}
 
 		public void RemoveItems()
 		{
-			Preferences.Remove(PreferencesService.Items.collars.ToString());
+			StoreAppSettings(PreferencesService.Items.collars.ToString(), string.Empty);
 		}
 	}
 }

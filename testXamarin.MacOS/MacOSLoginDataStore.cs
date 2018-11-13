@@ -10,7 +10,7 @@ using Xamarin.Forms;
 [assembly: Dependency(typeof(MacOSLoginDataStore))]
 namespace testXamarin.MacOS
 {
-	public class MacOSLoginDataStore : ISharedLoginDataStore
+	public class MacOSLoginDataStore : ILoginDataStore
 	{
 		public MacOSLoginDataStore()
 		{

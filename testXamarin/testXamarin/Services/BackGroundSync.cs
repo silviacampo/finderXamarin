@@ -12,7 +12,7 @@ namespace testXamarin.Services
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
 		private static IWebSocketService webSocket;
-		private static ISharedLoginDataStore loginDataStore;
+		private static ILoginDataStore loginDataStore;
 		private static IDataStore<Base> baseDataStore;
 		private static IDataStore<Collar> collarDataStore;
 		private static IBLEService bleService;

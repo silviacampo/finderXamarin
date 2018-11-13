@@ -9,8 +9,8 @@ namespace testXamarin.Services
     public class LoginService: ILoginService
     {
 		static IWebSocketService webSocket;
-		ISharedLoginDataStore loginDataStore;
-		public LoginService(IWebSocketService _websocket, ISharedLoginDataStore _loginDataStore) {
+		ILoginDataStore loginDataStore;
+		public LoginService(IWebSocketService _websocket, ILoginDataStore _loginDataStore) {
 			webSocket = _websocket;
 			loginDataStore = _loginDataStore;
 		}

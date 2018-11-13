@@ -131,7 +131,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckIsValidatedLoginServiceWithoutUsernameTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
 			var loginService = new LoginService(webSocket, loginDataStore);
@@ -144,7 +144,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckIsValidatedLoginServiceWithoutPasswordTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
 			var loginService = new LoginService(webSocket, loginDataStore);
@@ -157,7 +157,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckIsValidatedLoginServiceWithoutNetworkTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = false;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
@@ -171,7 +171,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckIsValidatedLoginServiceWithoutConnectionOpenTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
@@ -185,7 +185,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckIsValidatedLoginServiceSuccedTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
@@ -199,7 +199,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidateLoginServiceWithoutUsernameTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
 			var loginService = new LoginService(webSocket, loginDataStore);
@@ -212,7 +212,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidateLoginServiceWithoutPasswordTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
 			var loginService = new LoginService(webSocket, loginDataStore);
@@ -225,7 +225,7 @@ namespace testXamarinXUnitTest
 		[Fact]
 		public void CheckValidateLoginServiceWithoutNetworkTest()
 		{
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = false;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
@@ -242,7 +242,7 @@ namespace testXamarinXUnitTest
 
 		[Fact]
 		public void CheckValidateLoginServiceWithoutConnectionOpenTest() {
-			ISharedLoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;

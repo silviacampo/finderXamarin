@@ -1,27 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Newtonsoft.Json;
-using testXamarin.Models;
-using Xamarin.Essentials;
+using testXamarin.Services;
+using testXamarin.WPF;
+using Xamarin.Forms;
 
-[assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedDeviceInfoDataStore))]
-namespace testXamarin.Services
+[assembly: Dependency(typeof(WPFDeviceInfoDataStore))]
+namespace testXamarin.WPF
 {
-	public class SharedDeviceInfoDataStore
+	public class WPFDeviceInfoDataStore : DataStore, IDeviceInfoDataStore
 	{
-
-		public static void StoreId(string guid)
+		public void StoreId(string guid)
 		{
-			Preferences.Remove(PreferencesService.Items.hardwareGuid.ToString());
-			Preferences.Set(PreferencesService.Items.hardwareGuid.ToString(), guid);
+			StoreAppSettings(PreferencesService.Items.hardwareGuid.ToString(), guid);
 		}
 
-		public static string GetId()
+		public string GetId()
 		{
-			return Preferences.Get(PreferencesService.Items.hardwareGuid.ToString(), String.Empty);
+			return ReadAppSettings(PreferencesService.Items.hardwareGuid.ToString()) ?? String.Empty;
 		}
 	}
 }

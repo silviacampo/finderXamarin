@@ -16,7 +16,7 @@ namespace testXamarin.ViewModels
 		IBLEService _bleService;
 		IWebSocketService _webSocket;
 
-		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ISharedLoginDataStore _loginDataStore)
+		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ILoginDataStore _loginDataStore)
 		{
 			//SubmitCommand = new Command(OnSubmit);
 			_loginService = loginService;

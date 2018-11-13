@@ -18,14 +18,15 @@ namespace testXamarin.Services
 		static CancellationTokenSource cts;
 		static string wssurl;
 		static string username;
-		ISharedLoginDataStore _loginDataStore;
+		ILoginDataStore _loginDataStore;
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
+		IDeviceInfoDataStore _deviceInfoDataStore;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ISharedLoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore)
 		{
 			if (client == null)
 			{
@@ -62,7 +63,7 @@ namespace testXamarin.Services
 			_loginDataStore = loginDataStore;
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
-
+			_deviceInfoDataStore = deviceInfoDataStore;
 
 		}
 
@@ -172,7 +173,7 @@ namespace testXamarin.Services
 
 		public async Task<bool> OpenConnection(string u, string p)
 		{
-			string hwGuid = SharedDeviceInfoDataStore.GetId();
+			string hwGuid = _deviceInfoDataStore.GetId();
 
 			username = u;
 			bool result = await ConnectToServerAsync(u, p, hwGuid);
@@ -462,7 +463,7 @@ namespace testXamarin.Services
 							else if (msg.Type == WSMessageType.DeviceInfo)
 							{
 								string DevId = msg.Text;
-								SharedDeviceInfoDataStore.StoreId(DevId);
+								_deviceInfoDataStore.StoreId(DevId);
 							}
 							else if (msg.Type == WSMessageType.DeviceBanned)
 							{
@@ -509,7 +510,7 @@ namespace testXamarin.Services
 
 		public void ResetDeviceInfo(string u)
 		{
-			SharedDeviceInfoDataStore.StoreId(string.Empty);
+			_deviceInfoDataStore.StoreId(string.Empty);
 			username = u;
 			SendConnectedDeviceInfo();
 

@@ -8,7 +8,7 @@ using Xamarin.Forms;
 [assembly: Dependency(typeof(WPFLoginDataStore))]
 namespace testXamarin.WPF
 {
-	public class WPFLoginDataStore : DataStore, ISharedLoginDataStore
+	public class WPFLoginDataStore : DataStore, ILoginDataStore
 	{
 		public WPFLoginDataStore()
 		{

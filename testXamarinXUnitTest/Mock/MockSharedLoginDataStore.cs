@@ -3,7 +3,7 @@ using testXamarin.Services;
 
 namespace testXamarinXUnitTest
 {
-	internal class MockSharedLoginDataStore : ISharedLoginDataStore
+	internal class MockSharedLoginDataStore : ILoginDataStore
 	{
 		private string username;
 		private string password;

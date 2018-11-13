@@ -4,8 +4,9 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    public interface IDeviceInfoStore
+    public interface IDeviceInfoDataStore
     {
-		string GetIdentifier();
+		void StoreId(string guid);
+		string GetId();
 	}
 }

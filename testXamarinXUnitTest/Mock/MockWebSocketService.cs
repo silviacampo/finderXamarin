@@ -10,9 +10,9 @@ namespace testXamarinXUnitTest
 {
 	internal class MockWebSocketService : IWebSocketService
 	{
-		private ISharedLoginDataStore loginDataStore;
+		private ILoginDataStore loginDataStore;
 
-		public MockWebSocketService(ISharedLoginDataStore loginDataStore)
+		public MockWebSocketService(ILoginDataStore loginDataStore)
 		{
 			this.loginDataStore = loginDataStore;
 		}
