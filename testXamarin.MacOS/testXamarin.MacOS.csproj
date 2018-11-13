@@ -70,15 +70,15 @@
     <PackageReference Include="Xamarin.Essentials">
       <Version>0.10.0-preview</Version>
     </PackageReference>
-	<PackageReference Include="System.Net.WebSockets.Client">
-	  <Version>4.3.2</Version>
-	</PackageReference>
-	<PackageReference Include="Newtonsoft.Json">
-	  <Version>11.0.2</Version>
-	</PackageReference>
-	<PackageReference Include="NLog">
-	  <Version>4.5.8</Version>
-	</PackageReference>
+    <PackageReference Include="System.Net.WebSockets.Client">
+      <Version>4.3.2</Version>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json">
+      <Version>11.0.2</Version>
+    </PackageReference>
+    <PackageReference Include="NLog">
+      <Version>4.5.8</Version>
+    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json" />
@@ -105,6 +105,7 @@
     <None Include="Resources\LaunchScreen.storyboard" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MacOSLoginDataStore.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <Compile Include="ViewController.cs" />

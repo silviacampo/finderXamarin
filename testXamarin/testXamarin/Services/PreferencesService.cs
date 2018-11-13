@@ -4,7 +4,7 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    class PreferencesService
+    public class PreferencesService
     {
 		public enum Items {
 			username,
