@@ -9,7 +9,7 @@ using Xamarin.Forms;
 [assembly: Dependency(typeof(WPFGPSPointDataStore))]
 namespace testXamarin.WPF
 {
-	class WPFGPSPointDataStore : DataStore
+	class WPFGPSPointDataStore : DataStore , IGPSPointDataStore
     {
 		public void StorePoint(GPSPoint point)
 		{

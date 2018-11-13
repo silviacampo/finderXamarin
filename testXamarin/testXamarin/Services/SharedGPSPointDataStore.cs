@@ -1,15 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Newtonsoft.Json;
 using testXamarin.Models;
 using Xamarin.Essentials;
 
 namespace testXamarin.Services
 {
-    class SharedGPSPointDataStore
+	class SharedGPSPointDataStore: IGPSPointDataStore
     {
-		public static void StorePoint(GPSPoint point)
+		public void StorePoint(GPSPoint point)
 		{
 			string serialisedPoint = JsonConvert.SerializeObject(point);
 			Preferences.Remove(PreferencesService.Items.gpsPoint.ToString());
@@ -17,7 +15,7 @@ namespace testXamarin.Services
 		}
 
 
-		public static GPSPoint GetPoint()
+		public GPSPoint GetPoint()
 		{
 			return JsonConvert.DeserializeObject<GPSPoint>(Preferences.Get(PreferencesService.Items.gpsPoint.ToString(), String.Empty));
 		}

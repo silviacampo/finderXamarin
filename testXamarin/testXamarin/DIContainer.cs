@@ -32,34 +32,29 @@ namespace testXamarin
 
 		public static void Initialize()
 		{
-			//https://kalcik.net/2015/09/10/xamarin-and-autofac-how-dependencyservice-and-dependency-injection-are-working-together/
-
 			if (_container == null)
 			{
 				var builder = new ContainerBuilder();
-				builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
-				builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
-				builder.RegisterType<SharedBaseDataStore>().As<IDataStore<Base>>().SingleInstance();
-				builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
-				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 
 				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
 				{
+					//https://kalcik.net/2015/09/10/xamarin-and-autofac-how-dependencyservice-and-dependency-injection-are-working-together/
+					builder.RegisterInstance(DependencyService.Get<IDataStore<Base>>()).AsImplementedInterfaces().SingleInstance();
+					builder.RegisterInstance(DependencyService.Get<IDataStore<Collar>>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<ILoginDataStore>()).AsImplementedInterfaces().SingleInstance();
-				}
-				else
-				{
-					builder.RegisterType<SharedLoginDataStore>().As<ILoginDataStore>().SingleInstance();
-				}
-
-				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
-				{
 					builder.RegisterInstance(DependencyService.Get<IDeviceInfoDataStore>()).AsImplementedInterfaces().SingleInstance();
 				}
 				else
 				{
+					builder.RegisterType<SharedBaseDataStore>().As<IDataStore<Base>>().SingleInstance();
+					builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
+					builder.RegisterType<SharedLoginDataStore>().As<ILoginDataStore>().SingleInstance();
 					builder.RegisterType<SharedDeviceInfoDataStore>().As<IDeviceInfoDataStore>().SingleInstance();
 				}
+
+				builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
+				builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
+				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 

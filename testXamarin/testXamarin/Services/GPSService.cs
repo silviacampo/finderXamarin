@@ -12,6 +12,11 @@ namespace testXamarin.Services
 		private bool mustStop = false;
 		private int gpsSleep = 30;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+		IGPSPointDataStore _gpsPointDataStore;
+
+		public GPSService(IGPSPointDataStore gPSPointDataStore) {
+			_gpsPointDataStore = gPSPointDataStore;
+		}
 
 		public void Start()
 		{
@@ -31,11 +36,11 @@ namespace testXamarin.Services
 
 		public async Task<GPSPoint> GetLastLocation()
 		{
-			GPSPoint gps = SharedGPSPointDataStore.GetPoint();
+			GPSPoint gps = _gpsPointDataStore.GetPoint();
 			if (gps == null)
 			{
 				gps = await GetLocationAsync();
-				SharedGPSPointDataStore.StorePoint(gps);
+				_gpsPointDataStore.StorePoint(gps);
 			}
 			return gps;
 		}
