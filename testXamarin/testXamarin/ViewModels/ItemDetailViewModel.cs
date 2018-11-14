@@ -18,7 +18,7 @@ namespace testXamarin.ViewModels
             Item = item;
         }
 
-		internal string GetMapUrl()
+		public string GetMapUrl()
 		{
 			var username = loginDataStore.GetCredentials().Username;
 			var password = loginDataStore.GetCredentials().Password;
