@@ -35,7 +35,7 @@ namespace testXamarin.iOS
 			//https://stackoverflow.com/questions/11044095/ios-keep-an-app-running-like-a-service
 
             LoadApplication(new App());
-
+			//https://developer.apple.com/documentation/usernotifications?language=objc
 			var notificationSettings = UIUserNotificationSettings.GetSettingsForTypes(
 UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound, null
 );

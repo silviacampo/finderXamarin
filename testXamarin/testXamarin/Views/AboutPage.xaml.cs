@@ -1,4 +1,5 @@
-﻿using Xamarin.Forms;
+﻿using System;
+using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
 
 namespace testXamarin.Views
@@ -10,6 +11,11 @@ namespace testXamarin.Views
 		{
             InitializeComponent();
 			
+		}
+
+		async void Close_Clicked(object sender, EventArgs e)
+		{
+			await Navigation.PopModalAsync();
 		}
 	}
 }

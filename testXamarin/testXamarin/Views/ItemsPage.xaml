@@ -8,6 +8,7 @@
     <ContentPage.ToolbarItems>
 		<ToolbarItem Icon="{Binding WebSocketStatus}" Clicked="WebSocketStatus_Clicked"/>
 		<ToolbarItem Icon="{Binding BLEStatus}" Clicked="BLEStatus_Clicked"/>
+		<ToolbarItem Icon="info.png" Clicked="About_Clicked"/>
 		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>

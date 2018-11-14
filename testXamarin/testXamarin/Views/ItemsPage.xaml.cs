@@ -79,6 +79,11 @@ namespace testXamarin.Views
             await Navigation.PushModalAsync(new NavigationPage(new SettingsPage()));
         }
 
+		async void About_Clicked(object sender, EventArgs e)
+		{
+			await Navigation.PushModalAsync(new NavigationPage(new AboutPage()));
+		}
+
 		void WebSocketStatus_Clicked(object sender, EventArgs e)
 		{
 			viewModel.ResetWS();
