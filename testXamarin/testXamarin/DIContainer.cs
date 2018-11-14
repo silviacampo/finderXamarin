@@ -36,7 +36,7 @@ namespace testXamarin
 			{
 				var builder = new ContainerBuilder();
 
-				if (Device.RuntimePlatform == "WPF" || Device.RuntimePlatform == "MacOS")
+				if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
 					//https://kalcik.net/2015/09/10/xamarin-and-autofac-how-dependencyservice-and-dependency-injection-are-working-together/
 					builder.RegisterInstance(DependencyService.Get<IDataStore<Base>>()).AsImplementedInterfaces().SingleInstance();
@@ -55,6 +55,9 @@ namespace testXamarin
 				builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
 				builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
 				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
+				if (GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform)) {
+					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
+				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 

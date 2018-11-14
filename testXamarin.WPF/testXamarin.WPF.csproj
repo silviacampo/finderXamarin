@@ -142,6 +142,7 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="WPFUSBService.cs" />
     <Compile Include="DataStore.cs" />
     <Compile Include="WPFBaseDataStore.cs" />
     <Compile Include="WPFCollarDataStore.cs" />

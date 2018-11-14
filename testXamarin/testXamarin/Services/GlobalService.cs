@@ -12,5 +12,6 @@ namespace testXamarin.Services
 
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF", "MacOs" };
 
+		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF" };
 	}
 }
