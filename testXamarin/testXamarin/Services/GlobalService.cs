@@ -10,7 +10,7 @@ namespace testXamarin.Services
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
 		public const int backgroundInterval = 30; //30 secs
 
-		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF", "MacOs" };
+		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF", "macOS" };
 
 		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF" };
 	}

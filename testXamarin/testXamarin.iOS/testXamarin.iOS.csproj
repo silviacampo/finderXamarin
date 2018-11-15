@@ -116,6 +116,8 @@
     <BundleResource Include="Resources\save.png" />
     <BundleResource Include="Resources\bluetoothdisabled.png" />
     <BundleResource Include="Resources\bluetoothsearching.png" />
+    <BundleResource Include="Resources\close.png" />
+    <BundleResource Include="Resources\info.png" />
   </ItemGroup>
   <ItemGroup>
     <BundleResource Include="Resources\Default-568h%402x.png" />
