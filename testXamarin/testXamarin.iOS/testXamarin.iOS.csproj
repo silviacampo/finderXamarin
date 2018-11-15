@@ -90,6 +90,7 @@
     <CodesignEntitlements>Entitlements.plist</CodesignEntitlements>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="CustomFontNavigationPageRenderer.cs" />
     <Compile Include="NLogLogger.cs" />
     <Compile Include="NLogManager.cs" />
     <Compile Include="Main.cs" />
