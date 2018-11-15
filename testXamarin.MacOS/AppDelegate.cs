@@ -28,7 +28,8 @@ namespace testXamarin.MacOS
         {
             Forms.Init();
             LoadApplication(new App());
-            base.DidFinishLaunching(notification);
+			//https://docs.microsoft.com/en-us/xamarin/xamarin-forms/platform/mac
+			base.DidFinishLaunching(notification);
         }
     }
 }
