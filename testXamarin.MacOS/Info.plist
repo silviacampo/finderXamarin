@@ -40,5 +40,7 @@
 	</array>
 	<key>NSBluetoothPeripheralUsageDescription</key>
 	<string>finder application</string>
+	<key>NSMainStoryBoardFile</key>
+	<string>Main</string>
 </dict>
 </plist>
