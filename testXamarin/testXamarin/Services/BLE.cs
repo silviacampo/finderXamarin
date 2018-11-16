@@ -359,12 +359,12 @@ namespace testXamarin.Services
 			{
 				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.ConnectionInfo)
 				{
-					Data = new BLEModels.Packet.CollarStatusStruct
+					Data = new BLEModels.Packet.CollarConnectedStruct
 					{
 						CollarNumber = 1,
-						BatVoltage= 50,
-						LoraRxPower= 30,
-						//UnitId = 78,
+						//BatVoltage= 50,
+						//LoraRxPower= 30,
+						UnitId = 78,
 						//Latitude = 455130250,
 						//Longitude = -737208630,
 						//Epoch = (uint)(DateTime.Now.Ticks >> 10)
