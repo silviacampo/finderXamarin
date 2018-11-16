@@ -55,7 +55,7 @@ namespace testXamarin.Models
 		{
 			get
 			{
-				if (connectedTo != null || connectedTo.Length > 0)
+				if (connectedTo != null && connectedTo.Length > 0)
 					return "to " + ConnectedTo;
 				else
 					return string.Empty;
