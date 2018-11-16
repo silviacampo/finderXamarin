@@ -47,7 +47,7 @@ namespace testXamarin.Services
 
 				if (CrossBleAdapter.Current != null)
 				{
-					if (DeviceInfo.Platform == "Android")
+					if (Device.RuntimePlatform == Device.Android)
 						CrossBleAdapter.Current.SetAdapterState(true);
 
 					whenstatuschangedSubscribe = CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
