@@ -232,21 +232,36 @@ namespace testXamarin.Services
 				string type = string.Empty;
 				try
 				{
-					type = DeviceInfo.Idiom;
+					type = Device.Idiom.ToString();
 				}
 				catch (Exception e)
 				{
 					logger.Info(e.Message);
 				}
+				string name, model, manufacturer, osversion;
+				if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+				{
+					name = DeviceInfo.Name;
+					model = DeviceInfo.Model;
+					manufacturer = DeviceInfo.Manufacturer;
+					osversion = DeviceInfo.VersionString;
+				}
+				else
+				{
+					name = Environment.MachineName;
+					model = "";
+					manufacturer = "";
+					osversion = Environment.OSVersion.ToString();
+				}
 
 				ConnectedDevice d = new ConnectedDevice
 				{
 					Type = type,
-					Platform = DeviceInfo.Platform,
-					Name = DeviceInfo.Name,
-					Model = DeviceInfo.Model,
-					Manufacturer = DeviceInfo.Manufacturer,
-					OSVersion = DeviceInfo.VersionString
+					Platform = Device.RuntimePlatform,
+					Name = name,
+					Model = model,
+					Manufacturer = manufacturer,
+					OSVersion = osversion
 				};
 
 				var msg = new WSMessage
