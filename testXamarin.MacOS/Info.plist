@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
@@ -24,23 +24,10 @@
 	<string></string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSMainStoryboardFile</key>
+	<string>Main</string>
 	<key>XSAppIconAssets</key>
 	<string>Assets.xcassets/AppIcon.appiconset</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>Font Awesome 5 Brands-Regular-400.otf</string>
-		<string>Font Awesome 5 Free-Regular-400.otf</string>
-		<string>Font Awesome 5 Free-Solid-900.otf</string>
-	</array>
-	<key>UIBackgroundModes</key>
-	<array>
-		<string>bluetooth-central</string>
-		<string>bluetooth-peripheral</string>
-		<string>fetch</string>
-	</array>
-	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>finder application</string>
-	<key>NSMainStoryBoardFile</key>
-	<string>Main</string>
+	
 </dict>
 </plist>
