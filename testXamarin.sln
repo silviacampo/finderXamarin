@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.iOS", "testXama
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.UWP", "testXamarin\testXamarin.UWP\testXamarin.UWP.csproj", "{DC751682-0F7D-47F7-91A4-9B045717EC38}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "testXamarin", "testXamarin\testXamarin\testXamarin.csproj", "{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin", "testXamarin\testXamarin\testXamarin.csproj", "{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UWPRuntimeComponent", "UWPRuntimeComponent\UWPRuntimeComponent.csproj", "{D62D3071-79BF-4883-AE60-EC8EF388DE08}"
 EndProject
@@ -19,15 +19,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		workflow.xml = workflow.xml
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "testXamarinXUnitTest", "testXamarinXUnitTest\testXamarinXUnitTest.csproj", "{95D683C8-BCC9-4CA8-90E4-A9BFCBCA3544}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarinXUnitTest", "testXamarinXUnitTest\testXamarinXUnitTest.csproj", "{95D683C8-BCC9-4CA8-90E4-A9BFCBCA3544}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarinUITest", "testXamarinUITest\testXamarinUITest.csproj", "{9F39821F-D2FD-4D2D-B427-ED826DE33C32}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestXamarinNotificationContentExtension", "TestXamarinNotificationContentExtension\TestXamarinNotificationContentExtension.csproj", "{EB25B179-7D0A-4F2E-A432-447813850F2A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.MacOS", "testXamarin.MacOS\testXamarin.MacOS.csproj", "{5FBD29B5-79D7-4AF8-80EB-255A37B2513E}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.WPF", "testXamarin.WPF\testXamarin.WPF.csproj", "{70DA73D9-F379-4AA6-92C8-7F4E5E82512B}"
+EndProject
+Project("{9344BDBB-3E7F-41FC-A0DD-8665D75EE146}") = "TestXamarinNotificationContentExtension", "TestXamarinNotificationContentExtension\TestXamarinNotificationContentExtension.csproj", "{EE0E2585-B89C-48BB-A763-E7A22300077E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -413,46 +413,6 @@ Global
 		{9F39821F-D2FD-4D2D-B427-ED826DE33C32}.Release|x64.Build.0 = Release|Any CPU
 		{9F39821F-D2FD-4D2D-B427-ED826DE33C32}.Release|x86.ActiveCfg = Release|Any CPU
 		{9F39821F-D2FD-4D2D-B427-ED826DE33C32}.Release|x86.Build.0 = Release|Any CPU
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|Any CPU.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|Any CPU.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|ARM.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|ARM.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|iPhone.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|iPhone.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|x64.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|x64.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|x86.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Ad-Hoc|x86.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|Any CPU.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|Any CPU.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|ARM.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|ARM.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|iPhone.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|iPhone.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|x64.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|x64.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|x86.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.AppStore|x86.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|Any CPU.ActiveCfg = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|ARM.ActiveCfg = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|iPhone.ActiveCfg = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|iPhone.Build.0 = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|x64.ActiveCfg = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Debug|x86.ActiveCfg = Debug|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|Any CPU.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|ARM.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|iPhone.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|iPhone.Build.0 = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|x64.ActiveCfg = Release|iPhone
-		{EB25B179-7D0A-4F2E-A432-447813850F2A}.Release|x86.ActiveCfg = Release|iPhone
 		{5FBD29B5-79D7-4AF8-80EB-255A37B2513E}.Ad-Hoc|Any CPU.ActiveCfg = Release|iPhone
 		{5FBD29B5-79D7-4AF8-80EB-255A37B2513E}.Ad-Hoc|Any CPU.Build.0 = Release|iPhone
 		{5FBD29B5-79D7-4AF8-80EB-255A37B2513E}.Ad-Hoc|ARM.ActiveCfg = Release|iPhone
@@ -549,6 +509,46 @@ Global
 		{70DA73D9-F379-4AA6-92C8-7F4E5E82512B}.Release|x64.Build.0 = Release|Any CPU
 		{70DA73D9-F379-4AA6-92C8-7F4E5E82512B}.Release|x86.ActiveCfg = Release|Any CPU
 		{70DA73D9-F379-4AA6-92C8-7F4E5E82512B}.Release|x86.Build.0 = Release|Any CPU
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|Any CPU.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|Any CPU.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|ARM.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|ARM.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|iPhone.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|iPhone.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|x64.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|x64.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|x86.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Ad-Hoc|x86.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|Any CPU.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|Any CPU.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|ARM.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|ARM.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|iPhone.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|iPhone.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|x64.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|x64.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|x86.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.AppStore|x86.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|Any CPU.ActiveCfg = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|ARM.ActiveCfg = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|iPhone.ActiveCfg = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|iPhone.Build.0 = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|iPhoneSimulator.ActiveCfg = Debug|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|iPhoneSimulator.Build.0 = Debug|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|x64.ActiveCfg = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Debug|x86.ActiveCfg = Debug|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|Any CPU.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|ARM.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|iPhone.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|iPhone.Build.0 = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|iPhoneSimulator.ActiveCfg = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|iPhoneSimulator.Build.0 = Release|iPhoneSimulator
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|x64.ActiveCfg = Release|iPhone
+		{EE0E2585-B89C-48BB-A763-E7A22300077E}.Release|x86.ActiveCfg = Release|iPhone
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
