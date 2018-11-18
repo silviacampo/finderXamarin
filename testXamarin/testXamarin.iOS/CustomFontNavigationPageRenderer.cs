@@ -28,7 +28,7 @@ namespace testXamarin.iOS
 
 			SetNavBarStyle();
 			//			SetNavBarTitle();
-			SetNavBarItems();
+			//SetNavBarItems();
 		}
 
 		public override void ViewDidAppear(bool animated)
