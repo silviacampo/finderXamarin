@@ -1,18 +1,18 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">iPhone</Platform>
-    <ProjectGuid>{5FBD29B5-79D7-4AF8-80EB-255A37B2513E}</ProjectGuid>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{A9797C10-15E4-4A78-BCE8-B8AB26EFC61D}</ProjectGuid>
     <ProjectTypeGuids>{A3F8F2AB-B479-4A4A-A458-A89E7DC349F1};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <OutputType>Exe</OutputType>
     <RootNamespace>testXamarin.MacOS</RootNamespace>
-    <AssemblyName>Finder</AssemblyName>
+    <AssemblyName>TestXamarin</AssemblyName>
     <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
     <TargetFrameworkIdentifier>Xamarin.Mac</TargetFrameworkIdentifier>
     <MonoMacResourcePrefix>Resources</MonoMacResourcePrefix>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|iPhone' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -27,19 +27,15 @@
     <IncludeMonoRuntime>false</IncludeMonoRuntime>
     <UseSGen>true</UseSGen>
     <UseRefCounting>true</UseRefCounting>
-    <HttpClientHandler>
-    </HttpClientHandler>
-    <LinkMode>
-    </LinkMode>
-    <XamMacArch>
-    </XamMacArch>
+    <HttpClientHandler></HttpClientHandler>
+    <LinkMode></LinkMode>
+    <XamMacArch></XamMacArch>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|iPhone' ">
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release</OutputPath>
-    <DefineConstants>
-    </DefineConstants>
+    <DefineConstants></DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <EnableCodeSigning>false</EnableCodeSigning>
@@ -49,36 +45,13 @@
     <UseSGen>true</UseSGen>
     <UseRefCounting>true</UseRefCounting>
     <LinkMode>SdkOnly</LinkMode>
-    <HttpClientHandler>
-    </HttpClientHandler>
-    <XamMacArch>
-    </XamMacArch>
+    <HttpClientHandler></HttpClientHandler>
+    <XamMacArch></XamMacArch>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="Xamarin.Mac" />
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\netstandard2.0\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="NLog">
-      <HintPath>..\packages\NLog.4.5.11\lib\netstandard2.0\NLog.dll</HintPath>
-    </Reference>
-    <PackageReference Include="Autofac">
-      <Version>4.8.1</Version>
-    </PackageReference>
-    <PackageReference Include="Xamarin.Essentials">
-      <Version>0.10.0-preview</Version>
-    </PackageReference>
-    <PackageReference Include="System.Net.WebSockets.Client">
-      <Version>4.3.2</Version>
-    </PackageReference>
-    <PackageReference Include="Newtonsoft.Json">
-      <Version>11.0.2</Version>
-    </PackageReference>
-    <PackageReference Include="NLog">
-      <Version>4.5.8</Version>
-    </PackageReference>
   </ItemGroup>
   <ItemGroup>
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\Contents.json" />
@@ -94,75 +67,23 @@
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\AppIcon-512%402x.png" />
     <ImageAsset Include="Assets.xcassets\Contents.json" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Resources\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="Info.plist" />
     <None Include="Entitlements.plist" />
-    <None Include="packages.config" />
-    <None Include="Resources\Font Awesome 5 Brands-Regular-400.otf" />
-    <None Include="Resources\Font Awesome 5 Free-Regular-400.otf" />
-    <None Include="Resources\Font Awesome 5 Free-Solid-900.otf" />
-    <None Include="Resources\LaunchScreen.storyboard" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="MacOSLoginDataStore.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <Compile Include="ViewController.cs" />
     <Compile Include="ViewController.designer.cs">
       <DependentUpon>ViewController.cs</DependentUpon>
     </Compile>
-    <Compile Include="NLogLogger.cs" />
-    <Compile Include="NLogManager.cs" />
-    <Compile Include="MacOSBaseDataStore.cs" />
-    <Compile Include="MacOSCollarDataStore.cs" />
-    <Compile Include="MacOSDeviceInfoDataStore.cs" />
-    <Compile Include="MacOSGPSPointDataStore.cs" />
   </ItemGroup>
   <ItemGroup>
     <InterfaceDefinition Include="Main.storyboard" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\testXamarin\testXamarin\testXamarin.csproj">
-      <Project>{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}</Project>
-      <Name>testXamarin</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <BundleResource Include="Resources\bluetooth.png" />
-    <Content Include="Resources\bluetoothdisabled.png" />
-    <Content Include="Resources\bluetoothsearching.png" />
-    <Content Include="Resources\Default%402x.png" />
-    <Content Include="Resources\Default-568h%402x.png" />
-    <Content Include="Resources\Default-Portrait%402x.png" />
-    <Content Include="Resources\Default-Portrait.png" />
-    <Content Include="Resources\Default.png" />
-    <Content Include="Resources\gears.png" />
-    <Content Include="Resources\Icon-60%402x.png" />
-    <Content Include="Resources\Icon-60%403x.png" />
-    <Content Include="Resources\Icon-76%402x.png" />
-    <Content Include="Resources\Icon-76.png" />
-    <Content Include="Resources\Icon-Small%402x.png" />
-    <Content Include="Resources\Icon-Small%403x.png" />
-    <Content Include="Resources\Icon-Small-40%402x.png" />
-    <Content Include="Resources\Icon-Small-40%403x.png" />
-    <Content Include="Resources\Icon-Small-40.png" />
-    <Content Include="Resources\Icon-Small.png" />
-    <Content Include="Resources\icon.png" />
-    <Content Include="Resources\icon1.png" />
-    <Content Include="Resources\link.png" />
-    <Content Include="Resources\save.png" />
-    <Content Include="Resources\settings.png" />
-    <Content Include="Resources\tab_about%402x.png" />
-    <Content Include="Resources\tab_about%403x.png" />
-    <Content Include="Resources\tab_about.png" />
-    <Content Include="Resources\tab_feed%402x.png" />
-    <Content Include="Resources\tab_feed%403x.png" />
-    <Content Include="Resources\tab_feed.png" />
-    <Content Include="Resources\unlink.png" />
-    <Content Include="Resources\xamarin_logo%402x.png" />
-    <Content Include="Resources\xamarin_logo%403x.png" />
-    <Content Include="Resources\xamarin_logo.png" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Mac\Xamarin.Mac.CSharp.targets" />
 </Project>
