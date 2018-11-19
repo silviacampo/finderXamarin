@@ -52,13 +52,17 @@ namespace testXamarin
 					builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
 					builder.RegisterType<SharedLoginDataStore>().As<ILoginDataStore>().SingleInstance();
 					builder.RegisterType<SharedDeviceInfoDataStore>().As<IDeviceInfoDataStore>().SingleInstance();
-				}
 
-				builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
-				builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
-				builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
-				if (GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform)) {
+					builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
+					builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
+				}
+			
+				if (GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+				{
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
+				}
+				else {
+					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();

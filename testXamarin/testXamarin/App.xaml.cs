@@ -23,7 +23,8 @@ namespace testXamarin
                 webSocket.StartCheckingConnectivity();
 
 			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
-
+			SharedDownloadFileService s = new SharedDownloadFileService();
+			s.DownloadFile();
 			if (loginService.IsValidated())
 			{
 				MainPage = new NavigationPage(new ItemsPage());
