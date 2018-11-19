@@ -170,11 +170,15 @@ namespace testXamarin.ViewModels
 				VibrationService.Vibrate();
 			});
 
-			MessagingCenter.Subscribe<IBLEService, Collar>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+			MessagingCenter.Subscribe<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, bc) =>
 			{
-				Collar b = item as Collar;
-				Collars.RemoveAt(Collars.IndexOf(b));
-				Collars.Add(b);
+				CollarStatus b = bc as CollarStatus;
+				var found = Collars.FirstOrDefault(x => x.CollarNumber == bc.CollarNumber);
+				found.IsConnected = bc.IsConnected;
+				found.ConnectedTo = bc.ConnectedTo;
+				found.IsGPSConnected = bc.IsGPSConnected;
+				found.Battery = bc.Battery;
+				found.Radio = bc.Radio;
 				VibrationService.Vibrate();
 			});
 		}
@@ -187,15 +191,24 @@ namespace testXamarin.ViewModels
 
 		public void ResetBLE()
 		{
-			_bleService.Stop();
-			if (!User.Away)
-				_bleService.Start();
-			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				_bleService.Stop();
+				if (!User.Away)
+					_bleService.Start();
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
+			}
 		}
 
 		private void LoadBLEStatus()
 		{
-			BLEStatus = _bleService.IsScanning()? bleScanningIcon:bleStopIcon;
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				BLEStatus = _bleService.IsScanning() ? bleScanningIcon : bleNotScanningIcon;
+			}
+			else {
+				BLEStatus = bleStopIcon;
+			}
 		}
 
 		private void LoadWebSocketStatus()

@@ -32,9 +32,12 @@ namespace testXamarin.ViewModels
 				if (oldUsername != User.Username) {
 					_webSocket.ResetDeviceInfo(User.Username);
 				}
-				_bleService.Stop();
-				if (!User.Away)
-					_bleService.Start();
+				if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+				{
+					_bleService.Stop();
+					if (!User.Away)
+						_bleService.Start();
+				}
 				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
 				return true;
 			}

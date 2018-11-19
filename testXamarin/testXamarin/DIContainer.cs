@@ -28,6 +28,8 @@ namespace testXamarin
 
 		public static IBLEService BleService { get { return _container.Resolve<IBLEService>(); } }
 
+		public static IUSBService UsbService { get { return _container.Resolve<IUSBService>(); } }
+
 		public static ILoginService LoginService { get { return _container.Resolve<ILoginService>(); } }
 
 		public static void Initialize()
