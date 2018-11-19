@@ -3,5 +3,6 @@
 	public interface IUSBService
     {
 		void Start();
+		void Stop();
 	}
 }

@@ -179,7 +179,6 @@ namespace testXamarin.WPF
 				device.SerialPort.DataReceived += SerialPortDataReceived;
 				device.SerialPort.Open();
 			}
-			return;
 		}
 
 		private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -191,6 +190,14 @@ namespace testXamarin.WPF
 			var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 			List<Tuple<string, string>> values = pq.GetValues();
 			Console.WriteLine($"{pq.ToString()}");
+		}
+
+		public void Stop()
+		{
+			foreach (var device in devicesUSB)
+			{
+				device.SerialPort.Close();
+			}
 		}
 	}
 
