@@ -17,6 +17,7 @@ namespace testXamarin.Views
 		ILoginDataStore LoginDataStore;
 		IWebSocketService WSService;
 		IBLEService BLEService;
+		IUSBService USBService;
 		ILoginService LoginService;
 		IGPSService GPSService;
 		ICompassService CompassService;
@@ -35,7 +36,14 @@ namespace testXamarin.Views
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
 			WSService = DIContainer.WSService;
-			BLEService = DIContainer.BleService;
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				BLEService = DIContainer.BleService;
+			}
+			else {
+				USBService = DIContainer.UsbService;
+				USBService.Start();
+			}
 			LoginService = DIContainer.LoginService;
 			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
 			BindingContext = viewModel;

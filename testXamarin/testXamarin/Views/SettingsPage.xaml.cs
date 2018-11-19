@@ -15,6 +15,7 @@ namespace testXamarin.Views
     public partial class SettingsPage : ContentPage
     {
 		SettingsViewModel vm;
+		IBLEService bleService;
 
 		public SettingsPage()
         {
@@ -23,8 +24,11 @@ namespace testXamarin.Views
 			IDataStore<Collar> _collarDataStore = DIContainer.CollarDataStore;
 			IWebSocketService webSocket = DIContainer.WSService;
 			ILoginService loginService = DIContainer.LoginService;
-			IBLEService bleService = DIContainer.BleService;
 			
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				bleService = DIContainer.BleService;
+			}
 			vm = new SettingsViewModel(loginService, bleService, webSocket, _loginDataStore);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Settings, try again", "OK");

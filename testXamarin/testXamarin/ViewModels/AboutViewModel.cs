@@ -11,7 +11,7 @@ namespace testXamarin.ViewModels
         {
             Title = "About";
 
-            OpenWebCommand = new Command(() => Device.OpenUri(new Uri("https://test.whereisfinder.com/aboutus")));
+            OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.aboutusURL)));
         }
 
         public ICommand OpenWebCommand { get; }
