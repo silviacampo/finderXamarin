@@ -5,47 +5,43 @@ using System.Threading.Tasks;
 
 namespace testXamarin.BLEModels.Packet
 {
-    class PacketHelper
+    public class PacketHelper
     {
 		public delegate Task<bool> SendData(byte[] input);
 
-		public async Task SendCollarsAsync(List<Collar> b, SendData handler)
+		public static byte[] BuildCollar(Collar collar)
 		{
-			Console.WriteLine($"Sending collars");
-			foreach (Collar collar in b)
+			object data = new InitCollarStruct
 			{
-				object data = new InitCollarStruct
-				{
-					CollarNumber = collar.CollarNumber,
-					UnitId = collar.HWId,
-					Hash = 0
-				};
-				await SendPacketAsync(PacketType.InitCollar, data, handler);
-			}
-			Console.WriteLine($"Collars sent");
+				CollarNumber = collar.CollarNumber,
+				UnitId = collar.HWId,
+				Hash = 0
+			};
+			byte[] bytes = BuildPacket(PacketType.InitCollar, data);
+			return bytes;
 		}
 
-		private async Task SendQueryAsync(PacketType type, byte collarNumber, SendData handler)
+		private static byte[] BuildQuery(PacketType type, byte collarNumber)
 		{
-			Console.WriteLine($"Sending query");
 			object data = new BLEModels.Packet.QueryStruct
 			{
 				CollarNumber = collarNumber,
 				Command = (byte)type
 			};
 
-			await SendPacketAsync(PacketType.Query, data, handler);
-			Console.WriteLine($"Query sent");
+			byte[] bytes = BuildPacket(PacketType.Query, data);
+			return bytes; 
+			
 		}
 
-		private async Task SendPacketAsync(PacketType type, object data, SendData handler)
+		private static byte[] BuildPacket(PacketType type, object data)
 		{
 			Packet p = new Packet(type)
 			{
 				Data = data
 			};
 			byte[] bytes = p.Serialize();
-			await handler(bytes);
+			return bytes;
 		}
 	}
 }

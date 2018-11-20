@@ -138,16 +138,7 @@ namespace testXamarin.WPF
 			Console.WriteLine($"Sending collars");
 			foreach (BLEModels.Collar collar in b)
 			{
-				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.InitCollar)
-				{
-					Data = new BLEModels.Packet.InitCollarStruct
-					{
-						CollarNumber = collar.CollarNumber,
-						UnitId = collar.HWId,
-						Hash = 0
-					}
-				};
-				byte[] bytes = p.Serialize();
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
 				SendData(device.SerialPort, bytes);
 			}
 			Console.WriteLine($"Collars sent");
