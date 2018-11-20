@@ -191,14 +191,7 @@ namespace testXamarin.WPF
 
 		private void SendGetName(ConnectedUSBDevice device)
 		{
-			BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.Query)
-			{
-				Data = new BLEModels.Packet.QueryStruct
-				{
-					CollarNumber = 0, Command = (byte)BLEModels.Packet.PacketType.UnitName
-				}
-			};
-			byte[] bytes = p.Serialize();
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0);
 			SendData(device.SerialPort, bytes);
 		}
 
