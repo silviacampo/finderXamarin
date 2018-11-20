@@ -179,13 +179,15 @@ namespace testXamarin.WPF
 			{
 				if (devicesUSB.FirstOrDefault(d => d.PortName == p) == null)
 				{
-					ConnectedUSBDevice device = new ConnectedUSBDevice();
-					device.PortName = p;
-					device.SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
+					ConnectedUSBDevice device = new ConnectedUSBDevice
 					{
-						Handshake = Handshake.None,
-						ReadTimeout = 500,
-						WriteTimeout = 500
+						PortName = p,
+						SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
+						{
+							Handshake = Handshake.None,
+							ReadTimeout = 500,
+							WriteTimeout = 500
+						}
 					};
 
 					device.SerialPort.DataReceived += SerialPortDataReceived;
@@ -224,7 +226,7 @@ namespace testXamarin.WPF
 				switch ((byte)pq.Header.Command)
 				{
 					case (byte)BLEModels.Packet.PacketType.UnitName:
-						string name = values.First(v => v.Item1 == "Name").Item2;
+						string name = values.First(v => v.Item1 == "Name").Item2.Trim(new char[] { (char)0 }); ;
 						var b = bases.FirstOrDefault(c => c.HWId == name);
 						if (b != null) {
 							var p = devicesUSB.FirstOrDefault(v => v.PortName == sp.PortName);
