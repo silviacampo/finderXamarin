@@ -65,12 +65,11 @@ namespace testXamarin.WPF
                     }
                 });
 
-                MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
-                {
-                    BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
-                    collars.Add(b);
-                    SendCollars(new List<BLEModels.Collar>() { b });
-                });
+				MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
+				{
+					BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
+					collars.Add(b);
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
                 {
@@ -95,6 +94,9 @@ namespace testXamarin.WPF
             LoadItems();
         }
 
+			LoadItems();
+		}
+
 		private void LoadItems()
 		{
 			bases = new List<BLEModels.Base>();
@@ -111,41 +113,37 @@ namespace testXamarin.WPF
 			}
 		}
 
+		private int USBWait = 60;
+		private bool mustStop = false;
 		public void Start()
 		{
 			InitSerialPort();
-			SendCollars(collars);
+			Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
+			bool loop()
+			{
+				InitSerialPort();
+				return !mustStop;
+			}
+
 
 			//Console.WriteLine("Send data:");
 			//string input = string.Empty;
 			//while (input != "exit")
 			//{
-				//Thread.Sleep(3000);
-				
-				//input = "~";
-				//SendData(input);
+			//Thread.Sleep(3000);
+
+			//input = "~";
+			//SendData(input);
 			//}
 		}
 
-		private void SendCollars(List<BLEModels.Collar> b)
+		private void SendCollars(List<BLEModels.Collar> b, ConnectedUSBDevice device)
 		{
 			Console.WriteLine($"Sending collars");
 			foreach (BLEModels.Collar collar in b)
 			{
-				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.InitCollar)
-				{
-					Data = new BLEModels.Packet.InitCollarStruct
-					{
-						CollarNumber = collar.CollarNumber,
-						UnitId = collar.HWId,
-						Hash = 0
-					}
-				};
-				byte[] bytes = p.Serialize();
-				foreach (var device in devicesUSB)
-				{
-					SendData(device.SerialPort, bytes);
-				}
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
+				SendData(device.SerialPort, bytes);
 			}
 			Console.WriteLine($"Collars sent");
 		}
@@ -171,28 +169,34 @@ namespace testXamarin.WPF
 
 		private void InitSerialPort()
 		{
-            var test = SerialPort.GetPortNames();
-            foreach (var b in bases)
-			{      
+			string[] ports = SerialPort.GetPortNames();
+			foreach (var p in ports.ToList())
+			{
+				if (devicesUSB.FirstOrDefault(d => d.PortName == p) == null)
+				{
+					ConnectedUSBDevice device = new ConnectedUSBDevice
+					{
+						PortName = p,
+						SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
+						{
+							Handshake = Handshake.None,
+							ReadTimeout = 500,
+							WriteTimeout = 500
+						}
+					};
 
-                if (devicesUSB.FirstOrDefault(d=>d.HWId == b.HWId) == null)
-                {
-                    ConnectedUSBDevice device = new ConnectedUSBDevice();
-                    device.HWId = b.HWId;
-                    device.SerialPort = new SerialPort(device.HWId, 9600, Parity.None, 8, StopBits.One)
-                    {
-                        Handshake = Handshake.None,
-                        ReadTimeout = 500,
-                        WriteTimeout = 500
-                    };
-
-                    device.SerialPort.DataReceived += SerialPortDataReceived;
-                    //device.SerialPort.Open();
-                    devicesUSB.Add(device);
-                }
-
-
+					device.SerialPort.DataReceived += SerialPortDataReceived;
+					device.SerialPort.Open();
+					devicesUSB.Add(device);
+					SendGetName(device);
+				}
 			}
+		}
+
+		private void SendGetName(ConnectedUSBDevice device)
+		{
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0);
+			SendData(device.SerialPort, bytes);
 		}
 
 		private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
@@ -203,7 +207,25 @@ namespace testXamarin.WPF
 			sp.Read(bytes, 0, bytes.Length);
 			var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 			List<Tuple<string, string>> values = pq.GetValues();
-			Console.WriteLine($"{pq.ToString()}");
+			byte addr = pq.GetCollar();
+			if (addr == 0)
+			{
+				//base info
+				switch ((byte)pq.Header.Command)
+				{
+					case (byte)BLEModels.Packet.PacketType.UnitName:
+						string name = values.First(v => v.Item1 == "Name").Item2.Trim(new char[] { (char)0 }); ;
+						var b = bases.FirstOrDefault(c => c.HWId == name);
+						if (b != null) {
+							var p = devicesUSB.FirstOrDefault(v => v.PortName == sp.PortName);
+							p.HWId = b.HWId;
+							SendCollars(collars, p);
+						}
+						break;
+					default:
+						break;
+				}
+			}
 		}
 
 		public void Stop()

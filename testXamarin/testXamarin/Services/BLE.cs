@@ -321,33 +321,11 @@ namespace testXamarin.Services
 		{
 			if (gc.Characteristic.CanWrite())
 			{
-				var test = gc.Characteristic.CanIndicate();
-				var test1 = gc.Characteristic.CanWriteWithResponse();
 				Console.WriteLine($"Sending collars");
 				foreach (BLEModels.Collar collar in b)
 				{
-					BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.InitCollar)
-					{
-						Data = new BLEModels.Packet.InitCollarStruct
-						{
-							CollarNumber = collar.CollarNumber,
-							UnitId = collar.HWId,
-							Hash = 0
-						}
-					};
-					byte[] bytes1 = p.Serialize();
-					Packet.Payload.UnlockBleStruct css = new Packet.Payload.UnlockBleStruct
-					{
-						CollarNumber = collar.CollarNumber,
-						UnitId = collar.HWId,
-						Hash = 0
-					};
-					Packet.UnlockBle pcs = new Packet.UnlockBle
-					{
-						data = css
-					};
-					byte[] bytes = pcs.Serialize();
-					await gc.DoWrite(bytes1);
+					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
+					await gc.DoWrite(bytes);
 				}
 				Console.WriteLine($"Collars sent");
 			}

@@ -219,7 +219,7 @@ public class Crc16
         }
     }
 
-    private ushort ComputeChecksum(byte[] bytes, int length)
+    public ushort ComputeChecksum(byte[] bytes, int length)
     {
         ushort crc = 0;
 
