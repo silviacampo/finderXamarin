@@ -33,6 +33,7 @@ namespace testXamarin.WPF
                         BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
                         bases.Add(bb);
                     }
+                    Start();
                 });
 
                 MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
@@ -170,17 +171,27 @@ namespace testXamarin.WPF
 
 		private void InitSerialPort()
 		{
-			foreach (var device in devicesUSB)
-			{
-				device.SerialPort = new SerialPort(device.Name, 9600, Parity.None, 8, StopBits.One)
-				{
-					Handshake = Handshake.None,
-					ReadTimeout = 500,
-					WriteTimeout = 500
-				};
+            var test = SerialPort.GetPortNames();
+            foreach (var b in bases)
+			{      
 
-				device.SerialPort.DataReceived += SerialPortDataReceived;
-				device.SerialPort.Open();
+                if (devicesUSB.FirstOrDefault(d=>d.HWId == b.HWId) == null)
+                {
+                    ConnectedUSBDevice device = new ConnectedUSBDevice();
+                    device.HWId = b.HWId;
+                    device.SerialPort = new SerialPort(device.HWId, 9600, Parity.None, 8, StopBits.One)
+                    {
+                        Handshake = Handshake.None,
+                        ReadTimeout = 500,
+                        WriteTimeout = 500
+                    };
+
+                    device.SerialPort.DataReceived += SerialPortDataReceived;
+                    device.SerialPort.Open();
+                    devicesUSB.Add(device);
+                }
+
+
 			}
 		}
 
@@ -206,7 +217,8 @@ namespace testXamarin.WPF
 
 	public class ConnectedUSBDevice
 	{
-		public string Name { get; set; }
+		public string HWId { get; set; }
+        public string PortName { get; set; }
 		public SerialPort SerialPort { get; set; }
 	}
 
