@@ -19,77 +19,80 @@ namespace testXamarin.WPF
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 
-		public WPFUSBService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+        public WPFUSBService()
+        {
+            if (devicesUSB == null)
+            {
+                devicesUSB = new ObservableCollection<ConnectedUSBDevice>();
+
+                MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+                {
+                    bases = new List<BLEModels.Base>();
+                    foreach (Base mb in items)
+                    {
+                        BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+                        bases.Add(bb);
+                    }
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
+                {
+                    BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
+                    bases.Add(b);
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+                {
+                    BaseStatus bc = item as BaseStatus;
+                    var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+                    found.IsConnected = bc.IsConnected; //to another base
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
+                {
+                    var found = bases.FirstOrDefault(x => x.BaseNumber == item);
+                    bases.Remove(found);
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
+                {
+                    collars = new List<BLEModels.Collar>();
+                    foreach (Collar mc in items)
+                    {
+                        BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+                        collars.Add(bc);
+                    }
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
+                {
+                    BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
+                    collars.Add(b);
+                    SendCollars(new List<BLEModels.Collar>() { b });
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+                {
+                    CollarStatus b = item as CollarStatus;
+                    var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+                    found.IsConnected = b.IsConnected;
+                    found.BaseNumber = b.BaseNumber;
+                });
+
+                MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
+                {
+                    var found = collars.FirstOrDefault(x => x.CollarNumber == item);
+                    collars.Remove(found);
+                });
+            }
+        }
+        public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
-			if (devicesUSB == null)
-			{
-				devicesUSB = new ObservableCollection<ConnectedUSBDevice>();
-				_baseDataStore = baseDataStore;
-				_collarDataStore = collarDataStore;
+            _baseDataStore = baseDataStore;
+            _collarDataStore = collarDataStore;
 
-				LoadItems();
-
-				MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
-				{
-					bases = new List<BLEModels.Base>();
-					foreach (Base mb in items)
-					{
-						BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
-						bases.Add(bb);
-					}
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
-				{
-					BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
-					bases.Add(b);
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-				{
-					BaseStatus bc = item as BaseStatus;
-					var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-					found.IsConnected = bc.IsConnected; //to another base
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
-				{
-					var found = bases.FirstOrDefault(x => x.BaseNumber == item);
-					bases.Remove(found);
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
-				{
-					collars = new List<BLEModels.Collar>();
-					foreach (Collar mc in items)
-					{
-						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
-						collars.Add(bc);
-					}
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
-				{
-					BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
-					collars.Add(b);
-					SendCollars(new List<BLEModels.Collar>() { b });
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
-				{
-					CollarStatus b = item as CollarStatus;
-					var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-					found.IsConnected = b.IsConnected;
-					found.BaseNumber = b.BaseNumber;
-				});
-
-				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
-				{
-					var found = collars.FirstOrDefault(x => x.CollarNumber == item);
-					collars.Remove(found);
-				});
-			}
-		}
+            LoadItems();
+        }
 
 		private void LoadItems()
 		{

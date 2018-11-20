@@ -52,7 +52,8 @@ namespace testXamarin.ViewModels
 
 			User = _loginDataStore.GetCredentials();
 
-			if (!User.Away)
+            if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+                if (!User.Away)
 				_bleService.Start();
 
 			LoadWebSocketStatus();

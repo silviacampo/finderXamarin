@@ -11,7 +11,7 @@ namespace testXamarin.Services
 			System.Net.WebClient webClient = new System.Net.WebClient();
 			try
 			{
-				webClient.DownloadFile(GlobalService.gpsFileURL, "/sdcard/download/test.ubx");
+				//webClient.DownloadFile(GlobalService.gpsFileURL, "/sdcard/download/test.ubx");
 			}
 			catch (Exception ex) {
 				var test = ex.Message;

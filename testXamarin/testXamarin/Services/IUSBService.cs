@@ -1,8 +1,11 @@
-﻿namespace testXamarin.Services
+﻿using testXamarin.Models;
+
+namespace testXamarin.Services
 {
 	public interface IUSBService
     {
-		void Start();
+        void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore);
+        void Start();
 		void Stop();
 	}
 }

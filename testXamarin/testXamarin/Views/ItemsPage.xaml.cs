@@ -42,7 +42,9 @@ namespace testXamarin.Views
 			}
 			else {
 				USBService = DIContainer.UsbService;
-				USBService.Start();
+                USBService.LoadItems(BaseDataStore, CollarDataStore);
+
+                USBService.Start();
 			}
 			LoginService = DIContainer.LoginService;
 			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
