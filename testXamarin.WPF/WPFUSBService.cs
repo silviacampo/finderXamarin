@@ -187,7 +187,7 @@ namespace testXamarin.WPF
                     };
 
                     device.SerialPort.DataReceived += SerialPortDataReceived;
-                    device.SerialPort.Open();
+                    //device.SerialPort.Open();
                     devicesUSB.Add(device);
                 }
 
