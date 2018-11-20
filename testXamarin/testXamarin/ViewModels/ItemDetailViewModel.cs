@@ -20,8 +20,10 @@ namespace testXamarin.ViewModels
 
 		public string GetMapUrl()
 		{
-			var username = loginDataStore.GetCredentials().Username;
-			var password = loginDataStore.GetCredentials().Password;
+            var user = loginDataStore.GetCredentials();
+
+            var username = user.Username;
+			var password = user.Password;
 			var id = Item.CollarNumber;
 			return GlobalService.mapURL + $"?username={username}&password={password}&collarnumber={id}";
 		}

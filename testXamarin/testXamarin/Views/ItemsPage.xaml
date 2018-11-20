@@ -25,7 +25,8 @@
                     <OnPlatform x:TypeArguments="x:String"
                         Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
                         iOS="FontAwesome5FreeSolid" 
-                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
+                        WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" 
+                    />
                 </Label.FontFamily>
             </Label>
             <ListView x:Name="ItemsListView" 

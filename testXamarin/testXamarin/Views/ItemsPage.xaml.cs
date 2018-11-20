@@ -43,14 +43,13 @@ namespace testXamarin.Views
 			else {
 				USBService = DIContainer.UsbService;
                 USBService.LoadItems(BaseDataStore, CollarDataStore);
-
                 USBService.Start();
-			}
+            }
 			LoginService = DIContainer.LoginService;
 			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
 			BindingContext = viewModel;
 
-			InitializeComponent();
+            InitializeComponent();
 
 		}
 
