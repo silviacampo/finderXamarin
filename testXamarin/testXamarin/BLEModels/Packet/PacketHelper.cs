@@ -10,8 +10,6 @@ namespace testXamarin.BLEModels.Packet
 {
     public class PacketHelper
     {
-		public delegate Task<bool> SendData(byte[] input);
-
 		public static byte[] BuildCollar(Collar collar)
 		{
 			object data = new InitCollarStruct
