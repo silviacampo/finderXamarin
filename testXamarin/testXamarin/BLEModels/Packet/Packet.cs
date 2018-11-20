@@ -51,6 +51,8 @@ namespace testXamarin.BLEModels.Packet
 					return DataConverter.Serialize((CollarModeStruct)Data);
 				case PacketType.PacketReceived:
 					return DataConverter.Serialize((PacketReceivedStruct)Data);
+				case PacketType.UnitName:
+					return DataConverter.Serialize((UnitNameStruct)Data);
 				//case PacketType.Loopback:
 				//	return DataConverter.Serialize(Data);
 				default:
@@ -99,9 +101,11 @@ namespace testXamarin.BLEModels.Packet
 				case PacketType.PacketReceived:
 					Data = DataConverter.Deserialize<PacketReceivedStruct>(b);
 					break;
+				case PacketType.UnitName:
+                    Data = DataConverter.Deserialize<UnitNameStruct>(b);
 				//case PacketType.Loopback:
 				//	Data = DataConverter.Deserialize<T>(b);
-				//  break;
+				    break;
 				default:
 					Data = b;
 					break;
@@ -279,6 +283,7 @@ namespace testXamarin.BLEModels.Packet
 		CollarMode = 11,
 		PacketReceived = 12,
 		Loopback = 13,
+        UnitName = 14,
 		LastCommand,      //This should always be the last command. Do not use. Only for validation
 	}
 }
