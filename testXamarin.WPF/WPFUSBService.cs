@@ -239,8 +239,7 @@ namespace testXamarin.WPF
 
 	public class ConnectedUSBDevice
 	{
-		public string HWId { get; set; }
-        public string PortName { get; set; }
+		public string Name { get; set; }
 		public SerialPort SerialPort { get; set; }
 	}
 
