@@ -94,10 +94,7 @@ namespace testXamarin.WPF
             LoadItems();
         }
 
-			LoadItems();
-		}
-
-		private void LoadItems()
+        private void LoadItems()
 		{
 			bases = new List<BLEModels.Base>();
 			foreach (Base mb in _baseDataStore.GetItemsAsync(true).ToList())
@@ -237,10 +234,11 @@ namespace testXamarin.WPF
 		}
 	}
 
-	public class ConnectedUSBDevice
-	{
-		public string Name { get; set; }
-		public SerialPort SerialPort { get; set; }
-	}
+    public class ConnectedUSBDevice
+    {
+        public string HWId { get; set; }
+        public string PortName { get; set; }
+        public SerialPort SerialPort { get; set; }
+    }
 
 }
