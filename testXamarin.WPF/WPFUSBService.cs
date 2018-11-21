@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO.Ports;
 using System.Linq;
+using System.Threading;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.WPF;
@@ -153,22 +154,32 @@ namespace testXamarin.WPF
 			Console.WriteLine($"Sending gps file");
 			List<byte[]> bytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
 			foreach (ConnectedUSBDevice d in devicesUSB)
-			{				
-				SendData(d.SerialPort, bytes);
+			{	
+				SendDataAsync(d.SerialPort, d.Semaphore, bytes);
 			}
 			Console.WriteLine($"GPS file sent");
 		}
 
-		private void SendData(SerialPort serialPort, List<byte[]> input)
+		private async void SendDataAsync(SerialPort serialPort, SemaphoreSlim semaphore, List<byte[]> input)
 		{
 			if (!serialPort.IsOpen)
 				serialPort.Open();
 			foreach (byte[] b in input)
 			{
-				int offset = 0;
-				int count = b.Length;
-				serialPort.Write(b, offset, count);
-				Console.WriteLine("data '{0}' has been sent to serial port", input);
+				try
+				{
+					await semaphore.WaitAsync();
+					int offset = 0;
+					int count = b.Length;
+					serialPort.Write(b, offset, count);
+					Console.WriteLine("data '{0}' has been sent to serial port", input);
+				}
+				catch (Exception ex) {
+					var test = ex.Message;
+				}
+				finally {
+					semaphore.Release();
+				}			
 			}
 		}
 
@@ -266,6 +277,7 @@ namespace testXamarin.WPF
 		public string HWId { get; set; }
 		public string PortName { get; set; }
 		public SerialPort SerialPort { get; set; }
+		public SemaphoreSlim Semaphore = new SemaphoreSlim(1, 1);
 	}
 
 }
