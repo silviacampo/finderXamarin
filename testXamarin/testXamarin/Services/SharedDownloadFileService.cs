@@ -1,20 +1,39 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Text;
+using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
     class SharedDownloadFileService
     {
-		public void DownloadFile()
+		public string DownloadFile()
 		{
 			System.Net.WebClient webClient = new System.Net.WebClient();
 			try
 			{
-				webClient.DownloadFile(GlobalService.gpsFileURL, "/sdcard/download/test.ubx");
+				string path = "";
+				if (Device.RuntimePlatform == Device.Android)
+				{
+					//string path = Path.Combine(ApplicationContext.GetExternalFilesDir(Android.OS.Environment.DirectoryDownloads).AbsolutePath, "test.txt");
+					path = "/storage/emulated/0/Android/data/com.companyname.testXamarin/files/Download/mgaoffline.ubx";
+				}
+				else if (Device.RuntimePlatform == "WPF") {
+					//string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "mgaoffline.ubx");
+					path = "C: \\Users\\scampo\\Documents\\mgaoffline.ubx";
+				}
+				else if (Device.RuntimePlatform == Device.iOS)
+				{
+					//string path = path = Path.Combine(Environment.GetFolderPath (Environment.SpecialFolder.MyDocuments), "mgaoffline.ubx");
+					path = "C: \\Users\\scampo\\Documents\\mgaoffline.ubx";
+				}
+				webClient.DownloadFile(GlobalService.gpsFileURL, path);
+				return path;
 			}
 			catch (Exception ex) {
 				var test = ex.Message;
+				return "";
 			}
 		}
     }

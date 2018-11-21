@@ -83,6 +83,10 @@ namespace testXamarin.WPF
 					var found = collars.FirstOrDefault(x => x.CollarNumber == item);
 					collars.Remove(found);
 				});
+
+				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.GPSFile.ToString(), (obj, path) => {
+
+				});
 			}
 		}
 		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
@@ -142,6 +146,30 @@ namespace testXamarin.WPF
 				SendData(device.SerialPort, bytes);
 			}
 			Console.WriteLine($"Collars sent");
+		}
+
+		private void SendGPSFile(string path)
+		{
+			Console.WriteLine($"Sending gps file");
+			List<byte[]> bytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
+			foreach (ConnectedUSBDevice d in devicesUSB)
+			{				
+				SendData(d.SerialPort, bytes);
+			}
+			Console.WriteLine($"GPS file sent");
+		}
+
+		private void SendData(SerialPort serialPort, List<byte[]> input)
+		{
+			if (!serialPort.IsOpen)
+				serialPort.Open();
+			foreach (byte[] b in input)
+			{
+				int offset = 0;
+				int count = b.Length;
+				serialPort.Write(b, offset, count);
+				Console.WriteLine("data '{0}' has been sent to serial port", input);
+			}
 		}
 
 		private void SendData(SerialPort serialPort, byte[] input)

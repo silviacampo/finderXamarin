@@ -489,7 +489,8 @@ namespace testXamarin.Services
 							else if (msg.Type == WSMessageType.GPSFile) {
 								//todo : test
 								SharedDownloadFileService s = new SharedDownloadFileService();
-								s.DownloadFile();
+								string path = s.DownloadFile();
+								MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.GPSFile.ToString(), path);
 							}
 
 						}
