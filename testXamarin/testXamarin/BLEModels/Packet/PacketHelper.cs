@@ -37,10 +37,10 @@ namespace testXamarin.BLEModels.Packet
 
 		private static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType)
 		{
-			uint fileLengh = 1;
-			uint numberpackets = (fileLengh + 13) / 14;
 			byte[] filebytes = File.ReadAllBytes(path);
-			Crc16 crc16 = new Crc16();
+            uint fileLengh = (uint)filebytes.Length;
+            uint numberpackets = (fileLengh + 13) / 14;
+            Crc16 crc16 = new Crc16();
 			List<object> packets = new List<object>
 			{
 				new SendFileStruct

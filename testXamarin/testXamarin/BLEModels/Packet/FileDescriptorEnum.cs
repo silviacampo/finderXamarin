@@ -16,12 +16,13 @@ namespace testXamarin.BLEModels.Packet
         }
         public enum FileOperationType : byte
         {
-            None = 0,
+            Idle = 0,
             Open = 1,
             Close = 2,
             Check = 3,
             DoUpdate = 4,
-            About = 5,
+            Abort = 5,
+            Erase = 6,
             LastOperation,      //This should always be the last file operation. Do not use. Only for validation / for loops
         }
 }
