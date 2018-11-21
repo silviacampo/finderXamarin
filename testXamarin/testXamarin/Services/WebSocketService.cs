@@ -486,6 +486,11 @@ namespace testXamarin.Services
 								_collarDataStore.RemoveItems();
 								_loginDataStore.RemoveCredentials();
 							}
+							else if (msg.Type == WSMessageType.GPSFile) {
+								//todo : test
+								SharedDownloadFileService s = new SharedDownloadFileService();
+								s.DownloadFile();
+							}
 
 						}
 						catch (Exception ex)
