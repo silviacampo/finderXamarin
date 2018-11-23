@@ -10,6 +10,10 @@ namespace testXamarin.Services
     {
 		public string DownloadFile(string serverurl)
 		{
+			var index = (serverurl.IndexOf("filename") + 9);
+			var length = serverurl.Length - index;
+			string filename = serverurl.Substring(index, length);
+
 			System.Net.WebClient webClient = new System.Net.WebClient();
 			try
 			{
@@ -17,7 +21,7 @@ namespace testXamarin.Services
 				if (Device.RuntimePlatform == Device.Android)
 				{
 					//string path = Path.Combine(ApplicationContext.GetExternalFilesDir(Android.OS.Environment.DirectoryDownloads).AbsolutePath, "test.txt");
-					path = "/storage/emulated/0/Android/data/com.companyname.testXamarin/files/Download/mgaoffline.ubx";
+					path = "/storage/emulated/0/Android/data/com.companyname.testXamarin/files/Download/" + filename;
 				}
 				else if (Device.RuntimePlatform == "WPF") {
 					//string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "mgaoffline.ubx");
