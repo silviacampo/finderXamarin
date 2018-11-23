@@ -25,7 +25,7 @@ namespace testXamarin.Droid
 			//https://developer.xamarin.com/releases/android/xamarin.android_7/xamarin.android_7.0/
 
 			Xamarin.Essentials.Platform.Init(this, bundle);
-			string path = ApplicationContext.GetExternalFilesDir(Environment.DirectoryDownloads).AbsolutePath;
+
 			LoadApplication(new App());
 
 			this.RequestPermissions(new[]

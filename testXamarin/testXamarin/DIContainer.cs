@@ -68,7 +68,6 @@ namespace testXamarin
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 
-				//builder.RegisterInstance(DependencyService.Get<IFileSystemService>()).AsImplementedInterfaces().SingleInstance();
 				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
 
 				_container = builder.Build();
