@@ -85,8 +85,8 @@ namespace testXamarin.WPF
 					collars.Remove(found);
 				});
 
-				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.GPSFile.ToString(), (obj, path) => {
-
+				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
+					SendDownloadFile(path);
 				});
 			}
 		}
@@ -149,7 +149,7 @@ namespace testXamarin.WPF
 			Console.WriteLine($"Collars sent");
 		}
 
-		private void SendGPSFile(string path)
+		private void SendDownloadFile(string path)
 		{
 			Console.WriteLine($"Sending gps file");
 			List<byte[]> bytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);

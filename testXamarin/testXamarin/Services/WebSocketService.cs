@@ -491,7 +491,7 @@ namespace testXamarin.Services
 								string serverurl = msg.Text;
 								SharedDownloadFileService s = new SharedDownloadFileService();
 								string path = s.DownloadFile(serverurl);
-								MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.GPSFile.ToString(), path);
+								MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), path);
 							}
 
 						}

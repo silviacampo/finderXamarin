@@ -122,6 +122,10 @@ namespace testXamarin.Services
 					var found = collars.FirstOrDefault(x => x.CollarNumber == item);
 					collars.Remove(found);
 				});
+
+				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
+					Task.Run(async () => { await SendDownloadFileAsync(path); });
+				});
 			}
 		}
 
@@ -329,6 +333,20 @@ namespace testXamarin.Services
 				}
 				Console.WriteLine($"Collars sent");
 			}
+		}
+
+		private async Task SendDownloadFileAsync(string path)
+		{
+			Console.WriteLine($"Sending file");
+			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
+			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
+			{
+				BLEModels.GattCharacteristic gc = d.SendingGC;
+				foreach (byte[] bytes in listBytes) {
+					await gc.DoWrite(bytes);
+				}
+			}
+			Console.WriteLine($"file sent");
 		}
 
 		private async Task Sendtest(BLEModels.GattCharacteristic gc)
