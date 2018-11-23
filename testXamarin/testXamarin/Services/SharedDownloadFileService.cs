@@ -8,7 +8,7 @@ namespace testXamarin.Services
 {
     class SharedDownloadFileService
     {
-		public string DownloadFile()
+		public string DownloadFile(string serverurl)
 		{
 			System.Net.WebClient webClient = new System.Net.WebClient();
 			try
@@ -28,7 +28,7 @@ namespace testXamarin.Services
 					//string path = path = Path.Combine(Environment.GetFolderPath (Environment.SpecialFolder.MyDocuments), "mgaoffline.ubx");
 					path = "C: \\Users\\scampo\\Documents\\mgaoffline.ubx";
 				}
-				webClient.DownloadFile(GlobalService.gpsFileURL, path);
+				webClient.DownloadFile(GlobalService.domainURL + serverurl, path);
 				return path;
 			}
 			catch (Exception ex) {

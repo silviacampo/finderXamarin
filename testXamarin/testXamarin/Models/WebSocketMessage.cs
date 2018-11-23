@@ -39,7 +39,7 @@ namespace testXamarin.Models
 		CollarStatus = 13,
 		DiscoverBases = 14,
 		DeviceBanned = 15,
-		GPSFile = 16
+		DownloadFile = 16
 	}
 }
 

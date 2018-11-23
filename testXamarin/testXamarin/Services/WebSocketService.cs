@@ -486,10 +486,11 @@ namespace testXamarin.Services
 								_collarDataStore.RemoveItems();
 								_loginDataStore.RemoveCredentials();
 							}
-							else if (msg.Type == WSMessageType.GPSFile) {
+							else if (msg.Type == WSMessageType.DownloadFile) {
 								//todo : test
+								string serverurl = msg.Text;
 								SharedDownloadFileService s = new SharedDownloadFileService();
-								string path = s.DownloadFile();
+								string path = s.DownloadFile(serverurl);
 								MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.GPSFile.ToString(), path);
 							}
 
