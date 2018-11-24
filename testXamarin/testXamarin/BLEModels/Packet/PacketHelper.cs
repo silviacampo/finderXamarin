@@ -35,21 +35,25 @@ namespace testXamarin.BLEModels.Packet
 			
 		}
 
-		public static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType)
+		public static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType,Version fileVersion)
 		{
 			byte[] filebytes = File.ReadAllBytes(path);
             uint fileLengh = (uint)filebytes.Length;
             uint numberpackets = (fileLengh + 13) / 14;
             Crc16 crc16 = new Crc16();
-			List<object> packets = new List<object>
-			{
-				new SendFileStruct
-				{
-					FileLengh = fileLengh,
-					FileType = fileDescriptorType,
-					FilePayloadPackets = (ushort)numberpackets,
-					Operation = FileOperationType.Open,
-					CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+            List<object> packets = new List<object>
+            {
+                new SendFileStruct
+                {
+                    FileLengh = fileLengh,
+                    FileType = fileDescriptorType,
+                    FilePayloadPackets = (ushort)numberpackets,
+                    Operation = FileOperationType.Open,
+                    VersionMayor = (byte)fileVersion.Major,
+                    VersionMinor = (byte)fileVersion.Minor,
+                    VersionRevision = (byte)fileVersion.Revision,
+                    VersionBuild = (byte)fileVersion.Build,
+                    CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 				}
 			};
 			for (int i = 0; i < numberpackets; i++) {
@@ -65,7 +69,11 @@ namespace testXamarin.BLEModels.Packet
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.Close,
-				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+                VersionMayor = (byte)fileVersion.Major,
+                VersionMinor = (byte)fileVersion.Minor,
+                VersionRevision = (byte)fileVersion.Revision,
+                VersionBuild = (byte)fileVersion.Build,
+                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 			});
 			packets.Add(new SendFileStruct
 			{
@@ -73,7 +81,11 @@ namespace testXamarin.BLEModels.Packet
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.Check,
-				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+                VersionMayor = (byte)fileVersion.Major,
+                VersionMinor = (byte)fileVersion.Minor,
+                VersionRevision = (byte)fileVersion.Revision,
+                VersionBuild = (byte)fileVersion.Build,
+                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 			});
 			packets.Add(new SendFileStruct
 			{
@@ -81,7 +93,11 @@ namespace testXamarin.BLEModels.Packet
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.DoUpdate,
-				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+                VersionMayor = (byte)fileVersion.Major,
+                VersionMinor = (byte)fileVersion.Minor,
+                VersionRevision = (byte)fileVersion.Revision,
+                VersionBuild = (byte)fileVersion.Build,
+                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 			});
 			List<byte[]> bytes = BuildListPacket(PacketType.SendFile, packets);
 			return bytes;

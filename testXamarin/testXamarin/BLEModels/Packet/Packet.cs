@@ -41,7 +41,9 @@ namespace testXamarin.BLEModels.Packet
 					return DataConverter.Serialize((CollarStatusStruct)Data);
 				case PacketType.SendFile:
 					return DataConverter.Serialize((SendFileStruct)Data);
-				case PacketType.FileData:
+                case PacketType.FileVersion:
+                    return DataConverter.Serialize((FileVersionStruct)Data);
+                case PacketType.FileData:
 					return DataConverter.Serialize((FileDataStruct)Data);
 				case PacketType.Query:
 					return DataConverter.Serialize((QueryStruct) Data);
@@ -86,7 +88,10 @@ namespace testXamarin.BLEModels.Packet
 				case PacketType.SendFile:
 					Data = DataConverter.Deserialize<SendFileStruct>(b);
 					break;
-				case PacketType.FileData:
+                case PacketType.FileVersion:
+                    Data = DataConverter.Deserialize<FileVersionStruct>(b);
+                    break;
+                case PacketType.FileData:
 					Data = DataConverter.Deserialize<FileDataStruct>(b);
 					break;
 				case PacketType.Query:
@@ -284,6 +289,7 @@ namespace testXamarin.BLEModels.Packet
 		PacketReceived = 12,
 		Loopback = 13,
         UnitName = 14,
+        FileVersion = 15,
 		LastCommand,      //This should always be the last command. Do not use. Only for validation
 	}
 }
