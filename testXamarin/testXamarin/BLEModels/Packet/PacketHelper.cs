@@ -35,7 +35,7 @@ namespace testXamarin.BLEModels.Packet
 			
 		}
 
-		private static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType)
+		public static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType)
 		{
 			byte[] filebytes = File.ReadAllBytes(path);
             uint fileLengh = (uint)filebytes.Length;

@@ -26,6 +26,7 @@ namespace testXamarin.Services
 			WSStatus,
 			BLEStatus,
 			BLEDiscoverDevices,
+			DownloadFile,
 		}
 
 		public enum Responses {

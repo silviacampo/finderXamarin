@@ -1,20 +1,48 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.IO;
+using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-    class SharedDownloadFileService
-    {
-		public void DownloadFile()
+	class SharedDownloadFileService: IDownloadFileService
+	{
+		public string DownloadFile(string serverurl)
 		{
+			var index = (serverurl.IndexOf("filename") + 9);
+			var length = serverurl.Length - index;
+			string filename = serverurl.Substring(index, length);
+
 			System.Net.WebClient webClient = new System.Net.WebClient();
 			try
 			{
-				//webClient.DownloadFile(GlobalService.gpsFileURL, "/sdcard/download/test.ubx");
+				string path = "";
+				if (Device.RuntimePlatform == Device.Android)
+				{
+					path = Path.Combine(Xamarin.Essentials.FileSystem.AppDataDirectory, Android.OS.Environment.DirectoryDownloads, filename);
+				}
+				else if (Device.RuntimePlatform == Device.UWP)
+				{
+					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
+				}
+				else if (Device.RuntimePlatform == "WPF") {
+					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
+				}
+				else if (Device.RuntimePlatform == Device.iOS)
+				{					
+					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
+				}
+				else if (Device.RuntimePlatform == Device.macOS)
+				{
+					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
+				}
+				FileInfo file = new FileInfo(path);
+				file.Directory.Create();
+				webClient.DownloadFile(GlobalService.domainURL + serverurl, path);
+				return path;
 			}
 			catch (Exception ex) {
 				var test = ex.Message;
+				return "";
 			}
 		}
     }

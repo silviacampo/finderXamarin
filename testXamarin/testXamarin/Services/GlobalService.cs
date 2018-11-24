@@ -10,8 +10,8 @@ namespace testXamarin.Services
 		public const string mapURL = "https://test.whereisfinder.com/Pet/Map";
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
 
-		public const string gpsFileURL = "https://www.w3.org/TR/PNG/iso_8859-1.txt"; // "https://test.whereisfinder.com/GPS/mgaoffline.ubx";
-		public const string aboutusURL = "https://test.whereisfinder.com/aboutus";
+		public const string domainURL = "https://test.whereisfinder.com";
+		public const string aboutusURL = "https://test.whereisfinder.com/About";
 
 		public const int backgroundInterval = 30; //30 secs
 

@@ -61,11 +61,14 @@ namespace testXamarin
 				{
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
 				}
-				else {
+				else
+				{
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
+
+				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
 
 				_container = builder.Build();
 			}
