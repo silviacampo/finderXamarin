@@ -14,10 +14,8 @@ namespace testXamarin.WPF
 
 		protected string ReadAppSettings(string key)
 		{
-            configFile = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
-            settings = configFile.AppSettings.Settings;
-            return settings[key]?.ToString();
-		}
+            return ConfigurationManager.AppSettings[key]?.ToString();
+        }
 
 		protected void StoreAppSettings(string key, string value)
 		{
