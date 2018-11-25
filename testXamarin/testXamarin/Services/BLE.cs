@@ -338,7 +338,8 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
+            //TODO: set the correct version
+			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate,new Version(1,0,0,0));
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
