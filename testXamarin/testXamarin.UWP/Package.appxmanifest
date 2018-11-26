@@ -34,5 +34,10 @@
     <Capability Name="internetClient" />
     <DeviceCapability Name="location" />
     <DeviceCapability Name="bluetooth" />
+    <DeviceCapability Name="serialCommunication">
+      <Device Id="any">
+        <Function Type="name:serialPort" />
+      </Device>
+    </DeviceCapability>
   </Capabilities>
 </Package>

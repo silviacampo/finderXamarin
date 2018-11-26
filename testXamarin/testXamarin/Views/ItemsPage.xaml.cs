@@ -40,8 +40,9 @@ namespace testXamarin.Views
 			{
 				BLEService = DIContainer.BleService;
 			}
-			else {
-				USBService = DIContainer.UsbService;
+            if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
+            { 
+                USBService = DIContainer.UsbService;
                 USBService.LoadItems(BaseDataStore, CollarDataStore);
                 USBService.Start();
             }

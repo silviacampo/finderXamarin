@@ -53,10 +53,14 @@ namespace testXamarin.Services
 					whenstatuschangedSubscribe = CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
 					{
 						Console.WriteLine($"BLE adapter status {observer}");
-						if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
-						{
-							Scan();
-						}
+                        if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
+                        {
+                            Scan();
+                        }
+                        else {
+                            MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
+
+                        }
 					});
 				}
 

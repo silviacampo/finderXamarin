@@ -57,12 +57,12 @@ namespace testXamarin
 					builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
 				}
 			
-				if (GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
 				}
-				else
-				{
+                if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+                {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
