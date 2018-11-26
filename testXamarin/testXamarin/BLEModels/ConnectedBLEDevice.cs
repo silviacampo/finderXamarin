@@ -33,5 +33,6 @@ namespace testXamarin.BLEModels
 		public byte Return { get; set; }
 		public byte ExtendedData { get; set; }
 		public uint Index { get; set; }
+		public byte[] Bytes { get; set; }
 	}
 }

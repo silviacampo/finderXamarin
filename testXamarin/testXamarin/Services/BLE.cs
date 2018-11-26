@@ -101,6 +101,10 @@ namespace testXamarin.Services
 					{
 						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
 						collars.Add(bc);
+						foreach (var dev in devicesBLE)
+						{
+							Task.Run(async () => { await SendCollars(dev, collars); });
+						}
 					}
 				});
 
@@ -110,7 +114,7 @@ namespace testXamarin.Services
 					collars.Add(b);
 					foreach (var dev in devicesBLE)
 					{
-						Task.Run(async () => { await SendCollars(dev.SendingGC, new List<BLEModels.Collar>() { b }); });
+						Task.Run(async () => { await SendCollars(dev, new List<BLEModels.Collar>() { b }); });
 					}
 				});
 
@@ -204,7 +208,7 @@ namespace testXamarin.Services
 					 Console.WriteLine($"Found sending characteristic {device.Name}");
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
-					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);						 
+					 Task.Run(async () => { await SendCollars(connectedDevice, collars);						 
 					 });
 				 }
 			 });
@@ -237,73 +241,112 @@ namespace testXamarin.Services
 				Console.WriteLine($"Receive message {HWId}");
 				byte[] bytes = data;
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
-				List<Tuple<string, string>>  values = pq.GetValues();
+				List<Tuple<string, string>> values = pq.GetValues();
 				Console.WriteLine($"{pq.ToString()}");
 				byte addr = pq.GetCollar();
-				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge) {
+				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
+				{
 					var ba = devicesBLE.FirstOrDefault(b => b.Name == HWId);
 					if (ba != null)
 					{
-						//validate the ack received match a waiting packet
-						
+						foreach (var msg in ba.MessagesToSend.OrderBy(m => m.MessageId))
+						{
+							if (msg.Command == byte.Parse(values.First(v => v.Item1 == "Command").Item2) &&
+								msg.CollarNumber == byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2) &&
+								msg.ExtendedData == byte.Parse(values.First(v => v.Item1 == "ExtendedData").Item2) &&
+								msg.Index == uint.Parse(values.First(v => v.Item1 == "Index").Item2))
+							{
+
+								if (msg.Return != 0 && byte.Parse(values.First(v => v.Item1 == "Return").Item2) != 0)
+								{
+									//signal to execute the next
+									//m.MessageId +1
+									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
+									if (nextMsg != null)
+										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+									break;
+								}
+
+								msg.Return = byte.Parse(values.First(v => v.Item1 == "Return").Item2);
+								if (msg.Return == 0)
+								{
+									//signal to execute the next
+									//m.MessageId +1
+									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
+									if (nextMsg != null)
+										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+
+								}
+								else
+								{
+									//signal to reexecute
+									Task.Run(async () => { await ba.SendingGC.DoWrite(msg.Bytes); });
+								}
+								break;
+							}
+						}
+						ba.MessagesToSend.RemoveAll(m => m.Return == 0);
 					}
-				}
-				if (addr == 0)
-				{
-					//base info
 				}
 				else
 				{
-					//collar info
-					switch ((byte)pq.Header.Command)
+					if (addr == 0)
 					{
-						case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-							string unitid = values.First(v => v.Item1 == "UnitId").Item2;
-							var hwid = int.Parse(unitid);
-							var b = collars.Find(c => c.HWId == hwid);
-							b.IsConnected = true;
-							CollarStatus bs = new CollarStatus
-							{
-								CollarNumber = b.CollarNumber,
-								BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
-								IsConnected = b.IsConnected,
-								ConnectedTo = "Me",
-								IsGPSConnected = false,
-								Battery = 0,
-								Radio = 0
-							};
-							MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
-							break;
-						case (byte)BLEModels.Packet.PacketType.CollarStatus:
-							string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
-							var collarnumber = byte.Parse(collarn);
-							var co = collars.Find(c => c.CollarNumber == collarnumber);
-							co.IsGPSConnected = !bool.Parse(values.First(v => v.Item1 == "GpsFail").Item2);
-							co.Radio = bool.Parse(values.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
-							CollarStatus cs = new CollarStatus
-							{
-								CollarNumber = co.CollarNumber,
-								BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
-								IsConnected = true,
-								ConnectedTo = "Me",
-								IsGPSConnected = co.IsGPSConnected,
-								Battery = 0,
-								Radio = co.Radio
-							};
-							MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
-							break;
-						case (byte)BLEModels.Packet.PacketType.GpsPoint:
-							GPSPoint point = new GPSPoint
-							{
-								CollarNumber = byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2),
-								CreatedDate = UnixTimestampToDateTime(values.First(v => v.Item1 == "Epoch").Item2),
-								Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2) / 10000000f,
-								Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2) / 10000000f
-                            };
-							MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
-							break;
-						default:
-							break;
+						//base info
+					}
+					else
+					{
+						//collar info
+						switch ((byte)pq.Header.Command)
+						{
+							case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
+								string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+								var hwid = int.Parse(unitid);
+								var b = collars.Find(c => c.HWId == hwid);
+								b.IsConnected = true;
+								CollarStatus bs = new CollarStatus
+								{
+									CollarNumber = b.CollarNumber,
+									BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
+									IsConnected = b.IsConnected,
+									ConnectedTo = "Me",
+									IsGPSConnected = false,
+									Battery = 0,
+									Radio = 0
+								};
+								MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
+								break;
+							case (byte)BLEModels.Packet.PacketType.CollarStatus:
+								string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
+								var collarnumber = byte.Parse(collarn);
+								var co = collars.Find(c => c.CollarNumber == collarnumber);
+								co.IsGPSConnected = !bool.Parse(values.First(v => v.Item1 == "GpsFail").Item2);
+								co.Radio = bool.Parse(values.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+								CollarStatus cs = new CollarStatus
+								{
+									CollarNumber = co.CollarNumber,
+									BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
+									IsConnected = true,
+									ConnectedTo = "Me",
+									IsGPSConnected = co.IsGPSConnected,
+									Battery = 0,
+									Radio = co.Radio
+								};
+								MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
+								break;
+							case (byte)BLEModels.Packet.PacketType.GpsPoint:
+								GPSPoint point = new GPSPoint
+								{
+									CollarNumber = byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2),
+									CreatedDate = UnixTimestampToDateTime(values.First(v => v.Item1 == "Epoch").Item2),
+									Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2) / 10000000f,
+									Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2) / 10000000f
+								};
+								MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
+								break;
+							default:
+								break;
+						}
 					}
 				}
 			}
@@ -333,16 +376,17 @@ namespace testXamarin.Services
 			}
 		}
 
-		private async Task SendCollars(BLEModels.GattCharacteristic gc, List<BLEModels.Collar> b)
+		private async Task SendCollars(BLEModels.ConnectedBLEDevice device, List<BLEModels.Collar> b)
 		{
-			if (gc.Characteristic.CanWrite())
+			if (device.SendingGC.Characteristic.CanWrite())
 			{
 				Console.WriteLine($"Sending collars");
 				foreach (BLEModels.Collar collar in b)
-				{
+				{					
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
 					//or add to messages to send
-					await gc.DoWrite(bytes);
+					//await device.SendingGC.DoWrite(bytes);
+					await SendMessageAsync(device, bytes);
 				}
 				Console.WriteLine($"Collars sent");
 			}
@@ -358,6 +402,7 @@ namespace testXamarin.Services
 				foreach (byte[] bytes in listBytes) {
 					//or add to messages to send
 					await gc.DoWrite(bytes);
+					await SendMessage();
 				}
 			}
 			Console.WriteLine($"file sent");
@@ -382,8 +427,14 @@ namespace testXamarin.Services
 					byte[] bytes = p.Serialize();
 					// or add to message to send
 					await gc.DoWrite(bytes);
+					await SendMessage();
 				}
 			}
+		}
+
+		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes)
+		{
+			await device.SendingGC.DoWrite(bytes);
 		}
 
 		private int bleActive = 60;
