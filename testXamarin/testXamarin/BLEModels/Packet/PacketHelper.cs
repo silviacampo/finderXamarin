@@ -69,7 +69,7 @@ namespace testXamarin.BLEModels.Packet
 				{
 					FilePayloadPacketNo = (ushort)(i + 1),
 					SequencialData = filebytes.Skip(14 * i).Take(14).ToArray()
-			}));
+			});
 			}
             bytes.Add(BuildPacket(PacketType.SendFile, new SendFileStruct
             {
