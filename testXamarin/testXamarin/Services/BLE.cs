@@ -339,7 +339,7 @@ namespace testXamarin.Services
 		{
 			Console.WriteLine($"Sending file");
             //TODO: set the correct version
-			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate,new Version(1,0,0,0));
+			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
