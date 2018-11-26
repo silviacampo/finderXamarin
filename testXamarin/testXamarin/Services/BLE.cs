@@ -57,6 +57,11 @@ namespace testXamarin.Services
 						{
 							Scan();
 						}
+						else
+						{
+							MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
+							
+						}
 					});
 				}
 
@@ -339,7 +344,7 @@ namespace testXamarin.Services
 		{
 			Console.WriteLine($"Sending file");
             //TODO: set the correct version
-			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate,new Version(1,0,0,0));
+			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
@@ -412,7 +417,7 @@ namespace testXamarin.Services
 			{
 				await Task.Delay(bleActive * 1000);
 				CrossBleAdapter.Current.StopScan();
-				scanSubscribe.Dispose();
+				scanSubscribe?.Dispose();
 				MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 			});
 			Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);

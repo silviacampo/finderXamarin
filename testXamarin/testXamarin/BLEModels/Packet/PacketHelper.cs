@@ -35,71 +35,80 @@ namespace testXamarin.BLEModels.Packet
 			
 		}
 
-		public static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType,Version fileVersion)
+		public static List<byte[]> BuildFile(string path, FileDescriptorType fileDescriptorType)
 		{
+			string filename = System.IO.Path.GetFileNameWithoutExtension(path);
+			int index = filename.IndexOf("-") + 1;
+			int length = filename.Length - index;
+			string version = filename.Substring(index, length);
+			version = version.Replace('_', '.');
+			if (!(version.Contains(".")))
+			{
+				version = version + ".0";
+			}
+			Version fileVersion = new Version(version);
 			byte[] filebytes = File.ReadAllBytes(path);
-            uint fileLengh = (uint)filebytes.Length;
-            uint numberpackets = (fileLengh + 13) / 14;
-            Crc16 crc16 = new Crc16();
-            List<object> packets = new List<object>
-            {
-                new SendFileStruct
-                {
-                    FileLengh = fileLengh,
-                    FileType = fileDescriptorType,
-                    FilePayloadPackets = (ushort)numberpackets,
-                    Operation = FileOperationType.Open,
-                    VersionMayor = (byte)fileVersion.Major,
-                    VersionMinor = (byte)fileVersion.Minor,
-                    VersionRevision = (byte)fileVersion.Revision,
-                    VersionBuild = (byte)fileVersion.Build,
-                    CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
-				}
-			};
-			for (int i = 0; i < numberpackets; i++) {
-				packets.Add(new FileDataStruct
+			uint fileLengh = (uint)filebytes.Length;
+			uint numberpackets = (fileLengh + 13) / 14;
+			Crc16 crc16 = new Crc16();
+			List<byte[]> bytes = new List<byte[]>();
+			bytes.Add(BuildPacket(PacketType.SendFile, new SendFileStruct
+			{
+				FileLengh = fileLengh,
+				FileType = fileDescriptorType,
+				FilePayloadPackets = (ushort)numberpackets,
+				Operation = FileOperationType.Open,
+				VersionMayor = (byte)fileVersion.Major,
+				VersionMinor = (byte)fileVersion.Minor,
+				VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
+				VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
+				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+			}));
+
+			for (int i = 0; i < numberpackets; i++)
+			{
+				bytes.Add(BuildPacket(PacketType.FileData, new FileDataStruct
 				{
 					FilePayloadPacketNo = (ushort)(i + 1),
 					SequencialData = filebytes.Skip(14 * i).Take(14).ToArray()
-			});
+				}));
 			}
-			packets.Add(new SendFileStruct
+			bytes.Add(BuildPacket(PacketType.SendFile, new SendFileStruct
 			{
 				FileLengh = fileLengh,
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.Close,
-                VersionMayor = (byte)fileVersion.Major,
-                VersionMinor = (byte)fileVersion.Minor,
-                VersionRevision = (byte)fileVersion.Revision,
-                VersionBuild = (byte)fileVersion.Build,
-                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
-			});
-			packets.Add(new SendFileStruct
+				VersionMayor = (byte)fileVersion.Major,
+				VersionMinor = (byte)fileVersion.Minor,
+				VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
+				VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
+				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+			}));
+			bytes.Add(BuildPacket(PacketType.SendFile, new SendFileStruct
 			{
 				FileLengh = fileLengh,
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.Check,
-                VersionMayor = (byte)fileVersion.Major,
-                VersionMinor = (byte)fileVersion.Minor,
-                VersionRevision = (byte)fileVersion.Revision,
-                VersionBuild = (byte)fileVersion.Build,
-                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
-			});
-			packets.Add(new SendFileStruct
+				VersionMayor = (byte)fileVersion.Major,
+				VersionMinor = (byte)fileVersion.Minor,
+				VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
+				VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
+				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+			}));
+			bytes.Add(BuildPacket(PacketType.SendFile, new SendFileStruct
 			{
 				FileLengh = fileLengh,
 				FileType = fileDescriptorType,
 				FilePayloadPackets = (ushort)numberpackets,
 				Operation = FileOperationType.DoUpdate,
-                VersionMayor = (byte)fileVersion.Major,
-                VersionMinor = (byte)fileVersion.Minor,
-                VersionRevision = (byte)fileVersion.Revision,
-                VersionBuild = (byte)fileVersion.Build,
-                CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
-			});
-			List<byte[]> bytes = BuildListPacket(PacketType.SendFile, packets);
+				VersionMayor = (byte)fileVersion.Major,
+				VersionMinor = (byte)fileVersion.Minor,
+				VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
+				VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
+				CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+			}));
 			return bytes;
 
 		}

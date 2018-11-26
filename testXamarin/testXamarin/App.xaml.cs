@@ -23,9 +23,6 @@ namespace testXamarin
                 webSocket.StartCheckingConnectivity();
 
 			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
-			//Todo
-			SharedDownloadFileService s = new SharedDownloadFileService();
-			s.DownloadFile("/device/download?type=1&filename=mgaoffline1.ubx");
 
 			if (loginService.IsValidated())
 			{
