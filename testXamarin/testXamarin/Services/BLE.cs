@@ -401,16 +401,16 @@ namespace testXamarin.Services
 				BLEModels.GattCharacteristic gc = d.SendingGC;
 				foreach (byte[] bytes in listBytes) {
 					//or add to messages to send
-					await gc.DoWrite(bytes);
-					await SendMessage();
+					//await gc.DoWrite(bytes);
+					await SendMessageAsync(d, bytes);
 				}
 			}
 			Console.WriteLine($"file sent");
 		}
 
-		private async Task SendRequest(BLEModels.GattCharacteristic gc, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
+		private async Task SendRequest(BLEModels.ConnectedBLEDevice d, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
 		{
-			if (gc.Characteristic.CanWrite())
+			if (d.SendingGC.Characteristic.CanWrite())
 			{
 				foreach (BLEModels.Collar collar in b)
 				{
@@ -426,8 +426,8 @@ namespace testXamarin.Services
 					};
 					byte[] bytes = p.Serialize();
 					// or add to message to send
-					await gc.DoWrite(bytes);
-					await SendMessage();
+					//await gc.DoWrite(bytes);
+					await SendMessageAsync(d, bytes);
 				}
 			}
 		}
