@@ -412,7 +412,7 @@ namespace testXamarin.Services
 			{
 				await Task.Delay(bleActive * 1000);
 				CrossBleAdapter.Current.StopScan();
-				scanSubscribe.Dispose();
+				scanSubscribe?.Dispose();
 				MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 			});
 			Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
