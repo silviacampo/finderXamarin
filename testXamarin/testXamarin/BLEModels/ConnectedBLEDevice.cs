@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace testXamarin.BLEModels
 {
@@ -12,6 +13,8 @@ namespace testXamarin.BLEModels
 		public IDisposable WhendisconnectedSubscribe { get; set; }
 		public IDisposable WhenanycharacteristicdiscoveredSubscribe { get; set; }
 
+		public List<MessageToSend> MessagesToSend { get; set; }
+
 		public void Remove() {
 			WhenanycharacteristicdiscoveredSubscribe?.Dispose();
 			WhenconnectedSubscribe?.Dispose();
@@ -20,6 +23,15 @@ namespace testXamarin.BLEModels
 			    ReceivingGC.RegisterandnotifySubscribe?.Dispose();
             if (SendingGC != null)
                 SendingGC.RegisterandnotifySubscribe?.Dispose();
-		}
+		}		
+	}
+
+	public class MessageToSend {
+		public int MessageId { get; set; }		
+		public byte Command { get; set; }
+		public byte CollarNumber { get; set; }
+		public byte Return { get; set; }
+		public byte ExtendedData { get; set; }
+		public uint Index { get; set; }
 	}
 }

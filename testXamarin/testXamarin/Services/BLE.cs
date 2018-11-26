@@ -204,8 +204,7 @@ namespace testXamarin.Services
 					 Console.WriteLine($"Found sending characteristic {device.Name}");
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
-					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);
-						 await Sendtest(connectedDevice.SendingGC);
+					 Task.Run(async () => { await SendCollars(connectedDevice.SendingGC, collars);						 
 					 });
 				 }
 			 });
@@ -241,6 +240,14 @@ namespace testXamarin.Services
 				List<Tuple<string, string>>  values = pq.GetValues();
 				Console.WriteLine($"{pq.ToString()}");
 				byte addr = pq.GetCollar();
+				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge) {
+					var ba = devicesBLE.FirstOrDefault(b => b.Name == HWId);
+					if (ba != null)
+					{
+						//validate the ack received match a waiting packet
+						
+					}
+				}
 				if (addr == 0)
 				{
 					//base info
@@ -334,6 +341,7 @@ namespace testXamarin.Services
 				foreach (BLEModels.Collar collar in b)
 				{
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
+					//or add to messages to send
 					await gc.DoWrite(bytes);
 				}
 				Console.WriteLine($"Collars sent");
@@ -343,46 +351,16 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-            //TODO: set the correct version
 			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
 				foreach (byte[] bytes in listBytes) {
+					//or add to messages to send
 					await gc.DoWrite(bytes);
 				}
 			}
 			Console.WriteLine($"file sent");
-		}
-
-		private async Task Sendtest(BLEModels.GattCharacteristic gc)
-		{
-			if (gc.Characteristic.CanWrite())
-			{
-				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.ConnectionInfo)
-				{
-					Data = new BLEModels.Packet.CollarConnectedStruct
-					{
-						CollarNumber = 1,
-						//BatVoltage= 50,
-						//LoraRxPower= 30,
-						UnitId = 78,
-						//Latitude = 455130250,
-						//Longitude = -737208630,
-						//Epoch = (uint)(DateTime.Now.Ticks >> 10)
-					}
-				};
-				byte[] bytes = p.Serialize();
-				gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
-
-				//Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
-				//bool loop()
-				//{
-				//	gc.Characteristic.Write(bytes).Timeout(TimeSpan.FromSeconds(2)).Subscribe(observer => { });
-
-				//	return true;
-				//}
-			}
 		}
 
 		private async Task SendRequest(BLEModels.GattCharacteristic gc, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
@@ -402,6 +380,7 @@ namespace testXamarin.Services
 						}
 					};
 					byte[] bytes = p.Serialize();
+					// or add to message to send
 					await gc.DoWrite(bytes);
 				}
 			}
