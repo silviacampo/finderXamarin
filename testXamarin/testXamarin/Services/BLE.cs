@@ -3,6 +3,7 @@ using Plugin.BluetoothLE;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Text;
@@ -406,9 +407,9 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-			var index = (path.IndexOf("type") + 5);
-			var length = 1;
-			BLEModels.Packet.FileDescriptorType fileDescriptor = BLEModels.Packet.FileDescriptorType.CollarConfig; // (BLEModels.Packet.FileDescriptorType) byte.Parse(path.Substring(index, length));
+			string[] pathParts = path.Split(Path.PathSeparator);
+			var type = pathParts[pathParts.Length - 2];
+			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType) byte.Parse(type);
 
 			List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)

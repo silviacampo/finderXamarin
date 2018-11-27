@@ -24,6 +24,10 @@ namespace testXamarin
 
 			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
 
+			SharedDownloadFileService s = new SharedDownloadFileService();
+			s.DownloadFile("/device/download?type=1&filename=mgaoffline-18_11_25.ubx");
+
+
 			if (loginService.IsValidated())
 			{
 				MainPage = new NavigationPage(new ItemsPage());
