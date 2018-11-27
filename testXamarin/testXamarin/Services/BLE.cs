@@ -552,7 +552,7 @@ namespace testXamarin.Services
 				if (CrossBleAdapter.Current != null)
 				{
 					CrossBleAdapter.Current.StopScan();
-					scanSubscribe.Dispose();
+					scanSubscribe?.Dispose();
 					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
 					List<IDevice> devices = CrossBleAdapter.Current.GetConnectedDevices().ToList();
 					foreach (var device in devices)
@@ -583,7 +583,12 @@ namespace testXamarin.Services
 			}
 		}
 
-		public bool IsScanning()
+        public bool IsEnabled()
+        {
+            return CrossBleAdapter.Current.Status == AdapterStatus.PoweredOn;
+        }
+
+        public bool IsScanning()
 		{
 			return CrossBleAdapter.Current.IsScanning;
 		}

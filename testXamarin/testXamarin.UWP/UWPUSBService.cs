@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.IO.Ports;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.UWP;
@@ -121,11 +122,11 @@ namespace testXamarin.UWP
         private bool mustStop = false;
         public void Start()
         {
-            InitSerialPort();
+            Task.Run(async () => { await InitSerialPortAsync(); });
             Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
             bool loop()
             {
-                InitSerialPort();
+                Task.Run(async () => { await InitSerialPortAsync(); });
                 return !mustStop;
             }
 
@@ -211,20 +212,21 @@ namespace testXamarin.UWP
             Console.WriteLine("data '{0}' has been sent to serial port", input);
         }
 
-        private void InitSerialPort()
+        private async System.Threading.Tasks.Task InitSerialPortAsync()
         {
             string aqs = SerialDevice.GetDeviceSelector();
-            //var deviceCollection = await DeviceInformation.FindAllAsync(aqs);
-            //List<string> portNamesList = new List<string>();
-           // foreach (var item in deviceCollection)
-           // {
-            //    var serialDevice = await SerialDevice.FromIdAsync(item.Id);
-            //    var portName = serialDevice.PortName;
-           //     portNamesList.Add(portName);
-            //}
-
-            string[] ports = SerialPort.GetPortNames();
-            foreach (var p in ports.ToList())
+            var deviceCollection = await DeviceInformation.FindAllAsync(aqs);
+            List<string> portNamesList = new List<string>();
+            foreach (var item in deviceCollection)
+            {
+                var serialDevice = await SerialDevice.FromIdAsync(item.Id);
+                if (serialDevice != null)
+                { 
+                var portName = serialDevice.PortName;
+                portNamesList.Add(portName);
+                }
+            }
+            foreach (var p in portNamesList)
             {
                 if (devicesUSB.FirstOrDefault(d => d.PortName == p) == null)
                 {

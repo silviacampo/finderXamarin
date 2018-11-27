@@ -10,5 +10,6 @@ namespace testXamarin.Services
 		void Stop();
 		void WSSConnected(bool v);
 		bool IsScanning();
+        bool IsEnabled();
 	}
 }

@@ -210,7 +210,11 @@ namespace testXamarin.ViewModels
         {
             if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
             {
+                if (_bleService.IsEnabled())
                 BLEStatus = _bleService.IsScanning() ? bleScanningIcon : bleNotScanningIcon;
+                else
+                    BLEStatus = bleStopIcon;
+
             }
             else
             {
