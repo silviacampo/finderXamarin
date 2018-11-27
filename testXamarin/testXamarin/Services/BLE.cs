@@ -385,7 +385,7 @@ namespace testXamarin.Services
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
 					//or add to messages to send
 					//await device.SendingGC.DoWrite(bytes);
-					await SendMessageAsync(device, bytes);
+					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber,0);
 				}
 				Console.WriteLine($"Collars sent");
 			}
@@ -394,14 +394,18 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-			List<byte[]> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
+            var index = (path.IndexOf("type") + 5);
+            var length = 1;
+            BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType) byte.Parse(path.Substring(index, length));
+
+            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
-				foreach (byte[] bytes in listBytes) {
+				foreach (BLEModels.MessageToSend msg in listBytes) {
 					//or add to messages to send
 					//await gc.DoWrite(bytes);
-					await SendMessageAsync(d, bytes);
+					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
 				}
 			}
 			Console.WriteLine($"file sent");
@@ -424,16 +428,23 @@ namespace testXamarin.Services
 						}
 					};
 					byte[] bytes = p.Serialize();
-					// or add to message to send
-					//await gc.DoWrite(bytes);
-					await SendMessageAsync(d, bytes);
+					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber,0);
 				}
 			}
 		}
 
-		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes)
+		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
 		{
-			await device.SendingGC.DoWrite(bytes);
+            device.MessagesToSend.Add(new BLEModels.MessageToSend()
+            {
+                MessageId = device.MessagesToSend.Count + 1,
+                Bytes = bytes,
+                Command = (byte)command,
+                CollarNumber = collarnumber,
+                Index = index
+            });
+            if (device.MessagesToSend.Count == 1)
+            await device.SendingGC.DoWrite(bytes);
 		}
 
 		private int bleActive = 60;
@@ -497,7 +508,8 @@ namespace testXamarin.Services
 
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
-												Name = device.Name
+												Name = device.Name,
+                                                MessagesToSend = new List<BLEModels.MessageToSend>()
 											};
 											devicesBLE.Add(connectedDevice);
 

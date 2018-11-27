@@ -153,10 +153,14 @@ namespace testXamarin.WPF
 		private void SendDownloadFile(string path)
 		{
 			Console.WriteLine($"Sending gps file");
-			List<byte[]> bytes = BLEModels.Packet.PacketHelper.BuildFile(path, BLEModels.Packet.FileDescriptorType.GpsUpdate);
-			foreach (ConnectedUSBDevice d in devicesUSB)
+            var index = (path.IndexOf("type") + 5);
+            var length = 1;
+            BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(path.Substring(index, length));
+
+            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+            foreach (ConnectedUSBDevice d in devicesUSB)
 			{	
-				SendDataAsync(d.SerialPort, d.Semaphore, bytes);
+				SendDataAsync(d.SerialPort, d.Semaphore, listBytes.Select(b=>b.Bytes).ToList());
 			}
 			Console.WriteLine($"GPS file sent");
 		}
