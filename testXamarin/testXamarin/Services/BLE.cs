@@ -207,8 +207,17 @@ namespace testXamarin.Services
 					 Console.WriteLine($"Found sending characteristic {device.Name}");
 					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					 ListenReception(connectedDevice.SendingGC, device.Name);
-					 Task.Run(async () => { await SendCollars(connectedDevice, collars);						 
-					 });
+                     if (connectedDevice.MessagesToSend.Count > 0) {
+                         Task.Run(async () => {
+                             await connectedDevice.SendingGC.DoWrite(connectedDevice.MessagesToSend[0].Bytes);
+                             await SendCollars(connectedDevice, collars);
+                         });
+                     }
+                     else {
+                         Task.Run(async () => {
+                             await SendCollars(connectedDevice, collars);
+                         });
+                     }                  
 				 }
 			 });
 		}
