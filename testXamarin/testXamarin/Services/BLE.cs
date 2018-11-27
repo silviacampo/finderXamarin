@@ -268,6 +268,7 @@ namespace testXamarin.Services
 								msg.ExtendedData == byte.Parse(values.First(v => v.Item1 == "ExtendedData").Item2) &&
 								msg.Index == uint.Parse(values.First(v => v.Item1 == "Index").Item2))
 							{
+								Console.WriteLine($"ack message {msg.MessageId} received");
 
 								if (msg.Return != 0 && byte.Parse(values.First(v => v.Item1 == "Return").Item2) != 0)
 								{
@@ -275,7 +276,10 @@ namespace testXamarin.Services
 									//m.MessageId +1
 									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
 									if (nextMsg != null)
-										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+										Task.Run(async () => {
+											await ba.SendingGC.DoWrite(nextMsg.Bytes);
+											Console.WriteLine($"message {nextMsg.MessageId} sent");
+										});
 									break;
 								}
 
@@ -286,13 +290,19 @@ namespace testXamarin.Services
 									//m.MessageId +1
 									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
 									if (nextMsg != null)
-										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+										Task.Run(async () => {
+											await ba.SendingGC.DoWrite(nextMsg.Bytes);
+											Console.WriteLine($"message {nextMsg.MessageId} sent");
+										});
 
 								}
 								else
 								{
 									//signal to reexecute
-									Task.Run(async () => { await ba.SendingGC.DoWrite(msg.Bytes); });
+									Task.Run(async () => {
+										await ba.SendingGC.DoWrite(msg.Bytes);
+										Console.WriteLine($"message {msg.MessageId} sent");
+									});
 								}
 								break;
 							}
@@ -407,7 +417,7 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-			string[] pathParts = path.Split(Path.PathSeparator);
+			string[] pathParts = path.Split('/');
 			var type = pathParts[pathParts.Length - 2];
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType) byte.Parse(type);
 
@@ -457,8 +467,12 @@ namespace testXamarin.Services
 				CollarNumber = collarnumber,
 				Index = index
 			});
+			Console.WriteLine($"message {device.MessagesToSend.Count} queued");
 			if (device.MessagesToSend.Count == 1)
+			{
 				await device.SendingGC.DoWrite(bytes);
+				Console.WriteLine($"message {device.MessagesToSend.Count} sent");
+			}
 		}
 
 		private int bleActive = 60;
