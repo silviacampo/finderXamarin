@@ -396,7 +396,7 @@ namespace testXamarin.Services
 			Console.WriteLine($"Sending file");
             var index = (path.IndexOf("type") + 5);
             var length = 1;
-            BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType) byte.Parse(path.Substring(index, length));
+            BLEModels.Packet.FileDescriptorType fileDescriptor = BLEModels.Packet.FileDescriptorType.CollarConfig; // (BLEModels.Packet.FileDescriptorType) byte.Parse(path.Substring(index, length));
 
             List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
