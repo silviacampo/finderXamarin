@@ -4,7 +4,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	class SharedDownloadFileService: IDownloadFileService
+	class SharedDownloadFileService : IDownloadFileService
 	{
 		public string DownloadFile(string serverurl)
 		{
@@ -24,11 +24,12 @@ namespace testXamarin.Services
 				{
 					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
 				}
-				else if (Device.RuntimePlatform == "WPF") {
+				else if (Device.RuntimePlatform == "WPF")
+				{
 					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
 				}
 				else if (Device.RuntimePlatform == Device.iOS)
-				{					
+				{
 					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), filename);
 				}
 				else if (Device.RuntimePlatform == Device.macOS)
@@ -40,10 +41,11 @@ namespace testXamarin.Services
 				webClient.DownloadFile(GlobalService.domainURL + serverurl, path);
 				return path;
 			}
-			catch (Exception ex) {
+			catch (Exception ex)
+			{
 				var test = ex.Message;
 				return "";
 			}
 		}
-    }
+	}
 }
