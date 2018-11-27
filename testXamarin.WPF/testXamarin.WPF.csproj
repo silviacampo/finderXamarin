@@ -195,11 +195,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="xamarin_logocopy.png">
+    <Content Include="save.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="save.png" />
-    <Content Include="settings.png" />
+    <Content Include="settings.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="unlink.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
@@ -211,10 +212,18 @@
     <Content Include="info.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
-    <Content Include="bluetooth.png" />
-    <Content Include="bluetoothdisabled.png" />
-    <Content Include="bluetoothsearching.png" />
-    <Content Include="close.png" />
+    <Content Include="bluetooth.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="bluetoothdisabled.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="bluetoothsearching.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="close.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="icon.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
