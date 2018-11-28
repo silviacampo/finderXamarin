@@ -196,7 +196,7 @@ namespace testXamarin.Services
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
 												Name = device.Name,
-												MessagesToSend = new List<BLEModels.MessageToSend>()
+												MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 											};
 											devicesBLE.Add(connectedDevice);
 

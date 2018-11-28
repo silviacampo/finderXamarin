@@ -35,7 +35,7 @@ namespace testXamarin.BLEModels.Packet
 
 		}
 
-		public static List<MessageToSend> BuildFile(string path, FileDescriptorType fileDescriptorType)
+		public static List<MessageToBase> BuildFile(string path, FileDescriptorType fileDescriptorType)
 		{
 			string filename = System.IO.Path.GetFileNameWithoutExtension(path);
 			int index = filename.IndexOf("-") + 1;
@@ -51,9 +51,9 @@ namespace testXamarin.BLEModels.Packet
 			uint fileLengh = (uint)filebytes.Length;
 			uint numberpackets = (fileLengh + 13) / 14;
 			Crc16 crc16 = new Crc16();
-			List<MessageToSend> msgs = new List<MessageToSend>
+			List<MessageToBase> msgs = new List<MessageToBase>
 			{
-				new MessageToSend()
+				new MessageToBase()
 				{
 					Command = (byte)PacketType.SendFile,
 					Index = 0, // 1,
@@ -76,7 +76,7 @@ namespace testXamarin.BLEModels.Packet
 
 			for (int i = 0; i < numberpackets; i++)
 			{
-				msgs.Add(new MessageToSend()
+				msgs.Add(new MessageToBase()
 				{
 					Command = (byte)PacketType.FileData,
 					Index = (uint)(i + 1), //2),
@@ -88,7 +88,7 @@ namespace testXamarin.BLEModels.Packet
 					})
 				});
 			}
-			msgs.Add(new MessageToSend()
+			msgs.Add(new MessageToBase()
 			{
 				Command = (byte)PacketType.SendFile,
 				Index = 0, //numberpackets + 2,
@@ -107,7 +107,7 @@ namespace testXamarin.BLEModels.Packet
 					CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 				})
 			});
-			msgs.Add(new MessageToSend()
+			msgs.Add(new MessageToBase()
 			{
 				Command = (byte)PacketType.SendFile,
 				Index = 0, //numberpackets + 3,
@@ -126,7 +126,7 @@ namespace testXamarin.BLEModels.Packet
 					CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
 				})
 			});
-			msgs.Add(new MessageToSend()
+			msgs.Add(new MessageToBase()
 			{
 				Command = (byte)PacketType.SendFile,
 				Index = 0, //numberpackets + 4,

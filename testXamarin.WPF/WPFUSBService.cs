@@ -12,7 +12,7 @@ using Xamarin.Forms;
 [assembly: Dependency(typeof(WPFUSBService))]
 namespace testXamarin.WPF
 {
-	public class WPFUSBService : IUSBService
+	public partial class WPFUSBService : IUSBService
 	{
 		public static List<BLEModels.Base> bases;
 		public static List<BLEModels.Collar> collars;
@@ -126,85 +126,6 @@ namespace testXamarin.WPF
 				InitSerialPort();
 				return !mustStop;
 			}
-
-
-			//Console.WriteLine("Send data:");
-			//string input = string.Empty;
-			//while (input != "exit")
-			//{
-			//Thread.Sleep(3000);
-
-			//input = "~";
-			//SendData(input);
-			//}
-		}
-
-		private void SendCollars(List<BLEModels.Collar> b, ConnectedUSBDevice device)
-		{
-			Console.WriteLine($"Sending collars");
-			foreach (BLEModels.Collar collar in b)
-			{
-				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
-				SendData(device.SerialPort, bytes);
-			}
-			Console.WriteLine($"Collars sent");
-		}
-
-		private void SendDownloadFile(string path)
-		{
-			Console.WriteLine($"Sending gps file");
-            var index = (path.IndexOf("type") + 5);
-            var length = 1;
-            BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(path.Substring(index, length));
-
-            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
-            foreach (ConnectedUSBDevice d in devicesUSB)
-			{	
-				SendDataAsync(d.SerialPort, d.Semaphore, listBytes.Select(b=>b.Bytes).ToList());
-			}
-			Console.WriteLine($"GPS file sent");
-		}
-
-		private async void SendDataAsync(SerialPort serialPort, SemaphoreSlim semaphore, List<byte[]> input)
-		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-			foreach (byte[] b in input)
-			{
-				try
-				{
-					await semaphore.WaitAsync();
-					int offset = 0;
-					int count = b.Length;
-					serialPort.Write(b, offset, count);
-					Console.WriteLine("data '{0}' has been sent to serial port", input);
-				}
-				catch (Exception ex) {
-					var test = ex.Message;
-				}
-				finally {
-					semaphore.Release();
-				}			
-			}
-		}
-
-		private void SendData(SerialPort serialPort, byte[] input)
-		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-			int offset = 0;
-			int count = input.Length;
-			serialPort.Write(input, offset, count);
-			Console.WriteLine("data '{0}' has been sent to serial port", input);
-		}
-
-		private void SendData(SerialPort serialPort, string input)
-		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-
-			serialPort.Write(input);
-			Console.WriteLine("data '{0}' has been sent to serial port", input);
 		}
 
 		private void InitSerialPort()
@@ -233,40 +154,6 @@ namespace testXamarin.WPF
 			}
 		}
 
-		private void SendGetName(ConnectedUSBDevice device)
-		{
-			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0);
-			SendData(device.SerialPort, bytes);
-		}
-
-		private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
-		{
-			SerialPort sp = (SerialPort)sender;
-			int size = sp.BytesToRead;
-			var bytes = new byte[size];
-			sp.Read(bytes, 0, bytes.Length);
-			var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
-			List<Tuple<string, string>> values = pq.GetValues();
-			byte addr = pq.GetCollar();
-			if (addr == 0)
-			{
-				//base info
-				switch ((byte)pq.Header.Command)
-				{
-					case (byte)BLEModels.Packet.PacketType.UnitName:
-						string name = values.First(v => v.Item1 == "Name").Item2.Trim(new char[] { (char)0 }); ;
-						var b = bases.FirstOrDefault(c => c.HWId == name);
-						if (b != null) {
-							var p = devicesUSB.FirstOrDefault(v => v.PortName == sp.PortName);
-							p.HWId = b.HWId;
-							SendCollars(collars, p);
-						}
-						break;
-					default:
-						break;
-				}
-			}
-		}
 
 		public void Stop()
 		{
@@ -276,13 +163,4 @@ namespace testXamarin.WPF
 			}
 		}
 	}
-
-	public class ConnectedUSBDevice
-	{
-		public string HWId { get; set; }
-		public string PortName { get; set; }
-		public SerialPort SerialPort { get; set; }
-		public SemaphoreSlim Semaphore = new SemaphoreSlim(1, 1);
-	}
-
 }

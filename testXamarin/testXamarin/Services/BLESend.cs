@@ -30,11 +30,11 @@ namespace testXamarin.Services
 			var type = pathParts[pathParts.Length - 2];
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
-			List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+			List< BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
-				foreach (BLEModels.MessageToSend msg in listBytes)
+				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
 					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
 				}
@@ -66,7 +66,7 @@ namespace testXamarin.Services
 
 		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
 		{
-			device.MessagesToSend.Add(new BLEModels.MessageToSend()
+			device.MessagesToSend.Add(new BLEModels.Packet.MessageToBase()
 			{
 				MessageId = device.MessagesToSend.Count + 1,
 				Bytes = bytes,
