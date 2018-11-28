@@ -3,6 +3,7 @@ using Plugin.BluetoothLE;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
 using System.Reactive.Linq;
 using System.Text;
@@ -156,70 +157,72 @@ namespace testXamarin.Services
 		private void AttachHandlers(IDevice device, BLEModels.ConnectedBLEDevice connectedDevice)
 		{
 			connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
-			 {
-				 Console.WriteLine($"Connected {obs.Name}");
-				 var b = bases.Find(c => c.HWId == obs.Name);
-				 b.IsConnected = true;
-				 BaseStatus bs = new BaseStatus
-				 {
-					 BaseNumber = b.BaseNumber,
-					 IsConnected = b.IsConnected,
-					 ConnectedTo = "Me",
-					 IsCharging = false,
-					 IsPlugged = false,
-					 Battery = 0,
-					 HasBattery = false,
-					 Radio = 0
-				 };
-				 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
-			 });
+			{
+				Console.WriteLine($"Connected {obs.Name}");
+				var b = bases.Find(c => c.HWId == obs.Name);
+				b.IsConnected = true;
+				BaseStatus bs = new BaseStatus
+				{
+					BaseNumber = b.BaseNumber,
+					IsConnected = b.IsConnected,
+					ConnectedTo = "Me",
+					IsCharging = false,
+					IsPlugged = false,
+					Battery = 0,
+					HasBattery = false,
+					Radio = 0
+				};
+				MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+			});
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
-			 {
-				 Console.WriteLine($"Disconnected {obs.Name}");
-				 var b1 = bases.Find(c => c.HWId == obs.Name);
-				 b1.IsConnected = false;
-				 BaseStatus bst = new BaseStatus
-				 {
-					 BaseNumber = b1.BaseNumber,
-					 IsConnected = b1.IsConnected,
-					 ConnectedTo = string.Empty,
-					 IsCharging = false,
-					 IsPlugged = false,
-					 Battery = 0,
-					 HasBattery = false,
-					 Radio = 0
-				 };
-				 MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
-			 });
+			{
+				Console.WriteLine($"Disconnected {obs.Name}");
+				var b1 = bases.Find(c => c.HWId == obs.Name);
+				b1.IsConnected = false;
+				BaseStatus bst = new BaseStatus
+				{
+					BaseNumber = b1.BaseNumber,
+					IsConnected = b1.IsConnected,
+					ConnectedTo = string.Empty,
+					IsCharging = false,
+					IsPlugged = false,
+					Battery = 0,
+					HasBattery = false,
+					Radio = 0
+				};
+				MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
+			});
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
-			 {
-				 Console.WriteLine($"Found characteristic {device.Name}");
-				 if (characteristic.Uuid.ToString() == receivingCharacteristic)
-				 {
-					 Console.WriteLine($"Found receiving characteristic {device.Name}");
-					 connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
-					 Listen(connectedDevice.ReceivingGC, device.Name);
-				 }
-				 if (characteristic.Uuid.ToString() == sendingCharacteristic)
-				 {
-					 Console.WriteLine($"Found sending characteristic {device.Name}");
-					 connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
-					 ListenReception(connectedDevice.SendingGC, device.Name);
-                     if (connectedDevice.MessagesToSend.Count > 0) {
-                         Task.Run(async () => {
-                             await connectedDevice.SendingGC.DoWrite(connectedDevice.MessagesToSend[0].Bytes);
-                             await SendCollars(connectedDevice, collars);
-                         });
-                     }
-                     else {
-                         Task.Run(async () => {
-                             await SendCollars(connectedDevice, collars);
-                         });
-                     }                  
-				 }
-			 });
+			{
+				Console.WriteLine($"Found characteristic {device.Name}");
+				if (characteristic.Uuid.ToString() == receivingCharacteristic)
+				{
+					Console.WriteLine($"Found receiving characteristic {device.Name}");
+					connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
+					Listen(connectedDevice.ReceivingGC, device.Name);
+				}
+				if (characteristic.Uuid.ToString() == sendingCharacteristic)
+				{
+					Console.WriteLine($"Found sending characteristic {device.Name}");
+					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
+					ListenReception(connectedDevice.SendingGC, device.Name);
+					if (connectedDevice.MessagesToSend.Count > 0)
+					{
+						Task.Run(async () => {
+							await connectedDevice.SendingGC.DoWrite(connectedDevice.MessagesToSend[0].Bytes);
+							await SendCollars(connectedDevice, collars);
+						});
+					}
+					else
+					{
+						Task.Run(async () => {
+							await SendCollars(connectedDevice, collars);
+						});
+					}
+				}
+			});
 		}
 
 		private void Listen(BLEModels.GattCharacteristic gc, string HWId)
@@ -234,15 +237,15 @@ namespace testXamarin.Services
 			}
 		}
 
-        public static DateTime UnixTimestampToDateTime(string time)
-        {
-            double unixTime = double.Parse(time);
-            DateTime unixStart = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
-            long unixTimeStampInTicks = (long)(unixTime * TimeSpan.TicksPerSecond);
-            return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
-        }
+		public static DateTime UnixTimestampToDateTime(string time)
+		{
+			double unixTime = double.Parse(time);
+			DateTime unixStart = new DateTime(1970, 1, 1, 0, 0, 0, 0, System.DateTimeKind.Utc);
+			long unixTimeStampInTicks = (long)(unixTime * TimeSpan.TicksPerSecond);
+			return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
+		}
 
-        private void HandleMessages(byte[] data, string HWId)
+		private void HandleMessages(byte[] data, string HWId)
 		{
 			try
 			{
@@ -264,6 +267,7 @@ namespace testXamarin.Services
 								msg.ExtendedData == byte.Parse(values.First(v => v.Item1 == "ExtendedData").Item2) &&
 								msg.Index == uint.Parse(values.First(v => v.Item1 == "Index").Item2))
 							{
+								Console.WriteLine($"ack message {msg.MessageId} received");
 
 								if (msg.Return != 0 && byte.Parse(values.First(v => v.Item1 == "Return").Item2) != 0)
 								{
@@ -271,7 +275,10 @@ namespace testXamarin.Services
 									//m.MessageId +1
 									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
 									if (nextMsg != null)
-										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+										Task.Run(async () => {
+											await ba.SendingGC.DoWrite(nextMsg.Bytes);
+											Console.WriteLine($"message {nextMsg.MessageId} sent");
+										});
 									break;
 								}
 
@@ -282,13 +289,19 @@ namespace testXamarin.Services
 									//m.MessageId +1
 									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
 									if (nextMsg != null)
-										Task.Run(async () => { await ba.SendingGC.DoWrite(nextMsg.Bytes); });
+										Task.Run(async () => {
+											await ba.SendingGC.DoWrite(nextMsg.Bytes);
+											Console.WriteLine($"message {nextMsg.MessageId} sent");
+										});
 
 								}
 								else
 								{
 									//signal to reexecute
-									Task.Run(async () => { await ba.SendingGC.DoWrite(msg.Bytes); });
+									Task.Run(async () => {
+										await ba.SendingGC.DoWrite(msg.Bytes);
+										Console.WriteLine($"message {msg.MessageId} sent");
+									});
 								}
 								break;
 							}
@@ -390,11 +403,11 @@ namespace testXamarin.Services
 			{
 				Console.WriteLine($"Sending collars");
 				foreach (BLEModels.Collar collar in b)
-				{					
+				{
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
 					//or add to messages to send
 					//await device.SendingGC.DoWrite(bytes);
-					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber,0);
+					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0);
 				}
 				Console.WriteLine($"Collars sent");
 			}
@@ -403,15 +416,16 @@ namespace testXamarin.Services
 		private async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-            var index = (path.IndexOf("type") + 5);
-            var length = 1;
-            BLEModels.Packet.FileDescriptorType fileDescriptor = BLEModels.Packet.FileDescriptorType.CollarConfig; // (BLEModels.Packet.FileDescriptorType) byte.Parse(path.Substring(index, length));
+			string[] pathParts = path.Split('/');
+			var type = pathParts[pathParts.Length - 2];
+			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType) byte.Parse(type);
 
-            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+			List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (BLEModels.ConnectedBLEDevice d in devicesBLE)
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
-				foreach (BLEModels.MessageToSend msg in listBytes) {
+				foreach (BLEModels.MessageToSend msg in listBytes)
+				{
 					//or add to messages to send
 					//await gc.DoWrite(bytes);
 					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
@@ -437,23 +451,27 @@ namespace testXamarin.Services
 						}
 					};
 					byte[] bytes = p.Serialize();
-					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber,0);
+					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber, 0);
 				}
 			}
 		}
 
 		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
 		{
-            device.MessagesToSend.Add(new BLEModels.MessageToSend()
-            {
-                MessageId = device.MessagesToSend.Count + 1,
-                Bytes = bytes,
-                Command = (byte)command,
-                CollarNumber = collarnumber,
-                Index = index
-            });
-            if (device.MessagesToSend.Count == 1)
-            await device.SendingGC.DoWrite(bytes);
+			device.MessagesToSend.Add(new BLEModels.MessageToSend()
+			{
+				MessageId = device.MessagesToSend.Count + 1,
+				Bytes = bytes,
+				Command = (byte)command,
+				CollarNumber = collarnumber,
+				Index = index
+			});
+			Console.WriteLine($"message {device.MessagesToSend.Count} queued");
+			if (device.MessagesToSend.Count == 1)
+			{
+				await device.SendingGC.DoWrite(bytes);
+				Console.WriteLine($"message {device.MessagesToSend.Count} sent");
+			}
 		}
 
 		private int bleActive = 60;
@@ -518,7 +536,7 @@ namespace testXamarin.Services
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
 												Name = device.Name,
-                                                MessagesToSend = new List<BLEModels.MessageToSend>()
+												MessagesToSend = new List<BLEModels.MessageToSend>()
 											};
 											devicesBLE.Add(connectedDevice);
 
@@ -592,10 +610,10 @@ namespace testXamarin.Services
 			}
 		}
 
-        public bool IsEnabled()
-        {
-            return CrossBleAdapter.Current.Status == AdapterStatus.PoweredOn;
-        }
+		public bool IsEnabled()
+		{
+			return CrossBleAdapter.Current.Status == AdapterStatus.PoweredOn;
+		}
 
         public bool IsScanning()
 		{

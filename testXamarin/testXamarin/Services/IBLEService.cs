@@ -4,12 +4,12 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    public interface IBLEService
-    {
+	public interface IBLEService
+	{
 		void Start();
 		void Stop();
 		void WSSConnected(bool v);
 		bool IsScanning();
-        bool IsEnabled();
+		bool IsEnabled();
 	}
 }
