@@ -14,7 +14,9 @@
     <ContentPage.Content>
         <StackLayout>
             <Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />
-            <Label Text="&#xf015;" 
+			<Image Source="info.png" BackgroundColor="SkyBlue"           
+           HorizontalOptions="Fill"  HeightRequest="40"  ></Image>
+			<Label Text="&#xf015;" 
            FontSize="Large"
            TextColor="White"
            BackgroundColor="SkyBlue"
