@@ -135,7 +135,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="ConnectedUSBDevice.cs" />
-    <Compile Include="WPFUSBService.Receive.cs" />
+    <Compile Include="WPFUSBService.Listen.cs" />
     <Compile Include="WPFUSBService.Send.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
