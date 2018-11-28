@@ -21,7 +21,7 @@ namespace testXamarin.ViewModels
 
 
 		Command<string> sendMessageCommand;
-		ObservableCollection<WSMessage> messages;
+		readonly ObservableCollection<WSMessage> messages;
 		string messageText;
 
 

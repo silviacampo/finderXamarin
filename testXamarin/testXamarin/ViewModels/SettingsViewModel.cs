@@ -11,7 +11,8 @@ namespace testXamarin.ViewModels
 		//public ICommand SubmitCommand { protected set; get; }
 
 		public User User { get; set; }
-		string oldUsername;
+
+		readonly string oldUsername;
 		ILoginService _loginService;
 		IBLEService _bleService;
 		IWebSocketService _webSocket;
