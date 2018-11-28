@@ -4,7 +4,7 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-	public interface IBLEService
+	public interface IBLEService: IBaseComService
 	{
 		void Start();
 		void Stop();

@@ -124,7 +124,7 @@ namespace testXamarin.Services
 									Battery = 0,
 									Radio = 0
 								};
-								MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
+								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
 								break;
 							case (byte)BLEModels.Packet.PacketType.CollarStatus:
 								string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
@@ -142,7 +142,7 @@ namespace testXamarin.Services
 									Battery = 0,
 									Radio = co.Radio
 								};
-								MessagingCenter.Send<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
+								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
 								break;
 							case (byte)BLEModels.Packet.PacketType.GpsPoint:
 								GPSPoint point = new GPSPoint
@@ -152,7 +152,7 @@ namespace testXamarin.Services
 									Latitude = double.Parse(values.First(v => v.Item1 == "Latitude").Item2) / 10000000f,
 									Longitude = double.Parse(values.First(v => v.Item1 == "Longitude").Item2) / 10000000f
 								};
-								MessagingCenter.Send<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
+								MessagingCenter.Send<IBaseComService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), point);
 								break;
 							default:
 								break;

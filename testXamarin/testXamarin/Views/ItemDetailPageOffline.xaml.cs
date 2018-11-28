@@ -36,7 +36,7 @@ namespace testXamarin.Views
 				});
 			});
 
-			MessagingCenter.Subscribe<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<IBaseComService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, e) =>
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{

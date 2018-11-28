@@ -33,20 +33,20 @@ namespace testXamarin.Services
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
 
-				MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+				MessagingCenter.Subscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 				{
 					SendBaseStatus(item);
 				});
 
-				MessagingCenter.Subscribe<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+				MessagingCenter.Subscribe<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
 				{
 					SendDiscoverBases(item);
 				});
-				MessagingCenter.Subscribe<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (s, item) =>
+				MessagingCenter.Subscribe<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (s, item) =>
 				{
 					SendCollarStatus(item);
 				});
-				MessagingCenter.Subscribe<IBLEService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, item) =>
+				MessagingCenter.Subscribe<IBaseComService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString(), (s, item) =>
 				{
 					SendCollarGPS(item);
 				});

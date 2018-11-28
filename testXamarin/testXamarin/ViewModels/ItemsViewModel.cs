@@ -159,7 +159,7 @@ namespace testXamarin.ViewModels
                 Collars.Remove(found);
             });
 
-            MessagingCenter.Subscribe<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+            MessagingCenter.Subscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
             {
                 BaseStatus bc = item as BaseStatus;
                 var found = Bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
@@ -176,7 +176,7 @@ namespace testXamarin.ViewModels
                 VibrationService.Vibrate();
             });
 
-            MessagingCenter.Subscribe<IBLEService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, bc) =>
+            MessagingCenter.Subscribe<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, bc) =>
             {
                 CollarStatus b = bc as CollarStatus;
                 var found = Collars.FirstOrDefault(x => x.CollarNumber == bc.CollarNumber);

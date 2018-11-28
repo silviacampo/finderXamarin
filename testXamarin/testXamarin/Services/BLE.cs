@@ -314,7 +314,7 @@ namespace testXamarin.Services
 					HasBattery = false,
 					Radio = 0
 				};
-				MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+				MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
 			});
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
@@ -333,7 +333,7 @@ namespace testXamarin.Services
 					HasBattery = false,
 					Radio = 0
 				};
-				MessagingCenter.Send<IBLEService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
+				MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
 			});
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
@@ -382,7 +382,7 @@ namespace testXamarin.Services
 		private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
 		{
 			Console.WriteLine($"discover devices change {devicesBLE.Count()}");
-			MessagingCenter.Send<IBLEService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d => d.Name).ToList());
+			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d => d.Name).ToList());
 		}
 		IDisposable whenstatuschangedSubscribe;
 	}
