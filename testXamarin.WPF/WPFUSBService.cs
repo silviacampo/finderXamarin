@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.IO.Ports;
 using System.Linq;
 using System.Threading;
@@ -20,13 +21,17 @@ namespace testXamarin.WPF
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 
-        public WPFUSBService()
+		private int USBWait = 60;
+		private bool mustStop = false;
+
+		public WPFUSBService()
         {
             if (devicesUSB == null)
             {
                 devicesUSB = new ObservableCollection<ConnectedUSBDevice>();
+				devicesUSB.CollectionChanged += DevicesUSB_CollectionChanged;
 
-                MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+				MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
                 {
                     bases = new List<BLEModels.Base>();
                     foreach (Base mb in items)
@@ -91,6 +96,12 @@ namespace testXamarin.WPF
 				});
 			}
 		}
+
+		private void DevicesUSB_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
+		{
+			throw new NotImplementedException();
+		}
+
 		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
             _baseDataStore = baseDataStore;
@@ -115,8 +126,6 @@ namespace testXamarin.WPF
 			}
 		}
 
-		private int USBWait = 60;
-		private bool mustStop = false;
 		public void Start()
 		{
 			InitSerialPort();
@@ -143,13 +152,20 @@ namespace testXamarin.WPF
 							Handshake = Handshake.None,
 							ReadTimeout = 500,
 							WriteTimeout = 500
-						}
+						},
+						Semaphore = new SemaphoreSlim(1, 1),
+						MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 					};
 
 					device.SerialPort.DataReceived += SerialPortDataReceived;
 					device.SerialPort.Open();
 					devicesUSB.Add(device);
 					SendGetName(device);
+				}
+			}
+			foreach (var d in devicesUSB) {
+				if (!ports.Contains(d.PortName)) {
+					devicesUSB.Remove(d);
 				}
 			}
 		}
