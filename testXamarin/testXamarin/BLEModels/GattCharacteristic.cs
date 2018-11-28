@@ -40,7 +40,6 @@ namespace testXamarin.BLEModels
 				}
 		}
 
-
 		string myvalue;
 		void SaveReadValue(CharacteristicGattResult result, bool fromUtf8)
 		{
@@ -73,23 +72,5 @@ namespace testXamarin.BLEModels
 			private set => this.notifying = value;
 		}
 		public IDisposable RegisterandnotifySubscribe { get; set; }
-
-		public async void ToggleNotify()
-		{
-			if (this.Characteristic.IsNotifying)
-			{
-				this.watcher?.Dispose();
-				this.IsNotifying = false;
-			}
-			else
-			{
-				this.IsNotifying = true;
-				this.watcher = this.Characteristic
-					.RegisterAndNotify()
-					.Subscribe(
-						x => SaveReadValue(x, true)
-					);
-			}
-		}
 	}
 }

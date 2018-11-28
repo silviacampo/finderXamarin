@@ -58,6 +58,8 @@ namespace testXamarin.Services
 
 								if (msg.Return != 0 && byte.Parse(values.First(v => v.Item1 == "Return").Item2) != 0)
 								{
+									ba.MessagesToSend.Remove(msg);
+									Console.WriteLine($"message {msg.MessageId} dump");
 									//signal to execute the next
 									//m.MessageId +1
 									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
