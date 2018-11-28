@@ -22,12 +22,14 @@ namespace testXamarin.BLEModels.Packet
 			return bytes;
 		}
 
-		public static byte[] BuildQuery(PacketType type, byte collarNumber)
+		public static byte[] BuildQuery(PacketType type, byte collarNumber, byte param1, byte param2)
 		{
 			object data = new BLEModels.Packet.QueryStruct
 			{
 				CollarNumber = collarNumber,
-				Command = (byte)type
+				Command = (byte)type,
+				Param1 = param1,
+				Param2 = param2
 			};
 
 			byte[] bytes = BuildPacket(PacketType.Query, data);

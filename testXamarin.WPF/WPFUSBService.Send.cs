@@ -13,8 +13,17 @@ namespace testXamarin.WPF
 	{
 		private void SendGetName(ConnectedUSBDevice device)
 		{
-			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0);
-			SendData(device.SerialPort, bytes);
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+			SendMessage(device, bytes, BLEModels.Packet.PacketType.UnitName, 0, 0);
+		}
+
+		private void SendRequest(ConnectedUSBDevice device, List<BLEModels.Collar> c, byte command, byte param1, byte param2)
+		{
+			foreach (BLEModels.Collar collar in c)
+			{
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
+				SendMessage(device, bytes, (BLEModels.Packet.PacketType)command, collar.CollarNumber, 0);
+			}
 		}
 
 		private void SendCollars(List<BLEModels.Collar> b, ConnectedUSBDevice device)
@@ -23,69 +32,73 @@ namespace testXamarin.WPF
 			foreach (BLEModels.Collar collar in b)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
-				SendData(device.SerialPort, bytes);
+				SendMessage(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0);
 			}
 			Console.WriteLine($"Collars sent");
 		}
 
 		private void SendDownloadFile(string path)
 		{
-			Console.WriteLine($"Sending gps file");
-			var index = (path.IndexOf("type") + 5);
-			var length = 1;
-			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(path.Substring(index, length));
+			Console.WriteLine($"Sending file");
+			string[] pathParts = path.Split('/');
+			var type = pathParts[pathParts.Length - 2];
+			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
 			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			foreach (ConnectedUSBDevice d in devicesUSB)
 			{
-				SendDataAsync(d.SerialPort, d.Semaphore, listBytes.Select(b => b.Bytes).ToList());
+				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
+				{
+					SendMessage(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
+				}
 			}
-			Console.WriteLine($"GPS file sent");
+			Console.WriteLine($"file sent");
 		}
 
-		private async void SendDataAsync(SerialPort serialPort, SemaphoreSlim semaphore, List<byte[]> input)
+		private void SendMessage(ConnectedUSBDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
 		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-			foreach (byte[] b in input)
+			device.MessagesToSend.Add(new BLEModels.Packet.MessageToBase()
 			{
-				try
+				MessageId = device.MessagesToSend.Count + 1,
+				Bytes = bytes,
+				Command = (byte)command,
+				CollarNumber = collarnumber,
+				Index = index
+			});
+			Console.WriteLine($"message {device.MessagesToSend.Count} queued");
+			if (device.MessagesToSend.Count == 1)
+			{
+				Task.Run(async () =>
 				{
-					await semaphore.WaitAsync();
-					int offset = 0;
-					int count = b.Length;
-					serialPort.Write(b, offset, count);
-					Console.WriteLine("data '{0}' has been sent to serial port", input);
-				}
-				catch (Exception ex)
-				{
-					var test = ex.Message;
-				}
-				finally
-				{
-					semaphore.Release();
-				}
+					await SendDataAsync(device, bytes);
+					Console.WriteLine($"message {device.MessagesToSend.Count} sent");
+				});
 			}
 		}
 
-		private void SendData(SerialPort serialPort, byte[] input)
+		private async Task SendDataAsync(ConnectedUSBDevice device, byte[] input)
 		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-			int offset = 0;
-			int count = input.Length;
-			serialPort.Write(input, offset, count);
-			Console.WriteLine("data '{0}' has been sent to serial port", input);
+			if (!device.SerialPort.IsOpen)
+				device.SerialPort.Open();
+			try
+			{
+				await device.Semaphore.WaitAsync();
+				int offset = 0;
+				int count = input.Length;
+				device.SerialPort.Write(input, offset, count);
+				Console.WriteLine("data '{0}' has been sent to serial port", input);
+			}
+			catch (Exception ex)
+			{
+				var test = ex.Message;
+			}
+			finally
+			{
+				device.Semaphore.Release();
+			}
+
+			
+			
 		}
-
-		private void SendData(SerialPort serialPort, string input)
-		{
-			if (!serialPort.IsOpen)
-				serialPort.Open();
-
-			serialPort.Write(input);
-			Console.WriteLine("data '{0}' has been sent to serial port", input);
-		}
-
 	}
 }
