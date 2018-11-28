@@ -51,32 +51,35 @@ namespace testXamarin.BLEModels.Packet
 			uint fileLengh = (uint)filebytes.Length;
 			uint numberpackets = (fileLengh + 13) / 14;
 			Crc16 crc16 = new Crc16();
-			List<MessageToSend> msgs = new List<MessageToSend>();
-			msgs.Add(new MessageToSend()
+			List<MessageToSend> msgs = new List<MessageToSend>
 			{
-				Command = (byte)PacketType.SendFile,
-				Index = 1,
-				CollarNumber = 0,
-				Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
+				new MessageToSend()
 				{
-					FileLengh = fileLengh,
-					FileType = fileDescriptorType,
-					FilePayloadPackets = (ushort)numberpackets,
-					Operation = FileOperationType.Open,
-					VersionMayor = (byte)fileVersion.Major,
-					VersionMinor = (byte)fileVersion.Minor,
-					VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
-					VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
-					CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
-				})
-			});
+					Command = (byte)PacketType.SendFile,
+					Index = 0, // 1,
+					CollarNumber = 0,
+					ExtendedData = (byte)FileOperationType.Open,
+					Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
+					{
+						FileLengh = fileLengh,
+						FileType = fileDescriptorType,
+						FilePayloadPackets = (ushort)numberpackets,
+						Operation = FileOperationType.Open,
+						VersionMayor = (byte)fileVersion.Major,
+						VersionMinor = (byte)fileVersion.Minor,
+						VersionRevision = (byte)(fileVersion.Revision < 0 ? 0 : fileVersion.Revision),
+						VersionBuild = (byte)(fileVersion.Build < 0 ? 0 : fileVersion.Build),
+						CRC16 = crc16.ComputeChecksum(filebytes, (int)fileLengh)
+					})
+				}
+			};
 
 			for (int i = 0; i < numberpackets; i++)
 			{
 				msgs.Add(new MessageToSend()
 				{
 					Command = (byte)PacketType.FileData,
-					Index = (uint)(i + 2),
+					Index = (uint)(i + 1), //2),
 					CollarNumber = 0,
 					Bytes = BuildPacket(PacketType.FileData, new FileDataStruct
 					{
@@ -88,8 +91,9 @@ namespace testXamarin.BLEModels.Packet
 			msgs.Add(new MessageToSend()
 			{
 				Command = (byte)PacketType.SendFile,
-				Index = numberpackets + 2,
+				Index = 0, //numberpackets + 2,
 				CollarNumber = 0,
+				ExtendedData = (byte)FileOperationType.Close,
 				Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
 				{
 					FileLengh = fileLengh,
@@ -106,8 +110,9 @@ namespace testXamarin.BLEModels.Packet
 			msgs.Add(new MessageToSend()
 			{
 				Command = (byte)PacketType.SendFile,
-				Index = numberpackets + 3,
+				Index = 0, //numberpackets + 3,
 				CollarNumber = 0,
+				ExtendedData = (byte)FileOperationType.Check,
 				Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
 				{
 					FileLengh = fileLengh,
@@ -124,8 +129,9 @@ namespace testXamarin.BLEModels.Packet
 			msgs.Add(new MessageToSend()
 			{
 				Command = (byte)PacketType.SendFile,
-				Index = numberpackets + 4,
+				Index = 0, //numberpackets + 4,
 				CollarNumber = 0,
+				ExtendedData = (byte)FileOperationType.DoUpdate,
 				Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
 				{
 					FileLengh = fileLengh,
