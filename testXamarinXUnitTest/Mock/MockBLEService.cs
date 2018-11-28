@@ -11,6 +11,11 @@ namespace testXamarinXUnitTest
 		{
 		}
 
+		public bool IsEnabled()
+		{
+			throw new NotImplementedException();
+		}
+
 		public bool IsScanning()
 		{
 			return true;
