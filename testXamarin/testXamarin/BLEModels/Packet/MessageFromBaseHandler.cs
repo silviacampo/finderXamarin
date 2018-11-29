@@ -113,5 +113,29 @@ namespace testXamarin.BLEModels.Packet
 			long unixTimeStampInTicks = (long)(unixTime * TimeSpan.TicksPerSecond);
 			return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
 		}
+
+		public BaseStatus HandleBaseStatus(List<Tuple<string, string>> valuesInMessage, byte reporterBaseNumber, List<BLEModels.Base> bases)
+		{
+			string basen = valuesInMessage.First(v => v.Item1 == "BaseNumber").Item2;
+			var basenumber = byte.Parse(basen);
+			var co = bases.Find(c => c.BaseNumber == basenumber);
+			co.IsPlugged = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
+			co.IsCharging = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
+			co.HasBattery = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
+			co.Battery = int.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
+			co.Radio = bool.Parse(valuesInMessage.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+			BaseStatus cs = new BaseStatus
+			{
+				BaseNumber = co.BaseNumber,
+				IsConnected = true,
+				ConnectedTo = "Me",
+				IsPlugged = co.IsPlugged,
+				IsCharging = co.IsCharging,
+				HasBattery = co.HasBattery,
+				Battery = co.Battery,
+				Radio = co.Radio
+			};
+			return cs;
+		}
 	}
 }
