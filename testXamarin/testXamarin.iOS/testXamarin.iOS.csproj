@@ -100,15 +100,6 @@
       <SubType>Designer</SubType>
     </None>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <BundleResource Include="Resources\Font Awesome 5 Brands-Regular-400.otf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Font Awesome 5 Free-Regular-400.otf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
-    <BundleResource Include="Resources\Font Awesome 5 Free-Solid-900.otf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </BundleResource>
     <BundleResource Include="Resources\icon.png" />
     <BundleResource Include="Resources\gears.png" />
     <BundleResource Include="Resources\link.png" />
@@ -200,6 +191,45 @@
   </ItemGroup>
   <ItemGroup>
     <BundleResource Include="Resources\bluetooth.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\batteryempty.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\batteryfull.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\batteryhalf.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\batteryquarter.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\batterythreequarters.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\bolt.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\circlegreen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\circlered.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\home.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\marker.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\paw.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\plug.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <BundleResource Include="Resources\signal.png" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\iOS\Xamarin.iOS.CSharp.targets" />
 </Project>

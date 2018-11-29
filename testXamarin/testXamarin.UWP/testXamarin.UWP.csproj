@@ -106,9 +106,6 @@
     </AppxManifest>
     <Content Include="Assets\bluetoothdisabled.png" />
     <Content Include="Assets\bluetoothsearching.png" />
-    <Content Include="Assets\Font Awesome 5 Brands-Regular-400.otf" />
-    <Content Include="Assets\Font Awesome 5 Free-Regular-400.otf" />
-    <Content Include="Assets\Font Awesome 5 Free-Solid-900.otf" />
     <None Include="testXamarin.UWP_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
@@ -118,13 +115,25 @@
     <Content Include="Assets\settings.png" />
     <Content Include="Assets\unlink.png" />
     <Content Include="Assets\xamarin_logo.png" />
+    <Content Include="batteryempty.png" />
+    <Content Include="batteryfull.png" />
+    <Content Include="batteryhalf.png" />
+    <Content Include="batteryquarter.png" />
+    <Content Include="batterythreequarters.png" />
     <Content Include="bluetooth.png" />
     <Content Include="bluetoothdisabled.png" />
     <Content Include="bluetoothsearching.png" />
+    <Content Include="bolt.png" />
+    <Content Include="circlegreen.png" />
+    <Content Include="circlered.png" />
     <Content Include="close.png" />
+    <Content Include="home.png" />
     <Content Include="icon.png" />
     <Content Include="info.png" />
     <Content Include="link.png" />
+    <Content Include="marker.png" />
+    <Content Include="paw.png" />
+    <Content Include="plug.png" />
     <Content Include="Properties\Default.rd.xml" />
     <Content Include="Assets\LockScreenLogo.scale-100.png" />
     <Content Include="Assets\LockScreenLogo.scale-125.png" />
@@ -159,6 +168,7 @@
     <Content Include="Assets\Wide310x150Logo.scale-400.png" />
     <Content Include="save.png" />
     <Content Include="settings.png" />
+    <Content Include="signal.png" />
     <Content Include="unlink.png" />
     <Content Include="xamarin_logo.png" />
   </ItemGroup>
