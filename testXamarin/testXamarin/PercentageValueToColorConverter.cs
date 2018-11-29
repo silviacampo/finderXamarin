@@ -12,15 +12,15 @@ namespace testXamarin
 			switch (range)
 			{
 				case 0:
-					return "\uf244";					
+					return "batteryempty.png";					
 				case 1:
-					return "\uf243";
+					return "batteryquarter.png";
 				case 2:
-					return "\uf242";
+					return "batteryhalf.png";
 				case 3:
-					return "\uf241";
+					return "batterythreequarters.png";
 			}
-			return "\uf240";
+			return "batteryfull.png";
 		}
 
 		public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)

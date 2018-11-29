@@ -10,12 +10,12 @@ namespace testXamarin
 			switch (value.ToString().ToLower())
 			{
 				case "true":
-					return Color.Green;
+					return "circlegreen.png";
 				case "false":
-					return Color.Red;
+					return "circlered.png";
 			}
 
-			return Color.Gray;
+			return "circlered.png";
 		}
 
 		public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
