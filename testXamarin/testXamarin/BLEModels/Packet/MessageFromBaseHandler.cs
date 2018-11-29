@@ -80,8 +80,9 @@ namespace testXamarin.BLEModels.Packet
 			string collarn = valuesInMessage.First(v => v.Item1 == "CollarNumber").Item2;
 			var collarnumber = byte.Parse(collarn);
 			var co = collars.Find(c => c.CollarNumber == collarnumber);
-			co.IsGPSConnected = !bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
-			co.Radio = bool.Parse(valuesInMessage.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+			co.IsGPSConnected = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsLocks").Item2);
+			co.Battery = int.Parse(valuesInMessage.First(v => v.Item1 == "BatVoltage").Item2);
+			co.Radio = int.Parse(valuesInMessage.First(v => v.Item1 == "LoraRxPower").Item2);
 			CollarStatus cs = new CollarStatus
 			{
 				CollarNumber = co.CollarNumber,
@@ -119,11 +120,11 @@ namespace testXamarin.BLEModels.Packet
 			string basen = valuesInMessage.First(v => v.Item1 == "BaseNumber").Item2;
 			var basenumber = byte.Parse(basen);
 			var co = bases.Find(c => c.BaseNumber == basenumber);
-			co.IsPlugged = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
-			co.IsCharging = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
+			co.IsPlugged = bool.Parse(valuesInMessage.First(v => v.Item1 == "ChargingStatus").Item2);
+			co.IsCharging = bool.Parse(valuesInMessage.First(v => v.Item1 == "ChargingStatus").Item2);
 			co.HasBattery = bool.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
-			co.Battery = int.Parse(valuesInMessage.First(v => v.Item1 == "GpsFail").Item2);
-			co.Radio = bool.Parse(valuesInMessage.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+			co.Battery = int.Parse(valuesInMessage.First(v => v.Item1 == "BatVoltage").Item2);
+			co.Radio = int.Parse(valuesInMessage.First(v => v.Item1 == "LoraRxPower").Item2);
 			BaseStatus cs = new BaseStatus
 			{
 				BaseNumber = co.BaseNumber,
