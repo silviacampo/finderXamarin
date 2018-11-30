@@ -26,12 +26,14 @@ namespace testXamarin.WPF
 			int size = sp.BytesToRead;
 			var bytes = new byte[size];
 			sp.Read(bytes, 0, bytes.Length);
+			var ba = devicesUSB.FirstOrDefault(b => b.SerialPort.PortName == sp.PortName);
+			var HWId = ba.HWId;
+			MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes, HWId = HWId });
 			var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 			List<Tuple<string, string>> values = pq.GetValues();
 			Console.WriteLine($"{pq.ToString()}");
 			byte addr = pq.GetCollar();
-			var ba = devicesUSB.FirstOrDefault(b => b.SerialPort.PortName == sp.PortName);
-			var HWId = ba.HWId;
+
 			if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
 			{
 				

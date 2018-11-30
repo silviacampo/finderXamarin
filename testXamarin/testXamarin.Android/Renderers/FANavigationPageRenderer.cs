@@ -45,8 +45,8 @@ namespace testXamarin.Droid.Renderers
 			if (e.Child.GetType() == typeof(Android.Support.V7.Widget.AppCompatTextView))
 			{
 				var textView = (Android.Support.V7.Widget.AppCompatTextView)e.Child;
-				var spaceFont = Typeface.CreateFromAsset(_context.ApplicationContext.Assets, "Font Awesome 5 Free-Solid-900.otf");
-				textView.Typeface = spaceFont;
+				//var spaceFont = Typeface.CreateFromAsset(_context.ApplicationContext.Assets, "Font Awesome 5 Free-Solid-900.otf");
+				//textView.Typeface = spaceFont;
 				toolbar.ChildViewAdded -= Toolbar_ChildViewAdded;
 			}
 		}

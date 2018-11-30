@@ -18,6 +18,9 @@ namespace testXamarin.Services
 		static CancellationTokenSource cts;
 		static string wssurl;
 		static string username;
+
+		static string deviceGuid;
+
 		ILoginDataStore _loginDataStore;
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
@@ -32,6 +35,11 @@ namespace testXamarin.Services
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
+
+				MessagingCenter.Subscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), (obj, item) =>
+				{
+					SendPacket(item);
+				});
 
 				MessagingCenter.Subscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 				{
@@ -65,6 +73,28 @@ namespace testXamarin.Services
 			_collarDataStore = collarDataStore;
 			_deviceInfoDataStore = deviceInfoDataStore;
 
+		}
+
+		private void SendPacket(Models.Packet item)
+		{
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.Packet,
+					Text = JsonConvert.SerializeObject(item),
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send packet");
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
 		}
 
 		public void SendCollarGPS(GPSPoint item)
@@ -173,10 +203,10 @@ namespace testXamarin.Services
 
 		public async Task<bool> OpenConnection(string u, string p)
 		{
-			string hwGuid = _deviceInfoDataStore.GetId();
+			deviceGuid = _deviceInfoDataStore.GetId();
 
 			username = u;
-			bool result = await ConnectToServerAsync(u, p, hwGuid);
+			bool result = await ConnectToServerAsync(u, p);
 
 			return result;
 		}
@@ -320,13 +350,13 @@ namespace testXamarin.Services
 			cts = new CancellationTokenSource();
 		}
 
-		async Task<bool> ConnectToServerAsync(string username, string password, string hwGuid)
+		async Task<bool> ConnectToServerAsync(string username, string password)
 		{
 			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
 			{
 				try
 				{
-					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + hwGuid;
+					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					Console.WriteLine($"Websocket state {client.State}");
@@ -339,7 +369,7 @@ namespace testXamarin.Services
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 					}
 					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
-					if (hwGuid == string.Empty)
+					if (deviceGuid == string.Empty)
 					{
 						SendConnectedDeviceInfo();
 					}
@@ -362,7 +392,7 @@ namespace testXamarin.Services
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
-						return await ConnectToServerAsync(username, password, hwGuid);
+						return await ConnectToServerAsync(username, password);
 					}
 				}
 			}
@@ -476,8 +506,8 @@ namespace testXamarin.Services
 							}
 							else if (msg.Type == WSMessageType.DeviceInfo)
 							{
-								string DevId = msg.Text;
-								_deviceInfoDataStore.StoreId(DevId);
+								deviceGuid = msg.Text;
+								_deviceInfoDataStore.StoreId(deviceGuid);
 							}
 							else if (msg.Type == WSMessageType.DeviceBanned)
 							{

@@ -37,6 +37,7 @@ namespace testXamarin.Services
 			{
 				Console.WriteLine($"Receive message {HWId}");
 				byte[] bytes = data;
+				MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes , HWId = HWId });
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 				List<Tuple<string, string>> values = pq.GetValues();
 				Console.WriteLine($"{pq.ToString()}");
