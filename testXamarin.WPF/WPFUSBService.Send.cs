@@ -57,21 +57,28 @@ namespace testXamarin.WPF
 
 		private void SendMessage(ConnectedUSBDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
 		{
+			int maxMessageId = 0;
+			if (device.MessagesToSend.Count > 0)
+				maxMessageId = device.MessagesToSend.Max(t => t.MessageId);
+			if (maxMessageId == int.MaxValue) {
+				maxMessageId = 0;
+			}
+			int newMessageId = maxMessageId + 1;
 			device.MessagesToSend.Add(new BLEModels.Packet.MessageToBase()
 			{
-				MessageId = device.MessagesToSend.Count + 1,
+				MessageId = newMessageId,
 				Bytes = bytes,
 				Command = (byte)command,
 				CollarNumber = collarnumber,
 				Index = index
 			});
-			Console.WriteLine($"message {device.MessagesToSend.Count} queued");
+			Console.WriteLine($"message {newMessageId} queued");
 			if (device.MessagesToSend.Count == 1)
 			{
 				Task.Run(async () =>
 				{
 					await SendDataAsync(device, bytes);
-					Console.WriteLine($"message {device.MessagesToSend.Count} sent");
+					Console.WriteLine($"message {newMessageId} sent");
 				});
 			}
 		}
