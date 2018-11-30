@@ -23,6 +23,8 @@ namespace testXamarin.Services
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 
+		IDisposable whenstatuschangedSubscribe;
+
 		private static bool wssConnected;
 
 		public const string receivingCharacteristic = "0000ffe2-0000-1000-8000-00805f9b34fb";
@@ -384,6 +386,6 @@ namespace testXamarin.Services
 			Console.WriteLine($"discover devices change {devicesBLE.Count()}");
 			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d => d.Name).ToList());
 		}
-		IDisposable whenstatuschangedSubscribe;
+		
 	}
 }
