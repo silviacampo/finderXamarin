@@ -14,7 +14,7 @@ namespace testXamarin.WPF
 		private void SendGetName(ConnectedUSBDevice device)
 		{
 			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
-			SendMessage(device, bytes, BLEModels.Packet.PacketType.UnitName, 0, 0);
+			SendMessage(device, bytes, BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
 		}
 
 		private void SendRequest(ConnectedUSBDevice device, List<BLEModels.Collar> c, byte command, byte param1, byte param2)
@@ -22,7 +22,7 @@ namespace testXamarin.WPF
 			foreach (BLEModels.Collar collar in c)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
-				SendMessage(device, bytes, (BLEModels.Packet.PacketType)command, collar.CollarNumber, 0);
+				SendMessage(device, bytes, (BLEModels.Packet.PacketType)command, collar.CollarNumber, 0, command);
 			}
 		}
 
@@ -32,7 +32,7 @@ namespace testXamarin.WPF
 			foreach (BLEModels.Collar collar in b)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
-				SendMessage(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0);
+				SendMessage(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0, 0);
 			}
 			Console.WriteLine($"Collars sent");
 		}
@@ -49,13 +49,13 @@ namespace testXamarin.WPF
 			{
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
-					SendMessage(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
+					SendMessage(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index, msg.ExtendedData);
 				}
 			}
 			Console.WriteLine($"file sent");
 		}
 
-		private void SendMessage(ConnectedUSBDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
+		private void SendMessage(ConnectedUSBDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index, byte extendedData)
 		{
 			int maxMessageId = 0;
 			if (device.MessagesToSend.Count > 0)
@@ -70,15 +70,16 @@ namespace testXamarin.WPF
 				Bytes = bytes,
 				Command = (byte)command,
 				CollarNumber = collarnumber,
+				ExtendedData = extendedData,
 				Index = index
 			});
-			Console.WriteLine($"message {newMessageId} queued");
+			Console.WriteLine($"message {newMessageId} command {command}  queued");
 			if (device.MessagesToSend.Count == 1)
 			{
 				Task.Run(async () =>
 				{
 					await SendDataAsync(device, bytes);
-					Console.WriteLine($"message {newMessageId} sent");
+					Console.WriteLine($"message {newMessageId} command {command}  sent");
 				});
 			}
 		}

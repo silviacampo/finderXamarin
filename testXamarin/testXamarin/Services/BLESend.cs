@@ -18,7 +18,7 @@ namespace testXamarin.Services
 				foreach (BLEModels.Collar collar in b)
 				{
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
-					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0);
+					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0, 0);
 				}
 				Console.WriteLine($"Collars sent");
 			}
@@ -37,7 +37,7 @@ namespace testXamarin.Services
 				BLEModels.GattCharacteristic gc = d.SendingGC;
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
-					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index);
+					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index, msg.ExtendedData);
 				}
 			}
 			Console.WriteLine($"file sent");
@@ -60,12 +60,12 @@ namespace testXamarin.Services
 						}
 					};
 					byte[] bytes = p.Serialize();
-					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber, 0);
+					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber, 0, command);
 				}
 			}
 		}
 
-		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index)
+		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index, byte extendedData)
 		{
 			int maxMessageId = 0;
 			if (device.MessagesToSend.Count > 0)
@@ -80,13 +80,14 @@ namespace testXamarin.Services
 				Bytes = bytes,
 				Command = (byte)command,
 				CollarNumber = collarnumber,
+				ExtendedData = extendedData,
 				Index = index
 			});
-			Console.WriteLine($"message {newMessageId} queued");
+			Console.WriteLine($"message {newMessageId} command {command}  queued");
 			if (device.MessagesToSend.Count == 1)
 			{
 				await device.SendingGC.DoWrite(bytes);
-				Console.WriteLine($"message {newMessageId} sent");
+				Console.WriteLine($"message {newMessageId} command {command} sent");
 			}
 		}
 	}
