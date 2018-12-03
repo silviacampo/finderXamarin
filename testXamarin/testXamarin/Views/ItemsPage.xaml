@@ -28,8 +28,8 @@
                     <DataTemplate>
                         <ViewCell>
                             <StackLayout Padding="10" Orientation="Vertical">
-                                <Grid>
-                                    <Grid.RowDefinitions>
+								<Grid ColumnSpacing="1">
+									<Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
                                     <Grid.ColumnDefinitions>
@@ -53,11 +53,11 @@
 									<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
-                       FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
+                       FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="End"/>
                                     <!--circle-->
-									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="20"  ></Image>
+									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
                                     <!--plug-->
-									<Image Source="plug.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="25"  ></Image>
+									<Image Source="plug.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
                                     <!--slash-->
                                     <Label Text="\" 
                                        FontSize="25"
@@ -79,12 +79,12 @@
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="4" IsVisible="{Binding IsMissingBattery}">
                                     </Label>
                                     <!--antena-->
-									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="35"  ></Image>
+									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
 									<!--percentage-->
-                                    <Label Text="{Binding RadioPercentage}" 
+									<Label Text="{Binding RadioPercentage}" 
                                         LineBreakMode="NoWrap" 
                                         Style="{DynamicResource ListItemTextStyle}" 
-                                        Font="Bold,13"  Margin="0, 0,3,0"  Grid.Row="0" Grid.Column="5" />
+                                        Font="Bold,13" HorizontalOptions="Center"  Grid.Row="0" Grid.Column="5" />
                                 </Grid>								
                             </StackLayout>
                         </ViewCell>
@@ -105,7 +105,7 @@
                     <DataTemplate>
                         <ViewCell>
                             <StackLayout Padding="10" Orientation="Vertical">
-                                <Grid>
+                                <Grid ColumnSpacing="1">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto" />
                                     </Grid.RowDefinitions>
@@ -130,11 +130,11 @@
 									<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
-                       FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
+                       FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="End"/>
 									<!--Circle-->
-									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="20"  ></Image>
+									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
 									<!--GPS-->
-									<Image Source="marker.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="25"  ></Image>
+									<Image Source="marker.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
 									<!--slash-->
 									<Label Text="\" 
                                        FontSize="25"
@@ -146,12 +146,12 @@
 									<!--battery-->
 									<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
                                     <!--antena-->
-									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="35"  ></Image>
+									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
                                     <!--percentage-->
                                     <Label Text="{Binding RadioPercentage}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
-                                       Font="Bold,13" Margin="0, 0,3,0" Grid.Row="0" Grid.Column="5" />
+                                       Font="Bold,13" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5" />
                                 </Grid>
 							</StackLayout>
                         </ViewCell>
