@@ -15,8 +15,8 @@ namespace testXamarin.WPF
 {
 	class WPfNotificationService : INotificationService
 	{
-		private const long LONG_DELAY = 35000;
-		private const long SHORT_DELAY = 20000;
+		private const double LONG_DELAY = 3.5;
+		private const double SHORT_DELAY = 2;
 
 		public void ShowLongToast(string message)
 		{
@@ -28,7 +28,7 @@ namespace testXamarin.WPF
 			ShowMessage(message, SHORT_DELAY);
 		}
 
-		private void ShowMessage(string message, long duration)
+		private void ShowMessage(string message, double duration)
 		{
 			var newNotification = new Notification()
 			{
@@ -37,10 +37,10 @@ namespace testXamarin.WPF
 			};
 
 			NotificationDialogService notService = new NotificationDialogService();
-			NotificationConfiguration config = new NotificationConfiguration(TimeSpan.Zero, 300, 150, string.Empty, NotificationFlowDirection.RightBottom) ;
+			NotificationConfiguration config = new NotificationConfiguration(TimeSpan.FromSeconds(duration), 300, 150, string.Empty, NotificationFlowDirection.RightBottom) ;
 			notService.ShowNotificationWindow(newNotification, config);
 
-			var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(duration/10000) };
+			var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(duration) };
 			timer.Tick += (sender, e) => {
 				timer.Stop();
 				notService.ClearNotifications();
