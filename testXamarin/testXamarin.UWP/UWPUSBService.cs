@@ -153,22 +153,80 @@ namespace testXamarin.UWP
             Console.WriteLine($"Collars sent");
         }
 
-        private void SendDownloadFile(string path)
-        {
-            Console.WriteLine($"Sending gps file");
-            var index = (path.IndexOf("type") + 5);
-            var length = 1;
-            BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(path.Substring(index, length));
+		private void SendDownloadFile(string path)
+		{
+			Console.WriteLine($"Sending file");
+			string[] pathParts = path.Split('/');
+			var type = pathParts[pathParts.Length - 2];
+			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
-            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
-            foreach (ConnectedUSBDevice d in devicesUSB)
-            {
-                SendDataAsync(d.SerialPort, d.Semaphore, listBytes.Select(b => b.Bytes).ToList());
-            }
-            Console.WriteLine($"GPS file sent");
-        }
+			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+			foreach (ConnectedUSBDevice d in devicesUSB)
+			{
+				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
+				{
+					SendMessage(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index, msg.ExtendedData);
+				}
+			}
+			Console.WriteLine($"file sent");
+		}
 
-        private async void SendDataAsync(SerialPort serialPort, SemaphoreSlim semaphore, List<byte[]> input)
+		private void SendMessage(ConnectedUSBDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index, byte extendedData)
+		{
+			int maxMessageId = 0;
+			if (device.MessagesToSend.Count > 0)
+				maxMessageId = device.MessagesToSend.Max(t => t.MessageId);
+			if (maxMessageId == int.MaxValue)
+			{
+				maxMessageId = 0;
+			}
+			int newMessageId = maxMessageId + 1;
+			device.MessagesToSend.Add(new BLEModels.Packet.MessageToBase()
+			{
+				MessageId = newMessageId,
+				Bytes = bytes,
+				Command = (byte)command,
+				CollarNumber = collarnumber,
+				ExtendedData = extendedData,
+				Index = index
+			});
+			Console.WriteLine($"message {newMessageId} command {command}  queued");
+			if (device.MessagesToSend.Count == 1)
+			{
+				Task.Run(async () =>
+				{
+					await SendDataAsync(device, bytes);
+					Console.WriteLine($"message {newMessageId} command {command}  sent");
+				});
+			}
+		}
+
+		private async Task SendDataAsync(ConnectedUSBDevice device, byte[] input)
+		{
+			if (!device.SerialPort.IsOpen)
+				device.SerialPort.Open();
+			try
+			{
+				await device.Semaphore.WaitAsync();
+				int offset = 0;
+				int count = input.Length;
+				device.SerialPort.Write(input, offset, count);
+				Console.WriteLine("data '{0}' has been sent to serial port", input);
+			}
+			catch (Exception ex)
+			{
+				var test = ex.Message;
+			}
+			finally
+			{
+				device.Semaphore.Release();
+			}
+
+
+
+		}
+
+		private async void SendDataAsync(SerialPort serialPort, SemaphoreSlim semaphore, List<byte[]> input)
         {
             if (!serialPort.IsOpen)
                 serialPort.Open();
@@ -249,13 +307,13 @@ namespace testXamarin.UWP
             }
         }
 
-        private void SendGetName(ConnectedUSBDevice device)
-        {
-            byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0);
-            SendData(device.SerialPort, bytes);
-        }
+		private void SendGetName(ConnectedUSBDevice device)
+		{
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+			SendMessage(device, bytes, BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+		}
 
-        private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
+		private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             SerialPort sp = (SerialPort)sender;
             int size = sp.BytesToRead;
@@ -293,13 +351,4 @@ namespace testXamarin.UWP
             }
         }
     }
-
-    public class ConnectedUSBDevice
-    {
-        public string HWId { get; set; }
-        public string PortName { get; set; }
-        public SerialPort SerialPort { get; set; }
-        public SemaphoreSlim Semaphore = new SemaphoreSlim(1, 1);
-    }
-
 }
