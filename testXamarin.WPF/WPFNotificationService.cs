@@ -5,6 +5,9 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using testXamarin.Services;
 using testXamarin.WPF;
+using WPFNotification.Core.Configuration;
+using WPFNotification.Model;
+using WPFNotification.Services;
 using Xamarin.Forms;
 
 [assembly: Dependency(typeof(WPfNotificationService))]
@@ -12,8 +15,8 @@ namespace testXamarin.WPF
 {
 	class WPfNotificationService : INotificationService
 	{
-		private const double LONG_DELAY = 3.5;
-		private const double SHORT_DELAY = 2.0;
+		private const long LONG_DELAY = 35000;
+		private const long SHORT_DELAY = 20000;
 
 		public void ShowLongToast(string message)
 		{
@@ -25,31 +28,22 @@ namespace testXamarin.WPF
 			ShowMessage(message, SHORT_DELAY);
 		}
 
-		private void ShowMessage(string message, double duration)
+		private void ShowMessage(string message, long duration)
 		{
-			var label = new TextBlock
+			var newNotification = new Notification()
 			{
-				Text = message,
-				Foreground = new SolidColorBrush(Colors.White),
-				HorizontalAlignment = HorizontalAlignment.Center,
-				VerticalAlignment = VerticalAlignment.Center,
+				Title = "Message from Finder",
+				Message = message
 			};
-			//var style = new System.Windows.Style { TargetType = typeof((FlyoutPresenter) };
-			//style.Setters.Add(new Setter(Control.BackgroundProperty, new SolidColorBrush(Colors.Black)));
-			//style.Setters.Add(new Setter(FrameworkElement.MaxHeightProperty, 1));
-			//var flyout = new Flyout
-			//{
-			//	Content = label,
-			//	Placement = FlyoutPlacementMode.Full,
-			//	FlyoutPresenterStyle = style,
-			//};
 
-			//flyout.ShowAt(Window.Current.Content as FrameworkElement);
+			NotificationDialogService notService = new NotificationDialogService();
+			NotificationConfiguration config = new NotificationConfiguration(TimeSpan.Zero, 300, 150, string.Empty, NotificationFlowDirection.RightBottom) ;
+			notService.ShowNotificationWindow(newNotification, config);
 
 			var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(duration) };
 			timer.Tick += (sender, e) => {
 				timer.Stop();
-				//flyout.Hide();
+				notService.ClearNotifications();
 			};
 			timer.Start();
 		}
