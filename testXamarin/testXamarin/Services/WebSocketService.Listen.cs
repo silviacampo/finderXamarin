@@ -28,7 +28,7 @@ namespace testXamarin.Services
 							if (result.MessageType == WebSocketMessageType.Close)
 							{
 								Console.WriteLine($"Websocket state {client.State}");
-								if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
+								if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
 								{
 									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 									client = new ClientWebSocket();
