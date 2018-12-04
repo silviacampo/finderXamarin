@@ -8,12 +8,13 @@ using System.Threading;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.WPF;
+using testXamarinUSB;
 using Xamarin.Forms;
 
 [assembly: Dependency(typeof(WPFUSBService))]
 namespace testXamarin.WPF
 {
-	public partial class WPFUSBService : IUSBService
+	public partial class WPFUSBService : IUSBService // USBService, IUSBService
 	{
 		public static List<BLEModels.Base> bases;
 		public static List<BLEModels.Collar> collars;
@@ -25,51 +26,51 @@ namespace testXamarin.WPF
 		private bool mustStop = false;
 
 		public WPFUSBService()
-        {
-            if (devicesUSB == null)
-            {
-                devicesUSB = new ObservableCollection<ConnectedUSBDevice>();
+		{
+			if (devicesUSB == null)
+			{
+				devicesUSB = new ObservableCollection<ConnectedUSBDevice>();
 				devicesUSB.CollectionChanged += DevicesUSB_CollectionChanged;
 
 				MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
-                {
-                    bases = new List<BLEModels.Base>();
-                    foreach (Base mb in items)
-                    {
-                        BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
-                        bases.Add(bb);
-                    }
-                    Start();
-                });
+				{
+					bases = new List<BLEModels.Base>();
+					foreach (Base mb in items)
+					{
+						BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+						bases.Add(bb);
+					}
+					Start();
+				});
 
-                MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
-                {
-                    BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
-                    bases.Add(b);
-                });
+				MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
+				{
+					BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
+					bases.Add(b);
+				});
 
-                MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-                {
-                    BaseStatus bc = item as BaseStatus;
-                    var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-                    found.IsConnected = bc.IsConnected; //to another base
-                });
+				MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+				{
+					BaseStatus bc = item as BaseStatus;
+					var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+					found.IsConnected = bc.IsConnected; //to another base
+				});
 
-                MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
-                {
-                    var found = bases.FirstOrDefault(x => x.BaseNumber == item);
-                    bases.Remove(found);
-                });
+				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
+				{
+					var found = bases.FirstOrDefault(x => x.BaseNumber == item);
+					bases.Remove(found);
+				});
 
-                MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
-                {
-                    collars = new List<BLEModels.Collar>();
-                    foreach (Collar mc in items)
-                    {
-                        BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
-                        collars.Add(bc);
-                    }
-                });
+				MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
+				{
+					collars = new List<BLEModels.Collar>();
+					foreach (Collar mc in items)
+					{
+						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+						collars.Add(bc);
+					}
+				});
 
 				MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
 				{
@@ -77,13 +78,13 @@ namespace testXamarin.WPF
 					collars.Add(b);
 				});
 
-                MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
-                {
-                    CollarStatus b = item as CollarStatus;
-                    var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-                    found.IsConnected = b.IsConnected;
-                    found.BaseNumber = b.BaseNumber;
-                });
+				MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+				{
+					CollarStatus b = item as CollarStatus;
+					var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+					found.IsConnected = b.IsConnected;
+					found.BaseNumber = b.BaseNumber;
+				});
 
 				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
 				{
@@ -91,7 +92,8 @@ namespace testXamarin.WPF
 					collars.Remove(found);
 				});
 
-				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
+				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) =>
+				{
 					SendDownloadFile(path);
 				});
 			}
@@ -105,13 +107,13 @@ namespace testXamarin.WPF
 
 		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
-            _baseDataStore = baseDataStore;
-            _collarDataStore = collarDataStore;
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
 
-            LoadItems();
-        }
+			LoadItems();
+		}
 
-        private void LoadItems()
+		private void LoadItems()
 		{
 			bases = new List<BLEModels.Base>();
 			foreach (Base mb in _baseDataStore.GetItemsAsync(true).ToList())
@@ -164,8 +166,10 @@ namespace testXamarin.WPF
 					SendGetName(device);
 				}
 			}
-			foreach (var d in devicesUSB) {
-				if (!ports.Contains(d.PortName)) {
+			foreach (var d in devicesUSB)
+			{
+				if (!ports.Contains(d.PortName))
+				{
 					devicesUSB.Remove(d);
 				}
 			}
@@ -178,6 +182,11 @@ namespace testXamarin.WPF
 			{
 				device.SerialPort.Close();
 			}
+		}
+
+		public void InitGetPortName(GetPortName getPortNames)
+		{
+
 		}
 	}
 }

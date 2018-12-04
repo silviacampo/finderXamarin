@@ -350,5 +350,10 @@ namespace testXamarin.UWP
                 device.SerialPort.Close();
             }
         }
-    }
+
+		public void InitGetPortName(GetPortName getPortNames)
+		{
+			throw new NotImplementedException();
+		}
+	}
 }

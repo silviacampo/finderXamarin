@@ -6,11 +6,12 @@ using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
+using testXamarinUSB;
 using Xamarin.Forms;
 
 namespace testXamarin.WPF
 {
-	public partial class WPFUSBService : IUSBService
+	public partial class WPFUSBService : IUSBService // USBService, IUSBService
 	{
 		private static DateTime UnixTimestampToDateTime(string time)
 		{
@@ -36,7 +37,7 @@ namespace testXamarin.WPF
 
 			if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
 			{
-				
+
 				if (ba != null)
 				{
 					foreach (var msg in ba.MessagesToSend.OrderBy(m => m.MessageId))
@@ -113,7 +114,8 @@ namespace testXamarin.WPF
 							break;
 					}
 				}
-				else {
+				else
+				{
 					//collar info
 					switch ((byte)pq.Header.Command)
 					{

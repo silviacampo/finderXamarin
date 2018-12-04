@@ -6,10 +6,11 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using testXamarin.Services;
+using testXamarinUSB;
 
 namespace testXamarin.WPF
 {
-	public partial class WPFUSBService : IUSBService
+	public partial class WPFUSBService : IUSBService // USBService, IUSBService
 	{
 		private void SendGetName(ConnectedUSBDevice device)
 		{
@@ -60,7 +61,8 @@ namespace testXamarin.WPF
 			int maxMessageId = 0;
 			if (device.MessagesToSend.Count > 0)
 				maxMessageId = device.MessagesToSend.Max(t => t.MessageId);
-			if (maxMessageId == int.MaxValue) {
+			if (maxMessageId == int.MaxValue)
+			{
 				maxMessageId = 0;
 			}
 			int newMessageId = maxMessageId + 1;
@@ -104,9 +106,6 @@ namespace testXamarin.WPF
 			{
 				device.Semaphore.Release();
 			}
-
-			
-			
 		}
 	}
 }

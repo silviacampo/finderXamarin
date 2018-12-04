@@ -24,8 +24,7 @@ namespace testXamarinNetFramework
 		private int USBWait = 60;
 		private bool mustStop = false;
 
-		public delegate List<string> GetPortName();
-		private static GetPortName _getPortNames;
+		private static testXamarin.Services.GetPortName _getPortNames;
 
 		public USBService()
         {
@@ -100,7 +99,7 @@ namespace testXamarinNetFramework
 			}
 		}
 
-		public void InitGetPortName(GetPortName getPortNames) {
+		public void InitGetPortName(testXamarin.Services.GetPortName getPortNames) {
 			_getPortNames = getPortNames;
 		}
 
@@ -145,7 +144,7 @@ namespace testXamarinNetFramework
 			}
 		}
 
-		private void InitSerialPort(GetPortName getPortNames)
+		private void InitSerialPort(testXamarin.Services.GetPortName getPortNames)
 		{
 			List<string> ports = getPortNames();
 			foreach (var p in ports.ToList())
@@ -185,5 +184,6 @@ namespace testXamarinNetFramework
 				device.SerialPort.Close();
 			}
 		}
+
 	}
 }
