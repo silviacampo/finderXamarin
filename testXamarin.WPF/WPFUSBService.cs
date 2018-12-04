@@ -99,7 +99,8 @@ namespace testXamarin.WPF
 
 		private void DevicesUSB_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
 		{
-			throw new NotImplementedException();
+			Console.WriteLine($"discover devices change {devicesUSB.Count()}");
+			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesUSB.Select(d => d.HWId).ToList());
 		}
 
 		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
