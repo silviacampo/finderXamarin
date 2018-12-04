@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+	<PackageReference Include="System.IO.Ports" Version="4.0.1.0" PublicKeyToken="cc7b13ffcd2ddd51" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\testXamarin\testXamarin\testXamarin.csproj" />
+  </ItemGroup>
+
+</Project>
