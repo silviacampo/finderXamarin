@@ -40,7 +40,7 @@ namespace testXamarin.WPF
 			NotificationConfiguration config = new NotificationConfiguration(TimeSpan.Zero, 300, 150, string.Empty, NotificationFlowDirection.RightBottom) ;
 			notService.ShowNotificationWindow(newNotification, config);
 
-			var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(duration) };
+			var timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(duration/10000) };
 			timer.Tick += (sender, e) => {
 				timer.Stop();
 				notService.ClearNotifications();
