@@ -61,7 +61,7 @@ namespace testXamarin
 			
 				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
-					builder.RegisterInstance(DependencyService.Get<IIOPortService>()).AsImplementedInterfaces().SingleInstance();
+					//builder.RegisterInstance(DependencyService.Get<IIOPortService>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
 				}
                 if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))

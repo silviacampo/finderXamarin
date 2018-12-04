@@ -44,7 +44,7 @@ namespace testXamarin.Views
             if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
             { 
                 USBService = DIContainer.UsbService;
-				USBService.InitGetPortName(DIContainer.IOPortService.GetPorts());
+				//USBService.InitGetPortName(DIContainer.IOPortService.GetPorts());
                 USBService.LoadItems(BaseDataStore, CollarDataStore);
                 USBService.Start();
             }
