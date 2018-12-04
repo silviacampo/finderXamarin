@@ -160,7 +160,7 @@ namespace testXamarin.UWP
             var length = 1;
             BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(path.Substring(index, length));
 
-            List<BLEModels.MessageToSend> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+            List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
             foreach (ConnectedUSBDevice d in devicesUSB)
             {
                 SendDataAsync(d.SerialPort, d.Semaphore, listBytes.Select(b => b.Bytes).ToList());

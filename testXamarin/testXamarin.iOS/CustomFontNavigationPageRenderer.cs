@@ -6,6 +6,8 @@ using Xamarin.Forms;
 using Xamarin.Forms.Platform.iOS;
 using UIKit;
 using testXamarin.iOS;
+using CoreGraphics;
+using System.Reflection;
 
 [assembly: ExportRenderer(typeof(NavigationPage), typeof(CustomFontNavigationPageRenderer))]
 namespace testXamarin.iOS
@@ -27,8 +29,25 @@ namespace testXamarin.iOS
 			if (this.NavigationBar == null) return;
 
 			SetNavBarStyle();
-			//			SetNavBarTitle();
-			//SetNavBarItems();
+
+            var test = this.NavigationController;
+            var test1 = this.NavigationController.TopViewController;
+            var navigationItem = this.NavigationController.TopViewController.NavigationItem;
+
+            foreach (var rightItem in navigationItem.RightBarButtonItems)
+            {
+                var button = new UIButton(new CGRect(0, 0, 50, 50));
+                button.SetImage(rightItem.Image, UIControlState.Normal);
+
+                FieldInfo fi = rightItem.GetType().GetField("clicked", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
+                Delegate del = (Delegate)fi.GetValue(rightItem);
+                button.TouchUpInside += (EventHandler)del;
+
+                rightItem.CustomView = button;
+            }
+
+            //SetNavBarTitle();
+            SetNavBarItems();
 		}
 
 		public override void ViewDidAppear(bool animated)
@@ -94,18 +113,17 @@ namespace testXamarin.iOS
 			return new NSDictionary(valuekeys[0], valuekeys[0]);
 		}
 
-		//		private void SetNavBarTitle()
-		//		{
-		//			var navPage = this.Element as NavigationPage;
-		//
-		//			if (navPage == null) return;
-		//
-		//			this.NavigationBar.TitleTextAttributes = new UIStringAttributes
-		//			{
-		//				Font = UIFont.FromName(customFontName, customFontSize),
-		//			};
-		//		}
-	}
+        private void SetNavBarTitle()
+        {
+            var navPage = this.Element as NavigationPage;
+
+            if (navPage == null) return;
+            this.NavigationBar.TitleTextAttributes = new UIStringAttributes
+            {
+                Font = UIFont.FromName(customFontName, customFontSize),
+            };
+        }
+    }
 
 	public class MyUITextAttributes : UITextAttributes
 	{
