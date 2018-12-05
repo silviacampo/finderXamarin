@@ -216,7 +216,7 @@ namespace testXamarin.Services
 			{
 				_semaphore.Release();
 			}
-			Console.WriteLine($"Message sent");
+			Console.WriteLine($"Websocket message sent");
 		}
 
 	}
