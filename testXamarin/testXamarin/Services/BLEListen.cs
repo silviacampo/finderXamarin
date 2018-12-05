@@ -57,46 +57,26 @@ namespace testXamarin.Services
 							{
 								Console.WriteLine($"ack message {msg.MessageId} received");
 
-								if (msg.Return != 0 && byte.Parse(values.First(v => v.Item1 == "Return").Item2) != 0)
-								{
+								var returnValue = byte.Parse(values.First(v => v.Item1 == "Return").Item2);															
+								if (returnValue == 0)
 									ba.MessagesToSend.Remove(msg);
-									Console.WriteLine($"message {msg.MessageId} dump");
-									//signal to execute the next
-									//m.MessageId +1
-									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
-									if (nextMsg != null)
-										Task.Run(async () => {
-											await ba.SendingGC.DoWrite(nextMsg.Bytes);
-											Console.WriteLine($"message {nextMsg.MessageId} sent");
-										});
-									break;
+								else {
+									msg.Return = returnValue;
+									if (msg.Attempt >= MessageMaxAttempts)
+									{
+										ba.MessagesToSend.Remove(msg);
+										Console.WriteLine($"message {msg.MessageId} dump");
+									}
 								}
 
-								msg.Return = byte.Parse(values.First(v => v.Item1 == "Return").Item2);
-								if (msg.Return == 0)
-								{
-									//signal to execute the next
-									//m.MessageId +1
-									var nextMsg = ba.MessagesToSend.FirstOrDefault(m => m.MessageId == (msg.MessageId + 1));
-									if (nextMsg != null)
-										Task.Run(async () => {
-											await ba.SendingGC.DoWrite(nextMsg.Bytes);
-											Console.WriteLine($"message {nextMsg.MessageId} sent");
-										});
+								Task.Run(async () => {
+									await WriteMessageAsync(ba);
+									Console.WriteLine($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+								});
 
-								}
-								else
-								{
-									//signal to reexecute
-									Task.Run(async () => {
-										await ba.SendingGC.DoWrite(msg.Bytes);
-										Console.WriteLine($"message {msg.MessageId} sent");
-									});
-								}
 								break;
 							}
-						}
-						ba.MessagesToSend.RemoveAll(m => m.Return == 0);
+						}						
 					}
 				}
 				else

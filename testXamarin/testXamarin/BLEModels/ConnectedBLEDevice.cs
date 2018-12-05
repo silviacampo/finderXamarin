@@ -15,6 +15,7 @@ namespace testXamarin.BLEModels
 		public IDisposable WhenanycharacteristicdiscoveredSubscribe { get; set; }
 
 		public List<MessageToBase> MessagesToSend { get; set; }
+		public DateTime LastMessageSent { get; set; }
 
 		public void Remove() {
 			WhenanycharacteristicdiscoveredSubscribe?.Dispose();

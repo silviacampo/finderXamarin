@@ -13,6 +13,7 @@ namespace testXamarin.BLEModels.Packet
 		public byte Command { get; set; }
 		public byte CollarNumber { get; set; }
 		public byte? Return { get; set; }
+		public byte Attempt { get; set; }
 		public byte ExtendedData { get; set; }
 		public uint Index { get; set; }
 		public byte[] Bytes { get; set; }

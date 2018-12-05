@@ -86,8 +86,16 @@ namespace testXamarin.Services
 			Console.WriteLine($"message {newMessageId} command {command}  queued");
 			if (device.MessagesToSend.Count == 1)
 			{
-				await device.SendingGC.DoWrite(bytes);
-				Console.WriteLine($"message {newMessageId} command {command} sent");
+				await WriteMessageAsync(device);
+				Console.WriteLine($"message {newMessageId} command {command} sent for only one in queue");
+			}
+		}
+		private async Task WriteMessageAsync(BLEModels.ConnectedBLEDevice device) {
+			if (device.MessagesToSend.Count > 0)
+			{
+				await device.SendingGC.DoWrite(device.MessagesToSend[0].Bytes);
+				device.MessagesToSend[0].Attempt++;
+				device.LastMessageSent = DateTime.Now;
 			}
 		}
 	}

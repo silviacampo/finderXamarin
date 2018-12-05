@@ -25,6 +25,11 @@ namespace testXamarin.Services
 
 		IDisposable whenstatuschangedSubscribe;
 
+		public const int TimeoutTimerResolution = 10;       //time of 1 tick in seconds
+		public const int MessageTimeOut = 60;
+		public const int MessageMaxAttempts = 3;
+		private Timer TimeoutTimer;
+
 		private static bool wssConnected;
 
 		public const string receivingCharacteristic = "0000ffe2-0000-1000-8000-00805f9b34fb";
@@ -50,6 +55,8 @@ namespace testXamarin.Services
 				_collarDataStore = collarDataStore;
 
 				LoadItems();
+
+				TimeoutTimer = new Timer(CheckMessagesTimeOut,null,TimeSpan.Zero, TimeSpan.FromSeconds(TimeoutTimerResolution));
 
 				if (CrossBleAdapter.Current != null)
 				{
@@ -140,6 +147,25 @@ namespace testXamarin.Services
 				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
 					Task.Run(async () => { await SendDownloadFileAsync(path); });
 				});
+			}
+		}
+
+		private void CheckMessagesTimeOut(object state)
+		{
+			foreach(BLEModels.ConnectedBLEDevice d in devicesBLE){
+				if (d.MessagesToSend.Count > 0)
+				if (d.LastMessageSent.Year != 1 && d.LastMessageSent.AddSeconds(MessageTimeOut) < DateTime.Now) { //message expires
+					var msg = d.MessagesToSend[0];
+					if (msg.Attempt >= MessageMaxAttempts)
+					{
+						d.MessagesToSend.Remove(msg);
+						Console.WriteLine($"message {msg.MessageId} dump for timeout");
+					}
+					Task.Run(async () => {
+						await WriteMessageAsync(d);
+						Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+					});
+				}
 			}
 		}
 
@@ -352,19 +378,11 @@ namespace testXamarin.Services
 					Console.WriteLine($"Found sending characteristic {device.Name}");
 					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					ListenReception(connectedDevice.SendingGC, device.Name);
-					if (connectedDevice.MessagesToSend.Count > 0)
-					{
-						Task.Run(async () => {
-							await connectedDevice.SendingGC.DoWrite(connectedDevice.MessagesToSend[0].Bytes);
-							await SendCollars(connectedDevice, collars);
-						});
-					}
-					else
-					{
-						Task.Run(async () => {
-							await SendCollars(connectedDevice, collars);
-						});
-					}
+					Task.Run(async () => {
+						await WriteMessageAsync(connectedDevice);
+						Console.WriteLine($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
+						await SendCollars(connectedDevice, collars);
+					});
 				}
 			});
 		}
