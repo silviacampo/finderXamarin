@@ -45,7 +45,7 @@ namespace testXamarin.Services
 
 				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
 				{
-					var ba = devicesBLE.FirstOrDefault(b => b.Name == HWId);
+					var ba = devicesBLE.FirstOrDefault(b => b.HWId == HWId);
 					if (ba != null)
 					{
 						foreach (var msg in ba.MessagesToSend.OrderBy(m => m.MessageId))

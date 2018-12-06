@@ -1,16 +1,12 @@
-﻿using Newtonsoft.Json;
-using Plugin.BluetoothLE;
+﻿using Plugin.BluetoothLE;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using System.IO;
 using System.Linq;
 using System.Reactive.Linq;
-using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using testXamarin.Models;
-using Xamarin.Essentials;
 using Xamarin.Forms;
 
 namespace testXamarin.Services
@@ -211,7 +207,7 @@ namespace testXamarin.Services
 									if (bases.Exists(c => c.HWId == scanResult.Device.Name))
 									{
 										IDevice device = scanResult.Device;
-										if (devicesBLE.FirstOrDefault(d => d.Name == device.Name) == null && device.IsDisconnected())
+										if (devicesBLE.FirstOrDefault(d => d.HWId == device.Name) == null && device.IsDisconnected())
 										{
 											ConnectionConfig config = new ConnectionConfig
 											{
@@ -223,7 +219,7 @@ namespace testXamarin.Services
 
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
-												Name = device.Name,
+												HWId = device.Name,
 												MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 											};
 											devicesBLE.Add(connectedDevice);
@@ -402,7 +398,7 @@ namespace testXamarin.Services
 		private void DevicesBLE_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
 		{
 			Console.WriteLine($"discover devices change {devicesBLE.Count()}");
-			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d => d.Name).ToList());
+			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), devicesBLE.Select(d => d.HWId).ToList());
 		}
 		
 	}
