@@ -22,7 +22,9 @@ namespace testXamarin.Services
 				string path = "";
 				if (Device.RuntimePlatform == Device.Android)
 				{
+					#if __ANDROID__
 					path = Path.Combine(Xamarin.Essentials.FileSystem.AppDataDirectory, Android.OS.Environment.DirectoryDownloads, type, filename);
+					#endif
 				}
 				else if (Device.RuntimePlatform == Device.UWP)
 				{
