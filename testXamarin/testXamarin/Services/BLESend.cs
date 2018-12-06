@@ -18,7 +18,15 @@ namespace testXamarin.Services
 				foreach (BLEModels.Collar collar in b)
 				{
 					byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
-					await SendMessageAsync(device, bytes, BLEModels.Packet.PacketType.InitCollar, collar.CollarNumber, 0, 0);
+					var msg = new BLEModels.Packet.MessageToBase()
+					{
+						Bytes = bytes,
+						Command = (byte)BLEModels.Packet.PacketType.InitCollar,
+						CollarNumber = collar.CollarNumber,
+						ExtendedData = 0,
+						Index = 0
+					};
+					await SendMessageAsync(device, msg);
 				}
 				Console.WriteLine($"Collars sent");
 			}
@@ -37,7 +45,7 @@ namespace testXamarin.Services
 				BLEModels.GattCharacteristic gc = d.SendingGC;
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
-					await SendMessageAsync(d, msg.Bytes, (BLEModels.Packet.PacketType)msg.Command, msg.CollarNumber, (byte)msg.Index, msg.ExtendedData);
+					await SendMessageAsync(d, msg);
 				}
 			}
 			Console.WriteLine($"file sent");
@@ -60,12 +68,20 @@ namespace testXamarin.Services
 						}
 					};
 					byte[] bytes = p.Serialize();
-					await SendMessageAsync(d, bytes, BLEModels.Packet.PacketType.Query, collar.CollarNumber, 0, command);
+					var msg = new BLEModels.Packet.MessageToBase()
+					{
+						Bytes = bytes,
+						Command = (byte)BLEModels.Packet.PacketType.Query,
+						CollarNumber = collar.CollarNumber,
+						ExtendedData = command,
+						Index = 0
+					};
+					await SendMessageAsync(d, msg);
 				}
 			}
 		}
 
-		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, byte[] bytes, BLEModels.Packet.PacketType command, byte collarnumber, byte index, byte extendedData)
+		private async Task SendMessageAsync(BLEModels.ConnectedBLEDevice device, BLEModels.Packet.MessageToBase msg)
 		{
 			int maxMessageId = 0;
 			if (device.MessagesToSend.Count > 0)
@@ -73,23 +89,16 @@ namespace testXamarin.Services
 			if (maxMessageId == int.MaxValue) {
 				maxMessageId = 0;
 			}
-			int newMessageId = maxMessageId + 1;
-			device.MessagesToSend.Add(new BLEModels.Packet.MessageToBase()
-			{
-				MessageId = newMessageId,
-				Bytes = bytes,
-				Command = (byte)command,
-				CollarNumber = collarnumber,
-				ExtendedData = extendedData,
-				Index = index
-			});
-			Console.WriteLine($"message {newMessageId} command {command}  queued");
+			msg.MessageId = maxMessageId + 1;
+			device.MessagesToSend.Add(msg);
+			Console.WriteLine($"message {msg.MessageId} command {msg.Command}  queued");
 			if (device.MessagesToSend.Count == 1)
 			{
 				await WriteMessageAsync(device);
-				Console.WriteLine($"message {newMessageId} command {command} sent for only one in queue");
+				Console.WriteLine($"message {msg.MessageId} command {msg.Command} sent for only one in queue");
 			}
 		}
+
 		private async Task WriteMessageAsync(BLEModels.ConnectedBLEDevice device) {
 			if (device.MessagesToSend.Count > 0)
 			{
