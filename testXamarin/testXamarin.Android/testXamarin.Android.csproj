@@ -211,5 +211,6 @@
   <ItemGroup>
     <AndroidResource Include="Resources\drawable\bolt.png" />
   </ItemGroup>
+  <Import Project="..\..\testXamarinShared\testXamarinShared.projitems" Label="Shared" />
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Android\Xamarin.Android.CSharp.targets" />
 </Project>

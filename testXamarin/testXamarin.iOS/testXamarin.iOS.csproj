@@ -232,5 +232,6 @@
   <ItemGroup>
     <BundleResource Include="Resources\signal.png" />
   </ItemGroup>
+  <Import Project="..\..\testXamarinShared\testXamarinShared.projitems" Label="Shared" />
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\iOS\Xamarin.iOS.CSharp.targets" />
 </Project>
