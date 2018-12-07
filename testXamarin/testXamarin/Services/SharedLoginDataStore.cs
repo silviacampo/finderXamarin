@@ -25,16 +25,10 @@ namespace testXamarin.Services
         }
 
         public User GetCredentials() {
-            if (Device.RuntimePlatform == "WPF") {
-                return new User();
-            }
-            else {
                 var username = Preferences.Get(PreferencesService.Items.username.ToString(), String.Empty);
                 var password = Preferences.Get(PreferencesService.Items.password.ToString(), String.Empty);
                 bool away = Preferences.Get(PreferencesService.Items.away.ToString(), false);
-                return new User() { Username = username, Password = password, Away = away };
-            }
-            
+                return new User() { Username = username, Password = password, Away = away };     
         }
     
 

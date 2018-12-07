@@ -21,18 +21,18 @@ namespace testXamarin.Services
 
 		IDisposable whenstatuschangedSubscribe;
 
-		public const int TimeoutTimerResolution = 10;       //time of 1 tick in seconds
-		public const int MessageTimeOut = 60;
-		public const int MessageMaxAttempts = 3;
+		public const int TimeoutTimerResolution = GlobalService.BaseComTimeoutTimerResolution;
+		public const int MessageTimeOut = GlobalService.BaseComMessageTimeOut;
+		public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
 		private Timer TimeoutTimer;
 
 		private static bool wssConnected;
 
-		public const string receivingCharacteristic = "0000ffe2-0000-1000-8000-00805f9b34fb";
-		public const string sendingCharacteristic = "0000ffe1-0000-1000-8000-00805f9b34fb";
+		public const string receivingCharacteristic = GlobalService.ReceivingCharacteristicName;
+		public const string sendingCharacteristic = GlobalService.SendingCharacteristicName;
 
-		private int bleActive = 60;
-		private int bleSleep = 300;
+		private int bleActive = GlobalService.BleActive;
+		private int bleSleep = GlobalService.BleSleep;
 		private bool mustStop = false;
 
 		IDisposable scanSubscribe;
@@ -190,7 +190,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		public void Scan()
+		private void Scan()
 		{
 			try
 			{

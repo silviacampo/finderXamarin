@@ -15,17 +15,14 @@ namespace testXamarin.WPF
 {
 	class WPfNotificationService : INotificationService
 	{
-		private const double LONG_DELAY = 3.5;
-		private const double SHORT_DELAY = 2;
-
 		public void ShowLongToast(string message)
 		{
-			ShowMessage(message, LONG_DELAY);
+			ShowMessage(message, GlobalService.Toast_Long_Delay);
 		}
 
 		public void ShowToast(string message)
 		{
-			ShowMessage(message, SHORT_DELAY);
+			ShowMessage(message, GlobalService.Toast_Short_Delay);
 		}
 
 		private void ShowMessage(string message, double duration)

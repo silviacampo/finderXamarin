@@ -12,7 +12,7 @@ namespace testXamarin.Services
 			try
 			{
 				// Use default vibration length
-				var duration = TimeSpan.FromSeconds(0.5);
+				var duration = TimeSpan.FromSeconds(GlobalService.Vibration_Short_Delay);
 				Vibration.Vibrate(duration);
 			}
 			catch (FeatureNotSupportedException ex)
@@ -29,7 +29,7 @@ namespace testXamarin.Services
 			try
 			{
 				// Or use specified time
-				var duration = TimeSpan.FromSeconds(1);
+				var duration = TimeSpan.FromSeconds(GlobalService.Vibration_Long_Delay);
 				Vibration.Vibrate(duration);
 			}
 			catch (FeatureNotSupportedException ex)
