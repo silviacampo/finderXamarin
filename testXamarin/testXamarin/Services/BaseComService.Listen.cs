@@ -80,6 +80,7 @@ namespace testXamarin.Services
 					if (addr == 0)
 					{
 						//base info
+
 					}
 					else
 					{

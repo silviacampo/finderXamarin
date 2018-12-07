@@ -21,7 +21,7 @@ namespace testXamarin.Services
 					ExtendedData = 0,
 					Index = 0
 				};
-				await QueueMessageAsync(dev, msg);
+				//await QueueMessageAsync(dev, msg);
 			}
 			Console.WriteLine($"Collars sent");
 		}
@@ -49,17 +49,7 @@ namespace testXamarin.Services
 		{
 			foreach (BLEModels.Collar collar in b)
 			{
-				BLEModels.Packet.Packet p = new BLEModels.Packet.Packet(BLEModels.Packet.PacketType.Query)
-				{
-					Data = new BLEModels.Packet.QueryStruct
-					{
-						CollarNumber = collar.CollarNumber,
-						Command = command,
-						Param1 = param1,
-						Param2 = param2
-					}
-				};
-				byte[] bytes = p.Serialize();
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
 				var msg = new BLEModels.Packet.MessageToBase()
 				{
 					Bytes = bytes,
@@ -70,6 +60,20 @@ namespace testXamarin.Services
 				};
 				await QueueMessageAsync(d, msg);
 			}
+		}
+
+		protected async Task SendGetName(BLEModels.ConnectedBaseDevice device)
+		{
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+			var msg = new BLEModels.Packet.MessageToBase()
+			{
+				Bytes = bytes,
+				Command = (byte)BLEModels.Packet.PacketType.UnitName,
+				CollarNumber = 0,
+				ExtendedData = 0,
+				Index = 0
+			};
+			await QueueMessageAsync(device, msg);
 		}
 
 		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
