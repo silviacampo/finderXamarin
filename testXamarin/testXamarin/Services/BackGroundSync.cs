@@ -40,11 +40,6 @@ namespace testXamarin.Services
             }
 		}
 
-		public static void UpdateWSSConnected(bool v)
-		{
-			wssConnected = v;
-			bleService.WSSConnected(v);
-		}
 		public static void UpdateCollarGPS()
 		{
 			//MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");

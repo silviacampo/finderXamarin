@@ -7,11 +7,11 @@ namespace testXamarin.Services
 {
     public class GlobalService
     {
-		public const string mapURL = "https://test.whereisfinder.com/Pet/Map";
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
 
 		public const string domainURL = "https://test.whereisfinder.com";
-		public const string aboutusURL = "https://test.whereisfinder.com/About";
+		public const string aboutusURL = domainURL + "/About";
+		public const string mapURL = domainURL + "/Pet/Map";
 
 		public const int backgroundInterval = 30; //30 secs
 
@@ -19,5 +19,29 @@ namespace testXamarin.Services
 
 		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF"};
         public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP };
-    }
+
+		#region Base Communication (BLE, USB)
+		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
+		public const int BaseComMessageTimeOut = 60;
+		public const int BaseComMessageMaxAttempts = 3;
+
+		public const string ReceivingCharacteristicName = "0000ffe2-0000-1000-8000-00805f9b34fb";
+		public const string SendingCharacteristicName = "0000ffe1-0000-1000-8000-00805f9b34fb";
+
+		public const int BleActive = 60;
+		public const int BleSleep = 300;
+		#endregion
+
+		#region GPS
+		public const int GPSSleep = 30;
+		#endregion
+
+		#region Notification
+		public const double Toast_Long_Delay = 3.5;
+		public const double Toast_Short_Delay = 2;
+
+		public const double Vibration_Long_Delay = 1;
+		public const double Vibration_Short_Delay = 0.5;
+		#endregion
+	}
 }

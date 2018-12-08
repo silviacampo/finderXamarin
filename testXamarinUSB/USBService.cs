@@ -99,10 +99,6 @@ namespace testXamarinUSB
 			}
 		}
 
-		public void InitGetPortName(testXamarin.Services.GetPortName getPortNames) {
-			_getPortNames = getPortNames;
-		}
-
 		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
 		{
 			_baseDataStore = baseDataStore;

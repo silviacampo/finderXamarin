@@ -1,0 +1,103 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System.Linq;
+
+namespace testXamarin.Services
+{
+	public partial class BaseComService : IBaseComService
+	{
+		protected async Task SendCollarsAsync(BLEModels.ConnectedBaseDevice dev, List<BLEModels.Collar> collars)
+		{
+			Console.WriteLine($"Sending collars");
+			foreach (BLEModels.Collar collar in collars)
+			{
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
+				var msg = new BLEModels.Packet.MessageToBase()
+				{
+					Bytes = bytes,
+					Command = (byte)BLEModels.Packet.PacketType.InitCollar,
+					CollarNumber = collar.CollarNumber,
+					ExtendedData = 0,
+					Index = 0
+				};
+				//await QueueMessageAsync(dev, msg);
+			}
+			Console.WriteLine($"Collars sent");
+		}
+
+		protected async Task SendDownloadFileAsync(string path)
+		{
+			Console.WriteLine($"Sending file");
+			string[] pathParts = path.Split('/');
+			var type = pathParts[pathParts.Length - 2];
+			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
+
+			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
+			foreach (BLEModels.ConnectedBLEDevice d in connectedBases)
+			{
+				BLEModels.GattCharacteristic gc = d.SendingGC;
+				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
+				{
+					await QueueMessageAsync(d, msg);
+				}
+			}
+			Console.WriteLine($"file sent");
+		}
+
+		protected async Task SendRequest(BLEModels.ConnectedBaseDevice d, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
+		{
+			foreach (BLEModels.Collar collar in b)
+			{
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
+				var msg = new BLEModels.Packet.MessageToBase()
+				{
+					Bytes = bytes,
+					Command = (byte)BLEModels.Packet.PacketType.Query,
+					CollarNumber = collar.CollarNumber,
+					ExtendedData = command,
+					Index = 0
+				};
+				await QueueMessageAsync(d, msg);
+			}
+		}
+
+		protected async Task SendGetName(BLEModels.ConnectedBaseDevice device)
+		{
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+			var msg = new BLEModels.Packet.MessageToBase()
+			{
+				Bytes = bytes,
+				Command = (byte)BLEModels.Packet.PacketType.UnitName,
+				CollarNumber = 0,
+				ExtendedData = 0,
+				Index = 0
+			};
+			await QueueMessageAsync(device, msg);
+		}
+
+		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
+		{
+			int maxMessageId = 0;
+			if (device.MessagesToSend.Count > 0)
+				maxMessageId = device.MessagesToSend.Max(t => t.MessageId);
+			if (maxMessageId == int.MaxValue)
+			{
+				maxMessageId = 0;
+			}
+			msg.MessageId = maxMessageId + 1;
+			device.MessagesToSend.Add(msg);
+			Console.WriteLine($"message {msg.MessageId} command {msg.Command}  queued");
+			if (device.MessagesToSend.Count == 1)
+			{
+				await WriteMessageAsync(device);
+				Console.WriteLine($"message {msg.MessageId} command {msg.Command} sent for only one in queue");
+			}
+		}
+
+		protected virtual Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
+		{
+			throw new NotImplementedException();
+		}
+	}
+}

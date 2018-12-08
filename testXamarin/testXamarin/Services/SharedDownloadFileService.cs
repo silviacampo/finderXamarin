@@ -22,7 +22,8 @@ namespace testXamarin.Services
 				string path = "";
 				if (Device.RuntimePlatform == Device.Android)
 				{
-					path = Path.Combine(Xamarin.Essentials.FileSystem.AppDataDirectory, Android.OS.Environment.DirectoryDownloads, type, filename);
+					//path = Path.Combine(Xamarin.Essentials.FileSystem.AppDataDirectory, Android.OS.Environment.DirectoryDownloads, type, filename);
+					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
 				}
 				else if (Device.RuntimePlatform == Device.UWP)
 				{
@@ -40,6 +41,7 @@ namespace testXamarin.Services
 				{
 					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
 				}
+
 				FileInfo file = new FileInfo(path);
 				file.Directory.Create();
 				webClient.DownloadFile(GlobalService.domainURL + serverurl, path);

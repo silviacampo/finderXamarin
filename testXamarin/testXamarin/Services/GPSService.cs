@@ -10,7 +10,7 @@ namespace testXamarin.Services
 	public class GPSService: IGPSService
     {
 		private bool mustStop = false;
-		private int gpsSleep = 30;
+		private int gpsSleep = GlobalService.GPSSleep;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 		IGPSPointDataStore _gpsPointDataStore;
 

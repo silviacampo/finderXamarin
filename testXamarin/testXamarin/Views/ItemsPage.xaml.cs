@@ -28,7 +28,7 @@ namespace testXamarin.Views
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
-                   this.BackgroundServiceLabel.Text = e;
+                   //this.BackgroundServiceLabel.Text = e;
 					DependencyService.Get<INotificationService>().ShowToast(e);
 
 				});
