@@ -30,24 +30,24 @@ namespace testXamarin.iOS
 
 			SetNavBarStyle();
 
-            var test = this.NavigationController;
-            var test1 = this.NavigationController.TopViewController;
-            var navigationItem = this.NavigationController.TopViewController.NavigationItem;
+            //var test = this.NavigationController;
+            //var test1 = this.NavigationController.TopViewController;
+            //var navigationItem = this.NavigationController.TopViewController.NavigationItem;
 
-            foreach (var rightItem in navigationItem.RightBarButtonItems)
-            {
-                var button = new UIButton(new CGRect(0, 0, 50, 50));
-                button.SetImage(rightItem.Image, UIControlState.Normal);
+            //foreach (var rightItem in navigationItem.RightBarButtonItems)
+            //{
+            //    var button = new UIButton(new CGRect(0, 0, 50, 50));
+            //    button.SetImage(rightItem.Image, UIControlState.Normal);
 
-                FieldInfo fi = rightItem.GetType().GetField("clicked", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
-                Delegate del = (Delegate)fi.GetValue(rightItem);
-                button.TouchUpInside += (EventHandler)del;
+            //    FieldInfo fi = rightItem.GetType().GetField("clicked", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.Public | BindingFlags.FlattenHierarchy);
+            //    Delegate del = (Delegate)fi.GetValue(rightItem);
+            //    button.TouchUpInside += (EventHandler)del;
 
-                rightItem.CustomView = button;
-            }
+            //    rightItem.CustomView = button;
+            //}
 
             //SetNavBarTitle();
-            SetNavBarItems();
+            //SetNavBarItems();
 		}
 
 		public override void ViewDidAppear(bool animated)
