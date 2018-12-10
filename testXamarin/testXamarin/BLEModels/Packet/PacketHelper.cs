@@ -58,7 +58,7 @@ namespace testXamarin.BLEModels.Packet
 				new MessageToBase()
 				{
 					Command = (byte)PacketType.SendFile,
-					Index = 0, // 1,
+					Index = 0, 
 					CollarNumber = 0,
 					ExtendedData = (byte)FileOperationType.Open,
 					Bytes = BuildPacket(PacketType.SendFile, new SendFileStruct
@@ -81,9 +81,10 @@ namespace testXamarin.BLEModels.Packet
 				msgs.Add(new MessageToBase()
 				{
 					Command = (byte)PacketType.FileData,
-					Index = (uint)(i + 1), //2),
+					Index = (uint)(i + 1), 
 					CollarNumber = 0,
-					Bytes = BuildPacket(PacketType.FileData, new FileDataStruct
+                    ExtendedData = 0,
+                    Bytes = BuildPacket(PacketType.FileData, new FileDataStruct
 					{
 						FilePayloadPacketNo = (ushort)(i + 1),
 						SequencialData = filebytes.Skip(14 * i).Take(14).ToArray()
