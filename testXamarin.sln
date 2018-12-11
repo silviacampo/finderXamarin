@@ -32,16 +32,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.MacOS", "testXa
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "testXamarinUSB", "testXamarinUSB\testXamarinUSB.csproj", "{18CE5F69-431B-479B-BA31-C8015CB03187}"
 EndProject
-Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "testXamarin.Shared", "testXamarinShared\testXamarin.Shared.shproj", "{58A25306-C5A2-4B17-B8B3-AD7EE6DF2F0E}"
-EndProject
 Global
-	GlobalSection(SharedMSBuildProjectFiles) = preSolution
-		testXamarinShared\testXamarinShared.projitems*{13db7b7d-0f00-4e04-9a69-d39122f24e06}*SharedItemsImports = 4
-		testXamarinShared\testXamarinShared.projitems*{58a25306-c5a2-4b17-b8b3-ad7ee6df2f0e}*SharedItemsImports = 13
-		testXamarinShared\testXamarinShared.projitems*{70da73d9-f379-4aa6-92c8-7f4e5e82512b}*SharedItemsImports = 4
-		testXamarinShared\testXamarinShared.projitems*{d73d91ef-782d-4410-af82-2b828d83df5a}*SharedItemsImports = 4
-		testXamarinShared\testXamarinShared.projitems*{dc751682-0f7d-47f7-91a4-9b045717ec38}*SharedItemsImports = 4
-	EndGlobalSection
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Ad-Hoc|Any CPU = Ad-Hoc|Any CPU
 		Ad-Hoc|ARM = Ad-Hoc|ARM
