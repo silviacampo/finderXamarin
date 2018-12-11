@@ -14,8 +14,10 @@ namespace testXamarin.WPF
 {
 	public partial class WPFUSBService : BaseComService, IUSBService
 	{
-		private int USBWait = 60;
+		private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
+
+		private static byte[] bufferReceiving;
 
 		public WPFUSBService() : base()
 		{

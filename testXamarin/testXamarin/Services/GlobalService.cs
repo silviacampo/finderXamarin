@@ -30,6 +30,8 @@ namespace testXamarin.Services
 
 		public const int BleActive = 60;
 		public const int BleSleep = 300;
+
+		public const int USBWait = 60;
 		#endregion
 
 		#region GPS

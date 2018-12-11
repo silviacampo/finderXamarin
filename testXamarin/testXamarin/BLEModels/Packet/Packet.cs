@@ -270,6 +270,70 @@ namespace testXamarin.BLEModels.Packet
 		{
 			return (PacketType)Enum.ToObject(typeof(PacketType), command);
 		}
+
+		public static int GetFirstMessage(byte[] data, out byte[] message, out byte[] remaining)
+		{
+			message = new byte[0];
+			remaining = data;
+			int messageBegin = -1;
+			int firstMessageLen = -1;
+
+			if (data == null)
+			{
+				//throw new Exception("Packet.DeserializeAndValidate: null datagram");
+				return -1;
+			}
+			for (int i = 0; i < data.Length - Header.Size; i++)
+			{
+				if (data[i] == Header.Magic)
+				{
+					byte[] scrap = new byte[0];
+					DataConverter.Split(data, i, out scrap, out data);
+					Header hdr = new Header();
+					// First attempt to extract Header contents
+					try
+					{
+						hdr.DeserializeAndValidate(data);
+					}
+					catch (Exception)
+					{
+						//throw new Exception("Packet.DeserializeAndValidate: bad header");
+						continue;
+					}
+					// Verify remaining packet length against what was
+					// announced in the Header
+					firstMessageLen = (int)Header.Size + hdr.PayloadLength + Crc8.Size;
+					if (data.Length < firstMessageLen)
+					{
+						//throw new Exception("Packet.DeserializeAndValidate: wrong payload length");
+						remaining = data;
+						return -4;
+					}
+					// Compute and verify CRC-8
+					byte checkSum = Crc8.ComputeCrc8(data, firstMessageLen - 1);
+					if (data[firstMessageLen - 1] != checkSum)
+					{
+						//throw new Exception("Packet.DeserializeAndValidate: bad CRC-8");
+						continue;
+					}
+					messageBegin = i;
+					break;
+				}
+			}
+			if (messageBegin < 0)
+			{
+				remaining = data;
+				return -2;
+			}
+
+			if (firstMessageLen > 0 && DataConverter.Split(data, firstMessageLen, out message, out remaining))
+			{
+				return 0;
+			}
+			return -5;
+		}
+
+
 	}
 
 	public enum PacketType : byte
