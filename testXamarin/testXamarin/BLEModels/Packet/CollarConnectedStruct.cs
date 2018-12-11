@@ -3,7 +3,7 @@
 namespace testXamarin.BLEModels.Packet
 {
 	[StructLayout(LayoutKind.Sequential, Pack = 1)]
-	public struct CollarConnectedStruct
+	public struct ConnectionInfoStruct
 	{
 		public uint UnitId;
 		public byte CollarNumber;       //"0" is base, "255" means all

@@ -28,7 +28,7 @@ namespace testXamarin.BLEModels.Packet
 			switch (Header.Command)
 			{
 				case PacketType.ConnectionInfo:
-					return DataConverter.Serialize((CollarConnectedStruct)Data);
+					return DataConverter.Serialize((ConnectionInfoStruct)Data);
 				case PacketType.InitCollar:
 					return DataConverter.Serialize((InitCollarStruct)Data);
 				case PacketType.GpsCount:
@@ -68,7 +68,7 @@ namespace testXamarin.BLEModels.Packet
 			switch (Header.Command)
 			{
 				case PacketType.ConnectionInfo:
-					Data = DataConverter.Deserialize<CollarConnectedStruct>(b);
+					Data = DataConverter.Deserialize<ConnectionInfoStruct>(b);
 					break;
 				case PacketType.InitCollar:
 					Data = DataConverter.Deserialize<InitCollarStruct>(b);

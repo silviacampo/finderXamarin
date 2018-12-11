@@ -40,7 +40,7 @@ namespace testXamarinXUnitTest
 		{
 			testXamarin.BLEModels.Packet.Packet p = new testXamarin.BLEModels.Packet.Packet(testXamarin.BLEModels.Packet.PacketType.ConnectionInfo)
 			{
-				Data = new testXamarin.BLEModels.Packet.CollarConnectedStruct
+				Data = new testXamarin.BLEModels.Packet.ConnectionInfoStruct
 				{
 					CollarNumber = 1,
 					UnitId = 123456,
@@ -58,7 +58,7 @@ namespace testXamarinXUnitTest
 			var pq = testXamarin.BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 			try
 			{
-				testXamarin.BLEModels.Packet.CollarConnectedStruct payload = (testXamarin.BLEModels.Packet.CollarConnectedStruct)pq.Data;
+				testXamarin.BLEModels.Packet.ConnectionInfoStruct payload = (testXamarin.BLEModels.Packet.ConnectionInfoStruct)pq.Data;
 				Assert.Equal(p.Data, payload);
 			}
 			catch
