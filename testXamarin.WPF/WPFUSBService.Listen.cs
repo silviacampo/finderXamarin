@@ -37,7 +37,17 @@ namespace testXamarin.WPF
 							Task.Run(async () => { await SendCollarsAsync(ba, collars); });
 						}
 						break;
-					default:
+                    case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
+                        string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+                        var hwid = int.Parse(unitid);
+                        var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
+                        if (b2 != null)
+                        {
+                            ba.HWId = b2.HWId;
+                            Task.Run(async () => { await SendCollarsAsync(ba, collars); });
+                        }
+                        break;
+                    default:
 						break;
 				}
 			}

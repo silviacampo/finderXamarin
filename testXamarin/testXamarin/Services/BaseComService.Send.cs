@@ -64,11 +64,11 @@ namespace testXamarin.Services
 
 		protected async Task SendGetName(BLEModels.ConnectedBaseDevice device)
 		{
-			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.UnitName, 0, 0, 0);
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.ConnectionInfo, 0, 0, 0);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
 				Bytes = bytes,
-				Command = (byte)BLEModels.Packet.PacketType.UnitName,
+				Command = (byte)BLEModels.Packet.PacketType.ConnectionInfo,
 				CollarNumber = 0,
 				ExtendedData = 0,
 				Index = 0
