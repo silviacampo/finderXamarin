@@ -21,7 +21,7 @@ namespace testXamarin.Services
 					ExtendedData = 0,
 					Index = 0
 				};
-				//await QueueMessageAsync(dev, msg);
+				await QueueMessageAsync(dev, msg);
 			}
 			Console.WriteLine($"Collars sent");
 		}

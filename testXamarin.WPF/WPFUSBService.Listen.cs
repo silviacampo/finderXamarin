@@ -19,15 +19,7 @@ namespace testXamarin.WPF
 			int size = sp.BytesToRead;
 			var bytes = new byte[size];
 			sp.Read(bytes, 0, bytes.Length);
-			ConnectedUSBDevice ba = new ConnectedUSBDevice();
-			foreach (var d in connectedBases)
-			{
-				if (((ConnectedUSBDevice)d).PortName == sp.PortName)
-				{
-					ba = (ConnectedUSBDevice)d;
-					break;
-				}
-			}
+            ConnectedUSBDevice ba = (ConnectedUSBDevice)connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == sp.PortName);
 			var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 			List<Tuple<string, string>> values = pq.GetValues();
 			byte addr = pq.GetCollar();

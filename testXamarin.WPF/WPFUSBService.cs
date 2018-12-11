@@ -45,30 +45,32 @@ namespace testXamarin.WPF
 			string[] ports = SerialPort.GetPortNames();
 			foreach (var p in ports.ToList())
 			{
-				foreach (var d in connectedBases)
-				{
-					if (((ConnectedUSBDevice)d).PortName == p)
-					{
-						ConnectedUSBDevice device = new ConnectedUSBDevice
-						{
-							PortName = p,
-							SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
-							{
-								Handshake = Handshake.None,
-								ReadTimeout = 500,
-								WriteTimeout = 500
-							},
-							Semaphore = new SemaphoreSlim(1, 1),
-							MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
-						};
+                if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p) == null)
+                {
+                    ConnectedUSBDevice device = new ConnectedUSBDevice
+                    {
+                        PortName = p,
+                        SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
+                        {
+                            Handshake = Handshake.None,
+                            ReadTimeout = 500,
+                            WriteTimeout = 500
+                        },
+                        Semaphore = new SemaphoreSlim(1, 1),
+                        MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
+                    };
 
-						device.SerialPort.DataReceived += SerialPortDataReceived;
-						device.SerialPort.Open();
-						connectedBases.Add(device);
-						Task.Run(async () => { await SendGetName(device); });
-						break;
-					}
-				}
+                    try
+                    {
+                        device.SerialPort.DataReceived += SerialPortDataReceived;
+                        device.SerialPort.Open();
+                        connectedBases.Add(device);
+                        Task.Run(async () => { await SendGetName(device); });
+                    }
+                    catch {
+                        device = null;
+                    }
+                }
 			}
 			foreach (var d in connectedBases)
 			{

@@ -134,7 +134,7 @@ namespace testXamarin.Services
 		private void CheckMessagesTimeOut(object state)
 		{
 			if (connectedBases != null)
-			foreach (BLEModels.ConnectedBLEDevice d in connectedBases)
+			foreach (BLEModels.ConnectedBaseDevice d in connectedBases)
 			{
 				if (d.MessagesToSend.Count > 0)
 					if (d.LastMessageSent.Year != 1 && d.LastMessageSent.AddSeconds(MessageTimeOut) < DateTime.Now)
