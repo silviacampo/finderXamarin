@@ -131,13 +131,16 @@ namespace testXamarin.Services
 							}
 							else if (msg.Type == WSMessageType.DownloadFile)
 							{
-								//todo : test
-								string serverurl = msg.Text;
+								List<string> listFileUrl =  JsonConvert.DeserializeObject<List<string>>(msg.Text);
 								SharedDownloadFileService s = new SharedDownloadFileService();
-								string path = s.DownloadFile(serverurl);
-								MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), path);
+								foreach (string fileUrl in listFileUrl) {
+									string path = s.DownloadFile(fileUrl);
+									if (path != string.Empty)
+									{
+										MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), path);
+									}
+								}																
 							}
-
 						}
 						catch (Exception ex)
 						{

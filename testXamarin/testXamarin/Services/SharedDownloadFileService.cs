@@ -42,14 +42,22 @@ namespace testXamarin.Services
 					path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
 				}
 
-				FileInfo file = new FileInfo(path);
-				file.Directory.Create();
-				webClient.DownloadFile(GlobalService.domainURL + serverurl, path);
-				return path;
+				if (!File.Exists(path))
+				{
+					FileInfo file = new FileInfo(path);
+					file.Directory.Create();
+					webClient.DownloadFile(GlobalService.domainURL + serverurl, path);
+					return path;
+				}
+				else
+				{
+					return "";
+				}
+				
 			}
 			catch (Exception ex)
 			{
-				var test = ex.Message;
+			 	var test = ex.Message;
 				return "";
 			}
 		}
