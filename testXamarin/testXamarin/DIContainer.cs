@@ -28,8 +28,6 @@ namespace testXamarin
 
 		public static IBLEService BleService { get { return _container.Resolve<IBLEService>(); } }
 
-		public static IIOPortService IOPortService { get { return _container.Resolve<IIOPortService>(); } }
-
 		public static IUSBService UsbService { get { return _container.Resolve<IUSBService>(); } }
 
 		public static ILoginService LoginService { get { return _container.Resolve<ILoginService>(); } }
@@ -61,7 +59,6 @@ namespace testXamarin
 			
 				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
-					//builder.RegisterInstance(DependencyService.Get<IIOPortService>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
 				}
                 if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
