@@ -39,15 +39,6 @@ namespace testXamarin.UWP
 					//base name
 					switch ((byte)pq.Header.Command)
 					{
-						case (byte)BLEModels.Packet.PacketType.UnitName:
-							string name = values.First(v => v.Item1 == "Name").Item2.Trim(new char[] { (char)0 }); ;
-							var b = bases.FirstOrDefault(c => c.HWId == name);
-							if (b != null)
-							{
-								ba.HWId = b.HWId;
-								Task.Run(async () => { await SendCollarsAsync(ba, collars); });
-							}
-							break;
 						case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
 							string unitid = values.First(v => v.Item1 == "UnitId").Item2;
 							var hwid = int.Parse(unitid);
