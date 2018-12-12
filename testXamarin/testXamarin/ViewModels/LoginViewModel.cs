@@ -46,7 +46,7 @@ namespace testXamarin.ViewModels
 		}
 		public void OnSubmit()
 		{
-			var result = _loginService.Validate(username, password, false);
+			var result = _loginService.Validate(username, password);
 			if (result)
 			{
 				//TODO	

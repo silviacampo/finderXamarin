@@ -101,7 +101,12 @@ namespace testXamarin.Services
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)
 			{
-				_vibrationService.VibrateLong();
+				User cred = _loginDataStore.GetCredentials();
+				if (cred == null || !cred.TotalSilence)
+				{
+					_vibrationService.VibrateLong();
+				}
+				
 			}
 			else
 			{
@@ -129,8 +134,12 @@ namespace testXamarin.Services
 			if (!HasConnectionOpen())
 			{
 				User cred = _loginDataStore.GetCredentials();
-				var username = cred.Username;
-				var password = cred.Password;
+				var username = string.Empty;
+				var password = string.Empty;
+				if (cred != null) {
+					username = cred.Username;
+					password = cred.Password;
+				}
 
 				if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 				{
