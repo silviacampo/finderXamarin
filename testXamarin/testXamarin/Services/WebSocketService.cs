@@ -23,11 +23,12 @@ namespace testXamarin.Services
 		IDataStore<Collar> _collarDataStore;
 		IDeviceInfoDataStore _deviceInfoDataStore;
 		IDownloadFileService _downloadFileService;
+		IVibrationService _vibrationService;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService)
+		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
 		{
 			if (client == null)
 			{
@@ -71,6 +72,7 @@ namespace testXamarin.Services
 			_collarDataStore = collarDataStore;
 			_deviceInfoDataStore = deviceInfoDataStore;
 			_downloadFileService = downloadFileService;
+			_vibrationService = vibrationService;
 
 		}
 
@@ -99,7 +101,7 @@ namespace testXamarin.Services
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)
 			{
-				VibrationService.VibrateLong();
+				_vibrationService.VibrateLong();
 			}
 			else
 			{

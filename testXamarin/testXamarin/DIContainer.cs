@@ -26,6 +26,8 @@ namespace testXamarin
 
 		public static IDownloadFileService DownloadFileService { get { return _container.Resolve<IDownloadFileService>(); } }
 
+		public static IVibrationService VibrationService { get { return _container.Resolve<IVibrationService>(); } }
+
 		public static IWebSocketService WSService { get { return _container.Resolve<IWebSocketService>(); } }
 
 		public static IBLEService BleService { get { return _container.Resolve<IBLEService>(); } }
@@ -69,6 +71,7 @@ namespace testXamarin
 				}
 
 				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
+				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				
 

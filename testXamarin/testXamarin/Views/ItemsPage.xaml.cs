@@ -21,6 +21,7 @@ namespace testXamarin.Views
 		ILoginService LoginService;
 		IGPSService GPSService;
 		ICompassService CompassService;
+		IVibrationService vibrationService;
 
 		public ItemsPage()
         {
@@ -36,6 +37,7 @@ namespace testXamarin.Views
 			BaseDataStore = DIContainer.BaseDataStore;
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
+			vibrationService = DIContainer.VibrationService;
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
@@ -49,7 +51,7 @@ namespace testXamarin.Views
                 USBService.Start();
             }
 			LoginService = DIContainer.LoginService;
-			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService, vibrationService);
 			BindingContext = viewModel;
 
             InitializeComponent();

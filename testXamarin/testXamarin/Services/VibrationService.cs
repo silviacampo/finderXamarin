@@ -5,10 +5,10 @@ using Xamarin.Essentials;
 
 namespace testXamarin.Services
 {
-    public class VibrationService
-    {
+    public class VibrationService: IVibrationService
+	{
 		//ios: only when device is set to "Vibrate on ring"
-		public static void Vibrate() {
+		public void Vibrate() {
 			try
 			{
 				// Use default vibration length
@@ -25,7 +25,7 @@ namespace testXamarin.Services
 			}
 		}
 		//not ios
-		public static void VibrateLong() {
+		public void VibrateLong() {
 			try
 			{
 				// Or use specified time
@@ -43,7 +43,7 @@ namespace testXamarin.Services
 			}
 		}
 		//not ios
-		public static void Cancel() {
+		public void Cancel() {
 			try
 			{
 				Vibration.Cancel();

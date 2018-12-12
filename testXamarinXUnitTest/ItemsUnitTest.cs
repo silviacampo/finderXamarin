@@ -38,10 +38,11 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore< Collar > collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 5);
@@ -56,10 +57,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 0);
@@ -92,10 +94,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -120,10 +123,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -148,10 +152,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -176,10 +181,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -201,10 +207,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -229,10 +236,11 @@ namespace testXamarinXUnitTest
 			var mockCollars = new List<Collar>();
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -260,10 +268,11 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -291,10 +300,11 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			IVibrationService vibrationService = new MockVibrationService();
 			IWebSocketService wsService = new MockWebSocketService(loginDataStore);
 			IBLEService bleService = new MockBLEService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService);
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
