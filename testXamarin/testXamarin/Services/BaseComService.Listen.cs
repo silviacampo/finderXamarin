@@ -108,8 +108,10 @@ namespace testXamarin.Services
 								string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
 								var collarnumber = byte.Parse(collarn);
 								var co = collars.Find(c => c.CollarNumber == collarnumber);
-								co.IsGPSConnected = !bool.Parse(values.First(v => v.Item1 == "GpsFail").Item2);
-								co.Radio = bool.Parse(values.First(v => v.Item1 == "LoraFail").Item2) ? 0 : 100;
+								//TODO: which one locks or seconds
+								co.IsGPSConnected = byte.Parse(values.First(v => v.Item1 == "GpsLocks").Item2) != 0;
+								co.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+								co.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
 								CollarStatus cs = new CollarStatus
 								{
 									CollarNumber = co.CollarNumber,
@@ -117,10 +119,30 @@ namespace testXamarin.Services
 									IsConnected = true,
 									ConnectedTo = "Me",
 									IsGPSConnected = co.IsGPSConnected,
-									Battery = 0,
+									Battery = co.Battery,
 									Radio = co.Radio
 								};
 								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
+								break;
+							case (byte)BLEModels.Packet.PacketType.BaseStatus:
+								var ba = bases.FirstOrDefault(a => a.HWId == HWId);
+								//TODO
+								ba.IsPlugged = int.Parse(values.First(v => v.Item1 == "UsbVoltage").Item2) != 0;
+								ba.IsCharging = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
+								ba.HasBattery = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
+								ba.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+								ba.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
+								BaseStatus bas = new BaseStatus
+								{
+									IsConnected = true,
+									ConnectedTo = "Me",
+									IsPlugged = ba.IsPlugged,
+									IsCharging = ba.IsCharging,
+									HasBattery = ba.HasBattery,
+									Battery = ba.Battery,
+									Radio = ba.Radio
+								};
+								MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bas);
 								break;
 							case (byte)BLEModels.Packet.PacketType.GpsPoint:
 								GPSPoint point = new GPSPoint
