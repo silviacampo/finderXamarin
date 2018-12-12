@@ -22,11 +22,12 @@ namespace testXamarin.Services
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 		IDeviceInfoDataStore _deviceInfoDataStore;
+		IDownloadFileService _downloadFileService;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore)
+		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService)
 		{
 			if (client == null)
 			{
@@ -69,6 +70,7 @@ namespace testXamarin.Services
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 			_deviceInfoDataStore = deviceInfoDataStore;
+			_downloadFileService = downloadFileService;
 
 		}
 

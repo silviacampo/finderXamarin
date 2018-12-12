@@ -24,6 +24,8 @@ namespace testXamarin
 
 		public static IDeviceInfoDataStore DeviceInfoDataStore { get { return _container.Resolve<IDeviceInfoDataStore>(); } }
 
+		public static IDownloadFileService DownloadFileService { get { return _container.Resolve<IDownloadFileService>(); } }
+
 		public static IWebSocketService WSService { get { return _container.Resolve<IWebSocketService>(); } }
 
 		public static IBLEService BleService { get { return _container.Resolve<IBLEService>(); } }
@@ -65,10 +67,10 @@ namespace testXamarin
                 {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
-				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
-				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 
 				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
+				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
+				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				
 
 				_container = builder.Build();
 			}

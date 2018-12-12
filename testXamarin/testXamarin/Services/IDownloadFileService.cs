@@ -4,7 +4,7 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    interface IDownloadFileService
+    public interface IDownloadFileService
     {
 		string DownloadFile(string serverurl);
 	}
