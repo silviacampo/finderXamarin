@@ -49,8 +49,8 @@ namespace testXamarin.BLEModels.Packet
 					return DataConverter.Serialize((QueryStruct) Data);
 				case PacketType.Acknowledge:
 					return DataConverter.Serialize((AcknowledgeStruct)Data);
-				case PacketType.CollarMode:
-					return DataConverter.Serialize((CollarModeStruct)Data);
+				case PacketType.SwitchMode:
+					return DataConverter.Serialize((SwitchModeStruct)Data);
 				case PacketType.PacketReceived:
 					return DataConverter.Serialize((PacketReceivedStruct)Data);
 				default:
@@ -96,8 +96,8 @@ namespace testXamarin.BLEModels.Packet
 				case PacketType.Acknowledge:
 					Data = DataConverter.Deserialize<AcknowledgeStruct>(b);
 					break;
-				case PacketType.CollarMode:
-					Data = DataConverter.Deserialize<CollarModeStruct>(b);
+				case PacketType.SwitchMode:
+					Data = DataConverter.Deserialize<SwitchModeStruct>(b);
 					break;
 				case PacketType.PacketReceived:
 					Data = DataConverter.Deserialize<PacketReceivedStruct>(b);
@@ -340,7 +340,7 @@ namespace testXamarin.BLEModels.Packet
 		FileData = 8,
 		Query = 9,
 		Acknowledge = 10,
-		CollarMode = 11,
+		SwitchMode = 11,
 		PacketReceived = 12,
 		Loopback = 13,
         UnitName = 14,

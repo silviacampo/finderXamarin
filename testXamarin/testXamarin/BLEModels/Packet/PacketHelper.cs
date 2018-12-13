@@ -22,6 +22,23 @@ namespace testXamarin.BLEModels.Packet
 			return bytes;
 		}
 
+		public static byte[] BuildMode(byte CollarNumber, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
+		{
+			object data = new SwitchModeStruct
+			{
+				CollarNumber = CollarNumber,
+				GpsPeriod = GpsPeriod,
+				GpsDuration = GpsDuration,
+				NewBandwidth = NewBandwidth,
+				NewSpreadFactor = NewSpreadFactor,
+				BaseTimeout = BaseTimeout,
+				reserved1 = reserved1,
+				reserver2 = reserver2
+			};
+			byte[] bytes = BuildPacket(PacketType.SwitchMode, data);
+			return bytes;
+		}
+
 		public static byte[] BuildQuery(PacketType type, byte collarNumber, byte param1, byte param2)
 		{
 			object data = new BLEModels.Packet.QueryStruct

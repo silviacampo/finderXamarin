@@ -26,6 +26,23 @@ namespace testXamarin.Services
 			Console.WriteLine($"Collars sent");
 		}
 
+		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
+		{
+			Console.WriteLine($"Sending mode");
+				byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
+				var msg = new BLEModels.Packet.MessageToBase()
+				{
+					Bytes = bytes,
+					Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
+					CollarNumber = collar.CollarNumber,
+					ExtendedData = 0,
+					Index = 0
+				};
+				await QueueMessageAsync(dev, msg);
+
+			Console.WriteLine($"mode sent");
+		}
+
 		protected async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
