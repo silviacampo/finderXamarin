@@ -15,6 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UWPRuntimeComponent", "UWPR
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{860F3C71-DFE4-49FF-BF76-29696CAFC1A8}"
 	ProjectSection(SolutionItems) = preProject
+		baseComPackages.xml = baseComPackages.xml
 		gpsupdate.xml = gpsupdate.xml
 		main.xml = main.xml
 		workflow.xml = workflow.xml

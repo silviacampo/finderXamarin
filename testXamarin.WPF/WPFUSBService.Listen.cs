@@ -53,7 +53,8 @@ namespace testXamarin.WPF
 				}
 				UpdateLastMessage(ba.HWId);
 				HandleMessages(message, ba.HWId);
-			}
-		}
+                BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out message, out bufferReceiving);
+            }
+        }
 	}
 }
