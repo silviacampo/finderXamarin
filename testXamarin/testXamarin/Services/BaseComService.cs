@@ -70,7 +70,7 @@ namespace testXamarin.Services
 					{
 						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
 						collars.Add(bc);
-						foreach (var dev in connectedBases)
+						foreach (var dev in connectedBases.Where(c=>c.HWId != string.Empty))
 						{
 							Task.Run(async () => { await SendCollarsAsync(dev, collars); });
 						}
@@ -81,7 +81,7 @@ namespace testXamarin.Services
 				{
 					BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
 					collars.Add(b);
-					foreach (var dev in connectedBases)
+					foreach (var dev in connectedBases.Where(c => c.HWId != string.Empty))
 					{
 						Task.Run(async () => { await SendCollarsAsync(dev, new List<BLEModels.Collar>() { b }); });
 					}
