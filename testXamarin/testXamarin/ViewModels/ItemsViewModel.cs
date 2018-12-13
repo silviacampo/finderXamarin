@@ -28,6 +28,7 @@ namespace testXamarin.ViewModels
         public IBLEService _bleService;
         public ILoginService _loginService;
 		public IVibrationService _vibrationService;
+		public IUSBService _usbService;
 
         string bleScanningIcon = "bluetoothsearching.png";
         string bleNotScanningIcon = "bluetooth.png";
@@ -38,7 +39,7 @@ namespace testXamarin.ViewModels
 
         public User User { get; set; }
 
-        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService)
+        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();
@@ -51,6 +52,7 @@ namespace testXamarin.ViewModels
             _bleService = bleService;
             _loginService = loginService;
 			_vibrationService = vibrationService;
+			_usbService = usbService;
 
             User = _loginDataStore.GetCredentials();
 
@@ -210,13 +212,18 @@ namespace testXamarin.ViewModels
 
         public void ResetBLE()
         {
-            if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
-            {
-                _bleService.Stop();
-                if (!User.Away)
-                    _bleService.Start();
-                MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
-            }
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				_bleService.Stop();
+				if (!User.Away)
+					_bleService.Start();
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
+			}
+			else { //TODO: only for test WPF
+				_usbService.Stop();
+				_usbService.Start();
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "USB Restart");
+			}
         }
 
         private void LoadBLEStatus()

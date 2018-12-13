@@ -46,12 +46,11 @@ namespace testXamarin.Views
             if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
             { 
                 USBService = DIContainer.UsbService;
-				//USBService.InitGetPortName(DIContainer.IOPortService.GetPorts());
                 USBService.LoadItems(BaseDataStore, CollarDataStore);
                 USBService.Start();
             }
 			LoginService = DIContainer.LoginService;
-			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService, vibrationService);
+			viewModel = new ItemsViewModel(BaseDataStore, CollarDataStore, LoginDataStore, WSService, BLEService, LoginService, vibrationService, USBService);
 			BindingContext = viewModel;
 
             InitializeComponent();

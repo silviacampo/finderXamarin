@@ -8,7 +8,6 @@ namespace testXamarin.Services
 {
 	public class BackGroundSync
 	{
-		private static bool wssConnected;
 		private static List<Base> Bases { get; set; }
 		private static List<Collar> Collars { get; set; }
 		private static IWebSocketService webSocket;
@@ -16,6 +15,10 @@ namespace testXamarin.Services
 		private static readonly IDataStore<Base> baseDataStore;
 		private static readonly IDataStore<Collar> collarDataStore;
 		private static IBLEService bleService;
+		private static IUSBService usbService;
+		private static IDeviceInfoDataStore deviceInfoDataStore;
+		private static IDownloadFileService downloadFileService;
+		private static IVibrationService vibrationService;
 
 		static BackGroundSync()
 		{
@@ -24,8 +27,20 @@ namespace testXamarin.Services
 			loginDataStore = DIContainer.LoginDataStore;
 			baseDataStore = DIContainer.BaseDataStore;
 			collarDataStore = DIContainer.CollarDataStore;
+			deviceInfoDataStore = DIContainer.DeviceInfoDataStore;
+			downloadFileService = DIContainer.DownloadFileService;
+			vibrationService = DIContainer.VibrationService;
 			webSocket = DIContainer.WSService;
-			bleService = DIContainer.BleService;
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				bleService = DIContainer.BleService;
+			}
+			if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				usbService = DIContainer.UsbService;
+				usbService.LoadItems(baseDataStore, collarDataStore);
+				usbService.Start();
+			}
 		}
 
 		public static void Start()
@@ -38,11 +53,6 @@ namespace testXamarin.Services
 				webSocket.Start();
                 bleService.Start();
             }
-		}
-
-		public static void UpdateCollarGPS()
-		{
-			//MessagingCenter.Send<object, string>(this, "UpdateCollarGPS", "Collar=1 , Latitude=45.3456, Longitude=-73.98765");
 		}
 
 		public static void Stop()
