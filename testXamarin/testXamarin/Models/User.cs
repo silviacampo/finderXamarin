@@ -40,5 +40,16 @@ namespace testXamarin.Models
 				PropertyChanged(this, new PropertyChangedEventArgs("Away"));
 			}
 		}
+
+		private bool totalSilence;
+		public bool TotalSilence
+		{
+			get { return totalSilence; }
+			set
+			{
+				totalSilence = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("TotalSilence"));
+			}
+		}
 	}
 }

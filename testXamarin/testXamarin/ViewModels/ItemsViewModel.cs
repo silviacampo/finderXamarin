@@ -27,6 +27,7 @@ namespace testXamarin.ViewModels
         public IWebSocketService _wsService;
         public IBLEService _bleService;
         public ILoginService _loginService;
+		public IVibrationService _vibrationService;
 
         string bleScanningIcon = "bluetoothsearching.png";
         string bleNotScanningIcon = "bluetooth.png";
@@ -37,7 +38,7 @@ namespace testXamarin.ViewModels
 
         public User User { get; set; }
 
-        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService)
+        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService)
         {
             Title = "Finder";
             Bases = new ObservableCollection<Base>();
@@ -49,6 +50,7 @@ namespace testXamarin.ViewModels
             _wsService = wsService;
             _bleService = bleService;
             _loginService = loginService;
+			_vibrationService = vibrationService;
 
             User = _loginDataStore.GetCredentials();
 
@@ -173,25 +175,36 @@ namespace testXamarin.ViewModels
                     found.HasBattery = bc.HasBattery;
                     found.Radio = bc.Radio;
                 }
-                VibrationService.Vibrate();
+				User cred = _loginDataStore.GetCredentials();
+				if (cred == null || !cred.TotalSilence)
+				{
+					_vibrationService.Vibrate();
+				}
             });
 
             MessagingCenter.Subscribe<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, bc) =>
             {
                 CollarStatus b = bc as CollarStatus;
                 var found = Collars.FirstOrDefault(x => x.CollarNumber == bc.CollarNumber);
-                found.IsConnected = bc.IsConnected;
-                found.ConnectedTo = bc.ConnectedTo;
-                found.IsGPSConnected = bc.IsGPSConnected;
-                found.Battery = bc.Battery;
-                found.Radio = bc.Radio;
-                VibrationService.Vibrate();
-            });
+				if (found != null)
+				{
+					found.IsConnected = bc.IsConnected;
+					found.ConnectedTo = bc.ConnectedTo;
+					found.IsGPSConnected = bc.IsGPSConnected;
+					found.Battery = bc.Battery;
+					found.Radio = bc.Radio;
+				}
+				User cred = _loginDataStore.GetCredentials();
+				if (cred == null || !cred.TotalSilence)
+				{
+					_vibrationService.Vibrate();
+				}
+			});
         }
 
         public void ResetWS()
         {
-            _loginService.ReValidate(User.Username, User.Password, User.Away);
+            _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
             MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");
         }
 

@@ -17,8 +17,13 @@ namespace testXamarin.Services
 
 		public bool IsValidated() {
 			User u = loginDataStore.GetCredentials();
-			var username = u.Username;
-			var password = u.Password;			
+			var username = string.Empty;
+			var password = string.Empty;
+
+			if (u != null) {
+				username = u.Username;
+				password = u.Password;
+			}
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
 				return false;
@@ -27,30 +32,41 @@ namespace testXamarin.Services
 			return (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !webSocket.HasNetworkAccess()) || webSocket.HasConnectionOpen();
 		}
 
-		public bool Validate(string username, string password, bool away = false)
+		public bool Validate(string username, string password)
 		{
 			return Task.Run(async () =>
 			{
-				var result = await Login(username, password, away);
+				var result = await Login(username, password);
 				if (result)
-					loginDataStore.StoreCreadentials(username, password, away);
+				{
+					User u = loginDataStore.GetCredentials();
+					if (u == null)
+					{
+						loginDataStore.StoreCreadentials(username, password);
+					}
+					else
+					{
+						loginDataStore.StoreCreadentials(username, password, u.Away, u.TotalSilence);
+					}
+					
+				}
 				return result;
 			}).Result;
 		}
 
-		public bool ReValidate(string username, string password, bool away = false)
+		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false)
 		{
 			return Task.Run(async () =>
 			{
 				await Logout();
-				var result = await Login(username, password, away);
+				var result = await Login(username, password);
 				if (result)
-					loginDataStore.StoreCreadentials(username, password, away);
+					loginDataStore.StoreCreadentials(username, password, away, totalSilence);
 				return result;
 			}).Result;
 		}
 
-		private async Task<bool> Login(string username, string password, bool away = false)
+		private async Task<bool> Login(string username, string password)
 		{
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{

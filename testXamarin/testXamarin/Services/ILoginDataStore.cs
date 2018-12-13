@@ -4,7 +4,7 @@ namespace testXamarin.Services
 {
 	public interface ILoginDataStore
     {
-		void StoreCreadentials(string username, string password, bool away = false);
+		void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false);
 		User GetCredentials();
 		void RemoveCredentials();
 	}

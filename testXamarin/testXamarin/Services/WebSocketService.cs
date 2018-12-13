@@ -22,11 +22,13 @@ namespace testXamarin.Services
 		IDataStore<Base> _baseDataStore;
 		IDataStore<Collar> _collarDataStore;
 		IDeviceInfoDataStore _deviceInfoDataStore;
+		IDownloadFileService _downloadFileService;
+		IVibrationService _vibrationService;
 		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore)
+		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
 		{
 			if (client == null)
 			{
@@ -69,6 +71,8 @@ namespace testXamarin.Services
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
 			_deviceInfoDataStore = deviceInfoDataStore;
+			_downloadFileService = downloadFileService;
+			_vibrationService = vibrationService;
 
 		}
 
@@ -97,7 +101,12 @@ namespace testXamarin.Services
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)
 			{
-				VibrationService.VibrateLong();
+				User cred = _loginDataStore.GetCredentials();
+				if (cred == null || !cred.TotalSilence)
+				{
+					_vibrationService.VibrateLong();
+				}
+				
 			}
 			else
 			{
@@ -125,8 +134,12 @@ namespace testXamarin.Services
 			if (!HasConnectionOpen())
 			{
 				User cred = _loginDataStore.GetCredentials();
-				var username = cred.Username;
-				var password = cred.Password;
+				var username = string.Empty;
+				var password = string.Empty;
+				if (cred != null) {
+					username = cred.Username;
+					password = cred.Password;
+				}
 
 				if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 				{

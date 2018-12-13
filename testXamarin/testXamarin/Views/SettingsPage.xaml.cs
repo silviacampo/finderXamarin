@@ -47,6 +47,11 @@ namespace testXamarin.Views
 
 			Away.Toggled += (object sender, ToggledEventArgs e) =>
 			{
+				TotalSilence.Focus();
+			};
+
+			TotalSilence.Toggled += (object sender, ToggledEventArgs e) =>
+			{
 				//vm.SubmitCommand.Execute(null);
 			};
 		}

@@ -33,7 +33,7 @@ namespace testXamarin.Services
 			//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from backgroundsync!");
 
 			User u = loginDataStore.GetCredentials();
-			if (!u.Away)
+			if (u != null && !u.Away)
 			{
 				webSocket.Start();
                 bleService.Start();

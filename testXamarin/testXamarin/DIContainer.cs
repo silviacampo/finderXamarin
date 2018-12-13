@@ -24,11 +24,13 @@ namespace testXamarin
 
 		public static IDeviceInfoDataStore DeviceInfoDataStore { get { return _container.Resolve<IDeviceInfoDataStore>(); } }
 
+		public static IDownloadFileService DownloadFileService { get { return _container.Resolve<IDownloadFileService>(); } }
+
+		public static IVibrationService VibrationService { get { return _container.Resolve<IVibrationService>(); } }
+
 		public static IWebSocketService WSService { get { return _container.Resolve<IWebSocketService>(); } }
 
 		public static IBLEService BleService { get { return _container.Resolve<IBLEService>(); } }
-
-		public static IIOPortService IOPortService { get { return _container.Resolve<IIOPortService>(); } }
 
 		public static IUSBService UsbService { get { return _container.Resolve<IUSBService>(); } }
 
@@ -61,17 +63,17 @@ namespace testXamarin
 			
 				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
-					//builder.RegisterInstance(DependencyService.Get<IIOPortService>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
 				}
                 if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
-				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
-				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
 
 				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
+				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
+				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
+				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				
 
 				_container = builder.Build();
 			}

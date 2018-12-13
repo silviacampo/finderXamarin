@@ -31,8 +31,10 @@ namespace testXamarinXUnitTest
 				new Collar { CollarNumber = 4, Name="Peppa3", IsConnected= false, IsGPSConnected= false, Battery=20, Radio=90 },
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
-			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("19283746"); 
-			var websocketService = new WebSocketService(loginDataStore,baseDataStore,collarDataStore, deviceInfoDataStore);
+			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("19283746");
+			IDownloadFileService downloadFileService = new MockDownloadFileService();
+			IVibrationService vibrationService = new MockVibrationService();
+			var websocketService = new WebSocketService(loginDataStore,baseDataStore,collarDataStore, deviceInfoDataStore, downloadFileService, vibrationService);
 
 			bool message = false;
 			MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (s, e) =>

@@ -4,8 +4,10 @@ using System.Text;
 
 namespace testXamarin.Services
 {
-    public interface IFileSystemService
-    {
-		string GetDownloadPath();
-    }
+	public interface IVibrationService
+	{
+		void Vibrate();
+		void VibrateLong();
+		void Cancel();
+	}
 }

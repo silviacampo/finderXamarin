@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Configuration;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.WPF;
@@ -14,27 +15,21 @@ namespace testXamarin.WPF
 		{
 		}
 
-		public void StoreCreadentials(string username, string password, bool away = false)
+		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false)
 		{
-			StoreAppSettings(PreferencesService.Items.username.ToString(), username);
-			StoreAppSettings(PreferencesService.Items.password.ToString(), password);
-			StoreAppSettings(PreferencesService.Items.away.ToString(), away.ToString());
+			string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence });
+			StoreAppSettings(PreferencesService.Items.user.ToString(), serialisedUser);
 		}
 
 		public User GetCredentials()
 		{
-			var username = ReadAppSettings(PreferencesService.Items.username.ToString()) ?? String.Empty;
-			var password = ReadAppSettings(PreferencesService.Items.password.ToString()) ?? String.Empty;
-			bool away = ReadAppSettings(PreferencesService.Items.away.ToString()) == "true" ? true : false;
-			return new User() { Username = username, Password = password, Away = away };
+			return JsonConvert.DeserializeObject<User>(ReadAppSettings(PreferencesService.Items.user.ToString()) ?? String.Empty);
 		}
 
 
 		public void RemoveCredentials()
 		{
-			StoreAppSettings(PreferencesService.Items.username.ToString(), string.Empty);
-			StoreAppSettings(PreferencesService.Items.password.ToString(), string.Empty);
-			StoreAppSettings(PreferencesService.Items.away.ToString(), string.Empty);
+			StoreAppSettings(PreferencesService.Items.user.ToString(), string.Empty);
 		}
 	}
 }

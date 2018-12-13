@@ -7,13 +7,11 @@ namespace testXamarin.Services
     public class PreferencesService
     {
 		public enum Items {
-			username,
-			password,
+			user,
 			bases,
 			collars,
 			hardwareGuid,
-			gpsPoint,
-			away
+			gpsPoint
 		}
     }
 }

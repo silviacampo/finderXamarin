@@ -209,10 +209,6 @@
     <PackageReference Include="Microsoft.NETCore.UniversalWindowsPlatform" Version="6.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\testXamarinUSB\testXamarinUSB.csproj">
-      <Project>{18ce5f69-431b-479b-ba31-c8015cb03187}</Project>
-      <Name>testXamarinUSB</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\UWPRuntimeComponent\UWPRuntimeComponent.csproj">
       <Project>{d62d3071-79bf-4883-ae60-ec8ef388de08}</Project>
       <Name>UWPRuntimeComponent</Name>
