@@ -45,5 +45,28 @@ namespace testXamarin.Services
 		public const double Vibration_Long_Delay = 1;
 		public const double Vibration_Short_Delay = 0.5;
 		#endregion
+
+		#region DownloadFileService
+		public const string GPSFilename = "mgaoffline";
+		public const string GPSExtension = "ubx";
+
+		public const string CollarLoraUpdateFilename = "testfile";
+		public const string CollarLoraUpdateExtension = "txt";
+
+		public const string CollarGPSUpdateFilename = "testfile";
+		public const string CollarGPSUpdateExtension = "txt";
+
+		public const string CollarConfigFilename = "testfile";
+		public const string CollarConfigExtension = "txt";
+
+		public const string BaseLoraUpdateFilename = "testfile";
+		public const string BaseLoraUpdateExtension = "txt";
+
+		public const string BaseBLEUpdateFilename = "testfile";
+		public const string BaseBLEUpdateExtension = "txt";
+
+		public const string BaseConfigFilename = "testfile";
+		public const string BaseConfigExtension = "txt";
+		#endregion
 	}
 }

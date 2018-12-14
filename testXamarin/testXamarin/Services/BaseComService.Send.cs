@@ -44,7 +44,7 @@ namespace testXamarin.Services
 			Console.WriteLine($"mode sent");
 		}
 
-		protected async Task SendDownloadFileAsync(string path)
+		protected async Task SendDownloadFileAsync(BLEModels.ConnectedBaseDevice dev, string path)
 		{
 			Console.WriteLine($"Sending file");
 			string[] pathParts = path.Split(Path.DirectorySeparatorChar);
@@ -52,12 +52,22 @@ namespace testXamarin.Services
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
 			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
-			foreach (BLEModels.ConnectedBLEDevice d in connectedBases.Where(c=>c.HWId != string.Empty))
-			{
-				BLEModels.GattCharacteristic gc = d.SendingGC;
+			if (dev != null) {
+				BLEModels.GattCharacteristic gc = ((BLEModels.ConnectedBLEDevice)dev).SendingGC;
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
-					await QueueMessageAsync(d, msg);
+					await QueueMessageAsync(dev, msg);
+				}
+			}
+			else
+			{
+				foreach (BLEModels.ConnectedBLEDevice d in connectedBases.Where(c => c.HWId != string.Empty))
+				{
+					BLEModels.GattCharacteristic gc = d.SendingGC;
+					foreach (BLEModels.Packet.MessageToBase msg in listBytes)
+					{
+						await QueueMessageAsync(d, msg);
+					}
 				}
 			}
 			Console.WriteLine($"file sent");

@@ -7,27 +7,6 @@ namespace testXamarin.Services
 {
 	class SharedDownloadFileService : IDownloadFileService
 	{
-		public const string GPSFilename = "mgaoffline";
-		public const string GPSExtension = "ubx";
-
-		public const string CollarLoraUpdateFilename = "testfile";
-		public const string CollarLoraUpdateExtension = "txt";
-
-		public const string CollarGPSUpdateFilename = "testfile";
-		public const string CollarGPSUpdateExtension = "txt";
-
-		public const string CollarConfigFilename = "testfile";
-		public const string CollarConfigExtension = "txt";
-
-		public const string BaseLoraUpdateFilename = "testfile";
-		public const string BaseLoraUpdateExtension = "txt";
-
-		public const string BaseBLEUpdateFilename = "testfile";
-		public const string BaseBLEUpdateExtension = "txt";
-
-		public const string BaseConfigFilename = "testfile";
-		public const string BaseConfigExtension = "txt";
-
 		public string BuildFileDownloadFilename(string filename, string extension, byte versionMajor, byte versionMinor, byte versionBuild, byte versionRevision)
 		{
 			StringBuilder fullfilename = new StringBuilder();

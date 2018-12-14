@@ -4,6 +4,7 @@ using testXamarin.Models;
 using Xamarin.Forms;
 using System.Linq;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace testXamarin.Services
 {
@@ -89,15 +90,43 @@ namespace testXamarin.Services
 								byte VersionMinor = byte.Parse(values.First(v => v.Item1 == "VersionMinor").Item2);
 								byte VersionBuild = byte.Parse(values.First(v => v.Item1 == "VersionBuild").Item2);
 								byte VersionRevision = byte.Parse(values.First(v => v.Item1 == "VersionRevision").Item2);
-
+								string fullfilename = string.Empty;
 								switch (FileType) {
+									case (byte)BLEModels.Packet.FileDescriptorType.GpsEphemeris:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.GPSFilename, GlobalService.GPSExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);										
+										break;
+									case (byte)BLEModels.Packet.FileDescriptorType.BaseBleUpdate:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseBLEUpdateFilename, GlobalService.BaseBLEUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+										break;
+									case (byte)BLEModels.Packet.FileDescriptorType.BaseLoraUpdate:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseLoraUpdateFilename, GlobalService.BaseLoraUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+										break;
+									case (byte)BLEModels.Packet.FileDescriptorType.BaseConfig:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseConfigFilename, GlobalService.BaseConfigExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+										break;
+									case (byte)BLEModels.Packet.FileDescriptorType.CollarConfig:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarConfigFilename, GlobalService.CollarConfigExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+										break;
+									case (byte)BLEModels.Packet.FileDescriptorType.CollarLoraUpdate:
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarLoraUpdateFilename, GlobalService.CollarLoraUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+										break;
 									case (byte)BLEModels.Packet.FileDescriptorType.GpsUpdate:
-										
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarGPSUpdateFilename, GlobalService.CollarGPSUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
 										break;
 									default:
 										break;
 								}
-
+								string path = _downloadFileService.BuildFileDownloadPath(FileType.ToString(), fullfilename);
+								FileInfo f = new FileInfo(path);
+								DirectoryInfo dir = new DirectoryInfo(f.DirectoryName);
+								FileInfo fi = dir.GetFiles().OrderByDescending(c => c.CreationTime).FirstOrDefault();
+								if (fi != null && fi.FullName != path)
+								{
+									BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
+									Task.Run(async () => {
+										await SendDownloadFileAsync(ba, fi.FullName);
+									});
+								}
 								break;
 							default:
 								break;
