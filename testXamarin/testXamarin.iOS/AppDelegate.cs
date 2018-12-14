@@ -124,3 +124,61 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 		}
 }
 }
+
+/*
+ private variable UIKIT id to request to run in back
+
+UIBackgroundTaskIdentifier _bgTask;
+
+Now call this method, to run your app like a service
+// class UIDevice contains a property isMultitaskingSupported
+// class NSObject contains a method respondsToSelector - Returns a Boolean value that indicates whether the receiver implements or inherits a method that can respond to a specified message.
+
+if ([[UIDevice currentDevice] respondsToSelector:@selector(isMultitaskingSupported)]) 
+{
+   _bgTask = UIBackgroundTaskInvalid; //UIKIT  A token indicating an invalid task request. This constant should be used to initialize variables or to check for errors.
+
+//NSNotificationCenter addObserver:selector:name:object Adds an entry to the notification center's dispatch table with an observer and a notification selector, and an optional notification name and sender.
+//looks like add itself as observer
+
+	[[NSNotificationCenter defaultCenter] addObserver:self
+	selector:@selector(doBackground:)								//selector
+	name:UIApplicationDidEnterBackgroundNotification 				//name , UIKIT - Posted when the app enters the background.
+	object:nil]; 													//object
+
+}
+Now create a selector-
+//Method with a param pointer to nsnotification
+- (void) doBackground:(NSNotification *)aNotification
+{
+   UIApplication *app = [UIApplication sharedApplication];
+//si app tiene beginBackgroundTaskWithExpirationHandler
+   if ([app respondsToSelector:@selector(beginBackgroundTaskWithExpirationHandler:)])
+   {
+      _bgTask = [app beginBackgroundTaskWithExpirationHandler:^
+      {
+	  //The main reason you use the default queue over the main queue is to run tasks in the background.
+	  //^ Those are blocks. They're essentially anonymous functions like you have in JavaScript with the function(){} syntax
+         dispatch_async(dispatch_get_main_queue(), ^  //Dispatch dispatch_get_main_queue  Returns the serial dispatch queue associated with the application’s main thread.
+         {
+            if (_bgTask != UIBackgroundTaskInvalid)
+            {
+               [app endBackgroundTask:_bgTask];  //llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
+               _bgTask = UIBackgroundTaskInvalid;
+            }
+         });
+      }];
+   }
+}
+When you finished your task, call below code-
+//si app tiene endbackgroundtask y bgtask no es invalid, entonces llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
+UIApplication *app = [UIApplication sharedApplication];
+if ([app respondsToSelector:@selector(endBackgroundTask:)]) 
+{
+   if (_bgTask != UIBackgroundTaskInvalid)
+   {
+      [app endBackgroundTask:_bgTask];
+      _bgTask = UIBackgroundTaskInvalid;
+   }
+}
+	 */
