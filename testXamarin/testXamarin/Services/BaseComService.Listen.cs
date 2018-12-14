@@ -82,6 +82,26 @@ namespace testXamarin.Services
 					if (addr == 0)
 					{
 						//base info
+						switch ((byte)pq.Header.Command) {
+							case (byte)BLEModels.Packet.PacketType.FileVersion:
+								byte FileType = byte.Parse(values.First(v => v.Item1 == "FileType").Item2); 
+								byte VersionMayor = byte.Parse(values.First(v => v.Item1 == "VersionMayor").Item2);
+								byte VersionMinor = byte.Parse(values.First(v => v.Item1 == "VersionMinor").Item2);
+								byte VersionBuild = byte.Parse(values.First(v => v.Item1 == "VersionBuild").Item2);
+								byte VersionRevision = byte.Parse(values.First(v => v.Item1 == "VersionRevision").Item2);
+
+								switch (FileType) {
+									case (byte)BLEModels.Packet.FileDescriptorType.GpsUpdate:
+										
+										break;
+									default:
+										break;
+								}
+
+								break;
+							default:
+								break;
+						}
 
 					}
 					else
