@@ -42,9 +42,21 @@ namespace testXamarin.WPF
 			}
 		}
 
+		private string[] GetPortNames() {
+			return SerialPort.GetPortNames();
+		}
+
 		private void InitSerialPort()
 		{
-			string[] ports = SerialPort.GetPortNames();
+			foreach (var d in connectedBases)
+			{
+				if (d.HWId == string.Empty)
+				{
+					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
+						((ConnectedUSBDevice)d).SerialPort.Close();
+				}
+			}
+			string[] ports = GetPortNames();
 			foreach (var p in ports.ToList())
 			{
                 if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p) == null)
@@ -78,6 +90,8 @@ namespace testXamarin.WPF
 			{
 				if (!ports.Contains(((ConnectedUSBDevice)d).PortName))
 				{
+					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
+					((ConnectedUSBDevice)d).SerialPort.Close();
 					connectedBases.Remove(d);
 				}
 			}
@@ -89,6 +103,7 @@ namespace testXamarin.WPF
 			{
 				((ConnectedUSBDevice)device).SerialPort.Close();
 			}
+			connectedBases.Clear();
 		}
 	}
 }

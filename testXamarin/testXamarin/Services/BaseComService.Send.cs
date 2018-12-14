@@ -52,7 +52,7 @@ namespace testXamarin.Services
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
 			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
-			foreach (BLEModels.ConnectedBLEDevice d in connectedBases)
+			foreach (BLEModels.ConnectedBLEDevice d in connectedBases.Where(c=>c.HWId != string.Empty))
 			{
 				BLEModels.GattCharacteristic gc = d.SendingGC;
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
