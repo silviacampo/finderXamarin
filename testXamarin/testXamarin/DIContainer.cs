@@ -60,7 +60,8 @@ namespace testXamarin
 					builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
 					builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
 				}
-			
+
+				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
 				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 				{
 					builder.RegisterInstance(DependencyService.Get<IUSBService>()).AsImplementedInterfaces().SingleInstance();
@@ -69,8 +70,7 @@ namespace testXamarin
                 {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
-
-				builder.RegisterType<SharedDownloadFileService>().As<IDownloadFileService>().SingleInstance();
+				
 				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				

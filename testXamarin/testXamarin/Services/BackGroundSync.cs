@@ -38,7 +38,7 @@ namespace testXamarin.Services
 			if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
 				usbService = DIContainer.UsbService;
-				usbService.LoadItems(baseDataStore, collarDataStore);
+				usbService.LoadItems(baseDataStore, collarDataStore, downloadFileService);
 				usbService.Start();
 			}
 		}

@@ -17,6 +17,7 @@ namespace testXamarin.Services
 		public static ObservableCollection<BLEModels.ConnectedBaseDevice> connectedBases;
 		protected IDataStore<Base> _baseDataStore;
 		protected IDataStore<Collar> _collarDataStore;
+		protected IDownloadFileService _downloadFileService;
 
 		public const int TimeoutTimerResolution = 10;       //time of 1 tick in seconds
 		public const int MessageTimeOut = 60;
@@ -107,12 +108,13 @@ namespace testXamarin.Services
 			}
 		}
 
-		public void InitBasesAndCollars(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore)
+		public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
 		{
 			_baseDataStore = baseDataStore;
 			_collarDataStore = collarDataStore;
+			_downloadFileService = downloadFileService;
 
-			LoadItems();
+		LoadItems();
 		}
 
 		protected void LoadItems()

@@ -21,6 +21,7 @@ namespace testXamarin.Views
 		ILoginService LoginService;
 		IGPSService GPSService;
 		ICompassService CompassService;
+		IDownloadFileService downloadFileService;
 		IVibrationService vibrationService;
 
 		public ItemsPage()
@@ -37,6 +38,7 @@ namespace testXamarin.Views
 			BaseDataStore = DIContainer.BaseDataStore;
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
+			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
@@ -46,7 +48,7 @@ namespace testXamarin.Views
             if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
             { 
                 USBService = DIContainer.UsbService;
-                USBService.LoadItems(BaseDataStore, CollarDataStore);
+                USBService.LoadItems(BaseDataStore, CollarDataStore, downloadFileService);
                 USBService.Start();
             }
 			LoginService = DIContainer.LoginService;
