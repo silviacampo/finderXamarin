@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Linq;
+using System.IO;
 
 namespace testXamarin.Services
 {
@@ -46,7 +47,7 @@ namespace testXamarin.Services
 		protected async Task SendDownloadFileAsync(string path)
 		{
 			Console.WriteLine($"Sending file");
-			string[] pathParts = path.Split('/');
+			string[] pathParts = path.Split(Path.DirectorySeparatorChar);
 			var type = pathParts[pathParts.Length - 2];
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 

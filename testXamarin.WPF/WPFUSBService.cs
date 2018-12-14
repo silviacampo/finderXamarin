@@ -52,7 +52,7 @@ namespace testXamarin.WPF
                     ConnectedUSBDevice device = new ConnectedUSBDevice
                     {
                         PortName = p,
-                        SerialPort = new SerialPort(p, 9600, Parity.None, 8, StopBits.One)
+                        SerialPort = new SerialPort(p, 115200, Parity.None, 8, StopBits.One)
                         {
                             Handshake = Handshake.None,
                             ReadTimeout = 500,

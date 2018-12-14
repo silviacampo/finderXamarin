@@ -95,7 +95,12 @@ namespace testXamarin.BLEModels.Packet
 
 			for (int i = 0; i < numberpackets; i++)
 			{
-				msgs.Add(new MessageToBase()
+                int len = filebytes.Length;
+                int rem = (len - 14 * i) > 14 ? 14 : len - 14 * i;
+                byte[] payload = new byte[14];
+                byte[] data = filebytes.Skip(14 * i).Take(rem).ToArray();
+                Array.Copy(data, payload, rem);
+                msgs.Add(new MessageToBase()
 				{
 					Command = (byte)PacketType.FileData,
 					Index = (uint)(i + 1), 
@@ -104,8 +109,8 @@ namespace testXamarin.BLEModels.Packet
                     Bytes = BuildPacket(PacketType.FileData, new FileDataStruct
 					{
 						FilePayloadPacketNo = (ushort)(i + 1),
-						SequencialData = filebytes.Skip(14 * i).Take(14).ToArray()
-					})
+						SequencialData = payload
+                    })
 				});
 			}
 			msgs.Add(new MessageToBase()
