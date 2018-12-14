@@ -236,8 +236,10 @@ namespace testXamarin.Services
 						{
 							await WriteMessageAsync(connectedDevice);
 							Console.WriteLine($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
+							Console.WriteLine($"{connectedDevice.MessagesToSend.Count} messages in queue");
 						}
 						await SendCollarsAsync(connectedDevice, collars);
+						await SendGetFileLastVersion(connectedDevice);
 					});
 				}
 			});

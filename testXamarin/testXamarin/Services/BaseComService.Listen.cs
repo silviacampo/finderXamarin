@@ -62,12 +62,14 @@ namespace testXamarin.Services
 									{
 										ba.MessagesToSend.Remove(msg);
 										Console.WriteLine($"message {msg.MessageId} dump");
+										Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
 									}
 								}
 
 								Task.Run(async () => {
 									await WriteMessageAsync(ba);
 									Console.WriteLine($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+									Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
 								});
 
 								break;

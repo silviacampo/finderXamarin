@@ -30,16 +30,16 @@ namespace testXamarin.Services
 		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
 		{
 			Console.WriteLine($"Sending mode");
-				byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
-				var msg = new BLEModels.Packet.MessageToBase()
-				{
-					Bytes = bytes,
-					Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
-					CollarNumber = collar.CollarNumber,
-					ExtendedData = 0,
-					Index = 0
-				};
-				await QueueMessageAsync(dev, msg);
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
+			var msg = new BLEModels.Packet.MessageToBase()
+			{
+				Bytes = bytes,
+				Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
+				CollarNumber = collar.CollarNumber,
+				ExtendedData = 0,
+				Index = 0
+			};
+			await QueueMessageAsync(dev, msg);
 
 			Console.WriteLine($"mode sent");
 		}
@@ -94,6 +94,26 @@ namespace testXamarin.Services
 			await QueueMessageAsync(device, msg);
 		}
 
+		protected async Task SendGetFileLastVersion(BLEModels.ConnectedBaseDevice device)
+		{
+			foreach (BLEModels.Packet.FileDescriptorType type in Enum.GetValues(typeof(BLEModels.Packet.FileDescriptorType)))
+			{
+				if (!(type == BLEModels.Packet.FileDescriptorType.None || type == BLEModels.Packet.FileDescriptorType.LastFile))
+				{
+					byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.FileVersion, 0, (byte)type, 0);
+					var msg = new BLEModels.Packet.MessageToBase()
+					{
+						Bytes = bytes,
+						Command = (byte)BLEModels.Packet.PacketType.FileVersion,
+						CollarNumber = 0,
+						ExtendedData = (byte)type,
+						Index = 0
+					};
+					await QueueMessageAsync(device, msg);
+				}				
+			}
+		}
+
 		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
 		{
 			int maxMessageId = 0;
@@ -106,10 +126,12 @@ namespace testXamarin.Services
 			msg.MessageId = maxMessageId + 1;
 			device.MessagesToSend.Add(msg);
 			Console.WriteLine($"message {msg.MessageId} command {msg.Command}  queued");
+			Console.WriteLine($"{device.MessagesToSend.Count} messages in queue");
 			if (device.MessagesToSend.Count == 1)
 			{
 				await WriteMessageAsync(device);
-				Console.WriteLine($"message {msg.MessageId} command {msg.Command} sent for only one in queue");
+				Console.WriteLine($"message {msg.MessageId} command {msg.Command} sent for only one message in queue");
+				Console.WriteLine($"{device.MessagesToSend.Count} messages in queue");
 			}
 		}
 

@@ -148,6 +148,7 @@ namespace testXamarin.Services
 						Task.Run(async () => {
 							await WriteMessageAsync(d);
 							Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+							Console.WriteLine($"{d.MessagesToSend.Count} messages in queue");
 						});
 					}
 			}

@@ -46,7 +46,10 @@ namespace testXamarin.UWP
 							if (b2 != null)
 							{
 								ba.HWId = b2.HWId;
-								Task.Run(async () => { await SendCollarsAsync(ba, collars); });
+								Task.Run(async () => {
+									await SendCollarsAsync(ba, collars);
+									await SendGetFileLastVersion(ba);
+								});
 							}
 							break;
 						default:
