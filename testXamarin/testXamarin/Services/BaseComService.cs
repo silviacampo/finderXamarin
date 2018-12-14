@@ -19,9 +19,9 @@ namespace testXamarin.Services
 		protected IDataStore<Collar> _collarDataStore;
 		protected IDownloadFileService _downloadFileService;
 
-		public const int TimeoutTimerResolution = 10;       //time of 1 tick in seconds
-		public const int MessageTimeOut = 60;
-		public const int MessageMaxAttempts = 3;
+		public const int TimeoutTimerResolution = GlobalService.BaseComTimeoutTimerResolution;
+		public const int MessageTimeOut = GlobalService.BaseComMessageTimeOut;
+		public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
 		protected Timer TimeoutTimer;
 
 		public BaseComService() {
