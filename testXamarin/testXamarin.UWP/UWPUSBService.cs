@@ -26,7 +26,7 @@ namespace testXamarin.UWP
 		{
         }
 
-		public void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
 		{
 			if (_baseDataStore == null)
 			{

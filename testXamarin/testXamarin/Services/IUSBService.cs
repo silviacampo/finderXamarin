@@ -7,6 +7,6 @@ namespace testXamarin.Services
 
 	public interface IUSBService : IBaseComService
 	{
-		void LoadItems(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService);
+		void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService);
 	}
 }
