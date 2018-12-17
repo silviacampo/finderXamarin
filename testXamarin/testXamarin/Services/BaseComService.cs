@@ -105,6 +105,10 @@ namespace testXamarin.Services
 				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
 					Task.Run(async () => { await SendDownloadFileAsync(null, path); });
 				});
+
+				MessagingCenter.Subscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), (obj, config) => {
+					Task.Run(async () => { await SendSwitchModeAsync(config); });
+				});
 			}
 		}
 

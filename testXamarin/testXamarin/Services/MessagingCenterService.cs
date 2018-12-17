@@ -27,7 +27,8 @@ namespace testXamarin.Services
 			BLEStatus,
 			BLEDiscoverDevices,
 			DownloadFile,
-			Packet
+			Packet,
+			SwitchMode
 		}
 
 		public enum Responses {

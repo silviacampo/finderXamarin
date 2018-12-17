@@ -144,7 +144,7 @@ namespace testXamarin.Services
 				else if (msg.Type == WSMessageType.DownloadFile)
 				{
 					List<string> listFileUrl = JsonConvert.DeserializeObject<List<string>>(msg.Text);
-					
+
 					foreach (string fileUrl in listFileUrl)
 					{
 						string path = _downloadFileService.DownloadFile(fileUrl);
@@ -153,6 +153,11 @@ namespace testXamarin.Services
 							MessagingCenter.Send<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), path);
 						}
 					}
+				}
+				else if (msg.Type == WSMessageType.SwitchMode)
+				{
+					ConfigMode config = JsonConvert.DeserializeObject<ConfigMode>(msg.Text);
+					MessagingCenter.Send<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), config);
 				}
 			}
 			catch (Exception ex)
