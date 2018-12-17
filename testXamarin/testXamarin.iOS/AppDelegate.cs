@@ -8,6 +8,7 @@ using Xamarin.Forms;
 using testXamarin.Services;
 using testXamarin.Models;
 using CoreBluetooth;
+using CoreFoundation;
 
 namespace testXamarin.iOS
 {
@@ -17,7 +18,7 @@ namespace testXamarin.iOS
     [Register("AppDelegate")]
     public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
 	{
-        //
+        // 
         // This method is invoked when the application has loaded and is ready to run. In this 
         // method you should instantiate the window, load the UI into it and then make the window
         // visible.
@@ -83,18 +84,30 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 			//https://docs.microsoft.com/en-us/xamarin/ios/app-fundamentals/backgrounding/introduction-to-backgrounding-in-ios
 
 			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
-			//nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
-				//MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
+
+            nint taskID = UIApplication.SharedApplication.BeginBackgroundTask(() => {
+				MessagingCenter.Send<object, string>(this, "UpdateLabel", "Hello from IOS2");
 				// From shared code
 				//backGroundTask.Start();
 
-			//});
+			});
+
+            task = UIApplication.SharedApplication.BeginBackgroundTask(() => {
+                DispatchQueue.MainQueue.DispatchAsync(() => {
+                    //your code
+                    UIApplication.SharedApplication.EndBackgroundTask(task);
+                    task = UIApplication.BackgroundTaskInvalid;
+                });
+            });
+            
 			//UIApplication.SharedApplication.EndBackgroundTask(taskID);
 
 			return base.FinishedLaunching(app, options);
         }
+        nint task;
 
-		public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
+
+        public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
 		{
 			// show an alert
 			UIAlertController okayAlertController = UIAlertController.Create(notification.AlertAction, notification.AlertBody, UIAlertControllerStyle.Alert);
