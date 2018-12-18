@@ -29,7 +29,7 @@ namespace testXamarin.Services
 
 		private async Task SendSwitchModeAsync(Models.ConfigMode config)
 		{
-			foreach (BLEModels.ConnectedBLEDevice dev in connectedBases.Where(c => c.HWId != string.Empty))
+			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != string.Empty))
 			{
 				var msg = new BLEModels.Packet.MessageToBase()
 				{
@@ -70,7 +70,6 @@ namespace testXamarin.Services
 			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
 			if (dev != null)
 			{
-				BLEModels.GattCharacteristic gc = ((BLEModels.ConnectedBLEDevice)dev).SendingGC;
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
 					await QueueMessageAsync(dev, msg);
@@ -78,9 +77,8 @@ namespace testXamarin.Services
 			}
 			else
 			{
-				foreach (BLEModels.ConnectedBLEDevice d in connectedBases.Where(c => c.HWId != string.Empty))
+				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => c.HWId != string.Empty))
 				{
-					BLEModels.GattCharacteristic gc = d.SendingGC;
 					foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 					{
 						await QueueMessageAsync(d, msg);
