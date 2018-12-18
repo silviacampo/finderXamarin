@@ -35,7 +35,7 @@ namespace testXamarin.Services
 				{
 					Bytes = config.Config,
 					Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
-					CollarNumber = 0,
+					CollarNumber = config.CollarNumber,
 					ExtendedData = 0,
 					Index = 0
 				};

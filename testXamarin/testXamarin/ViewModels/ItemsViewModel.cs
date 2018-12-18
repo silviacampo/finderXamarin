@@ -176,11 +176,12 @@ namespace testXamarin.ViewModels
                     found.Battery = bc.Battery;
                     found.HasBattery = bc.HasBattery;
                     found.Radio = bc.Radio;
-                }
-				User cred = _loginDataStore.GetCredentials();
-				if (cred == null || !cred.TotalSilence)
-				{
-					_vibrationService.Vibrate();
+
+					User cred = _loginDataStore.GetCredentials();
+					if (cred == null || !cred.TotalSilence)
+					{
+						_vibrationService.Vibrate();
+					}
 				}
             });
 
@@ -195,14 +196,29 @@ namespace testXamarin.ViewModels
 					found.IsGPSConnected = bc.IsGPSConnected;
 					found.Battery = bc.Battery;
 					found.Radio = bc.Radio;
-				}
-				User cred = _loginDataStore.GetCredentials();
-				if (cred == null || !cred.TotalSilence)
-				{
-					_vibrationService.Vibrate();
+
+					User cred = _loginDataStore.GetCredentials();
+					if (cred == null || !cred.TotalSilence)
+					{
+						_vibrationService.Vibrate();
+					}
 				}
 			});
-        }
+
+			MessagingCenter.Subscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), (obj, config) => {
+				var found = Collars.FirstOrDefault(x => x.CollarNumber == config.CollarNumber);
+				if (found != null)
+				{
+					found.IsLost = config.Type == ConfigModeTypes.Emergency;
+
+					User cred = _loginDataStore.GetCredentials();
+					if (cred == null || !cred.TotalSilence)
+					{
+						_vibrationService.VibrateLong();
+					}
+				}
+			});
+		}
 
         public void ResetWS()
         {

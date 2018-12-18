@@ -127,6 +127,10 @@
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
                                        FontSize="16" Grid.Row="0" Grid.Column="0" />
+									<Label Text="*" 
+                                       LineBreakMode="NoWrap" 
+                                       Style="{DynamicResource ListItemTextStyle}" 
+                                       FontSize="16" Grid.Row="0" Grid.Column="0" IsVisible="{Binding IsLost}" />
 									<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"

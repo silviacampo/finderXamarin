@@ -108,6 +108,19 @@ namespace testXamarin.Models
 				return Radio.ToString() + "%";
 			}
 		}
+
+		private bool isLost;
+		[JsonProperty(PropertyName = "l")]
+		[JsonConverter(typeof(BoolConverter))]
+		public bool IsLost
+		{
+			get { return isLost; }
+			set
+			{
+				isLost = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("IsLost"));
+			}
 		}
+	}
 	}
 

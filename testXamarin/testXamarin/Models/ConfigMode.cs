@@ -10,6 +10,9 @@ namespace testXamarin.Models
 		[JsonProperty(PropertyName = "t")]
 		public ConfigModeTypes Type { get; set; }
 
+		[JsonProperty(PropertyName = "cn")]
+		public byte CollarNumber { get; set; }
+
 		[JsonProperty(PropertyName = "c")]
 		public byte[] Config { get; set; }
 	}
