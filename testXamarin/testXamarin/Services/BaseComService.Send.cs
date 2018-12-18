@@ -27,6 +27,22 @@ namespace testXamarin.Services
 			Console.WriteLine($"Collars sent");
 		}
 
+		private async Task SendSwitchModeAsync(Models.ConfigMode config)
+		{
+			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != string.Empty))
+			{
+				var msg = new BLEModels.Packet.MessageToBase()
+				{
+					Bytes = config.Config,
+					Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
+					CollarNumber = 0,
+					ExtendedData = 0,
+					Index = 0
+				};
+				await QueueMessageAsync(dev, msg);
+			}
+		}
+
 		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
 		{
 			Console.WriteLine($"Sending mode");
@@ -52,8 +68,8 @@ namespace testXamarin.Services
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
 
 			List<BLEModels.Packet.MessageToBase> listBytes = BLEModels.Packet.PacketHelper.BuildFile(path, fileDescriptor);
-			if (dev != null) {
-				BLEModels.GattCharacteristic gc = ((BLEModels.ConnectedBLEDevice)dev).SendingGC;
+			if (dev != null)
+			{
 				foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 				{
 					await QueueMessageAsync(dev, msg);
@@ -61,9 +77,8 @@ namespace testXamarin.Services
 			}
 			else
 			{
-				foreach (BLEModels.ConnectedBLEDevice d in connectedBases.Where(c => c.HWId != string.Empty))
+				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => c.HWId != string.Empty))
 				{
-					BLEModels.GattCharacteristic gc = d.SendingGC;
 					foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 					{
 						await QueueMessageAsync(d, msg);
@@ -120,7 +135,7 @@ namespace testXamarin.Services
 						Index = 0
 					};
 					await QueueMessageAsync(device, msg);
-				}				
+				}
 			}
 		}
 

@@ -117,20 +117,22 @@ namespace testXamarin.Services
 										break;
 								}
 								string path = _downloadFileService.BuildFileDownloadPath(FileType.ToString(), fullfilename);
+								
 								FileInfo f = new FileInfo(path);
-								DirectoryInfo dir = new DirectoryInfo(f.DirectoryName);
-                                if(Directory.Exists(f.DirectoryName))
-                                {
-                                    FileInfo fi = dir.GetFiles().OrderByDescending(c => c.CreationTime).FirstOrDefault();
-                                    if (fi != null && fi.FullName != path)
-                                    {
-                                        BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
-                                        Task.Run(async () => {
-                                            await SendDownloadFileAsync(ba, fi.FullName);
-                                        });
-                                    }
-                                }
-                                break;
+								if (Directory.Exists(f.DirectoryName))
+								{
+									DirectoryInfo dir = new DirectoryInfo(f.DirectoryName);
+									FileInfo fi = dir.GetFiles().OrderByDescending(c => c.CreationTime).FirstOrDefault();
+									if (fi != null && fi.FullName != path)
+									{
+										BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
+										Task.Run(async () => {
+											await SendDownloadFileAsync(ba, fi.FullName);
+										});
+									}
+								}
+								
+								break;
 							default:
 								break;
 						}

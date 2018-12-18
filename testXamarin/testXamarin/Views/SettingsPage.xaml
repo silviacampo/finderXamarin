@@ -7,6 +7,7 @@
 		<!--<ToolbarItem Icon="save.png" Clicked="Save_Clicked" />-->
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
+		<ScrollView>
         <StackLayout Spacing="10" Padding="15">
             <Label Text="Username" FontSize="Medium" />
 			<Entry x:Name="Username" Text="{Binding User.Username}" FontSize="Small" />
@@ -18,5 +19,6 @@
 			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
 			<Button Margin="0,40,0,40" Text="Save" Clicked="Save_Clicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 		</StackLayout>
-    </ContentPage.Content>
+		</ScrollView>
+	</ContentPage.Content>
 </ContentPage>
