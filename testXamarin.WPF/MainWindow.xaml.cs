@@ -16,11 +16,11 @@ namespace testXamarin.WPF
 
 			if (!ServiceInstaller.ServiceIsInstalled(serviceName)) {
 
-				string path = Path.Combine(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "WPFWindowsService.exe");
-				//ServiceInstaller.InstallAndStart(serviceName, serviceName, path);
+			//	string path = Path.Combine(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "WPFWindowsService.exe");
+			//	//ServiceInstaller.InstallAndStart(serviceName, serviceName, path);
 			}
 			else {
-				ServiceInstaller.StartService(serviceName);
+			//	ServiceInstaller.StartService(serviceName);
 			}
 
 			
