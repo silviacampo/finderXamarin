@@ -139,6 +139,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="ConnectedUSBDevice.cs" />
+    <Compile Include="ServiceInstaller.cs" />
     <Compile Include="WPFNotificationService.cs" />
     <Compile Include="WPFUSBService.Listen.cs" />
     <Compile Include="WPFUSBService.Send.cs" />
@@ -198,9 +199,9 @@
       <Project>{cf897e22-c131-4afb-b261-1cdebdea72a8}</Project>
       <Name>testXamarin</Name>
     </ProjectReference>
-    <ProjectReference Include="..\WPFService\WPFService.csproj">
-      <Project>{f056fd2e-19a5-4a9c-8f86-af8bb25c7ec2}</Project>
-      <Name>WPFService</Name>
+    <ProjectReference Include="..\WPFWindowsService\WPFWindowsService.csproj">
+      <Project>{2c0228c3-3eee-4fd7-8cfa-92ad195e72dc}</Project>
+      <Name>WPFWindowsService</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

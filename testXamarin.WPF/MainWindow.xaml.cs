@@ -12,13 +12,14 @@ namespace testXamarin.WPF
             Forms.Init();
             LoadApplication(new testXamarin.App());
 
-			BackgroundService bs = new BackgroundService();
+			string serviceName = "FinderService";
 
-			if (!ServiceInstaller.ServiceIsInstalled(bs.ServiceName)) {
-				//ServiceInstaller.InstallAndStart(bs.ServiceName, bs.ServiceName, Path.Combine(System.Reflection.Assembly.GetExecutingAssembly().Location, "BackgroundService.exe"));
+			if (!ServiceInstaller.ServiceIsInstalled(serviceName)) {
+				
+				ServiceInstaller.InstallAndStart(serviceName, serviceName, Path.Combine(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "WPFWindowsService.exe"));
 			}
 			else {
-				//ServiceInstaller.StartService(bs.ServiceName);
+				ServiceInstaller.StartService(serviceName);
 			}
 
 			
