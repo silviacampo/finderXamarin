@@ -39,7 +39,6 @@ namespace testXamarin.Services
 			{
 				usbService = DIContainer.UsbService;
 				usbService.LoadServices(baseDataStore, collarDataStore, downloadFileService);
-				usbService.Start();
 			}
 		}
 
@@ -51,14 +50,28 @@ namespace testXamarin.Services
 			if (u != null && !u.Away)
 			{
 				webSocket.Start();
-                bleService.Start();
-            }
+			
+				if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+				{
+					bleService.Start();
+				}
+				if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
+				{
+					usbService.Start();
+				}
+			}
 		}
 
 		public static void Stop()
 		{
-			//webSocket.StopAsync();
-			bleService.Stop();
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				bleService.Stop();
+			}
+			if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				usbService.Stop();
+			}
 		}
 	}
 }
