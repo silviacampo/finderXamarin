@@ -44,37 +44,38 @@ namespace testXamarin.Services
 					var ba = connectedBases.FirstOrDefault(b => b.HWId == HWId);
 					if (ba != null)
 					{
-						foreach (var msg in ba.MessagesToSend.OrderBy(m => m.MessageId))
+						var receivedMessage = new BLEModels.Packet.MessageToBase() {
+							Command = byte.Parse(values.First(v => v.Item1 == "Command").Item2),
+							CollarNumber = byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2),
+							ExtendedData = byte.Parse(values.First(v => v.Item1 == "ExtendedData").Item2),
+							Index = uint.Parse(values.First(v => v.Item1 == "Index").Item2)
+						};
+
+						var msg = ba.MessagesToSend.OrderBy(m => m.MessageId).FirstOrDefault(m => m == receivedMessage);
+						if (msg != null)
 						{
-							if (msg.Command == byte.Parse(values.First(v => v.Item1 == "Command").Item2) &&
-								msg.CollarNumber == byte.Parse(values.First(v => v.Item1 == "CollarNumber").Item2) &&
-								msg.ExtendedData == byte.Parse(values.First(v => v.Item1 == "ExtendedData").Item2) &&
-								msg.Index == uint.Parse(values.First(v => v.Item1 == "Index").Item2))
+							Console.WriteLine($"ack message {msg.MessageId} received");
+
+							var returnValue = byte.Parse(values.First(v => v.Item1 == "Return").Item2);
+							if (returnValue == 0)
+								ba.MessagesToSend.Remove(msg);
+							else
 							{
-								Console.WriteLine($"ack message {msg.MessageId} received");
-
-								var returnValue = byte.Parse(values.First(v => v.Item1 == "Return").Item2);
-								if (returnValue == 0)
-									ba.MessagesToSend.Remove(msg);
-								else
+								msg.Return = returnValue;
+								if (msg.Attempt >= MessageMaxAttempts)
 								{
-									msg.Return = returnValue;
-									if (msg.Attempt >= MessageMaxAttempts)
-									{
-										ba.MessagesToSend.Remove(msg);
-										Console.WriteLine($"message {msg.MessageId} dump");
-										Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
-									}
-								}
-
-								Task.Run(async () => {
-									await WriteMessageAsync(ba);
-									Console.WriteLine($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+									ba.MessagesToSend.Remove(msg);
+									Console.WriteLine($"message {msg.MessageId} dump");
 									Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
-								});
-
-								break;
+								}
 							}
+
+							Task.Run(async () =>
+							{
+								await WriteMessageAsync(ba);
+								Console.WriteLine($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+								Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
+							});
 						}
 					}
 				}
@@ -83,17 +84,19 @@ namespace testXamarin.Services
 					if (addr == 0)
 					{
 						//base info
-						switch ((byte)pq.Header.Command) {
+						switch ((byte)pq.Header.Command)
+						{
 							case (byte)BLEModels.Packet.PacketType.FileVersion:
-                                BLEModels.Packet.FileDescriptorType FileType = (BLEModels.Packet.FileDescriptorType)Enum.Parse(typeof(BLEModels.Packet.FileDescriptorType), (values.First(v => v.Item1 == "FileType").Item2)); 
+								BLEModels.Packet.FileDescriptorType FileType = (BLEModels.Packet.FileDescriptorType)Enum.Parse(typeof(BLEModels.Packet.FileDescriptorType), (values.First(v => v.Item1 == "FileType").Item2));
 								byte VersionMayor = byte.Parse(values.First(v => v.Item1 == "VersionMayor").Item2);
 								byte VersionMinor = byte.Parse(values.First(v => v.Item1 == "VersionMinor").Item2);
 								byte VersionBuild = byte.Parse(values.First(v => v.Item1 == "VersionBuild").Item2);
 								byte VersionRevision = byte.Parse(values.First(v => v.Item1 == "VersionRevision").Item2);
 								string fullfilename = string.Empty;
-								switch (FileType) {
+								switch (FileType)
+								{
 									case BLEModels.Packet.FileDescriptorType.GpsEphemeris:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.GPSFilename, GlobalService.GPSExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);										
+										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.GPSFilename, GlobalService.GPSExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
 										break;
 									case BLEModels.Packet.FileDescriptorType.BaseBleUpdate:
 										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseBLEUpdateFilename, GlobalService.BaseBLEUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
@@ -117,7 +120,7 @@ namespace testXamarin.Services
 										break;
 								}
 								string path = _downloadFileService.BuildFileDownloadPath(FileType.ToString(), fullfilename);
-								
+
 								FileInfo f = new FileInfo(path);
 								if (Directory.Exists(f.DirectoryName))
 								{
@@ -126,12 +129,13 @@ namespace testXamarin.Services
 									if (fi != null && fi.FullName != path)
 									{
 										BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
-										Task.Run(async () => {
+										Task.Run(async () =>
+										{
 											await SendDownloadFileAsync(ba, fi.FullName);
 										});
 									}
 								}
-								
+
 								break;
 							default:
 								break;
