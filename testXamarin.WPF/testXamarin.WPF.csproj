@@ -95,6 +95,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Transactions" />
     <Reference Include="System.Windows" />
     <Reference Include="System.Windows.Forms" />
@@ -196,6 +197,10 @@
     <ProjectReference Include="..\testXamarin\testXamarin\testXamarin.csproj">
       <Project>{cf897e22-c131-4afb-b261-1cdebdea72a8}</Project>
       <Name>testXamarin</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\WPFService\WPFService.csproj">
+      <Project>{f056fd2e-19a5-4a9c-8f86-af8bb25c7ec2}</Project>
+      <Name>WPFService</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
