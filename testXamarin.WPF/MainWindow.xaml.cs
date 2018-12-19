@@ -15,8 +15,9 @@ namespace testXamarin.WPF
 			string serviceName = "FinderService";
 
 			if (!ServiceInstaller.ServiceIsInstalled(serviceName)) {
-				
-				ServiceInstaller.InstallAndStart(serviceName, serviceName, Path.Combine(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "WPFWindowsService.exe"));
+
+				string path = Path.Combine(Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location), "WPFWindowsService.exe");
+				//ServiceInstaller.InstallAndStart(serviceName, serviceName, path);
 			}
 			else {
 				ServiceInstaller.StartService(serviceName);
