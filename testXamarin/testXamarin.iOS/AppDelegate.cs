@@ -42,9 +42,10 @@ namespace testXamarin.iOS
 UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound, null
 );
 			app.RegisterUserNotificationSettings(notificationSettings);
-			//toast
-			UILocalNotification notification = new UILocalNotification();
-			NSDate d = NSDate.FromTimeIntervalSinceNow(15);
+
+            NSDate d = NSDate.FromTimeIntervalSinceNow(15);
+            //toast
+            UILocalNotification notification = new UILocalNotification();			
 			//notification.AlertTitle = "Alert Title"; // required for Apple Watch notifications
 			notification.AlertAction = "View Alert";
 			notification.AlertBody = "Your 15 second alert has fired!";
@@ -95,17 +96,92 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
             task = UIApplication.SharedApplication.BeginBackgroundTask(() => {
                 DispatchQueue.MainQueue.DispatchAsync(() => {
                     //your code
-                    UIApplication.SharedApplication.EndBackgroundTask(task);
-                    task = UIApplication.BackgroundTaskInvalid;
+                    BackGroundSync.Start();
+
+ 
+                    if (task != UIApplication.BackgroundTaskInvalid) {
+                        UIApplication.SharedApplication.EndBackgroundTask(task);
+                        task = UIApplication.BackgroundTaskInvalid;
+                    }
                 });
             });
-            
-			//UIApplication.SharedApplication.EndBackgroundTask(taskID);
 
-			return base.FinishedLaunching(app, options);
+            //UIApplication.SharedApplication.EndBackgroundTask(taskID);
+
+            task = UIApplication.BackgroundTaskInvalid;
+            NSNotificationCenter.DefaultCenter.AddObserver(UIApplication.DidEnterBackgroundNotification, DoBackground);
+
+            return base.FinishedLaunching(app, options);
         }
+
+        /*
+          private variable UIKIT id to request to run in back
+
+UIBackgroundTaskIdentifier _bgTask;
+             */
         nint task;
 
+        private void DoBackground(NSNotification notification) {
+            /*
+             Now create a selector-
+            //Method with a param pointer to nsnotification
+            - (void) doBackground:(NSNotification *)aNotification
+            {
+               UIApplication *app = [UIApplication sharedApplication];
+            //si app tiene beginBackgroundTaskWithExpirationHandler
+               if ([app respondsToSelector:@selector(beginBackgroundTaskWithExpirationHandler:)])
+               {
+                  _bgTask = [app beginBackgroundTaskWithExpirationHandler:^
+                  {
+                  //The main reason you use the default queue over the main queue is to run tasks in the background.
+                  //^ Those are blocks. They're essentially anonymous functions like you have in JavaScript with the function(){} syntax
+                     dispatch_async(dispatch_get_main_queue(), ^  //Dispatch dispatch_get_main_queue  Returns the serial dispatch queue associated with the application’s main thread.
+                     {
+                        if (_bgTask != UIBackgroundTaskInvalid)
+                        {
+                           [app endBackgroundTask:_bgTask];  //llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
+                           _bgTask = UIBackgroundTaskInvalid;
+                        }
+                     });
+                  }];
+               }
+            }
+           */
+            task = UIApplication.SharedApplication.BeginBackgroundTask(() => {
+                DispatchQueue.MainQueue.DispatchAsync(() => {
+                    //your code
+                    BackGroundSync.Start();
+
+
+                    if (task != UIApplication.BackgroundTaskInvalid)
+                    {
+                        UIApplication.SharedApplication.EndBackgroundTask(task);
+                        task = UIApplication.BackgroundTaskInvalid;
+                    }
+                });
+            });
+        }
+
+        private void EndBackGroudTask() {
+            /*
+             When you finished your task, call below code-
+            //si app tiene endbackgroundtask y bgtask no es invalid, entonces llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
+            UIApplication *app = [UIApplication sharedApplication];
+            if ([app respondsToSelector:@selector(endBackgroundTask:)]) 
+            {
+               if (_bgTask != UIBackgroundTaskInvalid)
+               {
+                  [app endBackgroundTask:_bgTask];
+                  _bgTask = UIBackgroundTaskInvalid;
+               }
+            }
+             */
+            if (task != UIApplication.BackgroundTaskInvalid)
+            {
+                UIApplication.SharedApplication.EndBackgroundTask(task);
+                task = UIApplication.BackgroundTaskInvalid;
+            }
+        }
 
         public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
 		{
@@ -139,10 +215,6 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 }
 
 /*
- private variable UIKIT id to request to run in back
-
-UIBackgroundTaskIdentifier _bgTask;
-
 Now call this method, to run your app like a service
 // class UIDevice contains a property isMultitaskingSupported
 // class NSObject contains a method respondsToSelector - Returns a Boolean value that indicates whether the receiver implements or inherits a method that can respond to a specified message.
@@ -159,39 +231,5 @@ if ([[UIDevice currentDevice] respondsToSelector:@selector(isMultitaskingSupport
 	name:UIApplicationDidEnterBackgroundNotification 				//name , UIKIT - Posted when the app enters the background.
 	object:nil]; 													//object
 
-}
-Now create a selector-
-//Method with a param pointer to nsnotification
-- (void) doBackground:(NSNotification *)aNotification
-{
-   UIApplication *app = [UIApplication sharedApplication];
-//si app tiene beginBackgroundTaskWithExpirationHandler
-   if ([app respondsToSelector:@selector(beginBackgroundTaskWithExpirationHandler:)])
-   {
-      _bgTask = [app beginBackgroundTaskWithExpirationHandler:^
-      {
-	  //The main reason you use the default queue over the main queue is to run tasks in the background.
-	  //^ Those are blocks. They're essentially anonymous functions like you have in JavaScript with the function(){} syntax
-         dispatch_async(dispatch_get_main_queue(), ^  //Dispatch dispatch_get_main_queue  Returns the serial dispatch queue associated with the application’s main thread.
-         {
-            if (_bgTask != UIBackgroundTaskInvalid)
-            {
-               [app endBackgroundTask:_bgTask];  //llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
-               _bgTask = UIBackgroundTaskInvalid;
-            }
-         });
-      }];
-   }
-}
-When you finished your task, call below code-
-//si app tiene endbackgroundtask y bgtask no es invalid, entonces llama app endBackgroundTask con param bgtask y bgtask toma el valor invalid
-UIApplication *app = [UIApplication sharedApplication];
-if ([app respondsToSelector:@selector(endBackgroundTask:)]) 
-{
-   if (_bgTask != UIBackgroundTaskInvalid)
-   {
-      [app endBackgroundTask:_bgTask];
-      _bgTask = UIBackgroundTaskInvalid;
-   }
 }
 	 */
