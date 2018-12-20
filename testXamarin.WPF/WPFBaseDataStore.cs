@@ -116,5 +116,23 @@ namespace testXamarin.WPF
 		{
 			StoreAppSettings(PreferencesService.Items.bases.ToString(), string.Empty);
 		}
+
+		public void UpdateItemConfig(int number, ConfigModeTypes type)
+		{
+			try
+			{
+				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(ReadAppSettings(PreferencesService.Items.bases.ToString()) ?? string.Empty);
+				if (bases != null)
+				{
+					Base found = bases.FirstOrDefault(c => c.BaseNumber == number);
+					if (found != null)
+					{
+
+						StoreAppSettings(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
+					}
+				}
+			}
+			catch (Exception e) { }
+		}
 	}
 }

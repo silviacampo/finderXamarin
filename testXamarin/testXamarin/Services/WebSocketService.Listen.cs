@@ -157,6 +157,7 @@ namespace testXamarin.Services
 				else if (msg.Type == WSMessageType.SwitchMode)
 				{
 					ConfigMode config = JsonConvert.DeserializeObject<ConfigMode>(msg.Text);
+					_collarDataStore.UpdateItemConfig((int)config.CollarNumber, config.Type);
 					MessagingCenter.Send<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), config);
 				}
 			}

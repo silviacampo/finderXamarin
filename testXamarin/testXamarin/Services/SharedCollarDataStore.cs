@@ -64,6 +64,7 @@ namespace testXamarin.Services
                     if (found != null)
                     {
                         found.Name = b.Name;
+						found.IsLost = b.IsLost;
                     }
                 }
                 else
@@ -122,6 +123,29 @@ namespace testXamarin.Services
 		public void RemoveItems()
 		{
 			Preferences.Remove(PreferencesService.Items.collars.ToString());
+		}
+
+		public void UpdateItemConfig(int number, ConfigModeTypes type)
+		{
+			try
+			{
+				List<Collar> collars = JsonConvert.DeserializeObject<List<Collar>>(Preferences.Get(PreferencesService.Items.collars.ToString(), string.Empty));
+				if (collars != null)
+				{
+					Collar found = collars.FirstOrDefault(c => c.CollarNumber == number);
+					if (found != null)
+					{
+						found.IsLost = (type == ConfigModeTypes.Emergency);
+
+						Preferences.Remove(PreferencesService.Items.collars.ToString());
+						Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
+					}
+				}
+			}
+			catch (Exception e)
+			{
+				Console.WriteLine($"Saving preferences: {e.Message}");
+			}
 		}
 	}
 }

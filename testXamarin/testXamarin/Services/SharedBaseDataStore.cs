@@ -118,5 +118,24 @@ namespace testXamarin.Services
 		{
 			Preferences.Remove(PreferencesService.Items.bases.ToString());
 		}
+
+		public void UpdateItemConfig(int number, ConfigModeTypes type)
+		{
+			try
+			{
+				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(Preferences.Get(PreferencesService.Items.bases.ToString(), string.Empty));
+				if (bases != null)
+				{
+					Base found = bases.FirstOrDefault(c => c.BaseNumber == number);
+					if (found != null)
+					{
+
+						Preferences.Remove(PreferencesService.Items.bases.ToString());
+						Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
+					}
+				}
+			}
+			catch (Exception e) { }
+		}
 	}
 }

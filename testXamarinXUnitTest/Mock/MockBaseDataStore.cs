@@ -86,5 +86,10 @@ namespace testXamarinXUnitTest
 		{
 			throw new NotImplementedException();
 		}
+
+		public void UpdateItemConfig(int number, ConfigModeTypes type)
+		{
+			throw new NotImplementedException();
+		}
 	}
 }

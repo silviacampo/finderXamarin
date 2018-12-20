@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using testXamarin.Models;
 
 namespace testXamarin.Services
 {
@@ -13,5 +14,6 @@ namespace testXamarin.Services
 		void UpdateItemStatus(string text);
 		void RemoveItem(int number);
 		void RemoveItems();
+		void UpdateItemConfig(int number, ConfigModeTypes type);
 	}
 }
