@@ -12,8 +12,11 @@ namespace WPFWindowsService
 		/// </summary>
 		static void Main()
 		{
-            Forms.Init(new List<System.Reflection.Assembly>() { System.Reflection.Assembly.GetExecutingAssembly() });
-            BackGroundSync.Start();
+			//Forms.Init();
+			//BackGroundSync.Start();
+
+			Class1 c = new Class1();
+
             ServiceBase[] ServicesToRun;
 			ServicesToRun = new ServiceBase[]
 			{

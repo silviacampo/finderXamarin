@@ -20,7 +20,7 @@ namespace testXamarin.WPF
 			//	//ServiceInstaller.InstallAndStart(serviceName, serviceName, path);
 			}
 			else {
-			//	ServiceInstaller.StartService(serviceName);
+				//ServiceInstaller.StartService(serviceName);
 			}
 
 			
