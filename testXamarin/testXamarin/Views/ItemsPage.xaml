@@ -43,7 +43,8 @@
                                     <ContentPage.Resources>
                                         <ResourceDictionary>
                                             <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-                                            <local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
+											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
                                         </ResourceDictionary>
                                     </ContentPage.Resources>
                                     <Label Text="{Binding Name}" 
@@ -120,17 +121,15 @@
                                     <ContentPage.Resources>
                                         <ResourceDictionary>
                                             <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-                                            <local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
+											<local:BooleanToFontAttrConverter x:Key="BooleanToFontAttrConverter" />
+											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
                                         </ResourceDictionary>
                                     </ContentPage.Resources>
                                     <Label Text="{Binding Name}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
-                                       FontSize="16" Grid.Row="0" Grid.Column="0" />
-									<Label Text="*" 
-                                       LineBreakMode="NoWrap" 
-                                       Style="{DynamicResource ListItemTextStyle}" 
-                                       FontSize="16" Grid.Row="0" Grid.Column="0" IsVisible="{Binding IsLost}" />
+                                       FontSize="16" Grid.Row="0" Grid.Column="0" FontAttributes="{Binding IsLost, Converter={StaticResource BooleanToFontAttrConverter}}"  TextColor="{Binding IsLost, Converter={StaticResource BooleanToColorConverter2}}"/>
 									<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
