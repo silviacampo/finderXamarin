@@ -19,6 +19,7 @@ namespace testXamarin.Views
 		IBLEService BLEService;
 		IUSBService USBService;
 		ILoginService LoginService;
+		IGPSPointDataStore _gpsPointDataStore;
 		IGPSService GPSService;
 		ICompassService CompassService;
 		IDownloadFileService downloadFileService;
@@ -40,6 +41,9 @@ namespace testXamarin.Views
 			LoginDataStore = DIContainer.LoginDataStore;
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
+			_gpsPointDataStore = DIContainer.GPSPointDataStore;
+			GPSService = DIContainer.GPSService;
+			CompassService = DIContainer.CompassService;
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{

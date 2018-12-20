@@ -16,33 +16,11 @@
 				<ColumnDefinition Width="Auto" />
 				<ColumnDefinition Width="*" />
 			</Grid.ColumnDefinitions>
-			<Label Text="&#xf111;" 
-			FontSize="15"
-			TextColor="Blue"
-			VerticalOptions="Center" 
-			HorizontalOptions="Start"  Grid.Row="0" Grid.Column="0" >
-				<Label.FontFamily>
-					<OnPlatform 
-					x:TypeArguments="x:String"
-					Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-					iOS="FontAwesome5FreeSolid" 
-					WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
+			<Image Source="circlegreen.png" VerticalOptions="Center" 
+			HorizontalOptions="Start"  Grid.Row="0" Grid.Column="0"  HeightRequest="40"  ></Image>
 			<Label Text="" x:Name="GPSLabel" Grid.Row="0" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
-			<Label Text="&#xf111;" 
-			FontSize="15"
-			TextColor="Red"
-			VerticalOptions="Center" 
-			HorizontalOptions="Start"  Grid.Row="1" Grid.Column="0" >
-				<Label.FontFamily>
-					<OnPlatform 
-					x:TypeArguments="x:String"
-					Android="Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free Solid" 
-					iOS="FontAwesome5FreeSolid" 
-					WinPhone="Assets/Font Awesome 5 Free-Solid-900.otf#Font Awesome 5 Free" />
-				</Label.FontFamily>
-			</Label>
+			<Image Source="circlered.png" VerticalOptions="Center" 
+			HorizontalOptions="Start"  Grid.Row="1" Grid.Column="0"  HeightRequest="40"  ></Image>
 			<Label Text="Unknown collar location" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<Label Text="" x:Name="DistanceLabel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<!--<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->

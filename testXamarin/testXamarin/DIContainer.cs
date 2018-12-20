@@ -36,6 +36,8 @@ namespace testXamarin
 
 		public static ILoginService LoginService { get { return _container.Resolve<ILoginService>(); } }
 
+		public static IGPSPointDataStore GPSPointDataStore { get { return _container.Resolve<IGPSPointDataStore>(); } }
+
 		public static void Initialize()
 		{
 			if (_container == null)
@@ -49,6 +51,7 @@ namespace testXamarin
 					builder.RegisterInstance(DependencyService.Get<IDataStore<Collar>>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<ILoginDataStore>()).AsImplementedInterfaces().SingleInstance();
 					builder.RegisterInstance(DependencyService.Get<IDeviceInfoDataStore>()).AsImplementedInterfaces().SingleInstance();
+					builder.RegisterInstance(DependencyService.Get<IGPSPointDataStore>()).AsImplementedInterfaces().SingleInstance();
 				}
 				else
 				{
@@ -56,7 +59,7 @@ namespace testXamarin
 					builder.RegisterType<SharedCollarDataStore>().As<IDataStore<Collar>>().SingleInstance();
 					builder.RegisterType<SharedLoginDataStore>().As<ILoginDataStore>().SingleInstance();
 					builder.RegisterType<SharedDeviceInfoDataStore>().As<IDeviceInfoDataStore>().SingleInstance();
-
+					builder.RegisterType<SharedGPSPointDataStore>().As < IGPSPointDataStore>().SingleInstance();
 					builder.RegisterType<GPSService>().As<IGPSService>().SingleInstance();
 					builder.RegisterType<CompassService>().As<ICompassService>().SingleInstance();
 				}
