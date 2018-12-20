@@ -11,5 +11,8 @@ namespace testXamarin.Models
 		public byte CollarNumber { get; set; }
 		[JsonProperty(PropertyName = "n")]
 		public string Name { get; set; }
+		[JsonProperty(PropertyName = "l")]
+		[JsonConverter(typeof(BoolConverter))]
+		public bool IsLost { get; set; }
 	}
 }
