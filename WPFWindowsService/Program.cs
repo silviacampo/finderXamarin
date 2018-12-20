@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using System.ServiceProcess;
-using System.Text;
-using System.Threading.Tasks;
+using testXamarin.Services;
+using Xamarin.Forms;
 
 namespace WPFWindowsService
 {
-	static class Program
+    static class Program
 	{
 		/// <summary>
 		/// The main entry point for the application.
 		/// </summary>
 		static void Main()
 		{
-			ServiceBase[] ServicesToRun;
+            Forms.Init(new List<System.Reflection.Assembly>() { System.Reflection.Assembly.GetExecutingAssembly() });
+            BackGroundSync.Start();
+            ServiceBase[] ServicesToRun;
 			ServicesToRun = new ServiceBase[]
 			{
 				new BackgroundService()
