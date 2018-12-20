@@ -12,13 +12,12 @@ namespace testXamarin
 			switch (value.ToString().ToLower())
 			{
 				case "true":
-					return "Bold";
+					return FontAttributes.Bold;
 				case "false":
-					return "None";
+					return FontAttributes.None;
 			}
-
-			return "None";
-		}
+            return FontAttributes.None;
+        }
 
 		public object ConvertBack(object value, Type targetType, object parameter, System.Globalization.CultureInfo culture)
 		{
