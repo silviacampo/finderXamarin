@@ -41,9 +41,7 @@ namespace testXamarin.Views
 			LoginDataStore = DIContainer.LoginDataStore;
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
-			_gpsPointDataStore = DIContainer.GPSPointDataStore;
-			GPSService = DIContainer.GPSService;
-			CompassService = DIContainer.CompassService;
+			
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
@@ -84,7 +82,8 @@ namespace testXamarin.Views
 			}
 			else
 			{
-				GPSService = DIContainer.GPSService;
+                _gpsPointDataStore = DIContainer.GPSPointDataStore;
+                GPSService = DIContainer.GPSService;
 				CompassService = DIContainer.CompassService;
 				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
 			}
