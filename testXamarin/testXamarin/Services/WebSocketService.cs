@@ -15,6 +15,7 @@ namespace testXamarin.Services
 		static CancellationTokenSource cts;
 		static string wssurl;
 		static string username;
+		static bool credentialsChecked;
 
 		static string deviceGuid;
 
@@ -179,6 +180,7 @@ namespace testXamarin.Services
 				{
 					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
+					credentialsChecked = false;
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					SendLogin(password);
 					Console.WriteLine($"Websocket state {client.State}");
@@ -189,10 +191,6 @@ namespace testXamarin.Services
 					else
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-					}					
-					if (deviceGuid == string.Empty)
-					{
-						SendConnectedDeviceInfo();
 					}
 					await Task.Factory.StartNew(async () =>
 					{

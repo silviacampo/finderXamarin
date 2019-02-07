@@ -28,7 +28,8 @@ namespace testXamarin.Services
 			BLEDiscoverDevices,
 			DownloadFile,
 			Packet,
-			SwitchMode
+			SwitchMode,
+			MissingSubscription
 		}
 
 		public enum Responses {

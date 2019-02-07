@@ -71,7 +71,15 @@ namespace testXamarin.Services
 			try
 			{
 				var msg = JsonConvert.DeserializeObject<WSMessage>(message);
-				if (msg.Type == WSMessageType.Bases)
+				if (msg.Type == WSMessageType.Login)
+				{
+					credentialsChecked = true;
+					if (deviceGuid == string.Empty)
+					{
+						SendConnectedDeviceInfo();
+					}
+				}
+				else if (msg.Type == WSMessageType.Bases)
 				{ //initialization list from website
 					_baseDataStore.StoreItems(msg.Text);
 					MessagingCenter.Send<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), JsonConvert.DeserializeObject<List<Base>>(msg.Text));
@@ -140,6 +148,12 @@ namespace testXamarin.Services
 					_baseDataStore.RemoveItems();
 					_collarDataStore.RemoveItems();
 					_loginDataStore.RemoveCredentials();
+				}
+				else if (msg.Type == WSMessageType.MissingSubscription)
+				{
+					string text = msg.Text;
+					//Show a message in the main page
+					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), true);
 				}
 				else if (msg.Type == WSMessageType.DownloadFile)
 				{

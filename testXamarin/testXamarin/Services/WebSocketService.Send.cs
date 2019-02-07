@@ -231,6 +231,7 @@ namespace testXamarin.Services
 			await _semaphore.WaitAsync();
 			try
 			{
+				if (credentialsChecked)
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
