@@ -180,6 +180,7 @@ namespace testXamarin.Services
 					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
 					await client.ConnectAsync(new Uri(url), cts.Token);
+					SendLogin(password);
 					Console.WriteLine($"Websocket state {client.State}");
 					if (client.State == WebSocketState.Open)
 					{
@@ -188,8 +189,7 @@ namespace testXamarin.Services
 					else
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-					}
-					//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+					}					
 					if (deviceGuid == string.Empty)
 					{
 						SendConnectedDeviceInfo();

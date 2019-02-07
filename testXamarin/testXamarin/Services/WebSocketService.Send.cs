@@ -200,6 +200,27 @@ namespace testXamarin.Services
 			}
 		}
 
+		public void SendLogin(string password) {
+			if (!string.IsNullOrEmpty(username))
+			{
+				var msg = new WSMessage
+				{
+					MessagDateTime = DateTime.Now,
+					Type = WSMessageType.Login,
+					Text = password,
+					UserId = username
+				};
+
+				string serialisedMessage = JsonConvert.SerializeObject(msg);
+				logger.Debug("send login");
+				SendMessageAsync(serialisedMessage);
+			}
+			else
+			{
+				//show an error
+			}
+		}
+
 		public async void SendMessageAsync(string message)
 		{
 			string serialisedMessage = message;
