@@ -30,6 +30,7 @@ namespace testXamarin
                 throw new Exception("averageFactor should be >= to 1");
             }
             AverageFactor = averageFactor;
+
             IsAngle = isAngle;
             Lock = new object();
         }
