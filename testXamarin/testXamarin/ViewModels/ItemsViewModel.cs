@@ -218,6 +218,10 @@ namespace testXamarin.ViewModels
 					}
 				}
 			});
+
+			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), (obj, missing) => {
+
+			});
 		}
 
         public void ResetWS()

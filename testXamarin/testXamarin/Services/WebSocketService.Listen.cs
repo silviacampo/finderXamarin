@@ -41,7 +41,7 @@ namespace testXamarin.Services
 						catch (WebSocketException e)
 						{
 							Console.WriteLine($"Websocket state {client.State}");
-							//BackGroundSync.UpdateWSSConnected(client.State == WebSocketState.Open);
+
 							if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
 							{
 								client = new ClientWebSocket();
@@ -144,16 +144,19 @@ namespace testXamarin.Services
 				}
 				else if (msg.Type == WSMessageType.DeviceBanned)
 				{
-					string DevId = msg.Text;
-					_baseDataStore.RemoveItems();
-					_collarDataStore.RemoveItems();
-					_loginDataStore.RemoveCredentials();
+					bool banned = bool.Parse(msg.Text);
+					if (banned)
+					{
+						_baseDataStore.RemoveItems();
+						_collarDataStore.RemoveItems();
+						_loginDataStore.RemoveCredentials();
+					}
 				}
 				else if (msg.Type == WSMessageType.MissingSubscription)
 				{
-					string text = msg.Text;
+					bool missing = bool.Parse(msg.Text);
 					//Show a message in the main page
-					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), true);
+					MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), missing);
 				}
 				else if (msg.Type == WSMessageType.DownloadFile)
 				{
