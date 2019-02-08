@@ -49,7 +49,7 @@ namespace testXamarin.Views
 			LoadingLabel.IsVisible = true;
 		}
 
-		async System.Threading.Tasks.Task OnNavigatedAsync(object sender, WebNavigatedEventArgs e)
+		async System.Threading.Tasks.Task OnNavigated(object sender, WebNavigatedEventArgs e)
 		{
 			var webView = sender as WebView;
 			var js = $"var pass = document.getElementsById('password'); pass.value({viewModel.GetPassword()})";
