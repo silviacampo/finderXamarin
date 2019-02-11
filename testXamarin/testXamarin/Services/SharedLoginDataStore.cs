@@ -30,5 +30,14 @@ namespace testXamarin.Services
 		{
 			Preferences.Remove(PreferencesService.Items.user.ToString());
 		}
+
+		public void StoreMissingSubscription(bool missing)
+		{
+			User u =JsonConvert.DeserializeObject<User>(Preferences.Get(PreferencesService.Items.user.ToString(), String.Empty));
+			u.MissingSubscription = missing;
+			string serialisedUser = JsonConvert.SerializeObject(u);
+			Preferences.Remove(PreferencesService.Items.user.ToString());
+			Preferences.Set(PreferencesService.Items.user.ToString(), serialisedUser);
+		}
 	}
 }

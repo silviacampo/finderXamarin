@@ -155,7 +155,7 @@ namespace testXamarin.Services
 				else if (msg.Type == WSMessageType.MissingSubscription)
 				{
 					bool missing = bool.Parse(msg.Text);
-					//Show a message in the main page
+					_loginDataStore.StoreMissingSubscription(missing);
 					MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), missing);
 				}
 				else if (msg.Type == WSMessageType.DownloadFile)

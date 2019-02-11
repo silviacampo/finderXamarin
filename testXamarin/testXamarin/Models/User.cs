@@ -51,5 +51,16 @@ namespace testXamarin.Models
 				PropertyChanged(this, new PropertyChangedEventArgs("TotalSilence"));
 			}
 		}
+
+		private bool missingSubscription;
+		public bool MissingSubscription
+		{
+			get { return missingSubscription; }
+			set
+			{
+				missingSubscription = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("MissingSubscription"));
+			}
+		}
 	}
 }

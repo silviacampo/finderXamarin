@@ -12,88 +12,87 @@
 		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
-		<StackLayout>
-            <!--<Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
-			<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40"  IsVisible="{Binding SubscriptionPaid}" ></Image>
-            <ListView x:Name="ItemsListView" 
+		<AbsoluteLayout>
+			<StackLayout>
+				<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
+				<ListView x:Name="ItemsListView" BackgroundColor="Green" 
                 ItemsSource="{Binding Bases}"
-                VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnBaseSelected" IsVisible="{Binding SubscriptionPaid}">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <StackLayout Padding="10" Orientation="Vertical">
-								<Grid ColumnSpacing="1">
-									<Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-										<ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <ContentPage.Resources>
-                                        <ResourceDictionary>
-                                            <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-											<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
-											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
-                                        </ResourceDictionary>
-                                    </ContentPage.Resources>
-                                    <Label Text="{Binding Name}" 
+                 ItemSelected="OnBaseSelected">
+					<ListView.ItemTemplate>
+						<DataTemplate>
+							<ViewCell>
+								<StackLayout Padding="10" Orientation="Vertical">
+									<Grid ColumnSpacing="1">
+										<Grid.RowDefinitions>
+											<RowDefinition Height="Auto" />
+										</Grid.RowDefinitions>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<ContentPage.Resources>
+											<ResourceDictionary>
+												<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+												<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
+												<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											</ResourceDictionary>
+										</ContentPage.Resources>
+										<Label Text="{Binding Name}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16"  Grid.Row="0" Grid.Column="0"/>
-									<Label Text="{Binding ConnectedToLabel}" 
+										<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
-                                    <!--circle-->
-									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
-                                    <!--plug-->
-									<Image Source="plug.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
-                                    <!--slash-->
-                                    <Label Text="\" 
+										<!--circle-->
+										<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+										<!--plug-->
+										<Image Source="plug.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
+										<!--slash-->
+										<Label Text="\" 
                                        FontSize="25"
                                        FontAttributes="Bold"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotPlugged}">
-                                    </Label>
-                                    <!--battery-->
-									<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
-                                    <!--bolt-->
-									<Image Source="bolt.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40" IsVisible="{Binding IsCharging}"  ></Image>
-                                    <!--slash-->
-                                    <Label Text="\" 
+										</Label>
+										<!--battery-->
+										<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
+										<!--bolt-->
+										<Image Source="bolt.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40" IsVisible="{Binding IsCharging}"  ></Image>
+										<!--slash-->
+										<Label Text="\" 
                                        FontSize="25"
                                        FontAttributes="Bold"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="4" IsVisible="{Binding IsMissingBattery}">
-                                    </Label>
-                                    <!--antena-->
-									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
-									<!--percentage-->
-									<Label Text="{Binding RadioPercentage}" 
+										</Label>
+										<!--antena-->
+										<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
+										<!--percentage-->
+										<Label Text="{Binding RadioPercentage}" 
                                         LineBreakMode="NoWrap" 
                                         Style="{DynamicResource ListItemTextStyle}" 
                                         Font="Bold,13" HorizontalOptions="Center"  Grid.Row="0" Grid.Column="5" />
-                                </Grid>								
-                            </StackLayout>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-			<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" IsVisible="{Binding SubscriptionPaid}" ></Image>
-            <ListView x:Name="CollarsListView" 
+									</Grid>
+								</StackLayout>
+							</ViewCell>
+						</DataTemplate>
+					</ListView.ItemTemplate>
+				</ListView>
+				<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
+				<ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
                  HasUnevenRows="true"
@@ -101,67 +100,72 @@
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnCollarSelected" IsVisible="{Binding SubscriptionPaid}">
-                <ListView.ItemTemplate>
-                    <DataTemplate>
-                        <ViewCell>
-                            <StackLayout Padding="10" Orientation="Vertical">
-                                <Grid ColumnSpacing="1">
-                                    <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto" />
-                                    </Grid.RowDefinitions>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-										<ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <ContentPage.Resources>
-                                        <ResourceDictionary>
-                                            <local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
-											<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
-											<local:BooleanToFontAttrConverter x:Key="BooleanToFontAttrConverter" />
-											<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
-                                        </ResourceDictionary>
-                                    </ContentPage.Resources>
-                                    <Label Text="{Binding Name}" 
+                 ItemSelected="OnCollarSelected">
+					<ListView.ItemTemplate>
+						<DataTemplate>
+							<ViewCell>
+								<StackLayout Padding="10" Orientation="Vertical">
+									<Grid ColumnSpacing="1">
+										<Grid.RowDefinitions>
+											<RowDefinition Height="Auto" />
+										</Grid.RowDefinitions>
+										<Grid.ColumnDefinitions>
+											<ColumnDefinition Width="*" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+											<ColumnDefinition Width="Auto" />
+										</Grid.ColumnDefinitions>
+										<ContentPage.Resources>
+											<ResourceDictionary>
+												<local:BooleanToColorConverter x:Key="BooleanToColorConverter" />
+												<local:BooleanToColorConverter2 x:Key="BooleanToColorConverter2" />
+												<local:BooleanToFontAttrConverter x:Key="BooleanToFontAttrConverter" />
+												<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
+											</ResourceDictionary>
+										</ContentPage.Resources>
+										<Label Text="{Binding Name}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
                                        FontSize="16" Grid.Row="0" Grid.Column="0" FontAttributes="{Binding IsLost, Converter={StaticResource BooleanToFontAttrConverter}}"  TextColor="{Binding IsLost, Converter={StaticResource BooleanToColorConverter2}}"/>
-									<Label Text="{Binding ConnectedToLabel}" 
+										<Label Text="{Binding ConnectedToLabel}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
-									<!--Circle-->
-									<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
-									<!--GPS-->
-									<Image Source="marker.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
-									<!--slash-->
-									<Label Text="\" 
+										<!--Circle-->
+										<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+										<!--GPS-->
+										<Image Source="marker.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
+										<!--slash-->
+										<Label Text="\" 
                                        FontSize="25"
                                        FontAttributes="Bold"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotGPSConnected}">
-									</Label>
-									<!--battery-->
-									<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
-                                    <!--antena-->
-									<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
-                                    <!--percentage-->
-                                    <Label Text="{Binding RadioPercentage}" 
+										</Label>
+										<!--battery-->
+										<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
+										<!--antena-->
+										<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
+										<!--percentage-->
+										<Label Text="{Binding RadioPercentage}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
                                        Font="Bold,13" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5" />
-                                </Grid>
-							</StackLayout>
-                        </ViewCell>
-                    </DataTemplate>
-                </ListView.ItemTemplate>
-            </ListView>
-			<Label Text="Missing Subscriptions! Please contact us..." VerticalOptions="Center" HorizontalOptions="Center" IsVisible="{Binding MissingSubscription}" />
-        </StackLayout>
-    </ContentPage.Content>
+									</Grid>
+								</StackLayout>
+							</ViewCell>
+						</DataTemplate>
+					</ListView.ItemTemplate>
+				</ListView>
+			</StackLayout>
+			<BoxView  AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"          
+                HeightRequest="500"
+              WidthRequest="500" BackgroundColor="White" IsVisible="{Binding MissingSubscription}" />
+			<Label Text="Missing Subscriptions! Please contact us..." HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" IsVisible="{Binding MissingSubscription}"  />
+		</AbsoluteLayout>	
+
+	</ContentPage.Content>
 </ContentPage>

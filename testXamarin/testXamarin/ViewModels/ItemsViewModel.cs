@@ -44,7 +44,7 @@ namespace testXamarin.ViewModels
         public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {
             Title = "Finder";
-			MissingSubscription = false;
+			
             Bases = new ObservableCollection<Base>();
             Collars = new ObservableCollection<Collar>();
             _baseDataStore = baseDataStore;
@@ -59,7 +59,9 @@ namespace testXamarin.ViewModels
 
             User = _loginDataStore.GetCredentials();
 
-            if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			MissingSubscription = User.MissingSubscription;
+
+			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 if (!User.Away)
                     _bleService.Start();
 
