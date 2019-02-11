@@ -178,7 +178,7 @@ namespace testXamarin.Services
 			{
 				try
 				{
-					string url = wssurl + "?u=" + username + "&p=" + password + "&g=" + deviceGuid;
+					string url = wssurl + "?u=" + username + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
 					credentialsChecked = false;
 					await client.ConnectAsync(new Uri(url), cts.Token);
