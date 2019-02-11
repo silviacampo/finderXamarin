@@ -12,9 +12,9 @@
 		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
-        <StackLayout>
+		<StackLayout>
             <!--<Label Text="Welcome to Xamarin Forms!" x:Name="BackgroundServiceLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
-			<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40"  ></Image>
+			<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40"  IsVisible="{Binding SubscriptionPaid}" ></Image>
             <ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                 VerticalOptions="FillAndExpand"
@@ -23,7 +23,7 @@
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnBaseSelected">
+                 ItemSelected="OnBaseSelected" IsVisible="{Binding SubscriptionPaid}">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
@@ -92,7 +92,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
-			<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40"  ></Image>
+			<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" IsVisible="{Binding SubscriptionPaid}" ></Image>
             <ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
                 VerticalOptions="FillAndExpand"
@@ -101,7 +101,7 @@
                  IsPullToRefreshEnabled="true"
                  IsRefreshing="{Binding IsBusy, Mode=OneWay}"
                  CachingStrategy="RecycleElement"
-                 ItemSelected="OnCollarSelected">
+                 ItemSelected="OnCollarSelected" IsVisible="{Binding SubscriptionPaid}">
                 <ListView.ItemTemplate>
                     <DataTemplate>
                         <ViewCell>
@@ -161,6 +161,7 @@
                     </DataTemplate>
                 </ListView.ItemTemplate>
             </ListView>
+			<Label Text="Missing Subscriptions! Please contact us..." VerticalOptions="Center" HorizontalOptions="Center" IsVisible="{Binding MissingSubscription}" />
         </StackLayout>
     </ContentPage.Content>
 </ContentPage>

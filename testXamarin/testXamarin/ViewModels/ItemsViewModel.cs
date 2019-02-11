@@ -39,9 +39,23 @@ namespace testXamarin.ViewModels
 
         public User User { get; set; }
 
+		bool missingSubscription = false;
+		public bool MissingSubscription
+		{
+			get { return missingSubscription; }
+			set {
+				SetProperty(ref missingSubscription, value);
+				SetProperty(ref missingSubscription, value, "SubscriptionPaid");
+			}
+		}
+		public bool SubscriptionPaid { get {
+				return !MissingSubscription;
+			} }
+
         public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {
             Title = "Finder";
+			MissingSubscription = false;
             Bases = new ObservableCollection<Base>();
             Collars = new ObservableCollection<Collar>();
             _baseDataStore = baseDataStore;
@@ -220,7 +234,7 @@ namespace testXamarin.ViewModels
 			});
 
 			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), (obj, missing) => {
-
+				MissingSubscription = missing;
 			});
 		}
 
