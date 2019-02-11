@@ -13,7 +13,7 @@ namespace testXamarin.Services
 	{
 		private void SendPacket(Models.Packet item)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -25,7 +25,8 @@ namespace testXamarin.Services
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
 				logger.Debug("send packet");
-				SendMessageAsync(serialisedMessage);
+				if (credentialsChecked)
+					SendMessageAsync(serialisedMessage);
 			}
 			else
 			{
@@ -35,7 +36,7 @@ namespace testXamarin.Services
 
 		public void SendCollarGPS(GPSPoint item)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -57,7 +58,7 @@ namespace testXamarin.Services
 
 		private void SendCollarStatus(CollarStatus item)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -79,7 +80,7 @@ namespace testXamarin.Services
 
 		private void SendDiscoverBases(List<string> bases)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -101,7 +102,7 @@ namespace testXamarin.Services
 
 		public void SendBaseStatus(BaseStatus b)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -123,7 +124,7 @@ namespace testXamarin.Services
 
 		public void SendCollarConnected(Collar c)
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				var msg = new WSMessage
 				{
@@ -145,7 +146,7 @@ namespace testXamarin.Services
 
 		public void SendConnectedDeviceInfo()
 		{
-			if (!string.IsNullOrEmpty(username))
+			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{
 				string type = string.Empty;
 				try
@@ -230,8 +231,7 @@ namespace testXamarin.Services
 			Console.WriteLine($"Websocket state {client.State}");
 			await _semaphore.WaitAsync();
 			try
-			{
-				if (credentialsChecked)
+			{				
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
