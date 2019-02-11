@@ -15,7 +15,7 @@ using System.ComponentModel;
 namespace testXamarin.ViewModels
 {
     public class ItemsViewModel : BaseViewModel
-    {
+	{
         public ObservableCollection<Base> Bases { get; set; }
         public ObservableCollection<Collar> Collars { get; set; }
         public Command LoadItemsCommand { get; set; }
@@ -39,18 +39,7 @@ namespace testXamarin.ViewModels
 
         public User User { get; set; }
 
-		bool missingSubscription = false;
-		public bool MissingSubscription
-		{
-			get { return missingSubscription; }
-			set {
-				SetProperty(ref missingSubscription, value);
-				SetProperty(ref missingSubscription, value, "SubscriptionPaid");
-			}
-		}
-		public bool SubscriptionPaid { get {
-				return !MissingSubscription;
-			} }
+		public bool SubscriptionPaid { get; set; }
 
         public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {

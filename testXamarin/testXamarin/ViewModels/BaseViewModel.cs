@@ -40,6 +40,16 @@ namespace testXamarin.ViewModels
 			set { SetProperty(ref webSocketStatus, value); }
 		}
 
+		bool missingSubscription = false;
+		public bool MissingSubscription
+		{
+			get { return missingSubscription; }
+			set
+			{
+				SetProperty(ref missingSubscription, value);
+			}
+		}
+
 		protected bool SetProperty<T>(ref T backingStore, T value,
             [CallerMemberName]string propertyName = "",
             Action onChanged = null)
