@@ -28,5 +28,10 @@ namespace testXamarinXUnitTest
 		{
 			
 		}
+
+		public void StoreMissingSubscription(bool missing)
+		{
+			throw new System.NotImplementedException();
+		}
 	}
 }

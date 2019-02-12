@@ -25,8 +25,7 @@ namespace testXamarin.Services
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
 				logger.Debug("send packet");
-				if (credentialsChecked)
-					SendMessageAsync(serialisedMessage);
+				SendMessageAsync(serialisedMessage);
 			}
 			else
 			{

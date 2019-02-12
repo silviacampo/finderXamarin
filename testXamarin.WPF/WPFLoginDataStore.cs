@@ -31,5 +31,13 @@ namespace testXamarin.WPF
 		{
 			StoreAppSettings(PreferencesService.Items.user.ToString(), string.Empty);
 		}
+
+		public void StoreMissingSubscription(bool missing)
+		{
+			User u = JsonConvert.DeserializeObject<User>(ReadAppSettings(PreferencesService.Items.user.ToString()) ?? String.Empty);
+			u.MissingSubscription = missing;
+			string serialisedUser = JsonConvert.SerializeObject(u);
+			StoreAppSettings(PreferencesService.Items.user.ToString(), serialisedUser);
+		}
 	}
 }

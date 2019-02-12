@@ -126,7 +126,11 @@ namespace testXamarin.Services
 
 			username = u;
 			bool result = await ConnectToServerAsync(u, p);
-
+			while (result && !credentialsChecked) {
+					if (client.State != WebSocketState.Open) {
+						result = false;
+					}
+			}
 			return result;
 		}
 
