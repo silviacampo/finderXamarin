@@ -15,7 +15,7 @@
 		<AbsoluteLayout>
 			<StackLayout>
 				<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
-				<ListView x:Name="ItemsListView" BackgroundColor="Green" 
+				<ListView x:Name="ItemsListView" HeightRequest="150"
                 ItemsSource="{Binding Bases}"
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
@@ -94,7 +94,7 @@
 				<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
 				<ListView x:Name="CollarsListView" 
                 ItemsSource="{Binding Collars}"
-                VerticalOptions="FillAndExpand"
+                
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
                  IsPullToRefreshEnabled="true"
@@ -163,8 +163,8 @@
 			</StackLayout>
 			<BoxView  AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"          
                 HeightRequest="500"
-              WidthRequest="500" BackgroundColor="White" IsVisible="{Binding MissingSubscription}" />
-			<Label Text="Missing Subscriptions! Please contact us..." HorizontalOptions="CenterAndExpand" VerticalOptions="CenterAndExpand" IsVisible="{Binding MissingSubscription}"  />
+              WidthRequest="300" BackgroundColor="White" IsVisible="{Binding MissingSubscription}" />
+			<Label Text="Missing Subscriptions! Please contact us..." AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"  IsVisible="{Binding MissingSubscription}"  />
 		</AbsoluteLayout>	
 
 	</ContentPage.Content>
