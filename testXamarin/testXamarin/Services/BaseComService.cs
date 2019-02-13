@@ -10,170 +10,177 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public partial class BaseComService : IBaseComService
-	{
-		public static List<BLEModels.Base> bases;
-		public static List<BLEModels.Collar> collars;
-		public static ObservableCollection<BLEModels.ConnectedBaseDevice> connectedBases;
-		protected IDataStore<Base> _baseDataStore;
-		protected IDataStore<Collar> _collarDataStore;
-		protected IDownloadFileService _downloadFileService;
+    public partial class BaseComService : IBaseComService
+    {
+        public static List<BLEModels.Base> bases;
+        public static List<BLEModels.Collar> collars;
+        public static ObservableCollection<BLEModels.ConnectedBaseDevice> connectedBases;
+        protected IDataStore<Base> _baseDataStore;
+        protected IDataStore<Collar> _collarDataStore;
+        protected IDownloadFileService _downloadFileService;
 
-		public const int TimeoutTimerResolution = GlobalService.BaseComTimeoutTimerResolution;
-		public const int MessageTimeOut = GlobalService.BaseComMessageTimeOut;
-		public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
-		protected Timer TimeoutTimer;
+        public const int TimeoutTimerResolution = GlobalService.BaseComTimeoutTimerResolution;
+        public const int MessageTimeOut = GlobalService.BaseComMessageTimeOut;
+        public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
+        protected Timer TimeoutTimer;
 
-		public BaseComService() {
-			if (TimeoutTimer == null)
-			{
-				if (connectedBases == null)
-				{
-					connectedBases = new ObservableCollection<BLEModels.ConnectedBaseDevice>();
-					connectedBases.CollectionChanged += ConnectedBases_CollectionChanged;
-				}
+        public BaseComService()
+        {
+            if (TimeoutTimer == null)
+            {
+                if (connectedBases == null)
+                {
+                    connectedBases = new ObservableCollection<BLEModels.ConnectedBaseDevice>();
+                    connectedBases.CollectionChanged += ConnectedBases_CollectionChanged;
+                }
 
-				TimeoutTimer = new Timer(CheckMessagesTimeOut, null, TimeSpan.Zero, TimeSpan.FromSeconds(TimeoutTimerResolution));
+                TimeoutTimer = new Timer(CheckMessagesTimeOut, null, TimeSpan.Zero, TimeSpan.FromSeconds(TimeoutTimerResolution));
 
-				MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
-				{
-					bases = new List<BLEModels.Base>();
-					foreach (Base mb in items)
-					{
-						BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
-						bases.Add(bb);
-					}
-				});
+                MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (obj, items) =>
+                {
+                    bases = new List<BLEModels.Base>();
+                    foreach (Base mb in items)
+                    {
+                        BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+                        bases.Add(bb);
+                    }
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
-				{
-					BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
-					bases.Add(b);
-				});
+                MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (obj, item) =>
+                {
+                    BLEModels.Base b = BLEModels.Base.FromModelBase(item as Base);
+                    bases.Add(b);
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
-				{
-					BaseStatus bc = item as BaseStatus;
-					var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-					found.IsConnected = bc.IsConnected; //to another base
-				});
+                MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
+                {
+                    BaseStatus bc = item as BaseStatus;
+                    var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
+                    found.IsConnected = bc.IsConnected; //to another base
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
-				{
-					var found = bases.FirstOrDefault(x => x.BaseNumber == item);
-					bases.Remove(found);
-				});
+                MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
+                {
+                    var found = bases.FirstOrDefault(x => x.BaseNumber == item);
+                    bases.Remove(found);
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
-				{
-					collars = new List<BLEModels.Collar>();
-					foreach (Collar mc in items)
-					{
-						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
-						collars.Add(bc);
-						foreach (var dev in connectedBases.Where(c=>!string.IsNullOrEmpty(c.HWId)))
-						{
-							Task.Run(async () => { await SendCollarsAsync(dev, collars); });
-						}
-					}
-				});
+                MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (obj, items) =>
+                {
+                    collars = new List<BLEModels.Collar>();
+                    foreach (Collar mc in items)
+                    {
+                        BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+                        collars.Add(bc);
+                        foreach (var dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+                        {
+                            Task.Run(async () => { await SendCollarsAsync(dev, collars); });
+                        }
+                    }
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
-				{
-					BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
-					collars.Add(b);
-					foreach (var dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
-					{
-						Task.Run(async () => { await SendCollarsAsync(dev, new List<BLEModels.Collar>() { b }); });
-					}
-				});
+                MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (obj, item) =>
+                {
+                    BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
+                    collars.Add(b);
+                    foreach (var dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+                    {
+                        Task.Run(async () => { await SendCollarsAsync(dev, new List<BLEModels.Collar>() { b }); });
+                    }
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
-				{
-					CollarStatus b = item as CollarStatus;
-					var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-					found.IsConnected = b.IsConnected;
-					found.BaseNumber = b.BaseNumber;
-				});
+                MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (obj, item) =>
+                {
+                    CollarStatus b = item as CollarStatus;
+                    var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
+                    found.IsConnected = b.IsConnected;
+                    found.BaseNumber = b.BaseNumber;
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
-				{
-					var found = collars.FirstOrDefault(x => x.CollarNumber == item);
-					collars.Remove(found);
-				});
+                MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
+                {
+                    var found = collars.FirstOrDefault(x => x.CollarNumber == item);
+                    collars.Remove(found);
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) => {
-					Task.Run(async () => { await SendDownloadFileAsync(null, path); });
-				});
+                MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) =>
+                {
+                    Task.Run(async () => { await SendDownloadFileAsync(null, path); });
+                });
 
-				MessagingCenter.Subscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), (obj, config) => {
-					Task.Run(async () => { await SendSwitchModeAsync(config); });
-				});
-			}
-		}
+                MessagingCenter.Subscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), (obj, config) =>
+                {
+                    Task.Run(async () => { await SendSwitchModeAsync(config); });
+                });
+            }
+        }
 
-		public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
-		{
-			_baseDataStore = baseDataStore;
-			_collarDataStore = collarDataStore;
-			_downloadFileService = downloadFileService;
+        public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+        {
+            _baseDataStore = baseDataStore;
+            _collarDataStore = collarDataStore;
+            _downloadFileService = downloadFileService;
 
-		LoadItems();
-		}
+            LoadItems();
+        }
 
-		protected void LoadItems()
-		{
-			bases = new List<BLEModels.Base>();
-			foreach (Base mb in _baseDataStore.GetItemsAsync(true).ToList())
-			{
-				BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
-				bases.Add(bb);
-			}
-			collars = new List<BLEModels.Collar>();
-			foreach (Collar mc in _collarDataStore.GetItemsAsync(true).ToList())
-			{
-				BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
-				collars.Add(bc);
-			}
-		}
+        protected void LoadItems()
+        {
+            bases = new List<BLEModels.Base>();
+            foreach (Base mb in _baseDataStore.GetItemsAsync(true).ToList())
+            {
+                BLEModels.Base bb = BLEModels.Base.FromModelBase(mb);
+                bases.Add(bb);
+            }
+            collars = new List<BLEModels.Collar>();
+            foreach (Collar mc in _collarDataStore.GetItemsAsync(true).ToList())
+            {
+                BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
+                collars.Add(bc);
+            }
+        }
 
-		private void CheckMessagesTimeOut(object state)
-		{
-			if (connectedBases != null)
-			foreach (BLEModels.ConnectedBaseDevice d in connectedBases)
-			{
-				if (d.MessagesToSend.Count > 0)
-					if (d.LastMessageSent.Year != 1 && d.LastMessageSent.AddSeconds(MessageTimeOut) < DateTime.Now)
-					{ //message expires
-						var msg = d.MessagesToSend[0];
-						if (msg.Attempt >= MessageMaxAttempts)
-						{
-							d.MessagesToSend.Remove(msg);
-							Console.WriteLine($"message {msg.MessageId} dump for timeout");
-						}
-						Task.Run(async () => {
-							await WriteMessageAsync(d);
-							Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
-							Console.WriteLine($"{d.MessagesToSend.Count} messages in queue");
-						});
-					}
-			}
-		}
+        private void CheckMessagesTimeOut(object state)
+        {
+            if (connectedBases != null)
+                foreach (BLEModels.ConnectedBaseDevice d in connectedBases)
+                {
+                    if (d.MessagesToSend.Count > 0)
+                        if (d.LastMessageSent.Year != 1 && d.LastMessageSent.AddSeconds(MessageTimeOut) < DateTime.Now)
+                        { //message expires
+                            var msg = d.MessagesToSend[0];
+                            if (msg.Attempt >= MessageMaxAttempts)
+                            {
+                                d.MessagesToSend.Remove(msg);
+                                Console.WriteLine($"message {msg.MessageId} dump for timeout");
+                            }
+                            Task.Run(async () =>
+                            {
+                                await WriteMessageAsync(d);
+                                if (d.MessagesToSend.Count > 0)
+                                {
+                                    Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+                                }
+                                Console.WriteLine($"{d.MessagesToSend.Count} messages in queue");
+                            });
+                        }
+                }
+        }
 
-		private void ConnectedBases_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
-		{
-			Console.WriteLine($"discover devices change {connectedBases.Count()}");
-			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
-		}
+        private void ConnectedBases_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
+        {
+            Console.WriteLine($"discover devices change {connectedBases.Count()}");
+            MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
+        }
 
-		public virtual void Start()
-		{
-			throw new NotImplementedException();
-		}
+        public virtual void Start()
+        {
+            throw new NotImplementedException();
+        }
 
-		public virtual void Stop()
-		{
-			throw new NotImplementedException();
-		}
-	}
+        public virtual void Stop()
+        {
+            throw new NotImplementedException();
+        }
+    }
 }
