@@ -15,7 +15,7 @@
 		<AbsoluteLayout>
 			<StackLayout AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
 				<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
-				<ListView x:Name="ItemsListView" HeightRequest="150"
+				<ListView x:Name="ItemsListView" 
                 ItemsSource="{Binding Bases}"
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
