@@ -55,7 +55,7 @@ namespace testXamarin.Views
 			string password = viewModel.GetPassword();
 			try
 			{
-				webView.Eval($"alert('alert from xamarin!'); var x = document.getElementById('password').value='{password}';");
+				webView.Eval($"alert('alert from xamarin!'); var x = document.getElementById('password').value='{password}'; var y = document.forms['login'].submit();");
 			}
 			catch (Exception ex) { }
 			LoadingLabel.IsVisible = false;
