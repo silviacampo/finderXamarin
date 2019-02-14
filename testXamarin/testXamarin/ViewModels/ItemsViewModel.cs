@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Windows.Input;
 
 namespace testXamarin.ViewModels
 {
@@ -60,6 +61,8 @@ namespace testXamarin.ViewModels
             User = _loginDataStore.GetCredentials();
 
 			MissingSubscription = User.MissingSubscription;
+
+			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.missingSubscriptionURL)));
 
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 if (!User.Away)
@@ -229,7 +232,9 @@ namespace testXamarin.ViewModels
 			});
 		}
 
-        public void ResetWS()
+		public ICommand OpenWebCommand { get; }
+
+		public void ResetWS()
         {
             _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
             MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");

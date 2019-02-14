@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
 using System.Text;
 using Xamarin.Forms;
 
@@ -20,6 +21,7 @@ namespace testXamarin.Services
 
 		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF"};
         public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP };
+		public const string missingSubscriptionURL = domainURL + "/user/fixmissingsubscription";
 
 		#region Base Communication (BLE, USB)
 		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
