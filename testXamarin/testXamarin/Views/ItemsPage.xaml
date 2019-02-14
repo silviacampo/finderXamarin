@@ -13,7 +13,7 @@
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
 		<AbsoluteLayout>
-			<StackLayout>
+			<StackLayout AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">
 				<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
 				<ListView x:Name="ItemsListView" HeightRequest="150"
                 ItemsSource="{Binding Bases}"
