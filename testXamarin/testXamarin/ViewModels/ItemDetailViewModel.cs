@@ -23,9 +23,9 @@ namespace testXamarin.ViewModels
 		public string GetMapUrl()
 		{
             var username = user.Username;
-			var password = user.Password;
 			var id = Item.CollarNumber;
-			return GlobalService.mapURL + $"?username={username}&password={password}&collarnumber={id}";
+
+			return GlobalService.domainURL + $"/Identity/Account/SilentLogin?Username={username}&ReturnUrl=%2FPet%2FMap%3Fusername%3D{username}%26collarnumber%3D{id}";
 		}
 
 		public string GetPassword()

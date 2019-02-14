@@ -52,7 +52,7 @@ namespace testXamarin.Views
 		void OnNavigated(object sender, WebNavigatedEventArgs e)
 		{
 			var webView = sender as WebView;
-			var js = $"var pass = document.getElementsById('password'); pass.value({viewModel.GetPassword()})";
+			var js = $"var pass = document.getElementsById('password'); pass.value({viewModel.GetPassword()});alert('alert from xamarin!');";
 			webView.EvaluateJavaScriptAsync(js);
 			LoadingLabel.IsVisible = false;
 		}
