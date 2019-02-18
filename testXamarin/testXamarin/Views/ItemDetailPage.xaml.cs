@@ -60,6 +60,7 @@ namespace testXamarin.Views
             {
 				//Todo: eval in not support in wpf
               webView.Eval($"try{{ var x = document.getElementById('Input_Password').value='{password}'; var y = document.forms['login'].submit();}} catch(e){{}}");
+				// System.Windows.Controls.WebBrowser browser = webView.On<System.Windows.Controls.WebBrowser>();
             }
             catch (Exception ex) { }
             
