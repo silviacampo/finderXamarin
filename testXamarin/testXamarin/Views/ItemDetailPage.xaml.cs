@@ -46,19 +46,22 @@ namespace testXamarin.Views
 
 		void OnNavigating(object sender, WebNavigatingEventArgs e)
 		{
-			LoadingLabel.IsVisible = true;
+            if (e.Url != "about:blank") {
+                LoadingLabel.IsVisible = true;
+            }           
 		}
 
 		void OnNavigated(object sender, WebNavigatedEventArgs e)
 		{
 			var webView = sender as WebView;
 			string password = viewModel.GetPassword();
-			try
-			{
-				webView.Eval($"alert('alert from xamarin!'); var x = document.getElementById('password').value='{password}'; var y = document.forms['login'].submit();");
-			}
-			catch (Exception ex) { }
-			LoadingLabel.IsVisible = false;
+            LoadingLabel.IsVisible = false;
+            try
+            {
+                webView.Eval($"var x = document.getElementById('Input_Password').value='{password}'; var y = document.forms['login'].submit();");
+            }
+            catch (Exception ex) { }
+            
 		}
 	}
 }
