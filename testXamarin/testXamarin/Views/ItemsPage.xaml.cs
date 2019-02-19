@@ -16,6 +16,7 @@ namespace testXamarin.Views
 		public IDataStore<Base> BaseDataStore;
 		public IDataStore<Collar> CollarDataStore;
 		ILoginDataStore LoginDataStore;
+		IDeviceInfoDataStore DeviceInfoDataStore;
 		IWebSocketService WSService;
 		IBLEService BLEService;
 		IUSBService USBService;
@@ -40,6 +41,7 @@ namespace testXamarin.Views
 			BaseDataStore = DIContainer.BaseDataStore;
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
+			DeviceInfoDataStore = DIContainer.DeviceInfoDataStore;
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
 			
@@ -79,7 +81,7 @@ namespace testXamarin.Views
 			
 			if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || WSService.HasNetworkAccess())
 			{
-				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore)));
+				await Navigation.PushAsync(new ItemDetailPage(new ItemDetailViewModel(item, LoginDataStore, DeviceInfoDataStore)));
 			}
 			else
 			{

@@ -16,8 +16,8 @@ namespace testXamarinXUnitTest
 		{
 			var collar = new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 };
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
-
-			var itemDetailViewModel = new ItemDetailViewModel( collar,loginDataStore);
+			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("1234565");
+			var itemDetailViewModel = new ItemDetailViewModel( collar,loginDataStore, deviceInfoDataStore);
 
 			var maplink = itemDetailViewModel.GetMapUrl();
 			var linkroot = GlobalService.mapURL;

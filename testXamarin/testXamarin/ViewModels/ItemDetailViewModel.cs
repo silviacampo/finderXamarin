@@ -10,13 +10,15 @@ namespace testXamarin.ViewModels
     {
         public Collar Item { get; set; }
 		public ILoginDataStore loginDataStore;
+		IDeviceInfoDataStore deviceInfoDataStore;
 		private User user;
 
-        public ItemDetailViewModel(Collar item, ILoginDataStore _loginDataStore)
+        public ItemDetailViewModel(Collar item, ILoginDataStore _loginDataStore, IDeviceInfoDataStore _deviceInfoDataStore)
         {
             Title = item.Name;
 			loginDataStore = _loginDataStore;
-            Item = item;
+			deviceInfoDataStore = _deviceInfoDataStore;
+			Item = item;
 			user = loginDataStore.GetCredentials();
 		}
 
@@ -25,7 +27,15 @@ namespace testXamarin.ViewModels
             var username = user.Username;
 			var id = Item.CollarNumber;
 
-			return GlobalService.domainURL + $"/Identity/Account/SilentLogin?Username={username}&ReturnUrl=%2FPet%2FMap%3Fusername%3D{username}%26collarnumber%3D{id}";
+			if (!GlobalService.WebviewJSUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+			{
+				return GlobalService.domainURL + $"/Identity/Account/SilentLogin?Username={username}&ReturnUrl=%2FPet%2FMap%3Fusername%3D{username}%26collarnumber%3D{id}";
+			}
+			else
+			{
+				string deviceGuid = deviceInfoDataStore.GetId().Replace("\"", "");
+				return GlobalService.mapURL + $"?u={username}&g={deviceGuid}&cn={id}";
+			}
 		}
 
 		public string GetPassword()

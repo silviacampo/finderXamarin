@@ -13,14 +13,15 @@ namespace testXamarin.Services
 		public const string domainURL = "https://test.whereisfinder.com";
 		public const string aboutusURL = domainURL + "/About";
 		///Identity/Account/SilentLogin?Username=SilviaCampo&ReturnUrl=%2FPet%2FMap%3Fusername%3DSilviaCampo%26collarnumber%3D1
-		public const string mapURL = domainURL + "/Pet/Map";
+		public const string mapURL = domainURL + "/Pet/Map2";
 
 		public const int backgroundInterval = 30; //30 secs
 
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF", Device.macOS };
 
 		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF"};
-        public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP };
+		public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { "WPF" };
+		public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP };
 		public const string missingSubscriptionURL = domainURL + "/user/fixmissingsubscription";
 
 		#region Base Communication (BLE, USB)
