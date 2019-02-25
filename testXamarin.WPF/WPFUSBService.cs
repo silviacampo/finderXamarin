@@ -50,7 +50,7 @@ namespace testXamarin.WPF
 		{
 			foreach (var d in connectedBases)
 			{
-				if (d.HWId == string.Empty)
+				if (string.IsNullOrEmpty(d.HWId))
 				{
 					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
 						((ConnectedUSBDevice)d).SerialPort.Close();
