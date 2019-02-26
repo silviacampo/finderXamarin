@@ -39,5 +39,10 @@
         <Function Type="name:serialPort" />
       </Device>
     </DeviceCapability>
+    <DeviceCapability Name="usb">
+      <Device Id="vidpid:0483 5740">
+        <Function Type="classId:ff * *"/>
+      </Device>
+    </DeviceCapability>
   </Capabilities>
 </Package>
