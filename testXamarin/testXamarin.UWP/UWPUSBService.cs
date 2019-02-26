@@ -37,7 +37,10 @@ namespace testXamarin.UWP
 
         public override void Start()
         {
-            Task.Run(async () => { await InitSerialPortAsync(); });
+			//adding anding a watcher we will not need to pull 
+			// https://docs.microsoft.com/en-us/windows-hardware/drivers/usbcon/how-to-connect-to-a-usb-device--uwp-app-
+
+			Task.Run(async () => { await InitSerialPortAsync(); });
             Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
             bool loop()
             {
@@ -48,10 +51,59 @@ namespace testXamarin.UWP
 
         private async Task InitSerialPortAsync()
         {
-			UInt32 vid = 0x045E;
-			UInt32 pid = 0x0611;
+			UInt32 vid = 0x0483;
+			UInt32 pid = 0x5740;
 
 			string aqs0 = UsbDevice.GetDeviceSelector(vid, pid);
+
+			var deviceCollection0 = await DeviceInformation.FindAllAsync(aqs0);
+			List<string> productsId = new List<string>();
+			foreach (var item in deviceCollection0) {
+				try
+				{
+					//this is supposed to open the device
+					UsbDevice usbDevice = await UsbDevice.FromIdAsync(item.Id);
+					var productid = usbDevice.DeviceDescriptor.ProductId.ToString();
+					productsId.Add(productid);
+					UsbSetupPacket initSetupPacket = new UsbSetupPacket
+					{
+						RequestType = new UsbControlRequestType
+						{
+							Direction = UsbTransferDirection.Out,
+							Recipient = UsbControlRecipient.Device,
+							ControlTransferType = UsbControlTransferType.Vendor
+						},
+						Request = 2,
+						Value = 1,
+						Length = 0
+					};
+					uint i = await usbDevice.SendControlOutTransferAsync(initSetupPacket);
+
+					var buffer = new Windows.Storage.Streams.Buffer(10);
+
+					UsbSetupPacket initSetupPacket1 = new UsbSetupPacket
+					{
+						RequestType = new UsbControlRequestType
+						{
+							Direction = UsbTransferDirection.In,
+							Recipient = UsbControlRecipient.Device,
+							ControlTransferType = UsbControlTransferType.Vendor,
+						},
+						Request = 2,
+						Length = 10
+					};
+
+					var input = await usbDevice.SendControlInTransferAsync(initSetupPacket1, buffer);
+
+					usbDevice.Dispose();
+				}
+				catch (Exception exception)
+				{
+					var test = exception.Message.ToString();					
+				}
+
+			}
+
 
 			string aqs = SerialDevice.GetDeviceSelector();
             var deviceCollection = await DeviceInformation.FindAllAsync(aqs);
@@ -60,12 +112,8 @@ namespace testXamarin.UWP
             {
                 SerialDevice serialDevice = await SerialDevice.FromIdAsync(item.Id);
                 if (serialDevice != null)
-                { 
-
-
-
-
-                var portName = serialDevice.PortName;
+                {
+					var portName = serialDevice.PortName;
 					ports.Add(portName);
                 }
             }
