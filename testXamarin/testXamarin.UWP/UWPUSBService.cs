@@ -83,8 +83,9 @@ namespace testXamarin.UWP
 						connectedBases.Add(device);
 						await SendGetName(device);
 					}
-					catch
+					catch (Exception e)
 					{
+                        var test = e.Message;
 						device = null;
 					}
 				}
