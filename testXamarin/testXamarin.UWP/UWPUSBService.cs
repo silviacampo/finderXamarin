@@ -10,6 +10,7 @@ using testXamarin.Services;
 using testXamarin.UWP;
 using Windows.Devices.Enumeration;
 using Windows.Devices.SerialCommunication;
+using Windows.Devices.Usb;
 using Xamarin.Forms;
 
 [assembly: Dependency(typeof(UWPUSBService))]
@@ -47,14 +48,23 @@ namespace testXamarin.UWP
 
         private async Task InitSerialPortAsync()
         {
-            string aqs = SerialDevice.GetDeviceSelector();
+			UInt32 vid = 0x045E;
+			UInt32 pid = 0x0611;
+
+			string aqs0 = UsbDevice.GetDeviceSelector(vid, pid);
+
+			string aqs = SerialDevice.GetDeviceSelector();
             var deviceCollection = await DeviceInformation.FindAllAsync(aqs);
             List<string> ports = new List<string>();
             foreach (var item in deviceCollection)
             {
-                var serialDevice = await SerialDevice.FromIdAsync(item.Id);
+                SerialDevice serialDevice = await SerialDevice.FromIdAsync(item.Id);
                 if (serialDevice != null)
                 { 
+
+
+
+
                 var portName = serialDevice.PortName;
 					ports.Add(portName);
                 }
