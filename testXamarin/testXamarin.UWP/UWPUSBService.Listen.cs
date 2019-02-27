@@ -17,7 +17,9 @@ namespace testXamarin.UWP
 
 		private async Task Listen(ConnectedUSBDevice d)
 		{
-			SerialDevice sd = d.SerialDevice;
+            ReadCancellationTokenSource = new CancellationTokenSource();
+
+            SerialDevice sd = d.SerialDevice;
 			try
 			{				
 				//sp.Read(bufferReceiving, offset, size);
