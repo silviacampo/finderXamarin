@@ -51,93 +51,97 @@ namespace testXamarin.UWP
 
         private async Task InitSerialPortAsync()
         {
-			UInt32 vid = 0x0483;
-			UInt32 pid = 0x5740;
+			// USB version
+			//UInt32 vid = 0x0483;
+			//UInt32 pid = 0x5740;
 
-			string aqs0 = UsbDevice.GetDeviceSelector(vid, pid);
+			//string aqs0 = UsbDevice.GetDeviceSelector(vid, pid);
 
-			var deviceCollection0 = await DeviceInformation.FindAllAsync(aqs0);
-			List<string> productsId = new List<string>();
-			foreach (var item in deviceCollection0) {
-				try
-				{
-					//this is supposed to open the device
-					UsbDevice usbDevice = await UsbDevice.FromIdAsync(item.Id);
-					var productid = usbDevice.DeviceDescriptor.ProductId.ToString();
-					productsId.Add(productid);
-					UsbSetupPacket initSetupPacket = new UsbSetupPacket
-					{
-						RequestType = new UsbControlRequestType
-						{
-							Direction = UsbTransferDirection.Out,
-							Recipient = UsbControlRecipient.Device,
-							ControlTransferType = UsbControlTransferType.Vendor
-						},
-						Request = 2,
-						Value = 1,
-						Length = 0
-					};
-					uint i = await usbDevice.SendControlOutTransferAsync(initSetupPacket);
+			//var deviceCollection0 = await DeviceInformation.FindAllAsync(aqs0);
+			//List<string> productsId = new List<string>();
+			//foreach (var item in deviceCollection0) {
+			//	try
+			//	{
+			//		//this is supposed to open the device
+			//		UsbDevice usbDevice = await UsbDevice.FromIdAsync(item.Id);
+			//		var productid = usbDevice.DeviceDescriptor.ProductId.ToString();
+			//		productsId.Add(productid);
+			//		UsbSetupPacket initSetupPacket = new UsbSetupPacket
+			//		{
+			//			RequestType = new UsbControlRequestType
+			//			{
+			//				Direction = UsbTransferDirection.Out,
+			//				Recipient = UsbControlRecipient.Device,
+			//				ControlTransferType = UsbControlTransferType.Vendor
+			//			},
+			//			Request = 2,
+			//			Value = 1,
+			//			Length = 0
+			//		};
+			//		uint i = await usbDevice.SendControlOutTransferAsync(initSetupPacket);
 
-					var buffer = new Windows.Storage.Streams.Buffer(10);
+			//		var buffer = new Windows.Storage.Streams.Buffer(10);
 
-					UsbSetupPacket initSetupPacket1 = new UsbSetupPacket
-					{
-						RequestType = new UsbControlRequestType
-						{
-							Direction = UsbTransferDirection.In,
-							Recipient = UsbControlRecipient.Device,
-							ControlTransferType = UsbControlTransferType.Vendor,
-						},
-						Request = 2,
-						Length = 10
-					};
+			//		UsbSetupPacket initSetupPacket1 = new UsbSetupPacket
+			//		{
+			//			RequestType = new UsbControlRequestType
+			//			{
+			//				Direction = UsbTransferDirection.In,
+			//				Recipient = UsbControlRecipient.Device,
+			//				ControlTransferType = UsbControlTransferType.Vendor,
+			//			},
+			//			Request = 2,
+			//			Length = 10
+			//		};
 
-					var input = await usbDevice.SendControlInTransferAsync(initSetupPacket1, buffer);
+			//		var input = await usbDevice.SendControlInTransferAsync(initSetupPacket1, buffer);
 
-					usbDevice.Dispose();
-				}
-				catch (Exception exception)
-				{
-					var test = exception.Message.ToString();					
-				}
+			//		usbDevice.Dispose();
+			//	}
+			//	catch (Exception exception)
+			//	{
+			//		var test = exception.Message.ToString();					
+			//	}
 
-			}
+			//}
 
 
 			string aqs = SerialDevice.GetDeviceSelector();
             var deviceCollection = await DeviceInformation.FindAllAsync(aqs);
-            List<string> ports = new List<string>();
+            List<SerialDevice> serialdevices = new List<SerialDevice>();
             foreach (var item in deviceCollection)
             {
                 SerialDevice serialDevice = await SerialDevice.FromIdAsync(item.Id);
                 if (serialDevice != null)
                 {
-					var portName = serialDevice.PortName;
-					ports.Add(portName);
+					serialdevices.Add(serialDevice);
                 }
             }
-			foreach (var p in ports)
+			foreach (var p in serialdevices)
 			{
-				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p) == null)
+				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p.PortName) == null)
 				{
+					p.WriteTimeout = TimeSpan.FromMilliseconds(1000);
+					p.ReadTimeout = TimeSpan.FromMilliseconds(1000);
+					p.BaudRate = 9600;
+					p.Parity = SerialParity.None;
+					p.StopBits = SerialStopBitCount.One;
+					p.DataBits = 8;
+					p.Handshake = SerialHandshake.None;
+
 					ConnectedUSBDevice device = new ConnectedUSBDevice
 					{
-						PortName = p,
-						SerialPort = new SerialPort(p, 115200, Parity.None, 8, StopBits.One)
-						{
-							Handshake = Handshake.None,
-							ReadTimeout = 500,
-							WriteTimeout = 500
-						},
+						PortName = p.PortName,
+						SerialDevice = p,
 						Semaphore = new SemaphoreSlim(1, 1),
 						MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 					};
 
 					try
 					{
-						device.SerialPort.DataReceived += SerialPortDataReceived;
-						device.SerialPort.Open();
+						//device.SerialPort.DataReceived += SerialPortDataReceived;
+						Listen(device);
+						//device.SerialPort.Open();
 						connectedBases.Add(device);
 						await SendGetName(device);
 					}
@@ -150,9 +154,10 @@ namespace testXamarin.UWP
 			}
 			foreach (var d in connectedBases)
 			{
-				if (!ports.Contains(((ConnectedUSBDevice)d).PortName))
+				if (!serialdevices.Exists(s =>s.PortName == ((ConnectedUSBDevice)d).PortName))
 				{
 					connectedBases.Remove(d);
+					//stop listen if no base remains
 				}
 			}
 		}
@@ -161,7 +166,8 @@ namespace testXamarin.UWP
 		{
 			foreach (var device in connectedBases)
 			{
-				((ConnectedUSBDevice)device).SerialPort.Close();
+				//stop listen
+				((ConnectedUSBDevice)device).SerialDevice.Dispose();
 			}
 		}
 	}
