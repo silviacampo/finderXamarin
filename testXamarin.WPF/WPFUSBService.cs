@@ -46,7 +46,7 @@ namespace testXamarin.WPF
 			return SerialPort.GetPortNames();
 		}
 
-		private void InitSerialPort()
+		private void InitSerialPort() 
 		{
 			foreach (var d in connectedBases)
 			{
