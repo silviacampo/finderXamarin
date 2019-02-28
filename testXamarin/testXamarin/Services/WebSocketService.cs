@@ -29,7 +29,7 @@ namespace testXamarin.Services
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
+        public WebSocketService()//ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
 		{
 			if (client == null)
 			{
@@ -68,12 +68,12 @@ namespace testXamarin.Services
 				cts = new CancellationTokenSource();
 			}
 			wssurl = GlobalService.wssURL;
-			_loginDataStore = loginDataStore;
-			_baseDataStore = baseDataStore;
-			_collarDataStore = collarDataStore;
-			_deviceInfoDataStore = deviceInfoDataStore;
-			_downloadFileService = downloadFileService;
-			_vibrationService = vibrationService;
+			//_loginDataStore = loginDataStore;
+			//_baseDataStore = baseDataStore;
+			//_collarDataStore = collarDataStore;
+			//_deviceInfoDataStore = deviceInfoDataStore;
+			//_downloadFileService = downloadFileService;
+			//_vibrationService = vibrationService;
 
 		}
 

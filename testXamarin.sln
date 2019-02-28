@@ -9,7 +9,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.iOS", "testXama
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.UWP", "testXamarin\testXamarin.UWP\testXamarin.UWP.csproj", "{DC751682-0F7D-47F7-91A4-9B045717EC38}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "testXamarin", "testXamarin\testXamarin\testXamarin.csproj", "{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin", "testXamarin\testXamarin\testXamarin.csproj", "{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UWPRuntimeComponent", "UWPRuntimeComponent\UWPRuntimeComponent.csproj", "{D62D3071-79BF-4883-AE60-EC8EF388DE08}"
 EndProject
@@ -21,7 +21,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		workflow.xml = workflow.xml
 	EndProjectSection
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "testXamarinXUnitTest", "testXamarinXUnitTest\testXamarinXUnitTest.csproj", "{95D683C8-BCC9-4CA8-90E4-A9BFCBCA3544}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarinXUnitTest", "testXamarinXUnitTest\testXamarinXUnitTest.csproj", "{95D683C8-BCC9-4CA8-90E4-A9BFCBCA3544}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarinUITest", "testXamarinUITest\testXamarinUITest.csproj", "{9F39821F-D2FD-4D2D-B427-ED826DE33C32}"
 EndProject
@@ -32,6 +32,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin.MacOS", "testXamarin.MacOS\testXamarin.MacOS.csproj", "{A9797C10-15E4-4A78-BCE8-B8AB26EFC61D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPFWindowsService", "WPFWindowsService\WPFWindowsService.csproj", "{2C0228C3-3EEE-4FD7-8CFA-92AD195E72DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testXamarin2.MacOS", "testXamarin2.MacOS\testXamarin2.MacOS.csproj", "{DCA09064-9762-489B-AFFD-14B731B98071}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -601,6 +603,54 @@ Global
 		{2C0228C3-3EEE-4FD7-8CFA-92AD195E72DC}.Release|x64.Build.0 = Release|Any CPU
 		{2C0228C3-3EEE-4FD7-8CFA-92AD195E72DC}.Release|x86.ActiveCfg = Release|Any CPU
 		{2C0228C3-3EEE-4FD7-8CFA-92AD195E72DC}.Release|x86.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|Any CPU.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|Any CPU.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|ARM.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|ARM.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|iPhone.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|iPhone.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|iPhoneSimulator.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|x64.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|x64.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|x86.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Ad-Hoc|x86.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|Any CPU.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|Any CPU.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|ARM.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|ARM.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|iPhone.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|iPhone.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|iPhoneSimulator.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|x64.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|x64.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|x86.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.AppStore|x86.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|ARM.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|iPhone.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|iPhone.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|iPhoneSimulator.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|iPhoneSimulator.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|x64.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Debug|x86.Build.0 = Debug|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|ARM.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|ARM.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|iPhone.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|iPhone.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|iPhoneSimulator.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|iPhoneSimulator.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|x64.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|x64.Build.0 = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|x86.ActiveCfg = Release|Any CPU
+		{DCA09064-9762-489B-AFFD-14B731B98071}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

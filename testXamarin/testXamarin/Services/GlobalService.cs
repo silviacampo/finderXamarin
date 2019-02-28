@@ -17,7 +17,7 @@ namespace testXamarin.Services
 
 		public const int backgroundInterval = 30; //30 secs
 
-		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF", Device.macOS };
+        public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF" }; //, Device.macOS };
 
 		public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF"};
 		public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { "WPF" };
