@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO.Ports;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -12,9 +11,6 @@ namespace testXamarin.UWP
 {
 	public partial class UWPUSBService : BaseComService, IUSBService
 	{
-		DataReader dataReaderObject = null;
-		private CancellationTokenSource ReadCancellationTokenSource;
-
 		private async Task Listen(ConnectedUSBDevice d)
 		{
             ReadCancellationTokenSource = new CancellationTokenSource();
@@ -25,8 +21,7 @@ namespace testXamarin.UWP
 				//sp.Read(bufferReceiving, offset, size);
 				dataReaderObject = new DataReader(sd.InputStream);
 
-				// keep reading the serial input
-				while (true)
+				while (!mustStop)
 				{
 					uint ReadBufferLength = 1024;
 					// If task cancellation was requested, comply
@@ -108,9 +103,6 @@ namespace testXamarin.UWP
 				}
 			}
 		}
-
-
-
 		private void CancelReadTask()
 		{
 			if (ReadCancellationTokenSource != null)

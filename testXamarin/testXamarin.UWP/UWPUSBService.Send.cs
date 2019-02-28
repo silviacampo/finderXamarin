@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Services;
 using Windows.Storage.Streams;
@@ -10,8 +7,6 @@ namespace testXamarin.UWP
 {
 	public partial class UWPUSBService : BaseComService, IUSBService
 	{
-		DataWriter dataWriteObject = null;
-
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;

@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO.Ports;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -10,7 +8,7 @@ using testXamarin.Services;
 using testXamarin.UWP;
 using Windows.Devices.Enumeration;
 using Windows.Devices.SerialCommunication;
-using Windows.Devices.Usb;
+using Windows.Storage.Streams;
 using Xamarin.Forms;
 
 [assembly: Dependency(typeof(UWPUSBService))]
@@ -20,6 +18,11 @@ namespace testXamarin.UWP
 	{
 		private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
+
+		DataWriter dataWriteObject = null;
+
+		DataReader dataReaderObject = null;
+		private CancellationTokenSource ReadCancellationTokenSource;
 
 		private static byte[] bufferReceiving;
 
@@ -133,6 +136,7 @@ namespace testXamarin.UWP
 					{
 						PortName = p.PortName,
 						SerialDevice = p,
+						ListenMustStop = false,
 						Semaphore = new SemaphoreSlim(1, 1),
 						MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 					};
@@ -140,7 +144,7 @@ namespace testXamarin.UWP
 					try
 					{
 						//device.SerialPort.DataReceived += SerialPortDataReceived;
-						Listen(device);
+						Task.Run(async () => { await Listen(device); });
 						//device.SerialPort.Open();
 						connectedBases.Add(device);
 						await SendGetName(device);
@@ -152,23 +156,26 @@ namespace testXamarin.UWP
 					}
 				}
 			}
-			foreach (var d in connectedBases)
+			foreach (ConnectedUSBDevice d in connectedBases)
 			{
-				if (!serialdevices.Exists(s =>s.PortName == ((ConnectedUSBDevice)d).PortName))
+				if (!serialdevices.Exists(s =>s.PortName == d.PortName))
 				{
+					d.ListenMustStop = true;
+					d.SerialDevice.Dispose();
 					connectedBases.Remove(d);
-					//stop listen if no base remains
 				}
 			}
 		}
 
 		public override void Stop()
 		{
-			foreach (var device in connectedBases)
+			foreach (ConnectedUSBDevice device in connectedBases)
 			{
-				//stop listen
-				((ConnectedUSBDevice)device).SerialDevice.Dispose();
+				device.ListenMustStop = true;
+				device.SerialDevice.Dispose();
 			}
+			connectedBases = null;
+			mustStop = true;
 		}
 	}
 }
