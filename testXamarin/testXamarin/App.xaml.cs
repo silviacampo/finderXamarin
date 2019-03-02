@@ -14,24 +14,24 @@ namespace testXamarin
 		{
 			InitializeComponent();
 
-			//DIContainer.Initialize();
+			DIContainer.Initialize();
 
-			//IWebSocketService webSocket = DIContainer.WSService;
-			//webSocket.Start();
+			IWebSocketService webSocket = DIContainer.WSService;
+			webSocket.Start();
 
-			//if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
-           //     webSocket.StartCheckingConnectivity();
+			if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+                webSocket.StartCheckingConnectivity();
 
-			//ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
+			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
 
-			//if (loginService.IsValidated())
-			//{
-			//	MainPage = new NavigationPage(new ItemsPage());
-			//}
-			//else
-			//{
-				MainPage = new AboutPage();
-			//}
+			if (loginService.IsValidated())
+			{
+				MainPage = new NavigationPage(new ItemsPage());
+			}
+			else
+			{
+				MainPage = new LoginPage();
+			}
 		}
 
 		protected override void OnStart ()

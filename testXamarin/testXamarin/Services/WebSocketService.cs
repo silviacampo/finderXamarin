@@ -25,15 +25,15 @@ namespace testXamarin.Services
 		IDeviceInfoDataStore _deviceInfoDataStore;
 		IDownloadFileService _downloadFileService;
 		IVibrationService _vibrationService;
-		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+		//private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-        public WebSocketService()//ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
+        public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
 		{
 			if (client == null)
 			{
-				logger.Debug("new client web socket");
+				//logger.Debug("new client web socket");
 				client = new ClientWebSocket();
 
 				MessagingCenter.Subscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), (obj, item) =>
@@ -61,19 +61,19 @@ namespace testXamarin.Services
 			}
 			else
 			{
-				logger.Debug("reusing client web socket");
+				//logger.Debug("reusing client web socket");
 			}
 			if (cts == null)
 			{
 				cts = new CancellationTokenSource();
 			}
 			wssurl = GlobalService.wssURL;
-			//_loginDataStore = loginDataStore;
-			//_baseDataStore = baseDataStore;
-			//_collarDataStore = collarDataStore;
-			//_deviceInfoDataStore = deviceInfoDataStore;
-			//_downloadFileService = downloadFileService;
-			//_vibrationService = vibrationService;
+			_loginDataStore = loginDataStore;
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
+			_deviceInfoDataStore = deviceInfoDataStore;
+			_downloadFileService = downloadFileService;
+			_vibrationService = vibrationService;
 
 		}
 
@@ -117,7 +117,7 @@ namespace testXamarin.Services
 					Start();
 				});
 			}
-			logger.Debug("connectivity changed");
+			//logger.Debug("connectivity changed");
 		}
 
 		public async Task<bool> OpenConnection(string u, string p)
@@ -183,7 +183,7 @@ namespace testXamarin.Services
 				try
 				{
 					string url = wssurl + "?u=" + username + "&g=" + deviceGuid;
-					logger.Debug("web socket connect");
+					//logger.Debug("web socket connect");
 					credentialsChecked = false;
 					await client.ConnectAsync(new Uri(url), cts.Token);
 					SendLogin(password);
@@ -207,13 +207,13 @@ namespace testXamarin.Services
 					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-						logger.Debug("wrong credentials or server down");
+						//logger.Debug("wrong credentials or server down");
 						return false;
 					}
 					else if (e.Message == "The WebSocket has already been started.")
 					{ //closed
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-						logger.Debug("new web socket from try catch");
+						//logger.Debug("new web socket from try catch");
 						client = new ClientWebSocket();
 						return await ConnectToServerAsync(username, password);
 					}

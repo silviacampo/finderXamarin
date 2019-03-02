@@ -24,7 +24,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send packet");
+				//logger.Debug("send packet");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -46,7 +46,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send gps point");
+				//logger.Debug("send gps point");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -68,7 +68,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send collar status");
+				//logger.Debug("send collar status");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -90,7 +90,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send discover bases");
+				//logger.Debug("send discover bases");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -112,7 +112,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send base connected");
+				//logger.Debug("send base connected");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -134,7 +134,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send collar connected");
+				//logger.Debug("send collar connected");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -154,7 +154,7 @@ namespace testXamarin.Services
 				}
 				catch (Exception e)
 				{
-					logger.Info(e.Message);
+					//logger.Info(e.Message);
 				}
 				string name, model, manufacturer, osversion;
 				if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
@@ -191,7 +191,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send device info");
+				//logger.Debug("send device info");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -212,7 +212,7 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send login");
+				//logger.Debug("send login");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
@@ -236,7 +236,7 @@ namespace testXamarin.Services
 			catch (Exception e) {
 				//closed
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-				logger.Debug("web socket close when sending messages");
+				//logger.Debug("web socket close when sending messages");
 				User cred = _loginDataStore.GetCredentials();
 				var username = cred.Username;
 				var password = cred.Password;
