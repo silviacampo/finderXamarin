@@ -30,7 +30,7 @@ namespace testXamarin
 			//}
 			//else
 			//{
-			//	MainPage = new LoginPage();
+				MainPage = new AboutPage();
 			//}
 		}
 
