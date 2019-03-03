@@ -20,7 +20,13 @@ namespace testXamarin.MacOS
         public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false)
         {
             string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence });
-            CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            try{
+                CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            }
+            catch (Exception ex)
+            {
+                
+            }
 			CFPreferences.SetAppValue(PreferencesService.Items.user.ToString(), serialisedUser);
         }
 
