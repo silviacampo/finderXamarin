@@ -17,6 +17,9 @@ namespace testXamarin.MacOS
 
 		public string GetId()
 		{
+            if (CFPreferences.GetAppValue(PreferencesService.Items.hardwareGuid.ToString()) == null) {
+                return String.Empty;
+            }
 			return CFPreferences.GetAppValue(PreferencesService.Items.hardwareGuid.ToString()).ToString() ?? String.Empty;
 		}
 	}
