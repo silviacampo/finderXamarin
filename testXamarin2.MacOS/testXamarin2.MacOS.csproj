@@ -116,9 +116,7 @@
     <ImageAsset Include="Assets.xcassets\AppIcon.appiconset\AppIcon-512%402x.png" />
     <ImageAsset Include="Assets.xcassets\Contents.json" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <None Include="Info.plist" />
     <None Include="Entitlements.plist" />
@@ -145,6 +143,57 @@
       <Project>{CF897E22-C131-4AFB-B261-1CDEBDEA72A8}</Project>
       <Name>testXamarin</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\batteryempty.png" />
+    <Content Include="Resources\batteryfull.png" />
+    <Content Include="Resources\batteryhalf.png" />
+    <Content Include="Resources\batteryquarter.png" />
+    <Content Include="Resources\batterythreequarters.png" />
+    <Content Include="Resources\bluetooth.png" />
+    <Content Include="Resources\bluetoothdisabled.png" />
+    <Content Include="Resources\bluetoothsearching.png" />
+    <Content Include="Resources\bolt.png" />
+    <Content Include="Resources\circlegreen.png" />
+    <Content Include="Resources\circlered.png" />
+    <Content Include="Resources\close.png" />
+    <Content Include="Resources\Default%402x.png" />
+    <Content Include="Resources\Default-568h%402x.png" />
+    <Content Include="Resources\Default-Portrait%402x.png" />
+    <Content Include="Resources\Default-Portrait.png" />
+    <Content Include="Resources\Default.png" />
+    <Content Include="Resources\gears.png" />
+    <Content Include="Resources\home.png" />
+    <Content Include="Resources\Icon-60%402x.png" />
+    <Content Include="Resources\Icon-60%403x.png" />
+    <Content Include="Resources\Icon-76%402x.png" />
+    <Content Include="Resources\Icon-76.png" />
+    <Content Include="Resources\Icon-Small%402x.png" />
+    <Content Include="Resources\Icon-Small%403x.png" />
+    <Content Include="Resources\Icon-Small-40%402x.png" />
+    <Content Include="Resources\Icon-Small-40%403x.png" />
+    <Content Include="Resources\Icon-Small-40.png" />
+    <Content Include="Resources\Icon-Small.png" />
+    <Content Include="Resources\icon.png" />
+    <Content Include="Resources\icon1.png" />
+    <Content Include="Resources\info.png" />
+    <Content Include="Resources\link.png" />
+    <Content Include="Resources\marker.png" />
+    <Content Include="Resources\paw.png" />
+    <Content Include="Resources\plug.png" />
+    <Content Include="Resources\save.png" />
+    <Content Include="Resources\settings.png" />
+    <Content Include="Resources\signal.png" />
+    <Content Include="Resources\tab_about%402x.png" />
+    <Content Include="Resources\tab_about%403x.png" />
+    <Content Include="Resources\tab_about.png" />
+    <Content Include="Resources\tab_feed%402x.png" />
+    <Content Include="Resources\tab_feed%403x.png" />
+    <Content Include="Resources\tab_feed.png" />
+    <Content Include="Resources\unlink.png" />
+    <Content Include="Resources\xamarin_logo%402x.png" />
+    <Content Include="Resources\xamarin_logo%403x.png" />
+    <Content Include="Resources\xamarin_logo.png" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath)\Xamarin\Mac\Xamarin.Mac.CSharp.targets" />
   <Import Project="..\packages\Xamarin.Forms.3.3.0.912540\build\Xamarin.Forms.targets" Condition="Exists('..\packages\Xamarin.Forms.3.3.0.912540\build\Xamarin.Forms.targets')" />
