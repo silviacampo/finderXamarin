@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using CoreFoundation;
+using Newtonsoft.Json;
+using testXamarin.MacOS;
+using testXamarin.Models;
+using testXamarin.Services;
+using Xamarin.Forms;
+
+[assembly: Dependency(typeof(MacOSLoginDataStore))]
+namespace testXamarin.MacOS
+{
+	public class MacOSLoginDataStore : ILoginDataStore
+	{
+		public MacOSLoginDataStore()
+		{
+		}
+
+        public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false)
+        {
+            string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence });
+            CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+			CFPreferences.SetAppValue(PreferencesService.Items.user.ToString(), serialisedUser);
+        }
+
+		public User GetCredentials()
+		{
+            return JsonConvert.DeserializeObject<User>(CFPreferences.GetAppValue(PreferencesService.Items.user.ToString())?.ToString() ?? String.Empty);
+		}
+
+
+		public void RemoveCredentials()
+		{
+			CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+		}
+
+        public void StoreMissingSubscription(bool missing)
+        {
+            User u = JsonConvert.DeserializeObject<User>(CFPreferences.GetAppValue(PreferencesService.Items.user.ToString())?.ToString() ?? String.Empty);
+            if (u != null)
+                u.MissingSubscription = missing;
+            string serialisedUser = JsonConvert.SerializeObject(u);
+            CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            CFPreferences.SetAppValue(PreferencesService.Items.user.ToString(), serialisedUser);
+        }
+    }
+
+}
