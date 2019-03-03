@@ -44,8 +44,14 @@ namespace testXamarin.MacOS
 					collars.Remove(found);
 				}
 				collars.Add(b);
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                }
+                catch (Exception ex)
+                {
 
-				CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
@@ -72,7 +78,14 @@ namespace testXamarin.MacOS
 						new Collar() { BaseNumber = b.CollarNumber, Name = b.Name }
 					};
 				}
-				CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) {
@@ -94,7 +107,14 @@ namespace testXamarin.MacOS
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
 
-				CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
@@ -112,7 +132,14 @@ namespace testXamarin.MacOS
 						collars.Remove(found);
 					}
 				}
-				CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) { }
@@ -135,7 +162,14 @@ namespace testXamarin.MacOS
                     {
                         found.IsLost = (type == ConfigModeTypes.Emergency);
 
-                        CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                        try
+                        {
+                            CFPreferences.RemoveAppValue(PreferencesService.Items.collars.ToString());
+                        }
+                        catch (Exception ex)
+                        {
+
+                        }
                         CFPreferences.SetAppValue(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
                     }
                 }
