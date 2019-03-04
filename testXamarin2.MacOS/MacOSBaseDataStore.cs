@@ -40,8 +40,14 @@ namespace testXamarin.MacOS
 				List<Base> bases = JsonConvert.DeserializeObject<List<Base>>(CFPreferences.GetAppValue(PreferencesService.Items.bases.ToString()).ToString() ?? string.Empty);
 				Base b = JsonConvert.DeserializeObject<Base>(Text);
 				bases.Add(b);
-
-				CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                }
+                catch (Exception ex)
+                {
+                    
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
 			catch (Exception e) { }
@@ -63,7 +69,14 @@ namespace testXamarin.MacOS
 				found.Battery = b.Battery;
 				found.Radio = b.Radio;
 
-				CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
 			catch (Exception e) { }
@@ -89,7 +102,14 @@ namespace testXamarin.MacOS
 						new Base() { BaseNumber = b.BaseNumber, Name = b.Name }
 					};
 				}
-				CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
 			catch (Exception e) { }
@@ -108,7 +128,14 @@ namespace testXamarin.MacOS
 						bases.Remove(found);
 					}
 				}
-				CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                try
+                {
+                    CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                }
+                catch (Exception ex)
+                {
+
+                }
 				CFPreferences.SetAppValue(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
 			catch (Exception e) { }
@@ -129,7 +156,14 @@ namespace testXamarin.MacOS
                     Base found = bases.FirstOrDefault(c => c.BaseNumber == number);
                     if (found != null)
                     {
-                        CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                        try
+                        {
+                            CFPreferences.RemoveAppValue(PreferencesService.Items.bases.ToString());
+                        }
+                        catch (Exception ex)
+                        {
+
+                        }
                         CFPreferences.SetAppValue(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
                     }
                 }

@@ -11,7 +11,14 @@ namespace testXamarin.MacOS
 	{
 		public void StoreId(string guid)
 		{
-			CFPreferences.RemoveAppValue(PreferencesService.Items.hardwareGuid.ToString());
+            try
+            {
+                CFPreferences.RemoveAppValue(PreferencesService.Items.hardwareGuid.ToString());
+            }
+            catch (Exception ex)
+            {
+
+            }
 			CFPreferences.SetAppValue(PreferencesService.Items.hardwareGuid.ToString(), guid);
 		}
 

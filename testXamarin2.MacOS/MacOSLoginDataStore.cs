@@ -38,7 +38,14 @@ namespace testXamarin.MacOS
 
 		public void RemoveCredentials()
 		{
-			CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            try
+            {
+                CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            }
+            catch (Exception ex)
+            {
+
+            }
 		}
 
         public void StoreMissingSubscription(bool missing)
@@ -47,7 +54,14 @@ namespace testXamarin.MacOS
             if (u != null)
                 u.MissingSubscription = missing;
             string serialisedUser = JsonConvert.SerializeObject(u);
-            CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            try
+            {
+                CFPreferences.RemoveAppValue(PreferencesService.Items.user.ToString());
+            }
+            catch (Exception ex)
+            {
+
+            }
             CFPreferences.SetAppValue(PreferencesService.Items.user.ToString(), serialisedUser);
         }
     }
