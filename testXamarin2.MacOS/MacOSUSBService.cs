@@ -1,0 +1,107 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using testXamarin.Models;
+using testXamarin.Services;
+using Xamarin.Forms;
+
+[assembly: Dependency(typeof(MacOSUSBService))]
+namespace testXamarin.MacOS
+{
+    public partial class MacOSUSBService : BaseComService, IUSBService
+	{
+		private int USBWait = GlobalService.USBWait;
+		private bool mustStop = false;
+
+		private static byte[] bufferReceiving;
+
+		public MacOSUSBService() : base()
+		{
+		}
+
+		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+		{
+			if (_baseDataStore == null)
+			{
+				InitServices(baseDataStore, collarDataStore, downloadFileService);
+			}
+		}
+
+		public override void Start()
+		{
+			InitSerialPort();
+			Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
+			bool loop()
+			{
+				InitSerialPort();
+				return !mustStop;
+			}
+		}
+
+		private string[] GetPortNames() {
+			return SerialPort.GetPortNames();
+		}
+
+		private void InitSerialPort() 
+		{
+			foreach (var d in connectedBases)
+			{
+				if (string.IsNullOrEmpty(d.HWId))
+				{
+					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
+						((ConnectedUSBDevice)d).SerialPort.Close();
+				}
+			}
+			string[] ports = GetPortNames();
+			foreach (var p in ports.ToList())
+			{
+                if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p) == null)
+                {
+                    ConnectedUSBDevice device = new ConnectedUSBDevice
+                    {
+                        PortName = p,
+                        SerialPort = new SerialPort(p, 115200, Parity.None, 8, StopBits.One)
+                        {
+                            Handshake = Handshake.None,
+                            ReadTimeout = 500,
+                            WriteTimeout = 500
+                        },
+                        Semaphore = new SemaphoreSlim(1, 1),
+                        MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
+                    };
+
+                    try
+                    {
+                        device.SerialPort.DataReceived += SerialPortDataReceived;
+                        device.SerialPort.Open();
+                        connectedBases.Add(device);
+                        Task.Run(async () => { await SendGetName(device); });
+                    }
+                    catch {
+                        device = null;
+                    }
+                }
+			}
+			foreach (var d in connectedBases)
+			{
+				if (!ports.Contains(((ConnectedUSBDevice)d).PortName))
+				{
+					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
+					((ConnectedUSBDevice)d).SerialPort.Close();
+					connectedBases.Remove(d);
+				}
+			}
+		}
+
+		public override void Stop()
+		{
+			foreach (var device in connectedBases)
+			{
+				((ConnectedUSBDevice)device).SerialPort.Close();
+			}
+			connectedBases.Clear();
+		}
+	}
+}

@@ -123,11 +123,15 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ConnectedUSBDevice.cs" />
     <Compile Include="MacOSBaseDataStore.cs" />
     <Compile Include="MacOSCollarDataStore.cs" />
     <Compile Include="MacOSDeviceInfoDataStore.cs" />
     <Compile Include="MacOSGPSPointDataStore.cs" />
     <Compile Include="MacOSLoginDataStore.cs" />
+    <Compile Include="MacOSUSBService.cs" />
+    <Compile Include="MacOSUSBService.Listen.cs" />
+    <Compile Include="MacOSUSBService.Send.cs" />
     <Compile Include="Main.cs" />
     <Compile Include="AppDelegate.cs" />
     <Compile Include="ViewController.cs" />
