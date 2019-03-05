@@ -9,7 +9,7 @@ namespace testXamarin.MacOS
 {
 	public partial class MacOSUSBService : BaseComService, IUSBService
 	{
-		private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
+	/*	private void SerialPortDataReceived(object sender, SerialDataReceivedEventArgs e)
 		{
 			SerialPort sp = (SerialPort)sender;
 			int size = sp.BytesToRead;
@@ -58,6 +58,6 @@ namespace testXamarin.MacOS
 				HandleMessages(message, ba.HWId);
                 BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out message, out bufferReceiving);
             }
-        }
+        }*/
 	}
 }

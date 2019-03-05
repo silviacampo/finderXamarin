@@ -9,9 +9,9 @@ namespace testXamarin.MacOS
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
-			if (!device.SerialPort.IsOpen)
-				device.SerialPort.Open();
-			if (device.SerialPort.IsOpen)
+	//		if (!device.SerialPort.IsOpen)
+	//			device.SerialPort.Open();
+	//		if (device.SerialPort.IsOpen)
 			{
 				if (device.MessagesToSend.Count > 0)
 				{
@@ -21,7 +21,7 @@ namespace testXamarin.MacOS
 						await device.Semaphore.WaitAsync();
 						int offset = 0;
 						int count = input.Length;
-						device.SerialPort.Write(input, offset, count);
+	//					device.SerialPort.Write(input, offset, count);
 						Console.WriteLine("data '{0}' has been sent to serial port", input);
 					}
 					catch (Exception ex)
