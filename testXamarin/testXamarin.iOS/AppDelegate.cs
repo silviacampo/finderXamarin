@@ -17,7 +17,7 @@ namespace testXamarin.iOS
     // application events from iOS.
     [Register("AppDelegate")]
     public partial class AppDelegate : global::Xamarin.Forms.Platform.iOS.FormsApplicationDelegate
-	{
+    {
         nint task;
 
         public override bool FinishedLaunching(UIApplication app, NSDictionary options)
@@ -26,20 +26,20 @@ namespace testXamarin.iOS
 
             LoadApplication(new App());
 
-			var notificationSettings = UIUserNotificationSettings.GetSettingsForTypes(
+            var notificationSettings = UIUserNotificationSettings.GetSettingsForTypes(
 UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotificationType.Sound, null
 );
-			app.RegisterUserNotificationSettings(notificationSettings);
+            app.RegisterUserNotificationSettings(notificationSettings);
 
             //toast
-            UILocalNotification notification = new UILocalNotification();			
-			notification.AlertAction = "Alert";
-			notification.AlertBody = "The app wake up and finish launching!";
-			UIApplication.SharedApplication.ScheduleLocalNotification(notification);
+            UILocalNotification notification = new UILocalNotification();
+            notification.AlertAction = "Alert";
+            notification.AlertBody = "The app wake up and finish launching!";
+            UIApplication.SharedApplication.ScheduleLocalNotification(notification);
 
-			notification.ApplicationIconBadgeNumber = 1;
+            notification.ApplicationIconBadgeNumber = 1;
 
-			UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
+            UIApplication.SharedApplication.SetMinimumBackgroundFetchInterval(UIApplication.BackgroundFetchIntervalMinimum);
 
             task = UIApplication.BackgroundTaskInvalid;
             NSNotificationCenter.DefaultCenter.AddObserver(UIApplication.DidEnterBackgroundNotification, DoBackground);
@@ -50,18 +50,17 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
             return base.FinishedLaunching(app, options);
         }
 
-        private void DoBackground(NSNotification notification) {
-            BeginBGTask();            
-        }
+        private void DoBackground(NSNotification notification)
+        {
 
-        private void BeginBGTask() {
+            //var test = notification.InvokeOnMainThread();
             task = UIApplication.SharedApplication.BeginBackgroundTask(() => {
                 DispatchQueue.MainQueue.DispatchAsync(() => {
                     //your code
                     BackGroundSync.Start();
+                    NSTimer timer = NSTimer.CreateScheduledTimer(300, (_) => EndBackGroudTask());
                 });
             });
-            NSTimer timer = NSTimer.CreateScheduledTimer(300, (_) => BeginBGTask());
         }
 
         private void DoTerminate(NSNotification noti)
@@ -73,7 +72,8 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
             notification.ApplicationIconBadgeNumber = 1;
         }
 
-        private void EndBackGroudTask() {
+        private void EndBackGroudTask()
+        {
             if (task != UIApplication.BackgroundTaskInvalid)
             {
                 UIApplication.SharedApplication.EndBackgroundTask(task);
@@ -82,19 +82,19 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
         }
 
         public override void ReceivedLocalNotification(UIApplication application, UILocalNotification notification)
-		{
-			// show an alert
-			UIAlertController okayAlertController = UIAlertController.Create(notification.AlertAction, notification.AlertBody, UIAlertControllerStyle.Alert);
-			okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
+        {
+            // show an alert
+            UIAlertController okayAlertController = UIAlertController.Create(notification.AlertAction, notification.AlertBody, UIAlertControllerStyle.Alert);
+            okayAlertController.AddAction(UIAlertAction.Create("OK", UIAlertActionStyle.Default, null));
 
-			UIApplication.SharedApplication.KeyWindow.RootViewController.PresentViewController(okayAlertController, true, null);
+            UIApplication.SharedApplication.KeyWindow.RootViewController.PresentViewController(okayAlertController, true, null);
 
-			// reset our badge
-			UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
-		}
+            // reset our badge
+            UIApplication.SharedApplication.ApplicationIconBadgeNumber = 0;
+        }
 
-		public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
-		{
+        public override void PerformFetch(UIApplication application, Action<UIBackgroundFetchResult> completionHandler)
+        {
             UILocalNotification notification = new UILocalNotification();
             notification.AlertAction = "Alert";
             notification.AlertBody = "The app performs fetch!";
@@ -102,8 +102,8 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
             notification.ApplicationIconBadgeNumber = 1;
 
             BackGroundSync.Start();
-			completionHandler(UIBackgroundFetchResult.NewData);
-		}
+            completionHandler(UIBackgroundFetchResult.NewData);
+        }
 
         public override void WillTerminate(UIApplication uiApplication)
         {
