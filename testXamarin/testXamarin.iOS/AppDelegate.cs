@@ -51,15 +51,17 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
         }
 
         private void DoBackground(NSNotification notification) {
-           
-            //var test = notification.InvokeOnMainThread();
+            BeginBGTask();            
+        }
+
+        private void BeginBGTask() {
             task = UIApplication.SharedApplication.BeginBackgroundTask(() => {
                 DispatchQueue.MainQueue.DispatchAsync(() => {
                     //your code
                     BackGroundSync.Start();
-                    //EndBackGroudTask();
                 });
             });
+            NSTimer timer = NSTimer.CreateScheduledTimer(300, (_) => BeginBGTask());
         }
 
         private void DoTerminate(NSNotification noti)
