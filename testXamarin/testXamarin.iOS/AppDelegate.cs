@@ -58,7 +58,8 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
                 DispatchQueue.MainQueue.DispatchAsync(() => {
                     //your code
                     BackGroundSync.Start();
-                    NSTimer timer = NSTimer.CreateScheduledTimer(300, (_) => EndBackGroudTask());
+
+                    EndBackGroudTask();
                 });
             });
         }
