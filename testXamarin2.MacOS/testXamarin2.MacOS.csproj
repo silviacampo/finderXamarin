@@ -129,6 +129,7 @@
     <Compile Include="MacOSDeviceInfoDataStore.cs" />
     <Compile Include="MacOSGPSPointDataStore.cs" />
     <Compile Include="MacOSLoginDataStore.cs" />
+    <Compile Include="MacOSNotificationService.cs" />
     <Compile Include="MacOSUSBService.cs" />
     <Compile Include="MacOSUSBService.Listen.cs" />
     <Compile Include="MacOSUSBService.Send.cs" />
