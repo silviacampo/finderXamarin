@@ -38,7 +38,7 @@ namespace testXamarin.MacOS
                 InformativeText = message,
                 MessageText = "Message from FindIt",
             };
-            alert.RunModal();
+            //alert.RunModal();
         }
 
 		void DismissMessage()
