@@ -7,6 +7,7 @@ using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
 using testXamarin.MacOS;
+using System.IO;
 
 [assembly: Dependency(typeof(MacOSUSBService))]
 namespace testXamarin.MacOS
@@ -15,6 +16,7 @@ namespace testXamarin.MacOS
 	{
 		private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
+		private string GeneralPortPath = "/dev/tty";
 
 		private static byte[] bufferReceiving;
 
@@ -32,75 +34,65 @@ namespace testXamarin.MacOS
 
 		public override void Start()
 		{
-		//	InitSerialPort();
+			CheckSerialPath();
 			Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
 			bool loop()
 			{
-		//		InitSerialPort();
+				CheckSerialPath();
 				return !mustStop;
 			}
 		}
 
-	//	private string[] GetPortNames() {
-	//		return SerialPort.GetPortNames();
-	//	}
+		private void CheckSerialPath()
+		{
+			foreach (var d in connectedBases)
+			{
+				if (string.IsNullOrEmpty(d.HWId))
+				{
+					((ConnectedUSBDevice)d).SerialStream.Dispose();
+				}
+			}
+			string[] ports = Directory.GetFiles(GeneralPortPath);
+			foreach (var p in ports.ToList())
+			{
+				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
+				{
+					ConnectedUSBDevice device = new ConnectedUSBDevice
+					{
+						PortPath = p,
+						SerialStream = new FileStream(p, FileMode.Open, FileAccess.ReadWrite),
+						Semaphore = new SemaphoreSlim(1, 1),
+						MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
+					};
 
-		//private void InitSerialPort() 
-		//{
-	//		foreach (var d in connectedBases)
-	//		{
-	//			if (string.IsNullOrEmpty(d.HWId))
-			//	{
-	//				if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
-	//					((ConnectedUSBDevice)d).SerialPort.Close();
-	//			}
-	//		}
-	//		string[] ports = GetPortNames();
-	//		foreach (var p in ports.ToList())
-	//		{
-            //    if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortName == p) == null)
-           //     {
-          //          ConnectedUSBDevice device = new ConnectedUSBDevice
-           //         {
-                   //     PortName = p,
-      //                  SerialPort = new SerialPort(p, 115200, Parity.None, 8, StopBits.One)
-        //                {
-     //                       Handshake = Handshake.None,
-         //                   ReadTimeout = 500,
-         //                   WriteTimeout = 500
-         //               },
-         //               Semaphore = new SemaphoreSlim(1, 1),
-        //                MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
-        //            };
-
-         //           try
-        //            {
-      //                  device.SerialPort.DataReceived += SerialPortDataReceived;
-      //                  device.SerialPort.Open();
-      //                  connectedBases.Add(device);
-      //                  Task.Run(async () => { await SendGetName(device); });
-      //              }
-      //              catch {
-       //                 device = null;
-       //             }
-       //         }
-	//		}
-	//		foreach (var d in connectedBases)
-	//		{
-	//			if (!ports.Contains(((ConnectedUSBDevice)d).PortName))
-		//		{
-	//				if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
-	//				((ConnectedUSBDevice)d).SerialPort.Close();
-		//			connectedBases.Remove(d);
-	//			}
-	//		}
-	//	}
+		           try
+		            {
+						//device.SerialPort.DataReceived += SerialPortDataReceived;
+						Listen(device);
+						//device.SerialPort.Open();
+						connectedBases.Add(device);
+		                  Task.Run(async () => { await SendGetName(device); });
+		              }
+		              catch {
+		                 device = null;
+		             }
+		         }
+				}
+				foreach (var d in connectedBases)
+				{
+					if (!ports.Contains(((ConnectedUSBDevice)d).PortPath))
+				{
+					((ConnectedUSBDevice)d).SerialStream.Dispose();
+					connectedBases.Remove(d);
+					}
+				}
+			}
 
 		public override void Stop()
 		{
 			foreach (var device in connectedBases)
 			{
-	//			((ConnectedUSBDevice)device).SerialPort.Close();
+				((ConnectedUSBDevice)device).SerialStream.Dispose();
 			}
 			connectedBases.Clear();
 		}

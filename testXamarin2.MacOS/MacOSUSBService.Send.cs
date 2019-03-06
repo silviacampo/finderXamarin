@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Threading.Tasks;
 using testXamarin.Services;
 
@@ -9,9 +10,10 @@ namespace testXamarin.MacOS
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
-	//		if (!device.SerialPort.IsOpen)
-	//			device.SerialPort.Open();
-	//		if (device.SerialPort.IsOpen)
+			if (device.SerialStream == null)
+				device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.ReadWrite);
+
+			if (device.SerialStream != null)
 			{
 				if (device.MessagesToSend.Count > 0)
 				{
@@ -19,9 +21,14 @@ namespace testXamarin.MacOS
 					{
 						byte[] input = device.MessagesToSend[0].Bytes;
 						await device.Semaphore.WaitAsync();
-						int offset = 0;
-						int count = input.Length;
-	//					device.SerialPort.Write(input, offset, count);
+						await device.RWSemaphore.WaitAsync();
+						//int offset = 0;
+						//int count = input.Length;
+						//device.SerialPort.Write(input, offset, count);
+						using (StreamWriter sw = new StreamWriter(device.SerialStream))
+						{
+							sw.Write(input);
+						}
 						Console.WriteLine("data '{0}' has been sent to serial port", input);
 					}
 					catch (Exception ex)
@@ -30,6 +37,7 @@ namespace testXamarin.MacOS
 					}
 					finally
 					{
+						device.RWSemaphore.Release();
 						device.Semaphore.Release();
 					}
 					device.MessagesToSend[0].Attempt++;
