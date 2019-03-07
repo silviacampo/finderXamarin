@@ -52,7 +52,7 @@ namespace testXamarin.MacOS
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
-            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.*");
+            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodemFD121");
 			foreach (var p in ports.ToList())
 			{
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
@@ -70,7 +70,8 @@ namespace testXamarin.MacOS
                         };
 
 						//device.SerialPort.DataReceived += SerialPortDataReceived;
-						Listen(device);
+
+                        Listen(device);						
 						//device.SerialPort.Open();
 						connectedBases.Add(device);
 		                  Task.Run(async () => { await SendGetName(device); });

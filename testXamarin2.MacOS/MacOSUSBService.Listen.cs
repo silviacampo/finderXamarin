@@ -16,7 +16,7 @@ namespace testXamarin.MacOS
 		private CancellationTokenSource ReadCancellationTokenSource;
         private int USBListenWait = 30;
 
-		private async Task Listen(ConnectedUSBDevice ba)
+		private void Listen(ConnectedUSBDevice ba)
 		{
 
 			ReadCancellationTokenSource = new CancellationTokenSource();
@@ -52,9 +52,11 @@ namespace testXamarin.MacOS
 
                     await ba.RWSemaphore.WaitAsync();
 
-                    using (StreamReader sw = new StreamReader(ba.SerialStream))
+                    using (StreamReader sw = new StreamReader(ba.PortPath))
                     {
-                        sw.Read(input, offset, size);
+                            //int chars = sw.Peek();
+                            //if (chars>0)
+                                sw.Read(input, offset, size);
                     }
                     bufferReceiving = Encoding.Default.GetBytes(new string(input));
 
