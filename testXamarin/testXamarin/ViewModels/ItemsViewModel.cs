@@ -236,7 +236,7 @@ namespace testXamarin.ViewModels
 
 		public void ResetWS()
         {
-            _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
+            //_loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
             MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");
         }
 

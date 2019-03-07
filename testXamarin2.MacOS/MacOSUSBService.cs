@@ -16,7 +16,7 @@ namespace testXamarin.MacOS
 	{
 		private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
-		private string GeneralPortPath = "/dev/tty";
+        private string GeneralPortPath = "/dev";
 
 		private static byte[] bufferReceiving;
 
@@ -52,28 +52,31 @@ namespace testXamarin.MacOS
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
-			string[] ports = Directory.GetFiles(GeneralPortPath);
+            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.*");
 			foreach (var p in ports.ToList())
 			{
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
 				{
-					ConnectedUSBDevice device = new ConnectedUSBDevice
-					{
-						PortPath = p,
-						SerialStream = new FileStream(p, FileMode.Open, FileAccess.ReadWrite),
-						Semaphore = new SemaphoreSlim(1, 1),
-						MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
-					};
+                    ConnectedUSBDevice device;
 
 		           try
 		            {
+                        device = new ConnectedUSBDevice
+                        {
+                            PortPath = p,
+                            SerialStream = new FileStream(p, FileMode.Open, FileAccess.ReadWrite),
+                            Semaphore = new SemaphoreSlim(1, 1),
+                            MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
+                        };
+
 						//device.SerialPort.DataReceived += SerialPortDataReceived;
 						Listen(device);
 						//device.SerialPort.Open();
 						connectedBases.Add(device);
 		                  Task.Run(async () => { await SendGetName(device); });
 		              }
-		              catch {
+		              catch (Exception ex){
+                        var test = ex.Message;
 		                 device = null;
 		             }
 		         }

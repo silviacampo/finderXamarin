@@ -3,7 +3,6 @@ using Foundation;
 using testXamarin.MacOS;
 using testXamarin.Services;
 using Xamarin.Forms;
-//https://stackoverflow.com/questions/35279403/toast-equivalent-for-xamarin-forms
 
 [assembly: Dependency(typeof(MacOSNotificationService))]
 namespace testXamarin.MacOS
@@ -38,7 +37,7 @@ namespace testXamarin.MacOS
                 InformativeText = message,
                 MessageText = "Message from FindIt",
             };
-            //alert.RunModal();
+            alert.RunModal();
         }
 
 		void DismissMessage()
