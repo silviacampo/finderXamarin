@@ -53,12 +53,6 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 
             notification.ApplicationIconBadgeNumber = 1;
 
-            UILocalNotification notification2 = new UILocalNotification();
-            notification2.AlertTitle = "test";
-            notification2.AlertAction = "Do something";
-            notification2.FireDate = d;
-            UIApplication.SharedApplication.ScheduleLocalNotification(notification2);
-
             if (options != null)
             {
                 // check for a local notification
