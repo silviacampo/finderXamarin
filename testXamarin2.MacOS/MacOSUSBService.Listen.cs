@@ -14,7 +14,7 @@ namespace testXamarin.MacOS
 	public partial class MacOSUSBService : BaseComService, IUSBService
 	{
 		private CancellationTokenSource ReadCancellationTokenSource;
-        private int USBListenWait = 30;
+        private int USBListenWait = 0;
 
 		private void Listen(ConnectedUSBDevice ba)
 		{
@@ -50,13 +50,13 @@ namespace testXamarin.MacOS
                     //sp.Read(bufferReceiving, offset, size);
                     char[] input = new char[size];
 
-                    await ba.RWSemaphore.WaitAsync();
+                    //await ba.RWSemaphore.WaitAsync();
 
                     using (StreamReader sw = new StreamReader(ba.PortPath))
                     {
-                            //int chars = sw.Peek();
-                            //if (chars>0)
-                                sw.Read(input, offset, size);
+                            int chars = sw.Peek();
+                            if (chars>0)
+                                sw.Read(input, offset, chars);
                     }
                     bufferReceiving = Encoding.Default.GetBytes(new string(input));
 

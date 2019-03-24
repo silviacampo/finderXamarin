@@ -20,7 +20,7 @@ namespace testXamarin.Services
         public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF" , Device.macOS };
 
         public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF", Device.macOS };
-        public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { "WPF" , Device.macOS};
+        public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { "WPF" };
         public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP , Device.macOS };
 		public const string missingSubscriptionURL = domainURL + "/user/fixmissingsubscription";
 

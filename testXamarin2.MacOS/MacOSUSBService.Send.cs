@@ -21,7 +21,7 @@ namespace testXamarin.MacOS
 					{
 						byte[] input = device.MessagesToSend[0].Bytes;
 						await device.Semaphore.WaitAsync();
-						await device.RWSemaphore.WaitAsync();
+						//await device.RWSemaphore.WaitAsync();
 						//int offset = 0;
 						//int count = input.Length;
 						//device.SerialPort.Write(input, offset, count);
