@@ -56,11 +56,13 @@
                        FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
                                         <!--circle-->
                                         <Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+                                        <Image Source="circlegreen.png" IsVisible="{Binding IsConnected}" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+                                        <Image Source="circlered.png" IsVisible="{Binding IsConnected}" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
                                         <!--plug-->
                                         <Image Source="plug.png" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
                                         <!--slash-->
                                         <Label Text="\" 
-                                       FontSize="25"
+                                       FontSize="35"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotPlugged}">
