@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading.Tasks;
 using testXamarin.Services;
@@ -37,7 +37,6 @@ namespace testXamarin.MacOS
 					}
 					finally
 					{
-						device.RWSemaphore.Release();
 						device.Semaphore.Release();
 					}
 					device.MessagesToSend[0].Attempt++;

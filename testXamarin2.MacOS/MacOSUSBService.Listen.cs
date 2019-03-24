@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Ports;
@@ -14,14 +14,19 @@ namespace testXamarin.MacOS
 	public partial class MacOSUSBService : BaseComService, IUSBService
 	{
 		private CancellationTokenSource ReadCancellationTokenSource;
+
+
+
         private int USBListenWait = 0;
+
+
 
 		private void Listen(ConnectedUSBDevice ba)
 		{
-
 			ReadCancellationTokenSource = new CancellationTokenSource();
 
 			FileStream sd = ba.SerialStream;
+
 
             Device.StartTimer(TimeSpan.FromSeconds(USBListenWait), loop);
             bool loop()
@@ -60,50 +65,56 @@ namespace testXamarin.MacOS
                     }
                     bufferReceiving = Encoding.Default.GetBytes(new string(input));
 
-                    BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out byte[] message, out bufferReceiving);
-                    while (message.Count() > 0)
-                    {
-                        var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);
-                        List<Tuple<string, string>> values = pq.GetValues();
-                        byte addr = pq.GetCollar();
-                        if (addr == 0)
-                        {
-                            //base name
-                            switch ((byte)pq.Header.Command)
-                            {
-                                case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-                                    string unitid = values.First(v => v.Item1 == "UnitId").Item2;
-                                    var hwid = int.Parse(unitid);
-                                    var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
-                                    if (b2 != null)
-                                    {
-                                        ba.HWId = b2.HWId;
-                                        await SendCollarsAsync(ba, collars);
-                                        await SendGetFileLastVersion(ba);
-                                    }
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                        UpdateLastMessage(ba.HWId);
-                        HandleMessages(message, ba.HWId);
-                    }
 
+							// If task cancellation was requested, comply
+							ReadCancellationTokenSource.Token.ThrowIfCancellationRequested();
 
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.Message);
-                }
-                finally
-                {
-                    ba.RWSemaphore.Release();
-                }
-            });
-                return !mustStop;
-            }
+							//sp.Read(bufferReceiving, offset, size);							
+							int chars = sw.Peek();
+							if (chars > 0) {
+								char[] input = new char[size];
+								sw.Read(input, offset, size);
 
+								bufferReceiving = Encoding.Default.GetBytes(new string(input));
+
+								BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out byte[] message, out bufferReceiving);
+								while (message.Count() > 0)
+								{
+									var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);
+									List<Tuple<string, string>> values = pq.GetValues();
+									byte addr = pq.GetCollar();
+									if (addr == 0)
+									{
+										//base name
+										switch ((byte)pq.Header.Command)
+										{
+											case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
+												string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+												var hwid = int.Parse(unitid);
+												var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
+												if (b2 != null)
+												{
+													ba.HWId = b2.HWId;
+													await SendCollarsAsync(ba, collars);
+													await SendGetFileLastVersion(ba);
+												}
+												break;
+											default:
+												break;
+										}
+									}
+									UpdateLastMessage(ba.HWId);
+									HandleMessages(message, ba.HWId);
+								}
+							}
+						}
+						catch (Exception ex)
+						{
+							Console.WriteLine(ex.Message);
+						}
+					}
+				}
+			});
 		}
 	}
 }
