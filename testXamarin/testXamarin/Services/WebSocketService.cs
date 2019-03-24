@@ -25,13 +25,15 @@ namespace testXamarin.Services
 		IDeviceInfoDataStore _deviceInfoDataStore;
 		IDownloadFileService _downloadFileService;
 		IVibrationService _vibrationService;
-		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+		private static ILogger logger;
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
 		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
 		{
-			if (client == null)
+            logger = DependencyService.Get<ILogManager>().GetLog();
+
+            if (client == null)
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
