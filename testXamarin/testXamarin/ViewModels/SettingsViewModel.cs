@@ -2,6 +2,7 @@
 using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
+using System.Threading.Tasks;
 
 namespace testXamarin.ViewModels
 {
@@ -26,9 +27,10 @@ namespace testXamarin.ViewModels
 			User = _loginDataStore.GetCredentials();
 			oldUsername = User.Username;
 		}
-		public bool Submit()
+		public async Task<bool> Submit()
 		{
-			if (_loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence))
+            bool result = await _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
+            if (result)
 			{
 				if (oldUsername != User.Username) {
 					_webSocket.ResetDeviceInfo(User.Username);

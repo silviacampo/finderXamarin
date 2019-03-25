@@ -58,7 +58,8 @@ namespace testXamarin.Views
 
 		async void Save_Clicked(object sender, EventArgs e)
         {
-			if (vm.Submit())
+            bool result = await vm.Submit();
+            if (result)
 				await Navigation.PopModalAsync();
         }
 	}

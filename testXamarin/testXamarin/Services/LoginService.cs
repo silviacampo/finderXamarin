@@ -54,16 +54,14 @@ namespace testXamarin.Services
 			}).Result;
 		}
 
-		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false)
+		public async Task<bool> ReValidate(string username, string password, bool away = false, bool totalSilence = false)
 		{
-			return Task.Run(async () =>
-			{
 				await Logout();
 				var result = await Login(username, password);
 				if (result)
 					loginDataStore.StoreCreadentials(username, password, away, totalSilence);
 				return result;
-			}).Result;
+
 		}
 
 		private async Task<bool> Login(string username, string password)
