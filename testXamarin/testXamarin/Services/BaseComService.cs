@@ -24,9 +24,13 @@ namespace testXamarin.Services
         public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
         protected Timer TimeoutTimer;
 
-        public BaseComService()
+		protected static ILogger logger;
+
+		public BaseComService()
         {
-            if (TimeoutTimer == null)
+			logger = DependencyService.Get<ILogManager>().GetLog();
+
+			if (TimeoutTimer == null)
             {
                 if (connectedBases == null)
                 {

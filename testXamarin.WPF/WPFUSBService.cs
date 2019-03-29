@@ -15,12 +15,12 @@ namespace testXamarin.WPF
 	public partial class WPFUSBService : BaseComService, IUSBService
 	{
 		private int USBWait = GlobalService.USBWait;
-		private bool mustStop = false;
+		private bool mustStop = false;		
 
 		private static byte[] bufferReceiving;
 
 		public WPFUSBService() : base()
-		{
+		{			
 		}
 
 		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
@@ -33,6 +33,8 @@ namespace testXamarin.WPF
 
 		public override void Start()
 		{
+			logger.Debug("Start WPFUSBService");
+
 			InitSerialPort();
 			Device.StartTimer(TimeSpan.FromSeconds(USBWait), loop);
 			bool loop()
@@ -79,7 +81,8 @@ namespace testXamarin.WPF
                         device.SerialPort.DataReceived += SerialPortDataReceived;
                         device.SerialPort.Open();
                         connectedBases.Add(device);
-                        Task.Run(async () => { await SendGetName(device); });
+						logger.Debug("WPFUSBService - new device added " + device.PortName);
+						Task.Run(async () => { await SendGetName(device); });
                     }
                     catch {
                         device = null;
