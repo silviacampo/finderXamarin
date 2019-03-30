@@ -3,12 +3,12 @@ using System.IO;
 using NLog;
 using NLog.Config;
 using NLog.Targets;
-using testXamarin.UWP;
+using testXamarin.WPF;
 using Xamarin.Forms;
 using testXamarin.Services;
 
 [assembly: Dependency(typeof(NLogManager))]
-namespace testXamarin.UWP
+namespace testXamarin.WPF
 {
 	public class NLogManager : ILogManager
 	{
@@ -27,7 +27,7 @@ namespace testXamarin.UWP
 			fileTarget.FileName = Path.Combine(folder, "Log.txt");
 			config.AddTarget("file", fileTarget);
 
-			var fileRule = new LoggingRule("*", LogLevel.Warn, fileTarget);
+			var fileRule = new LoggingRule("*", LogLevel.Trace, fileTarget);
 			config.LoggingRules.Add(fileRule);
 
 			LogManager.Configuration = config;

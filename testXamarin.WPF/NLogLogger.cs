@@ -1,9 +1,9 @@
 ﻿using NLog;
-using testXamarin.UWP;
+using testXamarin.WPF;
 using Xamarin.Forms;
 
 [assembly: Dependency(typeof(NLogLogger))]
-namespace testXamarin.UWP
+namespace testXamarin.WPF
 {
 	public class NLogLogger : Services.ILogger
 	{
