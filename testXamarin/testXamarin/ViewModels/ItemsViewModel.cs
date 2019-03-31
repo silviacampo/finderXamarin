@@ -34,6 +34,7 @@ namespace testXamarin.ViewModels
         string bleScanningIcon = "bluetoothsearching.png";
         string bleNotScanningIcon = "bluetooth.png";
         string bleStopIcon = "bluetoothdisabled.png";
+        string usbIcon = "usb.png";
 
         string wsOpenIcon = "link.png";
         string wsClosedIcon = "unlink.png";
@@ -218,12 +219,13 @@ namespace testXamarin.ViewModels
 				if (found != null)
 				{
 					found.IsLost = config.Type == ConfigModeTypes.Emergency;
-
-					User cred = _loginDataStore.GetCredentials();
-					if (cred == null || !cred.TotalSilence)
-					{
-						_vibrationService.VibrateLong();
-					}
+                    if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform)) {
+                        User cred = _loginDataStore.GetCredentials();
+                        if (cred == null || !cred.TotalSilence)
+                        {
+                            _vibrationService.VibrateLong();
+                        }
+                    }
 				}
 			});
 
@@ -272,7 +274,7 @@ namespace testXamarin.ViewModels
             }
             else
             {
-                BLEStatus = bleStopIcon;
+                BLEStatus = usbIcon;
             }
         }
 

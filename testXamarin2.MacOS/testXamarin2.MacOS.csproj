@@ -201,6 +201,7 @@
     <Content Include="Resources\tab_feed%403x.png" />
     <Content Include="Resources\tab_feed.png" />
     <Content Include="Resources\unlink.png" />
+    <Content Include="Resources\usb.png" />
     <Content Include="Resources\xamarin_logo%402x.png" />
     <Content Include="Resources\xamarin_logo%403x.png" />
     <Content Include="Resources\xamarin_logo.png" />
