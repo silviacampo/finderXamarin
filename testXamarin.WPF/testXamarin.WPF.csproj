@@ -253,6 +253,9 @@
     <Content Include="unlink.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="usb.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="xamarin_logo.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

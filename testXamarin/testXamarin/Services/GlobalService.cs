@@ -21,13 +21,13 @@ namespace testXamarin.Services
 
 		#region SupportedPlatforms
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
-		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF };
-		public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
-		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP };
-		#endregion
+		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
+        public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
+		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP, Device.macOS };
+        #endregion
 
-		#region Base Communication (BLE, USB)
-		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
+        #region Base Communication (BLE, USB)
+        public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
 		public const int BaseComMessageTimeOut = 60;
 		public const int BaseComMessageMaxAttempts = 3;
 
