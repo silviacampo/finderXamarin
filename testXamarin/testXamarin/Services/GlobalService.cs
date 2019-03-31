@@ -24,6 +24,7 @@ namespace testXamarin.Services
 		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
         public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
 		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP, Device.macOS };
+        public static List<string> EssentialsVibrationUnsupportedPlatforms = new List<string> { Device.UWP };
         #endregion
 
         #region Base Communication (BLE, USB)
@@ -73,6 +74,7 @@ namespace testXamarin.Services
 
 		public const string BaseConfigFilename = "testfile";
 		public const string BaseConfigExtension = "txt";
-		#endregion
-	}
+
+        #endregion
+    }
 }

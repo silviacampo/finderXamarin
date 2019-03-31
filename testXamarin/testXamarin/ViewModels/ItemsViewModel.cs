@@ -219,7 +219,7 @@ namespace testXamarin.ViewModels
 				if (found != null)
 				{
 					found.IsLost = config.Type == ConfigModeTypes.Emergency;
-                    if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+                    if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !GlobalService.EssentialsVibrationUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                     {
                         User cred = _loginDataStore.GetCredentials();
                         if (cred == null || !cred.TotalSilence)

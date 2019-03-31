@@ -45,13 +45,13 @@ UIUserNotificationType.Alert | UIUserNotificationType.Badge | UIUserNotification
 
             NSDate d = NSDate.FromTimeIntervalSinceNow(15);
             //toast
-            UILocalNotification notification = new UILocalNotification();
+            //UILocalNotification notification = new UILocalNotification();
             //notification.AlertTitle = "Alert Title"; // required for Apple Watch notifications
-            notification.AlertAction = "View Alert";
-            notification.AlertBody = "Your 15 second alert has fired!";
-            UIApplication.SharedApplication.ScheduleLocalNotification(notification);
+            //notification.AlertAction = "View Alert";
+            //notification.AlertBody = "Your 15 second alert has fired!";
+            //UIApplication.SharedApplication.ScheduleLocalNotification(notification);
 
-            notification.ApplicationIconBadgeNumber = 1;
+            //notification.ApplicationIconBadgeNumber = 1;
 
             if (options != null)
             {
