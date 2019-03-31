@@ -63,7 +63,7 @@ namespace testXamarin.Services
             }
             catch (Exception e)
             {
-                //logger.Error("Listen: " + e);
+                logger.Error("Listen: " + e);
             }
         }
 
@@ -130,7 +130,7 @@ namespace testXamarin.Services
                     }
                     catch (Exception e)
                     {
-                        //logger.Error(e.Message);
+                        logger.Error(e.Message);
                     }
                 }
                 else if (msg.Type == WSMessageType.DeletedCollar) //collar deleted

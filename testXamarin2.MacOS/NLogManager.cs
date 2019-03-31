@@ -27,7 +27,7 @@ namespace testXamarin.MacOS
 			fileTarget.FileName = Path.Combine(folder, "Log.txt");
 			config.AddTarget("file", fileTarget);
 
-			var fileRule = new LoggingRule("*", LogLevel.Warn, fileTarget);
+            var fileRule = new LoggingRule("*", LogLevel.Trace, fileTarget);
 			config.LoggingRules.Add(fileRule);
 
 			LogManager.Configuration = config;
