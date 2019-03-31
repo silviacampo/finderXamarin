@@ -31,12 +31,12 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				Console.WriteLine($"Receive message {HWId}");
+                logger.Debug($"Receive message {HWId}");
 				byte[] bytes = data;
 				MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes, HWId = HWId });
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
 				List<Tuple<string, string>> values = pq.GetValues();
-				Console.WriteLine($"{pq.ToString()}");
+                logger.Debug($"{pq.ToString()}");
 				byte addr = pq.GetCollar();
 
 				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
@@ -51,10 +51,10 @@ namespace testXamarin.Services
 							Index = uint.Parse(values.First(v => v.Item1 == "Index").Item2)
 						};
 
-						var msg = ba.MessagesToSend.OrderBy(m => m.MessageId).FirstOrDefault(m => m == receivedMessage);
+						var msg = ba.MessagesToSend.OrderBy(m => m.MessageId).FirstOrDefault(m => m.Command == receivedMessage.Command && m.CollarNumber == receivedMessage.CollarNumber && m.ExtendedData == receivedMessage.ExtendedData && m.Index == receivedMessage.Index);
 						if (msg != null)
 						{
-							Console.WriteLine($"ack message {msg.MessageId} received");
+                            logger.Debug($"ack message {msg.MessageId} received");
 
 							var returnValue = byte.Parse(values.First(v => v.Item1 == "Return").Item2);
 							if (returnValue == 0)
@@ -65,16 +65,16 @@ namespace testXamarin.Services
 								if (msg.Attempt >= MessageMaxAttempts)
 								{
 									ba.MessagesToSend.Remove(msg);
-									Console.WriteLine($"message {msg.MessageId} dump");
-									Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
+                                    logger.Debug($"message {msg.MessageId} dump");
+                                    logger.Debug($"{ba.MessagesToSend.Count} messages in queue");
 								}
 							}
 
 							Task.Run(async () =>
 							{
 								await WriteMessageAsync(ba);
-								Console.WriteLine($"message {ba.MessagesToSend[0].MessageId} sent for ack");
-								Console.WriteLine($"{ba.MessagesToSend.Count} messages in queue");
+                                logger.Debug($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+                                logger.Debug($"{ba.MessagesToSend.Count} messages in queue");
 							});
 						}
 					}

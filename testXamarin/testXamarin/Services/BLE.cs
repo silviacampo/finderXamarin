@@ -36,7 +36,7 @@ namespace testXamarin.Services
 
 					whenstatuschangedSubscribe = CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
 					{
-						Console.WriteLine($"BLE adapter status {observer}");
+                        logger.Debug($"BLE adapter status {observer}");
                         if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
                         {
                             Scan();
@@ -181,7 +181,7 @@ namespace testXamarin.Services
 		{
 			connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
 			{
-				Console.WriteLine($"Connected {obs.Name}");
+                logger.Debug($"Connected {obs.Name}");
 				var b = bases.Find(c => c.HWId == obs.Name);
 				b.IsConnected = true;
 				BaseStatus bs = new BaseStatus
@@ -200,7 +200,7 @@ namespace testXamarin.Services
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
 			{
-				Console.WriteLine($"Disconnected {obs.Name}");
+                logger.Debug($"Disconnected {obs.Name}");
 				var b1 = bases.Find(c => c.HWId == obs.Name);
 				b1.IsConnected = false;
 				BaseStatus bst = new BaseStatus
@@ -219,24 +219,24 @@ namespace testXamarin.Services
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
 			{
-				Console.WriteLine($"Found characteristic {device.Name}");
+                logger.Debug($"Found characteristic {device.Name}");
 				if (characteristic.Uuid.ToString() == receivingCharacteristic)
 				{
-					Console.WriteLine($"Found receiving characteristic {device.Name}");
+                    logger.Debug($"Found receiving characteristic {device.Name}");
 					connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
 					Listen(connectedDevice.ReceivingGC, device.Name);
 				}
 				if (characteristic.Uuid.ToString() == sendingCharacteristic)
 				{
-					Console.WriteLine($"Found sending characteristic {device.Name}");
+                    logger.Debug($"Found sending characteristic {device.Name}");
 					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					ListenReception(connectedDevice.SendingGC, device.Name);
 					Task.Run(async () => {
 						if (connectedDevice.MessagesToSend.Count > 0)
 						{
 							await WriteMessageAsync(connectedDevice);
-							Console.WriteLine($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
-							Console.WriteLine($"{connectedDevice.MessagesToSend.Count} messages in queue");
+                            logger.Debug($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
+                            logger.Debug($"{connectedDevice.MessagesToSend.Count} messages in queue");
 						}
 						await SendCollarsAsync(connectedDevice, collars);
 						await SendGetFileLastVersion(connectedDevice);

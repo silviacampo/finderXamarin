@@ -26,11 +26,11 @@ namespace testXamarin.UWP
 						UInt32 bytesWritten = await dataWriteObject.StoreAsync().AsTask();
 					}
 					//device.SerialDevice.Write(input, offset, count);
-					Console.WriteLine("data '{0}' has been sent to serial port", input);
+					logger.Debug("data '{0}' has been sent to serial port", input);
 				}
 				catch (Exception ex)
 				{
-					Console.WriteLine(ex.Message);
+					logger.Debug(ex.Message);
 				}
 				finally
 				{
