@@ -137,7 +137,27 @@ namespace testXamarin.Services
 								}
 
 								break;
-							default:
+                            case (byte)BLEModels.Packet.PacketType.BaseStatus:
+                                var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
+                                //TODO
+                                ba2.IsPlugged = int.Parse(values.First(v => v.Item1 == "UsbVoltage").Item2) != 0;
+                                ba2.IsCharging = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
+                                ba2.HasBattery = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
+                                ba2.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+                                ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
+                                BaseStatus bas = new BaseStatus
+                                {
+                                    IsConnected = true,
+                                    ConnectedTo = "Me",
+                                    IsPlugged = ba2.IsPlugged,
+                                    IsCharging = ba2.IsCharging,
+                                    HasBattery = ba2.HasBattery,
+                                    Battery = ba2.Battery,
+                                    Radio = ba2.Radio
+                                };
+                                MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bas);
+                                break;
+                            default:
 								break;
 						}
 
@@ -183,26 +203,6 @@ namespace testXamarin.Services
 									Radio = co.Radio
 								};
 								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
-								break;
-							case (byte)BLEModels.Packet.PacketType.BaseStatus:
-								var ba = bases.FirstOrDefault(a => a.HWId == HWId);
-								//TODO
-								ba.IsPlugged = int.Parse(values.First(v => v.Item1 == "UsbVoltage").Item2) != 0;
-								ba.IsCharging = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
-								ba.HasBattery = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
-								ba.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
-								ba.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
-								BaseStatus bas = new BaseStatus
-								{
-									IsConnected = true,
-									ConnectedTo = "Me",
-									IsPlugged = ba.IsPlugged,
-									IsCharging = ba.IsCharging,
-									HasBattery = ba.HasBattery,
-									Battery = ba.Battery,
-									Radio = ba.Radio
-								};
-								MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bas);
 								break;
 							case (byte)BLEModels.Packet.PacketType.GpsPoint:
 								GPSPoint point = new GPSPoint
