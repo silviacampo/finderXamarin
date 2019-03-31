@@ -29,7 +29,12 @@
         {
             Forms.Init();
             LoadApplication(new App());
+
+
+
             base.DidFinishLaunching(notification);
+
+            testXamarin.Services.BackGroundSync.Start();
         }
     }
 }

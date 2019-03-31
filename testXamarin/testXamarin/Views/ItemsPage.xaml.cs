@@ -27,7 +27,7 @@ namespace testXamarin.Views
 		IDownloadFileService downloadFileService;
 		IVibrationService vibrationService;
 
-		public ItemsPage()
+		public ItemsPage()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
         {
 			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
             {
