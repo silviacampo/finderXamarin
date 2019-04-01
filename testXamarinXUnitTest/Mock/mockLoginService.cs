@@ -23,5 +23,10 @@ namespace testXamarinXUnitTest
 		{
 			return username == "John" && password == "123456";
 		}
+
+		Task<bool> ILoginService.ReValidate(string username, string password, bool away, bool totalSilence)
+		{
+			throw new System.NotImplementedException();
+		}
 	}
 }

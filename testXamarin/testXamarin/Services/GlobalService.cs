@@ -8,21 +8,24 @@ namespace testXamarin.Services
 {
     public class GlobalService
     {
+		#region URL
 		public const string wssURL = "wss://test.whereisfinder.com/ws";
-
 		public const string domainURL = "https://test.whereisfinder.com";
 		public const string aboutusURL = domainURL + "/About";
 		///Identity/Account/SilentLogin?Username=SilviaCampo&ReturnUrl=%2FPet%2FMap%3Fusername%3DSilviaCampo%26collarnumber%3D1
 		public const string mapURL = domainURL + "/Pet/Map2";
+		public const string missingSubscriptionURL = domainURL + "/user/fixmissingsubscription";
+		#endregion
 
 		public const int backgroundInterval = 30; //30 secs
 
-        public static List<string> EssentialsUnsupportedPlatforms = new List<string> { "WPF" , Device.macOS };
-
-        public static List<string> BleUnsupportedPlatforms = new List<string> { "WPF", Device.macOS };
-        public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { "WPF" };
-        public static List<string> UBBSupportedPlatforms = new List<string> { "WPF", Device.UWP , Device.macOS };
-		public const string missingSubscriptionURL = domainURL + "/user/fixmissingsubscription";
+		#region SupportedPlatforms
+		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
+		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
+		public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
+		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP, Device.macOS };
+		public static List<string> EssentialsVibrationUnsupportedPlatforms = new List<string> { Device.UWP };
+		#endregion
 
 		#region Base Communication (BLE, USB)
 		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds

@@ -61,7 +61,7 @@ namespace testXamarin.ViewModels
 
             User = _loginDataStore.GetCredentials();
 
-			MissingSubscription = User.MissingSubscription;
+			MissingSubscription = User?.MissingSubscription ?? false;
 
 			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.missingSubscriptionURL)));
 

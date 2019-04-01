@@ -24,11 +24,15 @@ namespace testXamarin.Services
         public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
         protected Timer TimeoutTimer;
 
-        public BaseComService()
+		protected static ILogger logger;
+
+		public BaseComService()
         {
             if (TimeoutTimer == null)
             {
-                if (connectedBases == null)
+				logger = DependencyService.Get<ILogManager>().GetLog();
+
+				if (connectedBases == null)
                 {
                     connectedBases = new ObservableCollection<BLEModels.ConnectedBaseDevice>();
                     connectedBases.CollectionChanged += ConnectedBases_CollectionChanged;
@@ -152,16 +156,16 @@ namespace testXamarin.Services
                             if (msg.Attempt >= MessageMaxAttempts)
                             {
                                 d.MessagesToSend.Remove(msg);
-                                Console.WriteLine($"message {msg.MessageId} dump for timeout");
+								logger.Debug($"message {msg.MessageId} dump for timeout");
                             }
                             Task.Run(async () =>
                             {
                                 await WriteMessageAsync(d);
                                 if (d.MessagesToSend.Count > 0)
                                 {
-                                    Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+									logger.Debug($"message {d.MessagesToSend[0].MessageId} sent for timeout");
                                 }
-                                Console.WriteLine($"{d.MessagesToSend.Count} messages in queue");
+								logger.Debug($"{d.MessagesToSend.Count} messages in queue");
                             });
                         }
                 }
@@ -169,7 +173,7 @@ namespace testXamarin.Services
 
         private void ConnectedBases_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            Console.WriteLine($"discover devices change {connectedBases.Count()}");
+			logger.Debug($"discover devices change {connectedBases.Count()}");
             MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
         }
 
