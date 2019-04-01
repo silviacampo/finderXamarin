@@ -14,7 +14,6 @@ namespace testXamarin.MacOS
     public partial class MacOSUSBService : BaseComService, IUSBService
     {
         private CancellationTokenSource ReadCancellationTokenSource;
-        private int USBListenWait = 0;
 
         private void Listen(ConnectedUSBDevice ba)
         {
@@ -49,8 +48,7 @@ namespace testXamarin.MacOS
                             }
 
                             try
-                            {
-                                
+                            {                     
 
                                 int offset;
 
@@ -116,15 +114,15 @@ namespace testXamarin.MacOS
                             }
                             catch (Exception ex)
                             {
-                                Console.WriteLine(ex.Message);
+								logger.Error(ex.Message);
                             }
                         }
                     }
                 }
                 catch(Exception e){
 
-                    var test = e.Message;
-                }
+					logger.Error(e.Message);
+				}
 
             });
         }

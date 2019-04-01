@@ -50,6 +50,7 @@ namespace testXamarin.MacOS
 			{
 				if (string.IsNullOrEmpty(d.HWId))
 				{
+					logger.Debug("USB - Stream disposed HWID null");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
@@ -60,7 +61,6 @@ namespace testXamarin.MacOS
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
 				{
                     ConnectedUSBDevice device;
-
 		           try
 		            {
                         device = new ConnectedUSBDevice
@@ -73,10 +73,12 @@ namespace testXamarin.MacOS
 
                         Listen(device);						
 						connectedBases.Add(device);
-		                  Task.Run(async () => { await SendGetName(device); });
+						logger.Debug("USB - base listened and added");
+
+						Task.Run(async () => { await SendGetName(device); });
 		              }
 		              catch (Exception ex){
-                        //logger.Error(ex.Message);
+                        logger.Error(ex.Message);
 		                 device = null;
 		             }
 		         }
@@ -87,6 +89,7 @@ namespace testXamarin.MacOS
 				{
 					if (!ports.Contains(((ConnectedUSBDevice)d).PortPath))
 				{
+					logger.Debug("USB - Stream disposed port dissapears");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 					connectedBases.Remove(d);
 					}
