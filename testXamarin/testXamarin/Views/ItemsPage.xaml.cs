@@ -118,7 +118,7 @@ namespace testXamarin.Views
 		{
 			base.OnAppearing();
 
-			if (viewModel.Bases.Count == 0 && viewModel.Collars.Count == 0)
+			if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
             viewModel.LoadItemsCommand.Execute(null);
 		}
 	}

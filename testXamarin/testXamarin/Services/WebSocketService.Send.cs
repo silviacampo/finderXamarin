@@ -29,8 +29,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public void SendCollarGPS(GPSPoint item)
@@ -51,8 +52,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         private void SendCollarStatus(CollarStatus item)
@@ -73,8 +75,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         private void SendDiscoverBases(List<string> bases)
@@ -95,8 +98,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public void SendBaseStatus(BaseStatus b)
@@ -117,8 +121,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public void SendCollarConnected(Collar c)
@@ -139,8 +144,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public void SendConnectedDeviceInfo()
@@ -196,8 +202,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public void SendLogin(string password)
@@ -218,8 +225,9 @@ namespace testXamarin.Services
             }
             else
             {
-                //show an error
-            }
+				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+			}
         }
 
         public async void SendMessageAsync(string message)

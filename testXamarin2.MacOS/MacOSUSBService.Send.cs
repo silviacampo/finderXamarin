@@ -21,19 +21,16 @@ namespace testXamarin.MacOS
 					{
 						byte[] input = device.MessagesToSend[0].Bytes;
 						await device.Semaphore.WaitAsync();
-						//await device.RWSemaphore.WaitAsync();
-						//int offset = 0;
-						//int count = input.Length;
-						//device.SerialPort.Write(input, offset, count);
+						
 						using (BinaryWriter sw = new BinaryWriter(device.SerialStream))
 						{
 							sw.Write(input);
 						}
-						Console.WriteLine("data '{0}' has been sent to serial port", input);
+						logger.Debug("data '{0}' has been sent to serial port", input);
 					}
 					catch (Exception ex)
 					{
-						Console.WriteLine(ex.Message);
+						logger.Error(ex.Message);
 					}
 					finally
 					{

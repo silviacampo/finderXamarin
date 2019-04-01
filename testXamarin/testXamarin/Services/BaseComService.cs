@@ -24,11 +24,15 @@ namespace testXamarin.Services
         public const int MessageMaxAttempts = GlobalService.BaseComMessageMaxAttempts;
         protected Timer TimeoutTimer;
 
-        public BaseComService()
+		protected static ILogger logger;
+
+		public BaseComService()
         {
             if (TimeoutTimer == null)
             {
-                if (connectedBases == null)
+				logger = DependencyService.Get<ILogManager>().GetLog();
+
+				if (connectedBases == null)
                 {
                     connectedBases = new ObservableCollection<BLEModels.ConnectedBaseDevice>();
                     connectedBases.CollectionChanged += ConnectedBases_CollectionChanged;
@@ -56,7 +60,8 @@ namespace testXamarin.Services
                 {
                     BaseStatus bc = item as BaseStatus;
                     var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-                    found.IsConnected = bc.IsConnected; //to another base
+                    found.IsConnected = bc.IsConnected; //to another device
+					//Todo: check other infos about base are not needed at the base com level
                 });
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
@@ -93,15 +98,18 @@ namespace testXamarin.Services
                 {
                     CollarStatus b = item as CollarStatus;
                     var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-                    found.IsConnected = b.IsConnected;
-                    found.BaseNumber = b.BaseNumber;
-                });
+                    found.IsConnected = b.IsConnected; //to another device
+					found.BaseNumber = b.BaseNumber;
+					//Todo: check other infos about base are not needed at the base com level
+					//Todo: Check bases needs to be push this information
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
                 {
                     var found = collars.FirstOrDefault(x => x.CollarNumber == item);
                     collars.Remove(found);
-                });
+					//Todo: Check bases needs to be push this information
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) =>
                 {
@@ -152,16 +160,16 @@ namespace testXamarin.Services
                             if (msg.Attempt >= MessageMaxAttempts)
                             {
                                 d.MessagesToSend.Remove(msg);
-                                Console.WriteLine($"message {msg.MessageId} dump for timeout");
+								logger.Debug($"message {msg.MessageId} dump for timeout");
                             }
                             Task.Run(async () =>
                             {
                                 await WriteMessageAsync(d);
                                 if (d.MessagesToSend.Count > 0)
                                 {
-                                    Console.WriteLine($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+									logger.Debug($"message {d.MessagesToSend[0].MessageId} sent for timeout");
                                 }
-                                Console.WriteLine($"{d.MessagesToSend.Count} messages in queue");
+								logger.Debug($"{d.MessagesToSend.Count} messages in queue");
                             });
                         }
                 }
@@ -169,7 +177,7 @@ namespace testXamarin.Services
 
         private void ConnectedBases_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            Console.WriteLine($"discover devices change {connectedBases.Count()}");
+			logger.Debug($"discover devices change {connectedBases.Count()}");
             MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
         }
 

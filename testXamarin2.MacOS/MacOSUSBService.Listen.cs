@@ -14,7 +14,6 @@ namespace testXamarin.MacOS
     public partial class MacOSUSBService : BaseComService, IUSBService
     {
         private CancellationTokenSource ReadCancellationTokenSource;
-        private int USBListenWait = 0;
 
         private void Listen(ConnectedUSBDevice ba)
         {
@@ -49,8 +48,7 @@ namespace testXamarin.MacOS
                             }
 
                             try
-                            {
-                                
+                            {                     
 
                                 int offset;
 
@@ -95,9 +93,10 @@ namespace testXamarin.MacOS
                                             switch ((byte)pq.Header.Command)
                                             {
                                                 case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-                                                    string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+													string unitid = values.First(v => v.Item1 == "UnitId").Item2;
                                                     var hwid = int.Parse(unitid);
-                                                    var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
+													logger.Debug($"Receive base connection info for {hwid}");
+													var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
                                                     if (b2 != null)
                                                     {
                                                         ba.HWId = b2.HWId;
@@ -116,15 +115,15 @@ namespace testXamarin.MacOS
                             }
                             catch (Exception ex)
                             {
-                                Console.WriteLine(ex.Message);
+								logger.Error(ex.Message);
                             }
                         }
                     }
                 }
                 catch(Exception e){
 
-                    var test = e.Message;
-                }
+					logger.Error(e.Message);
+				}
 
             });
         }

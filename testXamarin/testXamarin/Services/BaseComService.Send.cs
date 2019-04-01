@@ -10,7 +10,7 @@ namespace testXamarin.Services
 	{
 		protected async Task SendCollarsAsync(BLEModels.ConnectedBaseDevice dev, List<BLEModels.Collar> collars)
 		{
-			Console.WriteLine($"Sending collars");
+			logger.Debug($"Sending collars");
 			foreach (BLEModels.Collar collar in collars)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
@@ -24,7 +24,7 @@ namespace testXamarin.Services
 				};
 				await QueueMessageAsync(dev, msg);
 			}
-			Console.WriteLine($"Collars sent");
+			logger.Debug($"Collars sent");
 		}
 
 		private async Task SendSwitchModeAsync(Models.ConfigMode config)
@@ -45,7 +45,7 @@ namespace testXamarin.Services
 
 		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
 		{
-			Console.WriteLine($"Sending mode");
+			logger.Debug($"Sending mode");
 			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
@@ -57,12 +57,12 @@ namespace testXamarin.Services
 			};
 			await QueueMessageAsync(dev, msg);
 
-			Console.WriteLine($"mode sent");
+			logger.Debug($"mode sent");
 		}
 
 		protected async Task SendDownloadFileAsync(BLEModels.ConnectedBaseDevice dev, string path)
 		{
-			Console.WriteLine($"Sending file");
+			logger.Debug($"Sending file");
 			string[] pathParts = path.Split(Path.DirectorySeparatorChar);
 			var type = pathParts[pathParts.Length - 2];
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
@@ -85,11 +85,12 @@ namespace testXamarin.Services
 					}
 				}
 			}
-			Console.WriteLine($"file sent");
+			logger.Debug($"file sent");
 		}
 
 		protected async Task SendRequest(BLEModels.ConnectedBaseDevice d, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
 		{
+			logger.Debug($"Sending Request");
 			foreach (BLEModels.Collar collar in b)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
@@ -102,11 +103,13 @@ namespace testXamarin.Services
 					Index = 0
 				};
 				await QueueMessageAsync(d, msg);
+				logger.Debug($"Request sent");
 			}
 		}
 
 		protected async Task SendGetName(BLEModels.ConnectedBaseDevice device)
 		{
+			logger.Debug($"Sending GetName");
 			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.ConnectionInfo, 0, 0, 0);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
@@ -117,10 +120,12 @@ namespace testXamarin.Services
 				Index = 0
 			};
 			await QueueMessageAsync(device, msg);
+			logger.Debug($"GetName sent");
 		}
 
 		protected async Task SendGetFileLastVersion(BLEModels.ConnectedBaseDevice device)
 		{
+			logger.Debug($"Sending GetFileLastVersion");
 			foreach (BLEModels.Packet.FileDescriptorType type in Enum.GetValues(typeof(BLEModels.Packet.FileDescriptorType)))
 			{
 				if (!(type == BLEModels.Packet.FileDescriptorType.None || type == BLEModels.Packet.FileDescriptorType.LastFile))
@@ -137,6 +142,7 @@ namespace testXamarin.Services
 					await QueueMessageAsync(device, msg);
 				}
 			}
+			logger.Debug($"GetFileLastVersion sent");
 		}
 
 		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
@@ -150,13 +156,13 @@ namespace testXamarin.Services
 			}
 			msg.MessageId = maxMessageId + 1;
 			device.MessagesToSend.Add(msg);
-			Console.WriteLine($"message {msg.MessageId} command {msg.Command}  queued");
-			Console.WriteLine($"{device.MessagesToSend.Count} messages in queue");
+			logger.Debug($"message {msg.MessageId} command {msg.Command}  queued");
+			logger.Debug($"{device.MessagesToSend.Count} messages in queue");
 			if (device.MessagesToSend.Count == 1)
 			{
 				await WriteMessageAsync(device);
-				Console.WriteLine($"message {msg.MessageId} command {msg.Command} sent for only one message in queue");
-				Console.WriteLine($"{device.MessagesToSend.Count} messages in queue");
+				logger.Debug($"message {msg.MessageId} command {msg.Command} sent for only one message in queue");
+				logger.Debug($"{device.MessagesToSend.Count} messages in queue");
 			}
 		}
 

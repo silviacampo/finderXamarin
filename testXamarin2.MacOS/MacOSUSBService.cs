@@ -45,20 +45,22 @@ namespace testXamarin.MacOS
 
 		private void CheckSerialPath()
 		{
+			//Clean unidentify ports
 			foreach (var d in connectedBases)
 			{
 				if (string.IsNullOrEmpty(d.HWId))
 				{
+					logger.Debug("USB - Stream disposed HWID null");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
+
             string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodemFD121");
 			foreach (var p in ports.ToList())
 			{
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
 				{
                     ConnectedUSBDevice device;
-
 		           try
 		            {
                         device = new ConnectedUSBDevice
@@ -69,23 +71,25 @@ namespace testXamarin.MacOS
                             MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
                         };
 
-						//device.SerialPort.DataReceived += SerialPortDataReceived;
-
                         Listen(device);						
-						//device.SerialPort.Open();
 						connectedBases.Add(device);
-		                  Task.Run(async () => { await SendGetName(device); });
+						logger.Debug("USB - base listened and added");
+
+						Task.Run(async () => { await SendGetName(device); });
 		              }
 		              catch (Exception ex){
-                        var test = ex.Message;
+                        logger.Error(ex.Message);
 		                 device = null;
 		             }
 		         }
-				}
+			}
+
+				//Clean ports that dissapear
 				foreach (var d in connectedBases)
 				{
 					if (!ports.Contains(((ConnectedUSBDevice)d).PortPath))
 				{
+					logger.Debug("USB - Stream disposed port dissapears");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 					connectedBases.Remove(d);
 					}
