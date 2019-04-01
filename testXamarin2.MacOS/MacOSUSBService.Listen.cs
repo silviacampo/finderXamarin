@@ -93,9 +93,10 @@ namespace testXamarin.MacOS
                                             switch ((byte)pq.Header.Command)
                                             {
                                                 case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-                                                    string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+													string unitid = values.First(v => v.Item1 == "UnitId").Item2;
                                                     var hwid = int.Parse(unitid);
-                                                    var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
+													logger.Debug($"Receive base connection info for {hwid}");
+													var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
                                                     if (b2 != null)
                                                     {
                                                         ba.HWId = b2.HWId;
