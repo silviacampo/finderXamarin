@@ -45,6 +45,7 @@ namespace testXamarin.MacOS
 
 		private void CheckSerialPath()
 		{
+			//Clean unidentify ports
 			foreach (var d in connectedBases)
 			{
 				if (string.IsNullOrEmpty(d.HWId))
@@ -52,6 +53,7 @@ namespace testXamarin.MacOS
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
+
             string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodemFD121");
 			foreach (var p in ports.ToList())
 			{
@@ -69,19 +71,18 @@ namespace testXamarin.MacOS
                             MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
                         };
 
-						//device.SerialPort.DataReceived += SerialPortDataReceived;
-
                         Listen(device);						
-						//device.SerialPort.Open();
 						connectedBases.Add(device);
 		                  Task.Run(async () => { await SendGetName(device); });
 		              }
 		              catch (Exception ex){
-                        var test = ex.Message;
+                        //logger.Error(ex.Message);
 		                 device = null;
 		             }
 		         }
-				}
+			}
+
+				//Clean ports that dissapear
 				foreach (var d in connectedBases)
 				{
 					if (!ports.Contains(((ConnectedUSBDevice)d).PortPath))
