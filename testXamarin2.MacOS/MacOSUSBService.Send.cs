@@ -11,7 +11,7 @@ namespace testXamarin.MacOS
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
 			if (device.SerialStream == null)
-				device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.ReadWrite);
+                device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
 
 			if (device.SerialStream != null)
 			{
