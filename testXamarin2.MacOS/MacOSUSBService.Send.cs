@@ -25,7 +25,7 @@ namespace testXamarin.MacOS
 						//int offset = 0;
 						//int count = input.Length;
 						//device.SerialPort.Write(input, offset, count);
-						using (StreamWriter sw = new StreamWriter(device.SerialStream))
+						using (BinaryWriter sw = new BinaryWriter(device.SerialStream))
 						{
 							sw.Write(input);
 						}

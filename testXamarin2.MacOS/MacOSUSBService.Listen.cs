@@ -25,39 +25,66 @@ namespace testXamarin.MacOS
             Task.Run(async () =>
             {
                 try{
-                    using (StreamReader sw = new StreamReader(sd))
+                    using (BinaryReader sw = new BinaryReader(sd))
                     {
                         while (true)
                         {
+                            byte firstByte=0;
+                            byte size = 0;
+                            while (true)
+                            {
+                                try
+                                {
+                                    firstByte = sw.ReadByte();
+                                    if (firstByte == 0x55)
+                                    {
+                                        size = sw.ReadByte();
+                                        break;
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    continue;
+                                }
+                            }
+
                             try
                             {
-                                int size = 1024;
+                                
+
                                 int offset;
-                                if (bufferReceiving == null)
-                                {
-                                    offset = 0;
-                                    bufferReceiving = new byte[size];
-                                }
-                                else
-                                {
-                                    offset = bufferReceiving.Length;
-                                    Array.Resize(ref bufferReceiving, bufferReceiving.Length + size);
-                                }
 
                                 // If task cancellation was requested, comply
                                 ReadCancellationTokenSource.Token.ThrowIfCancellationRequested();
 
-                                //sp.Read(bufferReceiving, offset, size);                           
-                                int chars = sw.Peek();
-                                if (chars > 0)
+                                //sp.Read(bufferReceiving, offset, size); 
+                                //int chars = sw.PeekChar();
+                                //if (chars >= 0)
                                 {
-                                    char[] input = new char[chars];
-                                    sw.Read(input, offset, chars);
+                                    byte[] input = new byte[20];
+                                    sw.Read(input, 0, size+2);
 
-                                    bufferReceiving = Encoding.Default.GetBytes(new string(input));
+                                    if (bufferReceiving == null)
+                                    {
+                                        offset = 0;
+                                        bufferReceiving = new byte[size+4];
+                                    }
+                                    else
+                                    {
+                                        offset = bufferReceiving.Length;
+                                        Array.Resize(ref bufferReceiving, bufferReceiving.Length + size+4);
+                                    }
 
+                                    bufferReceiving[offset + 0] = 0x55;
+                                    bufferReceiving[offset + 1] = size;
+                                    for (int i = 0; i <  size+2; i++)
+                                    {
+                                        bufferReceiving[offset+i+2] = input[i];
+                                    }
+ 
+                                }
                                     BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out byte[] message, out bufferReceiving);
-                                    while (message.Count() > 0)
+                                    if (message.Count() > 0)
                                     {
                                         var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);
                                         List<Tuple<string, string>> values = pq.GetValues();
@@ -85,7 +112,7 @@ namespace testXamarin.MacOS
                                         UpdateLastMessage(ba.HWId);
                                         HandleMessages(message, ba.HWId);
                                     }
-                                }
+
                             }
                             catch (Exception ex)
                             {
