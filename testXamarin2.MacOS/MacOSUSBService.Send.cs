@@ -10,8 +10,11 @@ namespace testXamarin.MacOS
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
-			//if (device.SerialStream == null)
-                device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+			if (device.SerialStream == null) {
+                device.SerialStream = new USBFileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
+                device.SerialStream.AllowClose = false;
+            }
+                
 
 			if (device.SerialStream != null)
 			{
