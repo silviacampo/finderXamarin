@@ -91,8 +91,10 @@ namespace testXamarin.MacOS
 					logger.Debug("USB - Stream disposed port dissapears");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 
-					BroadcastBaseConnectionStatus(d.HWId, false);					
-					}
+					BroadcastBaseConnectionStatus(d.HWId, false);
+
+					connectedBases.Remove(d);
+				}
 				}
 			}
 
@@ -101,6 +103,7 @@ namespace testXamarin.MacOS
 			foreach (var device in connectedBases)
 			{
 				((ConnectedUSBDevice)device).SerialStream.Dispose();
+				BroadcastBaseConnectionStatus(device.HWId, false);
 			}
 			connectedBases.Clear();
 		}
