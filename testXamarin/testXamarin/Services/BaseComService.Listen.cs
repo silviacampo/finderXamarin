@@ -128,6 +128,7 @@ namespace testXamarin.Services
 									FileInfo fi = dir.GetFiles().OrderByDescending(c => c.CreationTime).FirstOrDefault();
 									if (fi != null && fi.FullName != path)
 									{
+										//Base has an outdated version of the file, so should download a new one
 										BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
 										Task.Run(async () =>
 										{
