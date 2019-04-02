@@ -147,7 +147,8 @@ namespace testXamarin.Services
                                 ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
                                 BaseStatus bas = new BaseStatus
                                 {
-                                    IsConnected = true,
+									BaseNumber = ba2.BaseNumber,
+									IsConnected = true,
                                     ConnectedTo = "Me",
                                     IsPlugged = ba2.IsPlugged,
                                     IsCharging = ba2.IsCharging,
