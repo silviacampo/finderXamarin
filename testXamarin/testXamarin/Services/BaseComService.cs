@@ -15,6 +15,7 @@ namespace testXamarin.Services
         public static List<BLEModels.Base> bases;
         public static List<BLEModels.Collar> collars;
         public static ObservableCollection<BLEModels.ConnectedBaseDevice> connectedBases;
+		public bool holdMessagesFlag;
         protected IDataStore<Base> _baseDataStore;
         protected IDataStore<Collar> _collarDataStore;
         protected IDownloadFileService _downloadFileService;
@@ -116,7 +117,14 @@ namespace testXamarin.Services
                 {
                     Task.Run(async () => { await SendSwitchModeAsync(config); });
                 });
-            }
+
+				holdMessagesFlag = false;
+				MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
+				{
+					holdMessagesFlag = !e; // hold messages when no internet access
+					Task.Run(async () => { await SendHoldMessagesAsync(!e); });
+				});
+			}
         }
 
         public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)

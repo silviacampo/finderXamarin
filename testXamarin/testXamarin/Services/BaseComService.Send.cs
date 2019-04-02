@@ -139,6 +139,22 @@ namespace testXamarin.Services
 			}
 		}
 
+		protected async Task SendHoldMessagesAsync(bool hold)
+		{
+			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+			{
+				var msg = new BLEModels.Packet.MessageToBase()
+				{
+					Bytes = hold? new byte[1] { 1} : new byte[1] { 0 },
+					Command = (byte)BLEModels.Packet.PacketType.HoldMessages,
+					CollarNumber = 0,
+					ExtendedData = 0,
+					Index = 0
+				};
+				await QueueMessageAsync(dev, msg);
+			}
+		}
+
 		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
 		{
 			int maxMessageId = 0;

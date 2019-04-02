@@ -210,6 +210,7 @@ namespace testXamarin.Services
                             logger.Debug($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
                             logger.Debug($"{connectedDevice.MessagesToSend.Count} messages in queue");
 						}
+						await SendHoldMessagesAsync(holdMessagesFlag);
 						await SendCollarsAsync(connectedDevice, collars);
 						await SendGetFileLastVersion(connectedDevice);
 					});

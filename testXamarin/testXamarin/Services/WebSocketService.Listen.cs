@@ -44,6 +44,7 @@ namespace testXamarin.Services
 
 							if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
 							{
+								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 								client = new ClientWebSocket();
 								await client.ConnectAsync(new Uri(wssurl), cts.Token);
 								Console.WriteLine($"Reconnecting - Websocket state {client.State}");

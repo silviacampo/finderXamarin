@@ -109,7 +109,7 @@ namespace testXamarin.Services
 				{
 					_vibrationService.VibrateLong();
 				}
-				
+				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 			}
 			else
 			{
@@ -118,6 +118,7 @@ namespace testXamarin.Services
 					await StopAsync();
 					Start();
 				});
+				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
 			}
 			logger.Debug("connectivity changed");
 		}
