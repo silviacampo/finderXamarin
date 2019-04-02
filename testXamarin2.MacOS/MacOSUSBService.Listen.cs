@@ -102,20 +102,7 @@ namespace testXamarin.MacOS
                                                     {
                                                         ba.HWId = b2.HWId;
 														//Base is connected
-														logger.Debug($"Connected {ba.HWId}");
-														b2.IsConnected = true;
-														BaseStatus bs = new BaseStatus
-														{
-															BaseNumber = b2.BaseNumber,
-															IsConnected = b2.IsConnected,
-															ConnectedTo = "Me",
-															IsCharging = false,
-															IsPlugged = false,
-															Battery = 0,
-															HasBattery = false,
-															Radio = 0
-														};
-														MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+														BroadcastBaseConnectionStatus(ba.HWId, true);												
 													
 														await SendCollarsAsync(ba, collars);
                                                         await SendGetFileLastVersion(ba);

@@ -91,22 +91,7 @@ namespace testXamarin.MacOS
 					logger.Debug("USB - Stream disposed port dissapears");
 					((ConnectedUSBDevice)d).SerialStream.Dispose();
 
-					logger.Debug($"Disconnected {d.HWId}");
-					var b1 = bases.Find(c => c.HWId == d.HWId);
-					b1.IsConnected = false;
-					BaseStatus bst = new BaseStatus
-					{
-						BaseNumber = b1.BaseNumber,
-						IsConnected = b1.IsConnected,
-						ConnectedTo = string.Empty,
-						IsCharging = false,
-						IsPlugged = false,
-						Battery = 0,
-						HasBattery = false,
-						Radio = 0
-					};
-					MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
-					connectedBases.Remove(d);
+					BroadcastBaseConnectionStatus(d.HWId, false);					
 					}
 				}
 			}
