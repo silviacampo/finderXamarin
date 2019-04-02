@@ -95,6 +95,9 @@ namespace testXamarin.WPF
 				{
 					if (((ConnectedUSBDevice)d).SerialPort.IsOpen)
 					((ConnectedUSBDevice)d).SerialPort.Close();
+
+					BroadcastBaseConnectionStatus(d.HWId, false);
+
 					connectedBases.Remove(d);
 				}
 			}
@@ -105,6 +108,8 @@ namespace testXamarin.WPF
 			foreach (var device in connectedBases)
 			{
 				((ConnectedUSBDevice)device).SerialPort.Close();
+
+				BroadcastBaseConnectionStatus(device.HWId, false);
 			}
 			connectedBases.Clear();
 		}

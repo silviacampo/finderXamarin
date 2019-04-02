@@ -162,6 +162,8 @@ namespace testXamarin.UWP
 				{
 					d.ListenMustStop = true;
 					d.SerialDevice.Dispose();
+
+					BroadcastBaseConnectionStatus(d.HWId, false);
 					connectedBases.Remove(d);
 				}
 			}
@@ -173,6 +175,7 @@ namespace testXamarin.UWP
 			{
 				device.ListenMustStop = true;
 				device.SerialDevice.Dispose();
+				BroadcastBaseConnectionStatus(device.HWId, false);
 			}
 			connectedBases = null;
 			mustStop = true;

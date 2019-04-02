@@ -44,6 +44,9 @@ namespace testXamarin.WPF
 							if (b2 != null)
 							{
 								ba.HWId = b2.HWId;
+								//Base is connected
+								BroadcastBaseConnectionStatus(ba.HWId, true);
+
 								Task.Run(async () => {
 									await SendCollarsAsync(ba, collars);
 									await SendGetFileLastVersion(ba);

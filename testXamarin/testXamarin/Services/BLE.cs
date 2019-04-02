@@ -181,40 +181,12 @@ namespace testXamarin.Services
 		{
 			connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
 			{
-                logger.Debug($"Connected {obs.Name}");
-				var b = bases.Find(c => c.HWId == obs.Name);
-				b.IsConnected = true;
-				BaseStatus bs = new BaseStatus
-				{
-					BaseNumber = b.BaseNumber,
-					IsConnected = b.IsConnected,
-					ConnectedTo = "Me",
-					IsCharging = false,
-					IsPlugged = false,
-					Battery = 0,
-					HasBattery = false,
-					Radio = 0
-				};
-				MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+				BroadcastBaseConnectionStatus(obs.Name, true);
 			});
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
 			{
-                logger.Debug($"Disconnected {obs.Name}");
-				var b1 = bases.Find(c => c.HWId == obs.Name);
-				b1.IsConnected = false;
-				BaseStatus bst = new BaseStatus
-				{
-					BaseNumber = b1.BaseNumber,
-					IsConnected = b1.IsConnected,
-					ConnectedTo = string.Empty,
-					IsCharging = false,
-					IsPlugged = false,
-					Battery = 0,
-					HasBattery = false,
-					Radio = 0
-				};
-				MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bst);
+				BroadcastBaseConnectionStatus(obs.Name, false);
 			});
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>

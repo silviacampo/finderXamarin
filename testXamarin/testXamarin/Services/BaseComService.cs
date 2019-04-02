@@ -177,7 +177,33 @@ namespace testXamarin.Services
             MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
         }
 
-        public virtual void Start()
+		protected void BroadcastBaseConnectionStatus(string HWId, bool connected)
+		{
+			if (connected)
+			{
+				logger.Debug($"Connected {HWId}");
+			}
+			else
+			{
+				logger.Debug($"Disconnected {HWId}");
+			}
+			var b = bases.Find(c => c.HWId == HWId);
+			b.IsConnected = connected;
+			BaseStatus bs = new BaseStatus
+			{
+				BaseNumber = b.BaseNumber,
+				IsConnected = b.IsConnected,
+				ConnectedTo = connected ? "Me" : string.Empty,
+				IsCharging = false,
+				IsPlugged = false,
+				Battery = 0,
+				HasBattery = false,
+				Radio = 0
+			};
+			MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
+		}
+
+		public virtual void Start()
         {
             throw new NotImplementedException();
         }
