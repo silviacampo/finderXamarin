@@ -66,11 +66,10 @@ namespace testXamarin.MacOS
                         device = new ConnectedUSBDevice
                         {
                             PortPath = p,
-                            SerialStream = new USBFileStream(p, FileMode.Open, FileAccess.Write, FileShare.ReadWrite),
+                            SerialStream = new FileStream(p, FileMode.Open, FileAccess.Write, FileShare.ReadWrite),
                             Semaphore = new SemaphoreSlim(1, 1),
                             MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
                         };
-                        device.SerialStream.AllowClose = false;
                         Listen(device);						
 						connectedBases.Add(device);
 						logger.Debug("USB - base listened and added");
@@ -90,7 +89,6 @@ namespace testXamarin.MacOS
 					if (!ports.Contains(((ConnectedUSBDevice)d).PortPath))
 				{
 					logger.Debug("USB - Stream disposed port dissapears");
-                    ((ConnectedUSBDevice)d).SerialStream.AllowClose = true;
                     ((ConnectedUSBDevice)d).SerialStream.Dispose();
 					connectedBases.Remove(d);
 					}

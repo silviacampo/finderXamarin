@@ -7,7 +7,7 @@ namespace testXamarin.MacOS
 	public class ConnectedUSBDevice : ConnectedBaseDevice
 	{
 		public string PortPath { get; set; } // /dev/tty/X
-		public USBFileStream SerialStream { get; set; }
+		public FileStream SerialStream { get; set; }
 		public SemaphoreSlim Semaphore = new SemaphoreSlim(1, 1);
 	}
 }

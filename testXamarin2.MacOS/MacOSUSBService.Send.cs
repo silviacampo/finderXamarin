@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 using testXamarin.Services;
+using System.Text;
 
 namespace testXamarin.MacOS
 {
@@ -11,8 +12,7 @@ namespace testXamarin.MacOS
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
 			if (device.SerialStream == null) {
-                device.SerialStream = new USBFileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
-                device.SerialStream.AllowClose = false;
+                device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
             }
                 
 
@@ -25,9 +25,10 @@ namespace testXamarin.MacOS
 						byte[] input = device.MessagesToSend[0].Bytes;
 						await device.Semaphore.WaitAsync();
 						
-						using (BinaryWriter sw = new BinaryWriter(device.SerialStream))
+						using (BinaryWriter sw = new BinaryWriter(device.SerialStream, new UTF8Encoding(false,true),true))
 						{
 							sw.Write(input);
+                            sw.Flush();
 						}
 						logger.Debug("data '{0}' has been sent to serial port", Newtonsoft.Json.JsonConvert.SerializeObject(input));
 					}
