@@ -14,7 +14,7 @@ namespace testXamarin.MacOS
 {
     public partial class MacOSUSBService : BaseComService, IUSBService
 	{
-        private int USBWait = 60; // GlobalService.USBWait;
+        private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
         private string GeneralPortPath = "/dev";
 
@@ -50,7 +50,7 @@ namespace testXamarin.MacOS
 			{
 				if (string.IsNullOrEmpty(d.HWId))
 				{
-					logger.Debug("USB - Stream disposed HWID null");
+					//logger.Debug("USB - Stream disposed HWID null");
 					//((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}

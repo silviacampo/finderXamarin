@@ -16,7 +16,7 @@ namespace testXamarin.MacOS
 
         public override void Close()
         {
-            if (AllowClose)
+            //if (AllowClose)
                 base.Close();
         }
 
