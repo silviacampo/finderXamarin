@@ -20,7 +20,7 @@ namespace testXamarin.MacOS
         {
             ReadCancellationTokenSource = new CancellationTokenSource();
 
-            FileStream sd = ba.SerialStream;
+            FileStream sd = new FileStream(ba.PortPath, FileMode.Open, FileAccess.Read,FileShare.ReadWrite);
 
             Task.Run(async () =>
             {

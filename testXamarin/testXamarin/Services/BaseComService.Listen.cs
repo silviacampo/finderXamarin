@@ -52,7 +52,7 @@ namespace testXamarin.Services
 							Index = uint.Parse(values.First(v => v.Item1 == "Index").Item2)
 						};
 
-						var msg = ba.MessagesToSend.OrderBy(m => m.MessageId).FirstOrDefault(m => m == receivedMessage);
+						var msg = ba.MessagesToSend.OrderBy(m => m.MessageId).FirstOrDefault(m => m.Command == receivedMessage.Command && m.CollarNumber == receivedMessage.CollarNumber && m.ExtendedData == receivedMessage.ExtendedData && m.Index == receivedMessage.Index);
 						if (msg != null)
 						{
 							logger.Debug($"ack message {msg.MessageId} received");
