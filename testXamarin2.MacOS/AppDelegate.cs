@@ -34,7 +34,7 @@
 
             base.DidFinishLaunching(notification);
 
-            testXamarin.Services.BackGroundSync.Start();
+            //testXamarin.Services.BackGroundSync.Start();
         }
     }
 }

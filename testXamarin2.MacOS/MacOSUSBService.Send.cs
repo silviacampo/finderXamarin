@@ -10,7 +10,7 @@ namespace testXamarin.MacOS
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			ConnectedUSBDevice device = (ConnectedUSBDevice)d;
-			if (device.SerialStream == null)
+			//if (device.SerialStream == null)
                 device.SerialStream = new FileStream(device.PortPath, FileMode.Open, FileAccess.Write, FileShare.ReadWrite);
 
 			if (device.SerialStream != null)
@@ -26,7 +26,7 @@ namespace testXamarin.MacOS
 						{
 							sw.Write(input);
 						}
-						logger.Debug("data '{0}' has been sent to serial port", input);
+						logger.Debug("data '{0}' has been sent to serial port", Newtonsoft.Json.JsonConvert.SerializeObject(input));
 					}
 					catch (Exception ex)
 					{

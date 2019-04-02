@@ -14,7 +14,7 @@ namespace testXamarin.MacOS
 {
     public partial class MacOSUSBService : BaseComService, IUSBService
 	{
-		private int USBWait = GlobalService.USBWait;
+        private int USBWait = 60; // GlobalService.USBWait;
 		private bool mustStop = false;
         private string GeneralPortPath = "/dev";
 
@@ -51,7 +51,7 @@ namespace testXamarin.MacOS
 				if (string.IsNullOrEmpty(d.HWId))
 				{
 					logger.Debug("USB - Stream disposed HWID null");
-					((ConnectedUSBDevice)d).SerialStream.Dispose();
+					//((ConnectedUSBDevice)d).SerialStream.Dispose();
 				}
 			}
 
@@ -66,7 +66,7 @@ namespace testXamarin.MacOS
                         device = new ConnectedUSBDevice
                         {
                             PortPath = p,
-                            SerialStream = new FileStream(p, FileMode.Open, FileAccess.ReadWrite),
+                            SerialStream = new FileStream(p, FileMode.Open, FileAccess.Write, FileShare.ReadWrite),
                             Semaphore = new SemaphoreSlim(1, 1),
                             MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
                         };
