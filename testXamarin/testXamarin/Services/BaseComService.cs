@@ -61,8 +61,9 @@ namespace testXamarin.Services
                 {
                     BaseStatus bc = item as BaseStatus;
                     var found = bases.FirstOrDefault(x => x.BaseNumber == bc.BaseNumber);
-                    found.IsConnected = bc.IsConnected; //to another base
-                });
+                    found.IsConnected = bc.IsConnected; //to another device
+					//Todo: check other infos about base are not needed at the base com level
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (obj, item) =>
                 {
@@ -98,15 +99,19 @@ namespace testXamarin.Services
                 {
                     CollarStatus b = item as CollarStatus;
                     var found = collars.FirstOrDefault(x => x.CollarNumber == b.CollarNumber);
-                    found.IsConnected = b.IsConnected;
-                    found.BaseNumber = b.BaseNumber;
-                });
+                    found.IsConnected = b.IsConnected; //to another device
+					found.BaseNumber = b.BaseNumber;
+					//Todo: check other infos about base are not needed at the base com level
+                    //Todo: Check bases needs to be push this information
+
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (obj, item) =>
                 {
                     var found = collars.FirstOrDefault(x => x.CollarNumber == item);
                     collars.Remove(found);
-                });
+					////Todo: Check bases needs to be push this information
+				});
 
                 MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (obj, path) =>
                 {

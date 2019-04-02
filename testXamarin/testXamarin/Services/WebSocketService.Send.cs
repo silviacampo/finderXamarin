@@ -30,6 +30,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -52,6 +53,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -74,6 +76,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -96,6 +99,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -118,6 +122,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -140,6 +145,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -197,6 +203,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 
@@ -218,6 +225,7 @@ namespace testXamarin.Services
 			else
 			{
 				//show an error
+				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
 			}
 		}
 

@@ -90,6 +90,7 @@ namespace testXamarin.Services
 
 		protected async Task SendRequest(BLEModels.ConnectedBaseDevice d, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
 		{
+			logger.Debug($"Sending Request");
 			foreach (BLEModels.Collar collar in b)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery((BLEModels.Packet.PacketType)command, collar.CollarNumber, param1, param2);
@@ -102,11 +103,13 @@ namespace testXamarin.Services
 					Index = 0
 				};
 				await QueueMessageAsync(d, msg);
+				logger.Debug($"Request sent");
 			}
 		}
 
 		protected async Task SendGetName(BLEModels.ConnectedBaseDevice device)
 		{
+			logger.Debug($"Sending GetName");
 			byte[] bytes = BLEModels.Packet.PacketHelper.BuildQuery(BLEModels.Packet.PacketType.ConnectionInfo, 0, 0, 0);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
@@ -117,10 +120,12 @@ namespace testXamarin.Services
 				Index = 0
 			};
 			await QueueMessageAsync(device, msg);
+			logger.Debug($"GetName sent");
 		}
 
 		protected async Task SendGetFileLastVersion(BLEModels.ConnectedBaseDevice device)
 		{
+			logger.Debug($"Sending GetFileLastVersion");
 			foreach (BLEModels.Packet.FileDescriptorType type in Enum.GetValues(typeof(BLEModels.Packet.FileDescriptorType)))
 			{
 				if (!(type == BLEModels.Packet.FileDescriptorType.None || type == BLEModels.Packet.FileDescriptorType.LastFile))
@@ -137,6 +142,7 @@ namespace testXamarin.Services
 					await QueueMessageAsync(device, msg);
 				}
 			}
+			logger.Debug($"GetFileLastVersion sent");
 		}
 
 		protected async Task SendHoldMessagesAsync(bool hold)

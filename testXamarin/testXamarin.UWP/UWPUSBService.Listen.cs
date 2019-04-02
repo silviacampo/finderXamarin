@@ -64,6 +64,7 @@ namespace testXamarin.UWP
 									case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
 										string unitid = values.First(v => v.Item1 == "UnitId").Item2;
 										var hwid = int.Parse(unitid);
+										logger.Debug($"Receive base connection info for {hwid}");
 										var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
 										if (b2 != null)
 										{
