@@ -14,6 +14,7 @@ namespace testXamarin.BLEModels
 		public bool IsGPSConnected { get; set; }
 		public int Battery { get; set; }
 		public int Radio { get; set; }
+		public int BaseRadio { get; set; }
 
 		public DateTime LastMessage { get; set; }
 
