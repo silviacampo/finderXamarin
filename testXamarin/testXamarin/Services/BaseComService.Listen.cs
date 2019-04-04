@@ -5,6 +5,7 @@ using Xamarin.Forms;
 using System.Linq;
 using System.Threading.Tasks;
 using System.IO;
+using testXamarin.BLEModels;
 
 namespace testXamarin.Services
 {
@@ -146,7 +147,8 @@ namespace testXamarin.Services
                                     //1= charging , 2=no battery
                                 ba2.IsCharging = chargingStatus % 2 == 1;
                                 ba2.HasBattery = (chargingStatus % 4)/2 == 1;
-                                ba2.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+								List<RadioStrength> strengths = collars.SelectMany(c => c.RadioStrengths).Where(s=>s.BaseNumber == ba2.BaseNumber).ToList();
+								ba2.Radio = strengths.Sum(s => s.BaseRadio) / strengths.Count();  // int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
                                 ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
                                 BaseStatus bas = new BaseStatus
                                 {
@@ -191,12 +193,24 @@ namespace testXamarin.Services
 							case (byte)BLEModels.Packet.PacketType.CollarStatus:
 								string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
 								var collarnumber = byte.Parse(collarn);
+								var basenumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber;
 								var co = collars.Find(c => c.CollarNumber == collarnumber);
 								co.IsConnected = true;
 								//TODO: which one locks or seconds
 								co.IsGPSConnected = byte.Parse(values.First(v => v.Item1 == "GpsLocks").Item2) != 0;
-								co.Radio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2);
-								co.BaseRadio = int.Parse(values.First(v => v.Item1 == "LoraBasePower").Item2);
+
+								var radioStrength = co.RadioStrengths.FirstOrDefault(r => r.BaseNumber == basenumber);
+								if (radioStrength == null)
+								{
+									co.RadioStrengths.Add(new RadioStrength() { BaseNumber = basenumber, BaseRadio = int.Parse(values.First(v => v.Item1 == "LoraBasePower").Item2), CollarRadio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2) });
+								}
+								else {
+									radioStrength.CollarRadio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2);
+									radioStrength.BaseRadio = int.Parse(values.First(v => v.Item1 == "LoraBasePower").Item2);
+								}
+
+								co.Radio = co.RadioStrengths.Sum(r=>r.BaseRadio)/co.RadioStrengths.Count();
+
 								co.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
 								CollarStatus cs = new CollarStatus
 								{

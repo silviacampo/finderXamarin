@@ -5,7 +5,7 @@ using System.Text;
 
 namespace testXamarin.BLEModels
 {
-    public class Collar
+	public class Collar
 	{
 		public byte CollarNumber { get; set; }
 		public uint HWId { get; set; }
@@ -14,7 +14,8 @@ namespace testXamarin.BLEModels
 		public bool IsGPSConnected { get; set; }
 		public int Battery { get; set; }
 		public int Radio { get; set; }
-		public int BaseRadio { get; set; }
+
+		public List<RadioStrength> RadioStrengths { get; set; }
 
 		public DateTime LastMessage { get; set; }
 
@@ -42,5 +43,13 @@ namespace testXamarin.BLEModels
 				return 0;
 			}
 		}
+	}
+
+	public class RadioStrength
+	{
+		public byte BaseNumber { get; set; }
+		public int CollarRadio { get; set; }
+		public int BaseRadio { get; set; }
+
 	}
 }
