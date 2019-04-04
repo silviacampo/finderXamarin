@@ -142,8 +142,10 @@ namespace testXamarin.Services
                                 var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
                                 //TODO
                                 ba2.IsPlugged = int.Parse(values.First(v => v.Item1 == "UsbVoltage").Item2) != 0;
-                                ba2.IsCharging = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
-                                ba2.HasBattery = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2) != 0;
+                                byte chargingStatus = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2);
+                                    //1= charging , 2=no battery
+                                ba2.IsCharging = chargingStatus == 1;
+                                ba2.HasBattery = chargingStatus == 2;
                                 ba2.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
                                 ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
                                 BaseStatus bas = new BaseStatus
@@ -192,7 +194,8 @@ namespace testXamarin.Services
 								var co = collars.Find(c => c.CollarNumber == collarnumber);
 								//TODO: which one locks or seconds
 								co.IsGPSConnected = byte.Parse(values.First(v => v.Item1 == "GpsLocks").Item2) != 0;
-								co.Radio = int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+								co.Radio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2);
+                                //TODO Add "LoraBasePower"
 								co.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
 								CollarStatus cs = new CollarStatus
 								{

@@ -11,8 +11,8 @@ namespace testXamarin.BLEModels.Packet
 		public ulong Hash;
 		public uint UnitId;
 		public byte CollarNumber;       //"0" is base, "255" means all
-		public byte reserved1;
-		public byte reserved2;
+		public byte Remove;             //"0" is add, "1" is remove
+		public byte Backup;             //"0" Base is master, "1" Base is backup
 		public byte reserved3;
 	}
 }

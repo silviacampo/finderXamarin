@@ -345,7 +345,6 @@ namespace testXamarin.BLEModels.Packet
 		Loopback = 13,
         UnitName = 14,
         FileVersion = 15,
-		HoldMessages = 16,
 		LastCommand,      //This should always be the last command. Do not use. Only for validation
 	}
 }

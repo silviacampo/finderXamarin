@@ -22,7 +22,7 @@ namespace testXamarin.BLEModels.Packet
 			return bytes;
 		}
 
-		public static byte[] BuildMode(byte CollarNumber, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
+		public static byte[] BuildMode(byte CollarNumber, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte NewFrequency, byte NoInternet)
 		{
 			object data = new SwitchModeStruct
 			{
@@ -32,9 +32,9 @@ namespace testXamarin.BLEModels.Packet
 				NewBandwidth = NewBandwidth,
 				NewSpreadFactor = NewSpreadFactor,
 				BaseTimeout = BaseTimeout,
-				reserved1 = reserved1,
-				reserver2 = reserver2
-			};
+				NewFrequency = NewFrequency,
+				NoInternet = NoInternet
+            };
 			byte[] bytes = BuildPacket(PacketType.SwitchMode, data);
 			return bytes;
 		}

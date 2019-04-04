@@ -43,10 +43,10 @@ namespace testXamarin.Services
 			}
 		}
 
-		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
+		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte NewFrequency, byte NoInternet)
 		{
             logger.Debug($"Sending mode");
-			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, NewFrequency, NoInternet);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
 				Bytes = bytes,
@@ -147,17 +147,19 @@ namespace testXamarin.Services
 
 		protected async Task SendHoldMessagesAsync(bool hold)
 		{
-			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+            byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(0, 0, 0, 0, 0, 0, 0, hold ? (byte)1 : (byte)0);
+
+            var msg = new BLEModels.Packet.MessageToBase()
+            {
+                Bytes = bytes,
+                Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
+                CollarNumber = 0,
+                ExtendedData = 0,
+                Index = 0
+            };
+            foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
 			{
-				var msg = new BLEModels.Packet.MessageToBase()
-				{
-					Bytes = hold? new byte[1] { 1} : new byte[1] { 0 },
-					Command = (byte)BLEModels.Packet.PacketType.HoldMessages,
-					CollarNumber = 0,
-					ExtendedData = 0,
-					Index = 0
-				};
-				await QueueMessageAsync(dev, msg);
+                await QueueMessageAsync(dev, msg);
 			}
 		}
 

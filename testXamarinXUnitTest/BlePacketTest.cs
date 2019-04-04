@@ -74,8 +74,9 @@ namespace testXamarinXUnitTest
 			{
 				Data = new testXamarin.BLEModels.Packet.CollarStatusStruct
 				{
-					CollarNumber = 1, BatVoltage = 50, FailedGpsLocks = 0, FailedLoraPackets = 1, Flags = 7, GpsLocks = 2 , GpsSeconds = 3, LoraPackets= 4, LoraRxPower=40, LoraSeconds= 5, reserved3 = 6
-				}
+					CollarNumber = 1, BatVoltage = 50, FailedGpsLocks = 0, FailedLoraPackets = 1, Flags = 7, GpsLocks = 2 , GpsSeconds = 3, LoraPackets= 4, LoraCollarPower=40, LoraSeconds= 5, reserved3 = 6,
+                    LoraBasePower = 50,
+                }
 			};
 			byte[] bytes = p.Serialize();
 			Assert.NotNull(bytes);

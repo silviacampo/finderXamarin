@@ -11,7 +11,7 @@ namespace testXamarin.BLEModels.Packet
 		public byte NewBandwidth;
 		public byte NewSpreadFactor;
 		public byte BaseTimeout;     //in 10s of seconds, base will rollback if not all the collars have communicated back
-		public byte reserved1;         //Optional
-		public byte reserver2;
+		public byte NewFrequency;         //Optional
+		public byte NoInternet;         //0=Internet connected, 1=No Internet
 	}
 }
