@@ -89,6 +89,7 @@
     <Compile Include="AndroidNotificationService.cs" />
     <Compile Include="BackgroundReceiver.cs" />
     <Compile Include="Constants.cs" />
+    <Compile Include="Localize.cs" />
     <Compile Include="MainActivity.cs" />
     <Compile Include="NLogLogger.cs" />
     <Compile Include="NLogManager.cs" />
