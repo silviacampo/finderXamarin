@@ -61,6 +61,42 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This app is written in C# and native APIs using the.
+        /// </summary>
+        public static string AboutLine1 {
+            get {
+                return ResourceManager.GetString("AboutLine1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back.
+        /// </summary>
+        public static string BrowserBackButton {
+            get {
+                return ResourceManager.GetString("BrowserBackButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Forward.
+        /// </summary>
+        public static string BrowserForwardButton {
+            get {
+                return ResourceManager.GetString("BrowserForwardButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I&apos;m away.
+        /// </summary>
+        public static string ImAwayLabel {
+            get {
+                return ResourceManager.GetString("ImAwayLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fix your missing subscription.
         /// </summary>
         public static string MissingSubscriptionButton {
@@ -79,11 +115,47 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Password.
+        /// </summary>
+        public static string PasswordLabel {
+            get {
+                return ResourceManager.GetString("PasswordLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string SaveButton {
+            get {
+                return ResourceManager.GetString("SaveButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to this is a test.
         /// </summary>
         public static string test {
             get {
                 return ResourceManager.GetString("test", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total Silence (no vibration).
+        /// </summary>
+        public static string TotalSilenceLabel {
+            get {
+                return ResourceManager.GetString("TotalSilenceLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Username.
+        /// </summary>
+        public static string UsernameLabel {
+            get {
+                return ResourceManager.GetString("UsernameLabel", resourceCulture);
             }
         }
     }

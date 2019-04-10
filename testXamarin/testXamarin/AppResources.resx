@@ -117,13 +117,37 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="AboutLine1" xml:space="preserve">
+    <value>This app is written in C# and native APIs using the</value>
+  </data>
+  <data name="BrowserBackButton" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="BrowserForwardButton" xml:space="preserve">
+    <value>Forward</value>
+  </data>
+  <data name="ImAwayLabel" xml:space="preserve">
+    <value>I'm away</value>
+  </data>
   <data name="MissingSubscriptionButton" xml:space="preserve">
     <value>Fix your missing subscription</value>
   </data>
   <data name="MissingSubscriptionLabel" xml:space="preserve">
     <value>Missing Subscriptions! Please contact us...</value>
   </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="SaveButton" xml:space="preserve">
+    <value>Save</value>
+  </data>
   <data name="test" xml:space="preserve">
     <value>this is a test</value>
+  </data>
+  <data name="TotalSilenceLabel" xml:space="preserve">
+    <value>Total Silence (no vibration)</value>
+  </data>
+  <data name="UsernameLabel" xml:space="preserve">
+    <value>Username</value>
   </data>
 </root>
