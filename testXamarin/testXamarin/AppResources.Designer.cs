@@ -61,6 +61,24 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fix your missing subscription.
+        /// </summary>
+        public static string MissingSubscriptionButton {
+            get {
+                return ResourceManager.GetString("MissingSubscriptionButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing Subscriptions! Please contact us....
+        /// </summary>
+        public static string MissingSubscriptionLabel {
+            get {
+                return ResourceManager.GetString("MissingSubscriptionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to this is a test.
         /// </summary>
         public static string test {
