@@ -19,7 +19,7 @@ namespace testXamarin
 			AppResources.Culture = new CultureInfo("fr");
 			DependencyService.Get<ILocalize>().SetLocale(new CultureInfo("fr"));
 			var test = AppResources.test;
-
+			//https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?tabs=windows#localizing-platform-specific-elements
 			if (Device.RuntimePlatform == Device.iOS || Device.RuntimePlatform == Device.Android)
 			{
 				var ci = DependencyService.Get<ILocalize>().GetCurrentCultureInfo();
