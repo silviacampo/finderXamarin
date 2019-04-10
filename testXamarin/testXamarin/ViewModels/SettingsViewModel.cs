@@ -24,7 +24,7 @@ namespace testXamarin.ViewModels
 			_bleService = bleService;
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
-			oldUsername = User.Username;
+			oldUsername = User?.Username;
 		}
 		public bool Submit()
 		{
