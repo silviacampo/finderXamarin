@@ -97,6 +97,15 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        public static string LanguageLabel {
+            get {
+                return ResourceManager.GetString("LanguageLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fix your missing subscription.
         /// </summary>
         public static string MissingSubscriptionButton {

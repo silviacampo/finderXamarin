@@ -15,9 +15,9 @@ namespace testXamarin.WPF
 		{
 		}
 
-		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false)
+		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false, string language = "")
 		{
-			string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence });
+			string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence, Language = language });
 			StoreAppSettings(PreferencesService.Items.user.ToString(), serialisedUser);
 		}
 

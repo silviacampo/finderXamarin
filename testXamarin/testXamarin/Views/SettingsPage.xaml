@@ -17,6 +17,16 @@
 			<Switch x:Name="TotalSilence" HorizontalOptions="Start" IsToggled="{Binding User.TotalSilence}"></Switch>
 				<Label Text="{i18n:Translate ImAwayLabel}" FontSize="Medium" />
 			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
+				<Label Text="{i18n:Translate LanguageLabel}" FontSize="Medium" />
+				<Picker x:Name="Language" Title="{Binding User.Language}" SelectedItem="{Binding User.Language}" VerticalOptions="CenterAndExpand">
+					<Picker.ItemsSource>
+						<x:Array Type="{x:Type x:String}">
+							<x:String>English</x:String>
+							<x:String>Spanish</x:String>
+							<x:String>French</x:String>
+						</x:Array>
+					</Picker.ItemsSource>
+				</Picker>			
 				<Button Margin="0,40,0,40" Text="{i18n:Translate SaveButton}" Clicked="Save_Clicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 		</StackLayout>
 		</ScrollView>

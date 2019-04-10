@@ -129,6 +129,9 @@
   <data name="ImAwayLabel" xml:space="preserve">
     <value>I'm away</value>
   </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Language</value>
+  </data>
   <data name="MissingSubscriptionButton" xml:space="preserve">
     <value>Fix your missing subscription</value>
   </data>

@@ -46,7 +46,7 @@ namespace testXamarin.Services
 					}
 					else
 					{
-						loginDataStore.StoreCreadentials(username, password, u.Away, u.TotalSilence);
+						loginDataStore.StoreCreadentials(username, password, u.Away, u.TotalSilence, u.Language);
 					}
 					
 				}
@@ -54,14 +54,14 @@ namespace testXamarin.Services
 			}).Result;
 		}
 
-		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false)
+		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false, string language = "")
 		{
 			return Task.Run(async () =>
 			{
 				await Logout();
 				var result = await Login(username, password);
 				if (result)
-					loginDataStore.StoreCreadentials(username, password, away, totalSilence);
+					loginDataStore.StoreCreadentials(username, password, away, totalSilence, language);
 				return result;
 			}).Result;
 		}

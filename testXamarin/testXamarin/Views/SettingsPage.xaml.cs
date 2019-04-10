@@ -52,6 +52,11 @@ namespace testXamarin.Views
 
 			TotalSilence.Toggled += (object sender, ToggledEventArgs e) =>
 			{
+				Language.Focus();
+			};
+
+			Language.SelectedIndexChanged += (object sender, EventArgs e) =>
+			{
 				//vm.SubmitCommand.Execute(null);
 			};
 		}

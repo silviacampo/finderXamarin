@@ -62,5 +62,16 @@ namespace testXamarin.Models
 				PropertyChanged(this, new PropertyChangedEventArgs("MissingSubscription"));
 			}
 		}
+
+		private string language;
+		public string Language
+		{
+			get { return language; }
+			set
+			{
+				language = value;
+				PropertyChanged(this, new PropertyChangedEventArgs("Language"));
+			}
+		}
 	}
 }

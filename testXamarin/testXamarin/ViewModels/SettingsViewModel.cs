@@ -28,7 +28,7 @@ namespace testXamarin.ViewModels
 		}
 		public bool Submit()
 		{
-			if (_loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence))
+			if (_loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence , User.Language))
 			{
 				if (oldUsername != User.Username) {
 					_webSocket.ResetDeviceInfo(User.Username);
