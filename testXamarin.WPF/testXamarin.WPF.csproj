@@ -139,6 +139,7 @@
       <SubType>Designer</SubType>
     </ApplicationDefinition>
     <Compile Include="ConnectedUSBDevice.cs" />
+    <Compile Include="Localize.cs" />
     <Compile Include="ServiceInstaller.cs" />
     <Compile Include="WPFNotificationService.cs" />
     <Compile Include="WPFUSBService.Listen.cs" />
