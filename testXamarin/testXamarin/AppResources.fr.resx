@@ -127,7 +127,7 @@
     <value>Suivant</value>
   </data>
   <data name="ImAwayLabel" xml:space="preserve">
-    <value>I'm away</value>
+    <value>Je suis loin</value>
   </data>
   <data name="LanguageLabel" xml:space="preserve">
     <value>Langage</value>
@@ -139,18 +139,27 @@
     <value>Subscriptions manquantes! SVP Contactez nous...</value>
   </data>
   <data name="PasswordLabel" xml:space="preserve">
-    <value>Password</value>
+    <value>Mot de passe</value>
   </data>
   <data name="SaveButton" xml:space="preserve">
-    <value>Save</value>
+    <value>Sauvegarder</value>
   </data>
   <data name="test" xml:space="preserve">
     <value>Alo</value>
   </data>
   <data name="TotalSilenceLabel" xml:space="preserve">
-    <value>Total Silence (no vibration)</value>
+    <value>Silence total (pas de vibration)</value>
   </data>
   <data name="UsernameLabel" xml:space="preserve">
-    <value>Username</value>
+    <value>Nom d'ulilisateur</value>
+  </data>
+  <data name="EnglishOpt" xml:space="preserve">
+    <value>Anglais</value>
+  </data>
+  <data name="FrenchOpt" xml:space="preserve">
+    <value>Francais</value>
+  </data>
+  <data name="SpanishOpt" xml:space="preserve">
+    <value>Espagnol</value>
   </data>
 </root>

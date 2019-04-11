@@ -30,7 +30,7 @@ namespace testXamarin.ViewModels
 			_bleService = bleService;
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
-			Languages = new List<Language> { new Language { Name = "en", DisplayName = "EnglishOpt" }, new Language { Name = "fr", DisplayName = "FrenchOpt" }, new Language { Name = "es", DisplayName = "SpanishOpt" } };
+			Languages = new List<Language> { new Language { Name = "en", DisplayName = AppResources.EnglishOpt }, new Language { Name = "fr", DisplayName = AppResources.FrenchOpt }, new Language { Name = "es", DisplayName = AppResources.SpanishOpt } };
 
 			oldUsername = User?.Username;
 		}

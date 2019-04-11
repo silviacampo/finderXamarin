@@ -88,6 +88,24 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to English.
+        /// </summary>
+        public static string EnglishOpt {
+            get {
+                return ResourceManager.GetString("EnglishOpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to French.
+        /// </summary>
+        public static string FrenchOpt {
+            get {
+                return ResourceManager.GetString("FrenchOpt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to I&apos;m away.
         /// </summary>
         public static string ImAwayLabel {
@@ -138,6 +156,15 @@ namespace testXamarin {
         public static string SaveButton {
             get {
                 return ResourceManager.GetString("SaveButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spanish.
+        /// </summary>
+        public static string SpanishOpt {
+            get {
+                return ResourceManager.GetString("SpanishOpt", resourceCulture);
             }
         }
         

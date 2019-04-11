@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Globalization;
+using System.Threading;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using Xamarin.Essentials;
@@ -23,6 +25,17 @@ namespace testXamarin.Services
 			if (u != null) {
 				username = u.Username;
 				password = u.Password;
+
+				AppResources.Culture = new CultureInfo(u.Language.Name);
+				if (Device.RuntimePlatform == Device.Android || Device.RuntimePlatform == Device.iOS)
+				{
+					DependencyService.Get<ILocalize>().SetLocale(new CultureInfo(u.Language.Name));
+				}
+				else
+				{
+					Thread.CurrentThread.CurrentCulture = new CultureInfo(u.Language.Name);
+					Thread.CurrentThread.CurrentUICulture = new CultureInfo(u.Language.Name);
+				}
 			}
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {

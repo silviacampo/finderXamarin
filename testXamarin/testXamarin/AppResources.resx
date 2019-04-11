@@ -153,4 +153,13 @@
   <data name="UsernameLabel" xml:space="preserve">
     <value>Username</value>
   </data>
+  <data name="EnglishOpt" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="FrenchOpt" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="SpanishOpt" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
 </root>
