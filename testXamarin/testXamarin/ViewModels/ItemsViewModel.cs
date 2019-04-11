@@ -45,7 +45,7 @@ namespace testXamarin.ViewModels
 
         public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {
-            Title = "Finder";
+            Title = AppResources.AppTitle;
 			
             Bases = new ObservableCollection<Base>();
             Collars = new ObservableCollection<Collar>();

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Threading;
 using System.Windows.Input;
 using testXamarin.Models;
 using testXamarin.Services;
@@ -24,6 +23,10 @@ namespace testXamarin.ViewModels
 		IBLEService _bleService;
 		IWebSocketService _webSocket;
 
+		const string EnCulture = "en";
+		const string FrCulture = "fr";
+		const string EsCulture = "es";
+
 		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ILoginDataStore _loginDataStore)
 		{
 			Title = AppResources.SettingsTitle;
@@ -33,7 +36,7 @@ namespace testXamarin.ViewModels
 			_bleService = bleService;
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
-			Languages = new List<Language> { new Language { Name = "en", DisplayName = AppResources.EnglishOpt }, new Language { Name = "fr", DisplayName = AppResources.FrenchOpt }, new Language { Name = "es", DisplayName = AppResources.SpanishOpt } };
+			Languages = new List<Language> { new Language { Name = EnCulture, DisplayName = AppResources.EnglishOpt }, new Language { Name = FrCulture, DisplayName = AppResources.FrenchOpt }, new Language { Name = EsCulture, DisplayName = AppResources.SpanishOpt } };
 			IsWPF = (Device.RuntimePlatform == Device.WPF);
 
 			oldUsername = User?.Username;
@@ -57,7 +60,7 @@ namespace testXamarin.ViewModels
 				AppResources.Culture = ci; // set the RESX for resource localization
 				localize.SetLocale(ci); // set the Thread for locale-aware methods
 
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.SettingsUpdatedMsg);
 				NavigateToMainPage();
 			}
 			else

@@ -168,4 +168,10 @@
   <data name="SettingsTitle" xml:space="preserve">
     <value>Parametres</value>
   </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Finder</value>
+  </data>
+  <data name="SettingsUpdatedMsg" xml:space="preserve">
+    <value>Parametres sauvegardés</value>
+  </data>
 </root>
