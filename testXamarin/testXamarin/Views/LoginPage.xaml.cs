@@ -12,8 +12,6 @@ namespace testXamarin.Views
 	[XamlCompilation(XamlCompilationOptions.Compile)]
 	public partial class LoginPage : ContentPage
 	{
-		//private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
-
 		public LoginPage ()
 		{
 			ILoginDataStore _loginDataStore = DIContainer.LoginDataStore;
@@ -23,7 +21,7 @@ namespace testXamarin.Views
 			ILoginService _loginService = DIContainer.LoginService;
 			var vm = new LoginViewModel(_loginService);
 			this.BindingContext = vm;
-			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Login, try again", "OK");
+			vm.DisplayInvalidLoginPrompt += () => DisplayAlert(AppResources.ErrorTitle, AppResources.InvalidLoginMsg, AppResources.OKButton);
 
 			InitializeComponent();
 
@@ -36,8 +34,6 @@ namespace testXamarin.Views
 			{
 				vm.SubmitCommand.Execute(null);
 			};
-
-			//logger.Debug("Debug Clicked");
 		}
 	}
 }

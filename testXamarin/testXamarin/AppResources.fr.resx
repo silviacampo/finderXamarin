@@ -174,8 +174,29 @@
   <data name="BLERestartMsg" xml:space="preserve">
     <value>BLE Restart</value>
   </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="InvalidLoginMsg" xml:space="preserve">
+    <value>Invalid Login, try again</value>
+  </data>
+  <data name="InvalidSettingsMsg" xml:space="preserve">
+    <value>Invalid Settings, try again</value>
+  </data>
+  <data name="LoginButton" xml:space="preserve">
+    <value>Login</value>
+  </data>
+  <data name="OKButton" xml:space="preserve">
+    <value>OK</value>
+  </data>
   <data name="SettingsUpdatedMsg" xml:space="preserve">
     <value>Parametres sauvegardés</value>
+  </data>
+  <data name="ToLabel" xml:space="preserve">
+    <value>to</value>
+  </data>
+  <data name="UnknownCollarLocationLabel" xml:space="preserve">
+    <value>Unknown collar location</value>
   </data>
   <data name="USBRestartMsg" xml:space="preserve">
     <value>USB Restart</value>

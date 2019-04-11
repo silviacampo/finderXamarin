@@ -19,7 +19,7 @@
                            Margin="20, 10, 0, 0"/>
 				</StackLayout>
 			</Frame>
-			<Button Command="{Binding SubmitCommand}" Text="Login" TextColor="White"  
+			<Button Command="{Binding SubmitCommand}" Text="{i18n:Translate LoginButton}" TextColor="White"  
                     FontAttributes="Bold" FontSize="Large" HorizontalOptions="FillAndExpand"  
                     BackgroundColor="{StaticResource PrimaryDark}" BorderColor="{StaticResource PrimaryDark}" />
 		</StackLayout>

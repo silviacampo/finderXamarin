@@ -85,7 +85,9 @@ namespace testXamarin
 				
 				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
-				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				
+				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
+
+				//todo: INotificationService
 
 				_container = builder.Build();
 			}

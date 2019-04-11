@@ -33,9 +33,7 @@ namespace testXamarin.Views
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {
-                   //this.BackgroundServiceLabel.Text = e;
 					DependencyService.Get<INotificationService>().ShowToast(e);
-
 				});
             });
 			BaseDataStore = DIContainer.BaseDataStore;

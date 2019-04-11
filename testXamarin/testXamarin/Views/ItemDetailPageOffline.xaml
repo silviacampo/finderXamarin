@@ -21,7 +21,7 @@
 			<Label Text="" x:Name="GPSLabel" Grid.Row="0" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<Image Source="circlered.png" VerticalOptions="Center" 
 			HorizontalOptions="Start"  Grid.Row="1" Grid.Column="0"  HeightRequest="40"  ></Image>
-			<Label Text="Unknown collar location" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
+			<Label Text="{i18n:Translate UnknownCollarLocationLabel}" x:Name="CollarGPSLabel" Grid.Row="1" Grid.Column="1"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<Label Text="" x:Name="DistanceLabel" Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2"  VerticalOptions="Center" HorizontalOptions="Start" />
 			<!--<Label Text="" x:Name="CompassLabel"   VerticalOptions="Center" HorizontalOptions="Center" />-->
 		</Grid>

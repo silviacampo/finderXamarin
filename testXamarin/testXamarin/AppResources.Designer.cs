@@ -124,6 +124,15 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error.
+        /// </summary>
+        public static string ErrorTitle {
+            get {
+                return ResourceManager.GetString("ErrorTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to French.
         /// </summary>
         public static string FrenchOpt {
@@ -142,11 +151,38 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid Login, try again.
+        /// </summary>
+        public static string InvalidLoginMsg {
+            get {
+                return ResourceManager.GetString("InvalidLoginMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invalid Settings, try again.
+        /// </summary>
+        public static string InvalidSettingsMsg {
+            get {
+                return ResourceManager.GetString("InvalidSettingsMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Language.
         /// </summary>
         public static string LanguageLabel {
             get {
                 return ResourceManager.GetString("LanguageLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Login.
+        /// </summary>
+        public static string LoginButton {
+            get {
+                return ResourceManager.GetString("LoginButton", resourceCulture);
             }
         }
         
@@ -165,6 +201,15 @@ namespace testXamarin {
         public static string MissingSubscriptionLabel {
             get {
                 return ResourceManager.GetString("MissingSubscriptionLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        public static string OKButton {
+            get {
+                return ResourceManager.GetString("OKButton", resourceCulture);
             }
         }
         
@@ -223,11 +268,29 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to to.
+        /// </summary>
+        public static string ToLabel {
+            get {
+                return ResourceManager.GetString("ToLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total Silence (no vibration).
         /// </summary>
         public static string TotalSilenceLabel {
             get {
                 return ResourceManager.GetString("TotalSilenceLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unknown collar location.
+        /// </summary>
+        public static string UnknownCollarLocationLabel {
+            get {
+                return ResourceManager.GetString("UnknownCollarLocationLabel", resourceCulture);
             }
         }
         
