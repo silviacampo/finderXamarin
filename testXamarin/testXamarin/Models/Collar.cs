@@ -56,7 +56,7 @@ namespace testXamarin.Models
 			get
 			{
 				if (connectedTo != null && connectedTo.Length > 0)
-					return AppResources.ToLabel + ConnectedTo;
+					return AppResources.ToLabel + " " + ConnectedTo;
 				else
 					return string.Empty;
 			}

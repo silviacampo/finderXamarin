@@ -29,7 +29,7 @@ namespace testXamarin.Views
 
 		public ItemsPage()
         {
-			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), (s, e) =>
             {
                 Device.BeginInvokeOnMainThread(() =>
                 {

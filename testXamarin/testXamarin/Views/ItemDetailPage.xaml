@@ -14,7 +14,7 @@
 				<Button Text="{i18n:Translate BrowserForwardButton}" HorizontalOptions="End" Clicked="ForwardClicked" />
 		</StackLayout>
 		<Label x:Name="LoadingLabel"
-        Text="Loading..."
+        Text="{i18n:Translate LoadingLabel}"
         HorizontalOptions="Center"
         IsVisible="false" />
 		<WebView x:Name="Browser" WidthRequest="1000" HeightRequest="1000" Navigating="OnNavigating" Navigated="OnNavigated"  />

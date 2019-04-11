@@ -183,6 +183,9 @@
   <data name="InvalidSettingsMsg" xml:space="preserve">
     <value>Invalid Settings, try again</value>
   </data>
+  <data name="LoadingLabel" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
   <data name="LoginButton" xml:space="preserve">
     <value>Login</value>
   </data>
