@@ -34,7 +34,7 @@ namespace testXamarin
 
 			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
 
-			if (loginService.IsValidated())
+			if (loginService.IsValidated(out User u))
 			{
 				MainPage = new NavigationPage(new ItemsPage());
 			}

@@ -1,14 +1,11 @@
-﻿using System;
-using System.Globalization;
-using System.Threading;
+﻿using System.Globalization;
 using System.Threading.Tasks;
 using testXamarin.Models;
-using Xamarin.Essentials;
 using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-    public class LoginService: ILoginService
+	public class LoginService: ILoginService
     {
 		static IWebSocketService webSocket;
 		ILoginDataStore loginDataStore;
@@ -17,8 +14,8 @@ namespace testXamarin.Services
 			loginDataStore = _loginDataStore;
 		}
 
-		public bool IsValidated() {
-			User u = loginDataStore.GetCredentials();
+		public bool IsValidated(out User u) {
+			u = loginDataStore.GetCredentials();
 			var username = string.Empty;
 			var password = string.Empty;
 

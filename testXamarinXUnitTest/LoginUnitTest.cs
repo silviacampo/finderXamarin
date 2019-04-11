@@ -136,7 +136,7 @@ namespace testXamarinXUnitTest
 
 			var loginService = new LoginService(webSocket, loginDataStore);
 
-			bool isValid = loginService.IsValidated();
+			bool isValid = loginService.IsValidated(out User u);
 
 			Assert.False(isValid);
 		}
@@ -149,7 +149,7 @@ namespace testXamarinXUnitTest
 
 			var loginService = new LoginService(webSocket, loginDataStore);
 
-			bool isValid = loginService.IsValidated();
+			bool isValid = loginService.IsValidated(out User u);
 
 			Assert.False(isValid);
 		}
@@ -163,7 +163,7 @@ namespace testXamarinXUnitTest
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
 			var loginService = new LoginService(webSocket, loginDataStore);
 
-			bool isValid = loginService.IsValidated();
+			bool isValid = loginService.IsValidated(out User u);
 
 			Assert.True(isValid);
 		}
@@ -177,7 +177,7 @@ namespace testXamarinXUnitTest
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
 			var loginService = new LoginService(webSocket, loginDataStore);
 
-			bool isValid = loginService.IsValidated();
+			bool isValid = loginService.IsValidated(out User u);
 
 			Assert.False(isValid);
 		}
@@ -191,7 +191,7 @@ namespace testXamarinXUnitTest
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
 			var loginService = new LoginService(webSocket, loginDataStore);
 
-			bool isValid = loginService.IsValidated();
+			bool isValid = loginService.IsValidated(out User u);
 
 			Assert.True(isValid);
 		}
