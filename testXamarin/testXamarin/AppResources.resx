@@ -162,6 +162,9 @@
   <data name="SpanishOpt" xml:space="preserve">
     <value>Spanish</value>
   </data>
+  <data name="AboutTitle" xml:space="preserve">
+    <value>About</value>
+  </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Settings</value>
   </data>

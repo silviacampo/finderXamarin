@@ -9,7 +9,7 @@ using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
 {
-	class SettingsViewModel
+	class SettingsViewModel : BaseViewModel
 	{
 		public Action DisplayInvalidLoginPrompt;
 		public Action NavigateToMainPage;
@@ -26,6 +26,8 @@ namespace testXamarin.ViewModels
 
 		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ILoginDataStore _loginDataStore)
 		{
+			Title = AppResources.SettingsTitle;
+
 			SubmitCommand = new Command(OnSubmit);
 			_loginService = loginService;
 			_bleService = bleService;

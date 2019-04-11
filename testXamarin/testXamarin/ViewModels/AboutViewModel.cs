@@ -9,7 +9,7 @@ namespace testXamarin.ViewModels
     {
         public AboutViewModel()
         {
-            Title = "About";
+            Title = AppResources.AboutTitle;
 
             OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.aboutusURL)));
         }

@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
              x:Class="testXamarin.Views.SettingsPage"  xmlns:i18n="clr-namespace:testXamarin;assembly=testXamarin"
-		     Title="{i18n:Translate SettingsTitle}">
+		     Title="{Binding Title}">
     <ContentPage.ToolbarItems>
 		<!--<ToolbarItem Icon="save.png" Clicked="Save_Clicked" />-->
     </ContentPage.ToolbarItems>
