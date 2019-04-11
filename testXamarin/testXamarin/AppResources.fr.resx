@@ -171,7 +171,16 @@
   <data name="AppTitle" xml:space="preserve">
     <value>Finder</value>
   </data>
+  <data name="BLERestartMsg" xml:space="preserve">
+    <value>BLE Restart</value>
+  </data>
   <data name="SettingsUpdatedMsg" xml:space="preserve">
     <value>Parametres sauvegardés</value>
+  </data>
+  <data name="USBRestartMsg" xml:space="preserve">
+    <value>USB Restart</value>
+  </data>
+  <data name="WebSocketRestartMsg" xml:space="preserve">
+    <value>WebSocket Restart</value>
   </data>
 </root>

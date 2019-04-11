@@ -88,6 +88,15 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to BLE Restart.
+        /// </summary>
+        public static string BLERestartMsg {
+            get {
+                return ResourceManager.GetString("BLERestartMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back.
         /// </summary>
         public static string BrowserBackButton {
@@ -223,11 +232,29 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to USB Restart.
+        /// </summary>
+        public static string USBRestartMsg {
+            get {
+                return ResourceManager.GetString("USBRestartMsg", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Username.
         /// </summary>
         public static string UsernameLabel {
             get {
                 return ResourceManager.GetString("UsernameLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to WebSocket Restart.
+        /// </summary>
+        public static string WebSocketRestartMsg {
+            get {
+                return ResourceManager.GetString("WebSocketRestartMsg", resourceCulture);
             }
         }
     }

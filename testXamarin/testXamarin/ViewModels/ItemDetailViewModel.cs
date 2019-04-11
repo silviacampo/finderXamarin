@@ -1,12 +1,10 @@
-﻿using System;
-
-using testXamarin.Models;
+﻿using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
 {
-    public class ItemDetailViewModel : BaseViewModel
+	public class ItemDetailViewModel : BaseViewModel
     {
         public Collar Item { get; set; }
 		public ILoginDataStore loginDataStore;

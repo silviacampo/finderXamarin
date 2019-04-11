@@ -1,21 +1,16 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
-
 using testXamarin.Models;
 using testXamarin.Services;
 using System.Collections.Generic;
 using System.Linq;
-using System.Collections.Specialized;
-using System.ComponentModel;
 using System.Windows.Input;
 
 namespace testXamarin.ViewModels
 {
-    public class ItemsViewModel : BaseViewModel
+	public class ItemsViewModel : BaseViewModel
 	{
         public ObservableCollection<Base> Bases { get; set; }
         public ObservableCollection<Collar> Collars { get; set; }
@@ -63,7 +58,7 @@ namespace testXamarin.ViewModels
 
             MissingSubscription = User?.MissingSubscription ?? false;
 
-			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.missingSubscriptionURL)));
+			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(GlobalService.missingSubscriptionURL)));
 
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 if (!User.Away)
@@ -237,7 +232,7 @@ namespace testXamarin.ViewModels
 		public void ResetWS()
         {
             _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence, User.Language);
-            MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");
+            MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.WebSocketRestartMsg);
         }
 
         public void ResetBLE()
@@ -247,12 +242,12 @@ namespace testXamarin.ViewModels
 				_bleService.Stop();
 				if (!User.Away)
 					_bleService.Start();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.BLERestartMsg);
 			}
 			else { //TODO: only for test WPF
 				_usbService.Stop();
 				_usbService.Start();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "USB Restart");
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.USBRestartMsg);
 			}
         }
 

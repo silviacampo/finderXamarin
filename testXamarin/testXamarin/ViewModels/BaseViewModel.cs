@@ -3,14 +3,9 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-using Xamarin.Forms;
-
-using testXamarin.Models;
-using testXamarin.Services;
-
 namespace testXamarin.ViewModels
 {
-    public class BaseViewModel : INotifyPropertyChanged
+	public class BaseViewModel : INotifyPropertyChanged
     {
 		bool isBusy = false;
         public bool IsBusy

@@ -1,18 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Text;
 using System.Windows.Input;
 using testXamarin.Views;
 using Xamarin.Forms;
-using Xamarin.Essentials;
 using testXamarin.Services;
-using System.Threading.Tasks;
-using testXamarin.Models;
 
 namespace testXamarin.ViewModels
 {
-    public class LoginViewModel : INotifyPropertyChanged
+	public class LoginViewModel : INotifyPropertyChanged
 	{
 		public Action DisplayInvalidLoginPrompt;
 		public event PropertyChangedEventHandler PropertyChanged = delegate { };
