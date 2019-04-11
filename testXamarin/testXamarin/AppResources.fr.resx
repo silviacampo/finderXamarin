@@ -162,4 +162,7 @@
   <data name="SpanishOpt" xml:space="preserve">
     <value>Espagnol</value>
   </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Parametres</value>
+  </data>
 </root>
