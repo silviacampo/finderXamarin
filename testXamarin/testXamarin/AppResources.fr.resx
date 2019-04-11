@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AboutLine1" xml:space="preserve">
-    <value>This app is written in C# and native APIs using the</value>
+    <value>Premier ligne sur l'application</value>
   </data>
   <data name="BrowserBackButton" xml:space="preserve">
     <value>Precedent</value>
@@ -172,39 +172,39 @@
     <value>Finder</value>
   </data>
   <data name="BLERestartMsg" xml:space="preserve">
-    <value>BLE Restart</value>
+    <value>BLE redemarré</value>
   </data>
   <data name="ErrorTitle" xml:space="preserve">
-    <value>Error</value>
+    <value>Erreur</value>
   </data>
   <data name="InvalidLoginMsg" xml:space="preserve">
-    <value>Invalid Login, try again</value>
+    <value>Identifiant invalide, réessayez de nouveau</value>
   </data>
   <data name="InvalidSettingsMsg" xml:space="preserve">
-    <value>Invalid Settings, try again</value>
+    <value>Identifiant invalide, réessayez de nouveau</value>
   </data>
   <data name="LoadingLabel" xml:space="preserve">
-    <value>Loading...</value>
+    <value>chargement en cours...</value>
   </data>
   <data name="LoginButton" xml:space="preserve">
-    <value>Login</value>
+    <value>S'authentifier</value>
   </data>
   <data name="OKButton" xml:space="preserve">
-    <value>OK</value>
+    <value>D'accord</value>
   </data>
   <data name="SettingsUpdatedMsg" xml:space="preserve">
     <value>Parametres sauvegardés</value>
   </data>
   <data name="ToLabel" xml:space="preserve">
-    <value>to</value>
+    <value>avec</value>
   </data>
   <data name="UnknownCollarLocationLabel" xml:space="preserve">
-    <value>Unknown collar location</value>
+    <value>Position du collar unconnue</value>
   </data>
   <data name="USBRestartMsg" xml:space="preserve">
-    <value>USB Restart</value>
+    <value>USB redemarré</value>
   </data>
   <data name="WebSocketRestartMsg" xml:space="preserve">
-    <value>WebSocket Restart</value>
+    <value>WebSocket redemarré</value>
   </data>
 </root>
