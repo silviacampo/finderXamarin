@@ -26,16 +26,10 @@ namespace testXamarin.Services
 				username = u.Username;
 				password = u.Password;
 
-				AppResources.Culture = new CultureInfo(u.Language.Name);
-				if (Device.RuntimePlatform == Device.Android || Device.RuntimePlatform == Device.iOS)
-				{
-					DependencyService.Get<ILocalize>().SetLocale(new CultureInfo(u.Language.Name));
-				}
-				else
-				{
-					Thread.CurrentThread.CurrentCulture = new CultureInfo(u.Language.Name);
-					Thread.CurrentThread.CurrentUICulture = new CultureInfo(u.Language.Name);
-				}
+				ILocalize localize = DIContainer.Localize;
+				CultureInfo ci = new CultureInfo(u.Language.Name);
+				AppResources.Culture = ci; // set the RESX for resource localization
+				localize.SetLocale(ci); // set the Thread for locale-aware methods
 			}
 
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {

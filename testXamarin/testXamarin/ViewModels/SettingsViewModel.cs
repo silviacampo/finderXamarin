@@ -50,16 +50,10 @@ namespace testXamarin.ViewModels
 						_bleService.Start();
 				}
 
-				AppResources.Culture = new CultureInfo(User.Language.Name);
-				if (Device.RuntimePlatform == Device.Android || Device.RuntimePlatform == Device.iOS)
-				{
-					DependencyService.Get<ILocalize>().SetLocale(new CultureInfo(User.Language.Name));
-				}
-				else
-				{
-					Thread.CurrentThread.CurrentCulture = new CultureInfo(User.Language.Name);
-					Thread.CurrentThread.CurrentUICulture = new CultureInfo(User.Language.Name);
-				}
+				ILocalize localize = DIContainer.Localize;
+				CultureInfo ci = new CultureInfo(User.Language.Name);
+				AppResources.Culture = ci; // set the RESX for resource localization
+				localize.SetLocale(ci); // set the Thread for locale-aware methods
 
 				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
 				NavigateToMainPage();
