@@ -8,6 +8,7 @@ using Xamarin.Forms;
 using Xamarin.Essentials;
 using testXamarin.Services;
 using System.Threading.Tasks;
+using testXamarin.Models;
 
 namespace testXamarin.ViewModels
 {

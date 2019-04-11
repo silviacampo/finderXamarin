@@ -59,7 +59,7 @@ namespace testXamarin.ViewModels
 			_vibrationService = vibrationService;
 			_usbService = usbService;
 
-            User = _loginDataStore.GetCredentials();
+			User = _loginDataStore.GetCredentials();
 
             MissingSubscription = User?.MissingSubscription ?? false;
 
@@ -186,8 +186,7 @@ namespace testXamarin.ViewModels
                     found.HasBattery = bc.HasBattery;
                     found.Radio = bc.Radio;
 
-					User cred = _loginDataStore.GetCredentials();
-					if (cred == null || !cred.TotalSilence)
+					if (User == null || !User.TotalSilence)
 					{
 						_vibrationService.Vibrate();
 					}
@@ -206,8 +205,7 @@ namespace testXamarin.ViewModels
 					found.Battery = bc.Battery;
 					found.Radio = bc.Radio;
 
-					User cred = _loginDataStore.GetCredentials();
-					if (cred == null || !cred.TotalSilence)
+					if (User == null || !User.TotalSilence)
 					{
 						_vibrationService.Vibrate();
 					}
@@ -221,8 +219,7 @@ namespace testXamarin.ViewModels
 					found.IsLost = config.Type == ConfigModeTypes.Emergency;
                     if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !GlobalService.EssentialsVibrationUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                     {
-                        User cred = _loginDataStore.GetCredentials();
-                        if (cred == null || !cred.TotalSilence)
+                        if (User == null || !User.TotalSilence)
                         {
                             _vibrationService.VibrateLong();
                         }

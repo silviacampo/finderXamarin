@@ -14,8 +14,8 @@ namespace testXamarin.Services
 			loginDataStore = _loginDataStore;
 		}
 
-		public bool IsValidated(out User u) {
-			u = loginDataStore.GetCredentials();
+		public bool IsValidated() {
+			User u = loginDataStore.GetCredentials();
 			var username = string.Empty;
 			var password = string.Empty;
 
