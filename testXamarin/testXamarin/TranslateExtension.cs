@@ -2,7 +2,8 @@
 	using System.Globalization;
 	using System.Reflection;
 	using System.Resources;
-	using testXamarin.Services;
+using System.Threading;
+using testXamarin.Services;
 	using Xamarin.Forms;
 	using Xamarin.Forms.Xaml;
 
@@ -22,10 +23,13 @@
 
 			public TranslateExtension()
 			{
-				if (Device.RuntimePlatform == Device.iOS || Device.RuntimePlatform == Device.Android)
-				{
-					ci = DependencyService.Get<ILocalize>().GetCurrentCultureInfo();
-				}
+            if (Device.RuntimePlatform == Device.iOS || Device.RuntimePlatform == Device.Android || Device.RuntimePlatform == Device.WPF)
+            {
+                ci = DependencyService.Get<ILocalize>().GetCurrentCultureInfo();
+            }
+            else if (Device.RuntimePlatform == Device.UWP) {
+                ci = Thread.CurrentThread.CurrentCulture;
+            }
 			}
 
 			public object ProvideValue(IServiceProvider serviceProvider)
@@ -37,9 +41,7 @@
 				if (translation == null)
 				{
 #if DEBUG
-					throw new ArgumentException(
-						string.Format("Key '{0}' was not found in resources '{1}' for culture '{2}'.", Text, ResourceId, ci.Name),
-						"Text");
+					throw new ArgumentException(string.Format("Key '{0}' was not found in resources '{1}' for culture '{2}'.", Text, ResourceId, ci.Name),"Text");
 #else
                 translation = Text; // HACK: returns the key, which GETS DISPLAYED TO THE USER
 #endif

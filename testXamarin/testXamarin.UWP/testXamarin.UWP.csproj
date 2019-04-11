@@ -214,7 +214,7 @@
       <Name>UWPRuntimeComponent</Name>
     </ProjectReference>
     <ProjectReference Include="..\testXamarin\testXamarin.csproj">
-      <Project>{7BB8A32F-1F07-47D1-A67A-2E9B0133B152}</Project>
+      <Project>{cf897e22-c131-4afb-b261-1cdebdea72a8}</Project>
       <Name>testXamarin</Name>
     </ProjectReference>
   </ItemGroup>
