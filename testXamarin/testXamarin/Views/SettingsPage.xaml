@@ -19,9 +19,9 @@
 			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
 				<Label Text="{i18n:Translate LanguageLabel}" FontSize="Medium" />
 				<Picker x:Name="Language" Title="{Binding User.Language.DisplayName}" ItemsSource="{Binding Languages}"
-        ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding User.Language}" VerticalOptions="CenterAndExpand">
-				</Picker>			
-				<Button Margin="0,40,0,40" Text="{i18n:Translate SaveButton}" Clicked="Save_Clicked" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+        ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding User.Language}" >
+				</Picker>
+				<Button Command="{Binding SubmitCommand}" Margin="0,40,0,40" Text="{i18n:Translate SaveButton}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 		</StackLayout>
 		</ScrollView>
 	</ContentPage.Content>
