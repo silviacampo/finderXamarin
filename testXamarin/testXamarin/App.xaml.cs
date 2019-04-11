@@ -16,17 +16,14 @@ namespace testXamarin
 			InitializeComponent();
 
 			DIContainer.Initialize();
-			AppResources.Culture = new CultureInfo("fr");
-			DependencyService.Get<ILocalize>().SetLocale(new CultureInfo("fr"));
-			var test = AppResources.test;
+
 			//https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?tabs=windows#localizing-platform-specific-elements
 			if (Device.RuntimePlatform == Device.iOS || Device.RuntimePlatform == Device.Android || Device.RuntimePlatform == Device.WPF)
 			{
 				var ci = DependencyService.Get<ILocalize>().GetCurrentCultureInfo();
 				AppResources.Culture = ci; // set the RESX for resource localization
 				DependencyService.Get<ILocalize>().SetLocale(ci); // set the Thread for locale-aware methods
-			}
-			test = AppResources.test;
+			}			
 			IWebSocketService webSocket = DIContainer.WSService;
 			webSocket.Start();
 

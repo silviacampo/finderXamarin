@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
@@ -39,6 +40,10 @@ namespace testXamarin.ViewModels
 					if (!User.Away)
 						_bleService.Start();
 				}
+
+				AppResources.Culture = new CultureInfo(User.Language == "English"? "en": (User.Language == "French"? "fr": "es"));
+				DependencyService.Get<ILocalize>().SetLocale(new CultureInfo((User.Language == "English" ? "en" : (User.Language == "French" ? "fr" : "es"))));
+
 				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
 				return true;
 			}
