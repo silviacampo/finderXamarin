@@ -17,6 +17,7 @@ namespace testXamarin.ViewModels
 
 		public User User { get; set; }
 		public List<Language> Languages { get; set; }
+		public bool IsWPF { get; set; }
 
 		readonly string oldUsername;
 		ILoginService _loginService;
@@ -31,6 +32,7 @@ namespace testXamarin.ViewModels
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
 			Languages = new List<Language> { new Language { Name = "en", DisplayName = AppResources.EnglishOpt }, new Language { Name = "fr", DisplayName = AppResources.FrenchOpt }, new Language { Name = "es", DisplayName = AppResources.SpanishOpt } };
+			IsWPF = (Device.RuntimePlatform == Device.WPF);
 
 			oldUsername = User?.Username;
 		}

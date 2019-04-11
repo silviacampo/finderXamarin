@@ -18,8 +18,9 @@
 				<Label Text="{i18n:Translate ImAwayLabel}" FontSize="Medium" />
 			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
 				<Label Text="{i18n:Translate LanguageLabel}" FontSize="Medium" />
+				<Label Text="{Binding User.Language.DisplayName}" FontSize="Small" IsVisible="{Binding IsWPF}" />
 				<Picker x:Name="Language" Title="{Binding User.Language.DisplayName}" ItemsSource="{Binding Languages}"
-        ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding User.Language}" >
+        ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding User.Language}"  >
 				</Picker>
 				<Button Command="{Binding SubmitCommand}" Margin="0,40,0,40" Text="{i18n:Translate SaveButton}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 		</StackLayout>

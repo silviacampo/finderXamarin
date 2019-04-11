@@ -38,6 +38,8 @@ namespace testXamarin
 
 		public static IGPSPointDataStore GPSPointDataStore { get { return _container.Resolve<IGPSPointDataStore>(); } }
 
+		public static ILocalize Localize { get { return _container.Resolve<ILocalize>(); } }
+
 		public static void Initialize()
 		{
 			if (_container == null)
@@ -72,6 +74,13 @@ namespace testXamarin
                 if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
+				}
+
+				if (GlobalService.CurrentCultureNotFromCurrentThreadPlatforms.Contains(Device.RuntimePlatform)) {
+					builder.RegisterInstance(DependencyService.Get<ILocalize>()).AsImplementedInterfaces().SingleInstance();
+				}
+				else {
+					builder.RegisterType<SharedLocalize>().As<ILocalize>().SingleInstance();
 				}
 				
 				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
