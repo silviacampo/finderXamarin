@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using testXamarin.Models;
 using testXamarin.Services;
 
 namespace testXamarinXUnitTest
@@ -19,7 +20,7 @@ namespace testXamarinXUnitTest
 			return username == "John" && password == "123456";
 		}
 
-		public bool ReValidate(string username, string password, bool away, bool totalSilence)
+		public bool ReValidate(string username, string password, bool away, bool totalSilence, Language language)
 		{
 			return username == "John" && password == "123456";
 		}

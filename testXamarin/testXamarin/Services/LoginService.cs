@@ -54,7 +54,7 @@ namespace testXamarin.Services
 			}).Result;
 		}
 
-		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false, string language = "")
+		public bool ReValidate(string username, string password, bool away = false, bool totalSilence = false, Language language = null)
 		{
 			return Task.Run(async () =>
 			{

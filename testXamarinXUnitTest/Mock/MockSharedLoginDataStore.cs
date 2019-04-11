@@ -24,7 +24,7 @@ namespace testXamarinXUnitTest
 			throw new System.NotImplementedException();
 		}
 
-		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false)
+		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false, Language language = null)
 		{
 			
 		}

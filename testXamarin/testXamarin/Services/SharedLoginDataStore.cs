@@ -14,7 +14,7 @@ namespace testXamarin.Services
         {
         }
 
-        public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false, string language = "")
+        public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false, Language language = null)
         {
 			string serialisedUser = JsonConvert.SerializeObject(new User { Username = username, Password = password, Away = away, TotalSilence = totalSilence, Language = language });
 			Preferences.Remove(PreferencesService.Items.user.ToString());

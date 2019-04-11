@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using testXamarin.Models;
 using testXamarin.Services;
@@ -12,6 +13,7 @@ namespace testXamarin.ViewModels
 		//public ICommand SubmitCommand { protected set; get; }
 
 		public User User { get; set; }
+		public List<Language> Languages { get; set; }
 
 		readonly string oldUsername;
 		ILoginService _loginService;
@@ -25,6 +27,8 @@ namespace testXamarin.ViewModels
 			_bleService = bleService;
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
+			Languages = new List<Language> { new Language { Name = "en", DisplayName = "EnglishOpt" }, new Language { Name = "fr", DisplayName = "FrenchOpt" }, new Language { Name = "es", DisplayName = "SpanishOpt" } };
+
 			oldUsername = User?.Username;
 		}
 		public bool Submit()
@@ -41,8 +45,8 @@ namespace testXamarin.ViewModels
 						_bleService.Start();
 				}
 
-				AppResources.Culture = new CultureInfo(User.Language == "English"? "en": (User.Language == "French"? "fr": "es"));
-				DependencyService.Get<ILocalize>().SetLocale(new CultureInfo((User.Language == "English" ? "en" : (User.Language == "French" ? "fr" : "es"))));
+				AppResources.Culture = new CultureInfo(User.Language.Name);
+				DependencyService.Get<ILocalize>().SetLocale(new CultureInfo(User.Language.Name));
 
 				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
 				return true;
