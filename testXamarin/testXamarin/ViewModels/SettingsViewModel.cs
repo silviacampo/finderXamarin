@@ -35,10 +35,10 @@ namespace testXamarin.ViewModels
 			_loginService = loginService;
 			_bleService = bleService;
 			_webSocket = webSocket;
-			User = _loginDataStore.GetCredentials();
+			
 			Languages = new List<Language> { new Language { Name = EnCulture, DisplayName = AppResources.EnglishOpt }, new Language { Name = FrCulture, DisplayName = AppResources.FrenchOpt }, new Language { Name = EsCulture, DisplayName = AppResources.SpanishOpt } };
 			IsWPF = (Device.RuntimePlatform == Device.WPF);
-
+			User = _loginDataStore.GetCredentials();
 			oldUsername = User?.Username;
 		}
 		public void OnSubmit()
