@@ -24,7 +24,14 @@ namespace testXamarin.Services
 				password = u.Password;
 
 				ILocalize localize = DIContainer.Localize;
-				CultureInfo ci = new CultureInfo(u.Language.Name);
+                CultureInfo ci;
+                if (u.Language != null) {
+                    ci = new CultureInfo(u.Language.Name);
+                }
+                else {
+                    ci = localize.GetCurrentCultureInfo();
+                }
+				
 				AppResources.Culture = ci; // set the RESX for resource localization
 				localize.SetLocale(ci); // set the Thread for locale-aware methods
 			}
