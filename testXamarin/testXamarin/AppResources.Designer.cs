@@ -79,7 +79,7 @@ namespace testXamarin {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Finder.
+        ///   Looks up a localized string similar to Trentren.
         /// </summary>
         public static string AppTitle {
             get {

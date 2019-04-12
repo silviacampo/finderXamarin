@@ -8,7 +8,9 @@ namespace testXamarin.WPF
     {
 		public MainWindow()
         {
-            InitializeComponent();
+			//https://docs.microsoft.com/en-us/windows/uwp/app-resources/localize-strings-ui-manifest
+
+			InitializeComponent();
             Forms.Init();
             LoadApplication(new testXamarin.App());
 
