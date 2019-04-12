@@ -31,7 +31,7 @@ namespace testXamarin.WPF
 				{
 					settings[key].Value = value;
 				}
-				configFile.Save(ConfigurationSaveMode.Modified);
+				configFile.Save(ConfigurationSaveMode.Full, true);
 				ConfigurationManager.RefreshSection(configFile.AppSettings.SectionInformation.Name);
 			}
 			catch (ConfigurationErrorsException)
