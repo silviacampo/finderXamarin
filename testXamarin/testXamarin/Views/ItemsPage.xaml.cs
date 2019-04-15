@@ -26,23 +26,27 @@ namespace testXamarin.Views
 		ICompassService CompassService;
 		IDownloadFileService downloadFileService;
 		IVibrationService vibrationService;
+		INotificationService notificationService;
 
 		public ItemsPage()
         {
-			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), (s, e) =>
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-					DependencyService.Get<INotificationService>().ShowToast(e);
-				});
-            });
+
 			BaseDataStore = DIContainer.BaseDataStore;
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
 			DeviceInfoDataStore = DIContainer.DeviceInfoDataStore;
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
-			
+			notificationService = DIContainer.NotificationService;
+
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), (s, e) =>
+			{
+				Device.BeginInvokeOnMainThread(() =>
+				{
+					notificationService.ShowToast(e);
+				});
+			});
+
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
