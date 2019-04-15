@@ -1,15 +1,16 @@
-﻿using testXamarin.Services;
+﻿using testXamarin.BLEModels.Packet;
+using testXamarin.Services;
 
 namespace testXamarinXUnitTest
 {
-	internal class MockDownloadFileService : IDownloadFileService
+	public class MockDownloadFileService : IDownloadFileService
 	{
-		public string BuildFileDownloadFilename(string filename, string extension, byte versionMajor, byte versionMinor, byte versionBuild, byte versionRevision)
+		public string BuildFileName(FileDescriptorType FileType, byte VersionMayor, byte VersionMinor, byte VersionBuild, byte VersionRevision)
 		{
 			throw new System.NotImplementedException();
 		}
 
-		public string BuildFileDownloadPath(string type, string filename)
+		public string BuildFilePath(string type, string filename)
 		{
 			throw new System.NotImplementedException();
 		}

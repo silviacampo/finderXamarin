@@ -205,34 +205,8 @@ namespace testXamarin.Services
 								byte VersionMinor = byte.Parse(values.First(v => v.Key == "VersionMinor").Value);
 								byte VersionBuild = byte.Parse(values.First(v => v.Key == "VersionBuild").Value);
 								byte VersionRevision = byte.Parse(values.First(v => v.Key == "VersionRevision").Value);
-								string fullfilename = string.Empty;
-								switch (FileType)
-								{
-									case BLEModels.Packet.FileDescriptorType.GpsEphemeris:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.GPSFilename, GlobalService.GPSExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.BaseBleUpdate:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseBLEUpdateFilename, GlobalService.BaseBLEUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.BaseLoraUpdate:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseLoraUpdateFilename, GlobalService.BaseLoraUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.BaseConfig:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.BaseConfigFilename, GlobalService.BaseConfigExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.CollarConfig:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarConfigFilename, GlobalService.CollarConfigExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.CollarLoraUpdate:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarLoraUpdateFilename, GlobalService.CollarLoraUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									case BLEModels.Packet.FileDescriptorType.GpsUpdate:
-										fullfilename = _downloadFileService.BuildFileDownloadFilename(GlobalService.CollarGPSUpdateFilename, GlobalService.CollarGPSUpdateExtension, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
-										break;
-									default:
-										break;
-								}
-								string path = _downloadFileService.BuildFileDownloadPath(FileType.ToString(), fullfilename);
+								string fullfilename = _downloadFileService.BuildFileName(FileType, VersionMayor, VersionMinor, VersionBuild, VersionRevision);
+								string path = _downloadFileService.BuildFilePath(FileType.ToString(), fullfilename);
 
 								FileInfo f = new FileInfo(path);
 								if (Directory.Exists(f.DirectoryName))
