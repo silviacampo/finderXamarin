@@ -40,6 +40,10 @@ namespace testXamarin
 
 		public static ILocalize Localize { get { return _container.Resolve<ILocalize>(); } }
 
+		public static ILogManager Logger { get { return _container.Resolve<ILogManager>(); } }
+
+		public static INotificationService NotificationService { get { return _container.Resolve<INotificationService>(); } }
+
 		public static void Initialize()
 		{
 			if (_container == null)
@@ -86,8 +90,10 @@ namespace testXamarin
 				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
 				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
-
-				//todo: INotificationService
+			
+				builder.RegisterInstance(DependencyService.Get<ILogManager>()).AsImplementedInterfaces().SingleInstance();
+				builder.RegisterInstance(DependencyService.Get<INotificationService>()).AsImplementedInterfaces().SingleInstance();
+				
 
 				_container = builder.Build();
 			}
