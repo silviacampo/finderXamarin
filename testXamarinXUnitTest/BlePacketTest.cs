@@ -5,7 +5,7 @@ using Xunit;
 
 namespace testXamarinXUnitTest
 {
-    public class BlePacketTest
+    public class BaseComPacketTest
     {
         [Fact]
         public void InitCollarTest()
@@ -81,7 +81,7 @@ namespace testXamarinXUnitTest
 			byte[] bytes = p.Serialize();
 			Assert.NotNull(bytes);
 			string serialisedMessage = BitConverter.ToString(bytes);
-			Assert.Equal("55-0C-05-28-07-01-00-04-02-32-00-01-03-05-06-5C", serialisedMessage);
+			Assert.Equal("55-0C-05-28-07-01-00-04-02-32-32-01-03-05-06-15", serialisedMessage);
 
 			//valider the value in bytes for this special collar
 			var pq = testXamarin.BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
