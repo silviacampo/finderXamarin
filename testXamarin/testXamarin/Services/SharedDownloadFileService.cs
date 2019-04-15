@@ -35,28 +35,7 @@ namespace testXamarin.Services
 		}
 
 		public string BuildFileDownloadPath(string type, string filename) {
-			string path = "";
-			if (Device.RuntimePlatform == Device.Android)
-			{
-				//path = Path.Combine(Xamarin.Essentials.FileSystem.AppDataDirectory, Android.OS.Environment.DirectoryDownloads, type, filename);
-				path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
-			}
-			else if (Device.RuntimePlatform == Device.UWP)
-			{
-				path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
-			}
-			else if (Device.RuntimePlatform == "WPF")
-			{
-				path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
-			}
-			else if (Device.RuntimePlatform == Device.iOS)
-			{
-				path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
-			}
-			else if (Device.RuntimePlatform == Device.macOS)
-			{
-				path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
-			}
+			string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), type, filename);
 			return path;
 		}
 
