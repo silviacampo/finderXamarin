@@ -16,7 +16,7 @@
 
             var rect = new CoreGraphics.CGRect(200, 1000, 1024, 768);
             window = new NSWindow(rect, style, NSBackingStore.Buffered, false);
-            window.Title = "FindIt on Mac!"; // choose your own Title here
+            window.Title = " "; // choose your own Title here
             window.TitleVisibility = NSWindowTitleVisibility.Hidden;
         }
 

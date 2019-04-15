@@ -32,8 +32,9 @@ namespace testXamarin.Views
 			vm = new SettingsViewModel(loginService, bleService, webSocket, _loginDataStore);
 			this.BindingContext = vm;
 			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Settings, try again", "OK");
+            vm.NavigateToMainPage += async () => await Navigation.PopModalAsync();
 
-			InitializeComponent();
+            InitializeComponent();
 			
 			Username.Completed += (object sender, EventArgs e) =>
 			{
@@ -55,12 +56,5 @@ namespace testXamarin.Views
 				//vm.SubmitCommand.Execute(null);
 			};
 		}
-
-		async void Save_Clicked(object sender, EventArgs e)
-        {
-            bool result = await vm.Submit();
-            if (result)
-				await Navigation.PopModalAsync();
-        }
 	}
 }

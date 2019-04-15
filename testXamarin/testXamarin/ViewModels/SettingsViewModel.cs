@@ -3,13 +3,15 @@ using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
 using System.Threading.Tasks;
+using System.Windows.Input;
 
 namespace testXamarin.ViewModels
 {
 	class SettingsViewModel
 	{
 		public Action DisplayInvalidLoginPrompt;
-		//public ICommand SubmitCommand { protected set; get; }
+        public Action NavigateToMainPage;
+		public ICommand SubmitCommand { protected set; get; }
 
 		public User User { get; set; }
 
@@ -20,14 +22,14 @@ namespace testXamarin.ViewModels
 
 		public SettingsViewModel(ILoginService loginService, IBLEService bleService, IWebSocketService webSocket, ILoginDataStore _loginDataStore)
 		{
-			//SubmitCommand = new Command(OnSubmit);
+			SubmitCommand = new Command(OnSubmit);
 			_loginService = loginService;
 			_bleService = bleService;
 			_webSocket = webSocket;
 			User = _loginDataStore.GetCredentials();
 			oldUsername = User.Username;
 		}
-		public async Task<bool> Submit()
+		public async void OnSubmit()
 		{
             bool result = await _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
             if (result)
@@ -42,12 +44,11 @@ namespace testXamarin.ViewModels
 						_bleService.Start();
 				}
 				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "Settings updated");
-				return true;
-			}
+                NavigateToMainPage();
+            }
 			else
 			{
 				DisplayInvalidLoginPrompt();
-				return false;
 			}
 		}
 	}
