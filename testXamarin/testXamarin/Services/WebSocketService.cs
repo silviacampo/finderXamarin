@@ -188,7 +188,8 @@ namespace testXamarin.Services
 					string url = wssurl + "?u=" + username + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
 					credentialsChecked = false;
-					await client.ConnectAsync(new Uri(url), cts.Token);
+                    //todo: when logout, error connection already open
+                    await client.ConnectAsync(new Uri(url), cts.Token);
 					SendLogin(password);
 					Console.WriteLine($"Websocket state {client.State}");
 					if (client.State == WebSocketState.Open)

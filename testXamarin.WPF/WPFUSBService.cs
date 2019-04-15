@@ -109,7 +109,8 @@ namespace testXamarin.WPF
 			{
 				((ConnectedUSBDevice)device).SerialPort.Close();
 
-				BroadcastBaseConnectionStatus(device.HWId, false);
+                if (device.HWId != null)
+                BroadcastBaseConnectionStatus(device.HWId, false);
 			}
 			connectedBases.Clear();
 		}
