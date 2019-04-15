@@ -29,7 +29,13 @@ namespace testXamarin.Services
 
 		public BaseComService()
         {
-			logger = DependencyService.Get<ILogManager>().GetLog();
+			try
+			{
+				logger = DependencyService.Get<ILogManager>().GetLog();
+			}
+			catch (Exception ex) {
+				var test = ex.Message;
+			}
 
 			if (TimeoutTimer == null)
             {

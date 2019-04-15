@@ -28,6 +28,100 @@ namespace testXamarin.Services
 			}
 		}
 
+
+		public CollarStatus BuildCollarStatus(string HWId, Dictionary<string,string> values) {
+			string collarn = values.First(v => v.Key == "CollarNumber").Value;
+			var collarnumber = byte.Parse(collarn);
+			var basenumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber;
+			var co = collars.Find(c => c.CollarNumber == collarnumber);
+			co.IsConnected = true;
+			//TODO: which one locks or seconds
+			co.IsGPSConnected = byte.Parse(values.First(v => v.Key == "GpsLocks").Value) != 0;
+
+			if (co.RadioStrengths == null) {
+				co.RadioStrengths = new List<RadioStrength>();
+			}
+
+			var collarLora = 0;
+			var collarLoraKey = values.FirstOrDefault(v => v.Key == "LoraCollarPower");
+			if (collarLoraKey.Key != null) {
+			collarLora = int.Parse(collarLoraKey.Value);
+			}
+			var baseLora = 0;
+			var baseLoraKey = values.FirstOrDefault(v => v.Key == "LoraBasePower");
+			if (baseLoraKey.Key != null)
+			{
+				baseLora = int.Parse(baseLoraKey.Value);
+			}
+
+			var radioStrength = co.RadioStrengths.FirstOrDefault(r => r.BaseNumber == basenumber);
+			if (radioStrength == null)
+			{
+				co.RadioStrengths.Add(new RadioStrength() { BaseNumber = basenumber, BaseRadio = baseLora, CollarRadio = collarLora });
+			}
+			else
+			{
+				radioStrength.CollarRadio = collarLora;
+				radioStrength.BaseRadio = baseLora;
+			}
+
+			co.Radio = co.RadioStrengths.Sum(r => r.CollarRadio) / co.RadioStrengths.Count();
+
+			co.Battery = int.Parse(values.First(v => v.Key == "BatVoltage").Value);
+			CollarStatus cs = new CollarStatus
+			{
+				CollarNumber = co.CollarNumber,
+				BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
+				IsConnected = true,
+				ConnectedTo = "Me",
+				IsGPSConnected = co.IsGPSConnected,
+				Battery = co.Battery,
+				Radio = co.Radio
+			};
+			return cs;
+		}
+
+		public BaseStatus BuildBaseStatus(string HWId, Dictionary<string, string> values) {
+			var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
+			//TODO
+			ba2.IsPlugged = int.Parse(values.First(v => v.Key == "UsbVoltage").Value) != 0;
+			byte chargingStatus = byte.Parse(values.First(v => v.Key == "ChargingStatus").Value);
+			//1= charging , 2=no battery
+			ba2.IsCharging = chargingStatus % 2 == 1;
+			ba2.HasBattery = (chargingStatus % 4) / 2 == 1;
+			List<RadioStrength> strengths = collars.Where(c => c.RadioStrengths != null).SelectMany(c => c.RadioStrengths).Where(s => s.BaseNumber == ba2.BaseNumber).ToList();
+			ba2.Radio = 0;
+			if (strengths.Count() > 0)
+			{
+				ba2.Radio = strengths.Sum(s => s.BaseRadio) / strengths.Count();  // int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+			}
+			ba2.Battery = int.Parse(values.First(v => v.Key == "BatVoltage").Value);
+			BaseStatus bas = new BaseStatus
+			{
+				BaseNumber = ba2.BaseNumber,
+				IsConnected = true,
+				ConnectedTo = "Me",
+				IsPlugged = ba2.IsPlugged,
+				IsCharging = ba2.IsCharging,
+				HasBattery = ba2.HasBattery,
+				Battery = ba2.Battery,
+				Radio = ba2.Radio
+			};
+			return bas;
+		}
+
+		public GPSPoint BuildGPSPoint(string HWId, Dictionary<string, string> values)
+		{
+			GPSPoint point = new GPSPoint
+			{
+				CollarNumber = byte.Parse(values.First(v => v.Key == "CollarNumber").Value),
+				CreatedDate = UnixTimestampToDateTime(values.First(v => v.Key == "Epoch").Value),
+				Latitude = double.Parse(values.First(v => v.Key == "Latitude").Value) / 10000000f,
+				Longitude = double.Parse(values.First(v => v.Key == "Longitude").Value) / 10000000f
+			};
+			return point;
+		}
+
 		protected void HandleMessages(byte[] data, string HWId)
 		{
 			try
@@ -140,16 +234,21 @@ namespace testXamarin.Services
 
 								break;
                             case (byte)BLEModels.Packet.PacketType.BaseStatus:
-                                var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
+								#region BaseStatus
+								var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
                                 //TODO
                                 ba2.IsPlugged = int.Parse(values.First(v => v.Item1 == "UsbVoltage").Item2) != 0;
                                 byte chargingStatus = byte.Parse(values.First(v => v.Item1 == "ChargingStatus").Item2);
                                     //1= charging , 2=no battery
                                 ba2.IsCharging = chargingStatus % 2 == 1;
                                 ba2.HasBattery = (chargingStatus % 4)/2 == 1;
-								List<RadioStrength> strengths = collars.SelectMany(c => c.RadioStrengths).Where(s=>s.BaseNumber == ba2.BaseNumber).ToList();
-								ba2.Radio = strengths.Sum(s => s.BaseRadio) / strengths.Count();  // int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
-                                ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
+								List<RadioStrength> strengths = collars.Where(c => c.RadioStrengths != null).SelectMany(c => c.RadioStrengths).Where(s => s.BaseNumber == ba2.BaseNumber).ToList();
+								ba2.Radio = 0;
+								if (strengths.Count() > 0)
+								{
+									ba2.Radio = strengths.Sum(s => s.BaseRadio) / strengths.Count();  // int.Parse(values.First(v => v.Item1 == "LoraRxPower").Item2);
+								}
+								ba2.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
                                 BaseStatus bas = new BaseStatus
                                 {
 									BaseNumber = ba2.BaseNumber,
@@ -162,7 +261,8 @@ namespace testXamarin.Services
                                     Radio = ba2.Radio
                                 };
                                 MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bas);
-                                break;
+								#endregion
+								break;
                             default:
 								break;
 						}
@@ -191,6 +291,7 @@ namespace testXamarin.Services
 								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
 								break;
 							case (byte)BLEModels.Packet.PacketType.CollarStatus:
+								#region CollarStatus
 								string collarn = values.First(v => v.Item1 == "CollarNumber").Item2;
 								var collarnumber = byte.Parse(collarn);
 								var basenumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber;
@@ -199,17 +300,36 @@ namespace testXamarin.Services
 								//TODO: which one locks or seconds
 								co.IsGPSConnected = byte.Parse(values.First(v => v.Item1 == "GpsLocks").Item2) != 0;
 
+								if (co.RadioStrengths == null)
+								{
+									co.RadioStrengths = new List<RadioStrength>();
+								}
+
+								var collarLora = 0;
+								var collarLoraKey = values.FirstOrDefault(v => v.Item1 == "LoraCollarPower");
+								if (collarLoraKey.Item1 != null)
+								{
+									collarLora = int.Parse(collarLoraKey.Item2);
+								}
+								var baseLora = 0;
+								var baseLoraKey = values.FirstOrDefault(v => v.Item1 == "LoraBasePower");
+								if (baseLoraKey.Item1 != null)
+								{
+									baseLora = int.Parse(baseLoraKey.Item2);
+								}
+
 								var radioStrength = co.RadioStrengths.FirstOrDefault(r => r.BaseNumber == basenumber);
 								if (radioStrength == null)
 								{
-									co.RadioStrengths.Add(new RadioStrength() { BaseNumber = basenumber, BaseRadio = int.Parse(values.First(v => v.Item1 == "LoraBasePower").Item2), CollarRadio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2) });
+									co.RadioStrengths.Add(new RadioStrength() { BaseNumber = basenumber, BaseRadio = baseLora, CollarRadio = collarLora });
 								}
-								else {
-									radioStrength.CollarRadio = int.Parse(values.First(v => v.Item1 == "LoraCollarPower").Item2);
-									radioStrength.BaseRadio = int.Parse(values.First(v => v.Item1 == "LoraBasePower").Item2);
+								else
+								{
+									radioStrength.CollarRadio = collarLora;
+									radioStrength.BaseRadio = baseLora;
 								}
 
-								co.Radio = co.RadioStrengths.Sum(r=>r.BaseRadio)/co.RadioStrengths.Count();
+								co.Radio = co.RadioStrengths.Sum(r=>r.CollarRadio)/co.RadioStrengths.Count();
 
 								co.Battery = int.Parse(values.First(v => v.Item1 == "BatVoltage").Item2);
 								CollarStatus cs = new CollarStatus
@@ -223,6 +343,7 @@ namespace testXamarin.Services
 									Radio = co.Radio
 								};
 								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), cs);
+								#endregion
 								break;
 							case (byte)BLEModels.Packet.PacketType.GpsPoint:
 								GPSPoint point = new GPSPoint
