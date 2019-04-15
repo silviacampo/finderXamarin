@@ -54,7 +54,7 @@ namespace testXamarin.UWP
 						while (message.Count() > 0)
 						{
 							var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);
-							List<Tuple<string, string>> values = pq.GetValues();
+							Dictionary<string, string> values = pq.GetValues();
 							byte addr = pq.GetCollar();
 							if (addr == 0)
 							{
@@ -62,7 +62,7 @@ namespace testXamarin.UWP
 								switch ((byte)pq.Header.Command)
 								{
 									case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
-										string unitid = values.First(v => v.Item1 == "UnitId").Item2;
+										string unitid = values.First(v => v.Key == "UnitId").Value;
 										var hwid = int.Parse(unitid);
 										logger.Debug($"Receive base connection info for {hwid}");
 										var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
