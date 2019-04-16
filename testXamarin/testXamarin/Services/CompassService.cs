@@ -10,7 +10,11 @@ namespace testXamarin.Services
     {
 		// Set speed delay for monitoring changes.
 		SensorSpeed speed = SensorSpeed.Normal;
-		private static ILogger logger = DependencyService.Get<ILogManager>().GetLog();
+		private static ILogger logger;
+
+		public CompassService(ILogManager logManager) {
+			logger = logManager.GetLog();
+		}
 
 		public void Start() {
 			try

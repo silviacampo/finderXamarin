@@ -14,11 +14,10 @@ namespace testXamarin.Services
 		private static ILogger logger;
 		IGPSPointDataStore _gpsPointDataStore;
 
-        public GPSService(IGPSPointDataStore gPSPointDataStore) {
+        public GPSService(IGPSPointDataStore gPSPointDataStore, ILogManager logManager) {
 			_gpsPointDataStore = gPSPointDataStore;
-
-            logger = DependencyService.Get<ILogManager>().GetLog();
-        }
+			logger = logManager.GetLog();
+		}
 
 		public void Start()
 		{

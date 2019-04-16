@@ -1,4 +1,5 @@
-﻿using System;
+﻿//http://brianlagunas.com/mocking-and-unit-testing-the-xamarin-forms-application-class/
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;

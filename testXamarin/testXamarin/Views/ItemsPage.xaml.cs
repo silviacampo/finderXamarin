@@ -22,6 +22,7 @@ namespace testXamarin.Views
 		IUSBService USBService;
 		ILoginService LoginService;
 		IGPSPointDataStore _gpsPointDataStore;
+		ILogManager LogManager;
 		IGPSService GPSService;
 		ICompassService CompassService;
 		IDownloadFileService downloadFileService;
@@ -88,9 +89,10 @@ namespace testXamarin.Views
 			else
 			{
                 _gpsPointDataStore = DIContainer.GPSPointDataStore;
+				LogManager = DIContainer.LogManager;
                 GPSService = DIContainer.GPSService;
 				CompassService = DIContainer.CompassService;
-				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
+				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, LogManager, item)));
 			}
 
 			// Manually deselect item.

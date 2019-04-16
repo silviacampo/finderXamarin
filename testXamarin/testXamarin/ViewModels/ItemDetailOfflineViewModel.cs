@@ -15,13 +15,15 @@ namespace testXamarin.ViewModels
 
 		IGPSService _gpsService;
 		ICompassService _compassService;
+		ILogManager _logManager;
 
-		public ItemDetailOfflineViewModel(IGPSService gpsService, ICompassService compassService, Collar item = null)
+		public ItemDetailOfflineViewModel(IGPSService gpsService, ICompassService compassService, ILogManager logManager, Collar item = null)
         {
 			Title = item?.Name;
             Item = item;
 			_gpsService = gpsService;
 			_compassService = compassService;
+			_logManager = logManager;
         }
 
 		public void StartServices()

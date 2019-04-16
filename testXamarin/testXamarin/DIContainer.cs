@@ -40,7 +40,7 @@ namespace testXamarin
 
 		public static ILocalize Localize { get { return _container.Resolve<ILocalize>(); } }
 
-		public static ILogManager Logger { get { return _container.Resolve<ILogManager>(); } }
+		public static ILogManager LogManager { get { return _container.Resolve<ILogManager>(); } }
 
 		public static INotificationService NotificationService { get { return _container.Resolve<INotificationService>(); } }
 
