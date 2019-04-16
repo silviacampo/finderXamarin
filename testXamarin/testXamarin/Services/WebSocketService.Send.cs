@@ -244,12 +244,9 @@ namespace testXamarin.Services
 			catch (Exception e) {
 				//closed
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-				logger.Debug("web socket close when sending messages");
-				User cred = _loginDataStore.GetCredentials();
-				var username = cred.Username;
-				var password = cred.Password;
-				client = new ClientWebSocket();
-				await ConnectToServerAsync(username, password);
+				logger.Debug("web socket close when sending messages:" + e.Message);
+
+				RetryConnection();
 			}
 			finally
 			{

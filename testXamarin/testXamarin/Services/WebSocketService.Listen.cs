@@ -28,24 +28,10 @@ namespace testXamarin.Services
 							if (result.MessageType == WebSocketMessageType.Close)
 							{
 								logger.Debug($"Websocket state {client.State}");
-								if (credentialsChecked) {
-									Device.StartTimer(TimeSpan.FromSeconds(WebSocketWaitRetry), loop);
-									bool loop()
-									{
-										//retry to connect for the phones with internet and the desktops
-										if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
-										{
-											logger.Debug($"Reconnecting - Websocket state {client.State}");
-											MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-											client = new ClientWebSocket();
-											Task.Run(async () =>
-											{
-												await client.ConnectAsync(new Uri(wssurl), cts.Token);
-											});
-										}
-										return !HasConnectionOpen();
-									}
-								}
+								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+
+								RetryConnection();
+
 								return;
 							}
 						}
@@ -53,16 +39,7 @@ namespace testXamarin.Services
 						{
 							logger.Debug($"Websocket state {client.State}");
 							logger.Debug("Websocket Listen Exception:" + e.Message);
-							if (!HasConnectionOpen()) {
-								//retry to connect for the phones with internet and the desktops
-								if (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess())
-								{
-									logger.Debug($"Reconnecting - Websocket state {client.State}");
-									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-									client = new ClientWebSocket();
-									await client.ConnectAsync(new Uri(wssurl), cts.Token);
-								}
-							}
+							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 							return;
 						}
 
@@ -78,7 +55,10 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
-				logger.Error("Listen: " + e);
+				logger.Debug($"Websocket state {client.State}");
+				logger.Debug("Websocket Listen Exception:" + e.Message);
+				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				return;
 			}
 		}
 

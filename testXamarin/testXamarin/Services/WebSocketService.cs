@@ -212,22 +212,31 @@ namespace testXamarin.Services
 				catch (Exception e)
 				{
 					logger.Debug($"Websocket error {e.Message}");
-					if (e.Message == "Unable to connect to the remote server") //server down
-					{
-						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-						logger.Debug("server down");
-						return false;
-					}
-					else if (e.Message == "The WebSocket has already been started.")
-					{ //closed
-						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-						logger.Debug("new web socket from try catch");
-						client = new ClientWebSocket();
-						return await ConnectToServerAsync(username, password);
-					}
+					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+					RetryConnection();
+					return false;
 				}
 			}
 			return client.State == WebSocketState.Open;
+		}
+
+		private void RetryConnection() {
+			//retry to connect for the phones with internet and the desktops with credentials but not connection
+			if ((GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && credentialsChecked &&
+				!HasConnectionOpen())
+			{
+				Device.StartTimer(TimeSpan.FromSeconds(WebSocketWaitRetry), loop);
+				bool loop()
+				{
+					logger.Debug($"Reconnecting - Websocket state {client.State}");
+					client = new ClientWebSocket();
+						Task.Run(async () =>
+						{
+							await client.ConnectAsync(new Uri(wssurl), cts.Token);
+						});
+					return (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && credentialsChecked && !HasConnectionOpen();
+				}
+			}
 		}
 
 		public void ResetDeviceInfo(string u)
