@@ -30,6 +30,10 @@ namespace testXamarin.Services
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 		private int WebSocketWaitRetry = GlobalService.WebSocketWaitRetry;
 
+		private ClientWebSocket CreateClientWebSocket() {
+			return new ClientWebSocket() { Options = { KeepAliveInterval = TimeSpan.FromSeconds(120) } }; ;
+		}
+
 		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService, ILogManager logManager)
 		{
 			wssurl = GlobalService.wssURL;
@@ -44,7 +48,8 @@ namespace testXamarin.Services
 			if (client == null)
 			{
 				logger.Debug("new client web socket");
-				client = new ClientWebSocket();
+				client = CreateClientWebSocket();
+
 				#region Subscribe to MessagingCenter
 				MessagingCenter.Subscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), (obj, item) =>
 				{
@@ -179,7 +184,7 @@ namespace testXamarin.Services
 				client.Dispose();
 				cts.Dispose();
 			}
-			client = new ClientWebSocket();
+			client = CreateClientWebSocket();
 			cts = new CancellationTokenSource();
 		}
 
@@ -229,7 +234,7 @@ namespace testXamarin.Services
 				bool loop()
 				{
 					logger.Debug($"Reconnecting - Websocket state {client.State}");
-					client = new ClientWebSocket();
+					client = CreateClientWebSocket();
 						Task.Run(async () =>
 						{
 							await client.ConnectAsync(new Uri(wssurl), cts.Token);

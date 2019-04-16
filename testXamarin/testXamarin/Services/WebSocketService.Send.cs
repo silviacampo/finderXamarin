@@ -245,7 +245,6 @@ namespace testXamarin.Services
 				//closed
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 				logger.Debug("web socket close when sending messages:" + e.Message);
-
 				RetryConnection();
 			}
 			finally
