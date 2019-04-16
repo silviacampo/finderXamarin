@@ -1,15 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using testXamarin.Models;
+﻿using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
+using testXamarinXUnitTest.Mock;
 using Xunit;
 
 namespace testXamarinXUnitTest
 {
-    public class ItemDetailUnitTest
+	public class ItemDetailUnitTest
     {
+		public ItemDetailUnitTest()
+		{
+			MockForms.Init();
+		}
 
 		[Fact]
 		public void GetMapUrlTest()
@@ -20,8 +22,7 @@ namespace testXamarinXUnitTest
 			var itemDetailViewModel = new ItemDetailViewModel( collar,loginDataStore, deviceInfoDataStore);
 
 			var maplink = itemDetailViewModel.GetMapUrl();
-			var linkroot = GlobalService.mapURL;
-			Assert.Equal( linkroot + "?username=John&password=123456&collarnumber=1", maplink);
+			Assert.Equal( "https://test.whereisfinder.com/Identity/Account/SilentLogin?Username=John&Language=en&ReturnUrl=%2FPet%2FMap%3Fusername%3DJohn%26collarnumber%3D1", maplink);
 		}
 
 

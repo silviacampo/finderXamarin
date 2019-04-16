@@ -16,7 +16,7 @@ namespace testXamarinXUnitTest
 
 		public User GetCredentials()
 		{
-			return new User { Username = this.username, Password = this.password, Away = false };
+			return new User { Username = this.username, Password = this.password, Away = false, MissingSubscription = false, TotalSilence = false, Language = new Language() {  Name="en", DisplayName = "English"} };
 		}
 
 		public void RemoveCredentials()

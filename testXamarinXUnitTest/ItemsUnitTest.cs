@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
+using testXamarinXUnitTest.Mock;
 using Xamarin.Forms;
 using Xunit;
 
@@ -11,11 +12,16 @@ namespace testXamarinXUnitTest
 {
     public class ItemsUnitTest
     {
-        //[Fact]
-        //public void Test1()
-        //{
+		public ItemsUnitTest()
+		{
+			MockForms.Init();
+		}
 
-        //}
+		//[Fact]
+		//public void Test1()
+		//{
+
+		//}
 
 		[Fact]
 		public void LoadItemsCommandItemsViewModelInitTest()

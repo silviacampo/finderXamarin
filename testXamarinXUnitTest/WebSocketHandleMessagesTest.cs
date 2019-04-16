@@ -3,13 +3,19 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
+using testXamarinXUnitTest.Mock;
 using Xamarin.Forms;
 using Xunit;
 
 namespace testXamarinXUnitTest
 {
-    public class WebSocketHandlerMessagesTest
-    {
+	public class WebSocketHandlerMessagesTest
+	{
+		public WebSocketHandlerMessagesTest()
+		{
+			MockForms.Init();
+		}
+
 		[Fact]
 		public void DownloadFileTest()
 		{

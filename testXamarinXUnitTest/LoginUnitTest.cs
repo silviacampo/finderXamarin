@@ -3,22 +3,28 @@ using System.Threading.Tasks;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarin.ViewModels;
+using testXamarinXUnitTest.Mock;
 using Xunit;
 
 namespace testXamarinXUnitTest
 {
     public class LoginUnitTest
     {
+		public LoginUnitTest()
+		{
+			MockForms.Init();
+		}
+
 		//[Fact]
 		//public async Task OrderPropertyIsNotNullAfterViewModelInitializationTest()
 		//{
-			//var orderService = new OrderMockService();
-			//var orderViewModel = new OrderDetailViewModel(orderService);
+		//var orderService = new OrderMockService();
+		//var orderViewModel = new OrderDetailViewModel(orderService);
 
-			//var order = await orderService.GetOrderAsync(1, GlobalSetting.Instance.AuthToken);
-			//await orderViewModel.InitializeAsync(order);
+		//var order = await orderService.GetOrderAsync(1, GlobalSetting.Instance.AuthToken);
+		//await orderViewModel.InitializeAsync(order);
 
-			//Assert.NotNull(orderViewModel.Order);
+		//Assert.NotNull(orderViewModel.Order);
 		//}
 
 		[Fact]
