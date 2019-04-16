@@ -139,8 +139,8 @@ namespace testXamarinXUnitTest
 		{
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
-
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.IsValidated();
 
@@ -152,8 +152,8 @@ namespace testXamarinXUnitTest
 		{
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
-
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.IsValidated();
 
@@ -167,7 +167,9 @@ namespace testXamarinXUnitTest
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = false;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
-			var loginService = new LoginService(webSocket, loginDataStore);
+			((MockWebSocketService)webSocket).Offline = true;
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.IsValidated();
 
@@ -181,7 +183,8 @@ namespace testXamarinXUnitTest
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.IsValidated();
 
@@ -195,7 +198,8 @@ namespace testXamarinXUnitTest
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.IsValidated();
 
@@ -208,7 +212,8 @@ namespace testXamarinXUnitTest
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore(string.Empty, "123456");
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.Validate(string.Empty, "123456");
 
@@ -221,7 +226,8 @@ namespace testXamarinXUnitTest
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", string.Empty);
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.Validate("John", string.Empty);
 
@@ -235,7 +241,8 @@ namespace testXamarinXUnitTest
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = false;
 			((MockWebSocketService)webSocket).ConnectionOpen = false;
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.Validate("John", "123456");
 
@@ -252,7 +259,8 @@ namespace testXamarinXUnitTest
 			IWebSocketService webSocket = new MockWebSocketService(loginDataStore);
 			((MockWebSocketService)webSocket).Network = true;
 			((MockWebSocketService)webSocket).ConnectionOpen = true;
-			var loginService = new LoginService(webSocket, loginDataStore);
+			ILocalize localize = new MockLocalize();
+			var loginService = new LoginService(webSocket, loginDataStore, localize);
 
 			bool isValid = loginService.Validate("John", "123456");
 

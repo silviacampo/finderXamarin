@@ -32,7 +32,7 @@ namespace testXamarin
 			if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 webSocket.StartCheckingConnectivity();
 
-			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
+			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore, localize);
 
 			if (loginService.IsValidated())
 			{

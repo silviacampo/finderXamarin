@@ -19,6 +19,7 @@ namespace testXamarinXUnitTest
 
 		public bool Network { get; set; }
 		public bool ConnectionOpen { get; set; }
+		public bool Offline { get; set; }
 
 		public bool HasConnectionOpen()
 		{
@@ -128,7 +129,7 @@ namespace testXamarinXUnitTest
 
 		public bool IsOffline()
 		{
-			return false;
+			return Offline;
 		}
 	}
 }

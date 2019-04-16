@@ -9,9 +9,11 @@ namespace testXamarin.Services
     {
 		static IWebSocketService webSocket;
 		ILoginDataStore loginDataStore;
-		public LoginService(IWebSocketService _websocket, ILoginDataStore _loginDataStore) {
+		ILocalize localize;
+		public LoginService(IWebSocketService _websocket, ILoginDataStore _loginDataStore, ILocalize _localize) {
 			webSocket = _websocket;
 			loginDataStore = _loginDataStore;
+			localize = _localize;
 		}
 
 		public bool IsValidated() {
@@ -22,8 +24,7 @@ namespace testXamarin.Services
 			if (u != null) {
 				username = u.Username;
 				password = u.Password;
-
-				ILocalize localize = DIContainer.Localize;
+				
                 CultureInfo ci;
                 if (u.Language != null) {
                     ci = new CultureInfo(u.Language.Name);
