@@ -29,11 +29,11 @@ namespace testXamarin.Services
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
 
-		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService)
+		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService, ILogManager logManager)
 		{
-            logger = DependencyService.Get<ILogManager>().GetLog();
+			logger = logManager.GetLog();
 
-            if (client == null)
+			if (client == null)
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();

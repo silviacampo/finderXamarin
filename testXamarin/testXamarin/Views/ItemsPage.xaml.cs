@@ -39,6 +39,7 @@ namespace testXamarin.Views
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
 			notificationService = DIContainer.NotificationService;
+			LogManager = DIContainer.LogManager;
 
 			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), (s, e) =>
 			{
@@ -56,7 +57,7 @@ namespace testXamarin.Views
             if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
             { 
                 USBService = DIContainer.UsbService;
-                USBService.LoadServices(BaseDataStore, CollarDataStore, downloadFileService);
+                USBService.LoadServices(BaseDataStore, CollarDataStore, downloadFileService, LogManager);
                 USBService.Start();
             }
 			LoginService = DIContainer.LoginService;
@@ -89,7 +90,7 @@ namespace testXamarin.Views
 			else
 			{
                 _gpsPointDataStore = DIContainer.GPSPointDataStore;
-				LogManager = DIContainer.LogManager;
+				
                 GPSService = DIContainer.GPSService;
 				CompassService = DIContainer.CompassService;
 				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, LogManager, item)));

@@ -19,6 +19,7 @@ namespace testXamarin.Services
 		private static IDeviceInfoDataStore deviceInfoDataStore;
 		private static IDownloadFileService downloadFileService;
 		private static IVibrationService vibrationService;
+		private static ILogManager logManager;
 
 		static BackGroundSync()
 		{
@@ -31,6 +32,7 @@ namespace testXamarin.Services
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
 			webSocket = DIContainer.WSService;
+			logManager = DIContainer.LogManager;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
 				bleService = DIContainer.BleService;
@@ -38,7 +40,7 @@ namespace testXamarin.Services
 			if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
 				usbService = DIContainer.UsbService;
-				usbService.LoadServices(baseDataStore, collarDataStore, downloadFileService);
+				usbService.LoadServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 			}
 		}
 

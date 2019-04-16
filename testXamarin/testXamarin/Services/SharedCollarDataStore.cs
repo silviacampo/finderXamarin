@@ -15,10 +15,10 @@ namespace testXamarin.Services
 	{
         protected static ILogger logger;
 
-        public SharedCollarDataStore()
+        public SharedCollarDataStore(ILogManager logManager)
 		{
-            logger = DependencyService.Get<ILogManager>().GetLog();
-        }
+			logger = logManager.GetLog();
+		}
 
 		public IEnumerable<Collar> GetItemsAsync(bool forceRefresh = false)
 		{

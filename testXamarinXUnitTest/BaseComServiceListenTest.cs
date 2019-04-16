@@ -26,9 +26,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 
@@ -59,9 +59,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 			Dictionary<string, string> values = new Dictionary<string, string> { ["Packet"] = "CollarStatus", ["LoraCollarPower"] = "40", ["Flags"] = "0", ["FailedLoraPackets"] = "0", ["FailedGpsLocks"] = "0", ["LoraPackets"] = "4", ["GpsLocks"] = "3", ["BatVoltage"] = "12816", ["CollarNumber"] = "1", ["GpsSeconds"] = "6", ["LoraSeconds"] = "14", ["LoraBasePower"] = "50" };
@@ -91,9 +91,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 
@@ -131,9 +131,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 
@@ -171,9 +171,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 
@@ -206,9 +206,9 @@ namespace testXamarinXUnitTest
 			};
 			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
-
+			ILogManager logManager = new MockLogManager();
 			var baseCommService = new BaseComService();
-			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService);
+			baseCommService.InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 			string HWId = "101";
 

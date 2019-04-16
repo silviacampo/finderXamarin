@@ -30,11 +30,11 @@ namespace testXamarin.UWP
 		{
         }
 
-		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, ILogManager logManager)
 		{
 			if (_baseDataStore == null)
 			{
-				InitServices(baseDataStore, collarDataStore, downloadFileService);
+				InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 			}
 		}
 

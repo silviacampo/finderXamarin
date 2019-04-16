@@ -40,7 +40,8 @@ namespace testXamarinXUnitTest
 			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("19283746");
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
 			IVibrationService vibrationService = new MockVibrationService();
-			var websocketService = new WebSocketService(loginDataStore,baseDataStore,collarDataStore, deviceInfoDataStore, downloadFileService, vibrationService);
+			ILogManager logManager = new MockLogManager();
+			var websocketService = new WebSocketService(loginDataStore,baseDataStore,collarDataStore, deviceInfoDataStore, downloadFileService, vibrationService, logManager);
 
 			bool message = false;
 			MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (s, e) =>

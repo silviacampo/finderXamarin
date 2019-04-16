@@ -29,14 +29,6 @@ namespace testXamarin.Services
 
 		public BaseComService()
         {
-			try
-			{
-				logger = DependencyService.Get<ILogManager>().GetLog();
-			}
-			catch (Exception ex) {
-				var test = ex.Message;
-			}
-
 			if (TimeoutTimer == null)
             {
                 if (connectedBases == null)
@@ -138,13 +130,13 @@ namespace testXamarin.Services
 			}
         }
 
-        public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+        public void InitServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, ILogManager logManager)
         {
             _baseDataStore = baseDataStore;
             _collarDataStore = collarDataStore;
             _downloadFileService = downloadFileService;
-
-            LoadItems();
+			logger = logManager.GetLog();
+			LoadItems();
         }
 
         protected void LoadItems()

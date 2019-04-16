@@ -24,10 +24,10 @@ namespace testXamarin.Services
 		const int bleNotScanning = 1;
 		const int bleScanning = 2;
 
-		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService) : base()
+		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, ILogManager logManager) : base()
 		{
 			if (_baseDataStore == null){
-				InitServices(baseDataStore, collarDataStore, downloadFileService);
+				InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 				if (CrossBleAdapter.Current != null)
 				{
