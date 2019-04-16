@@ -28,26 +28,32 @@ namespace testXamarin.Services
 		private static ILogger logger;
 
 		static SemaphoreSlim _semaphore = new SemaphoreSlim(1, 1);
+		private int WebSocketWaitRetry = GlobalService.WebSocketWaitRetry;
 
 		public WebSocketService(ILoginDataStore loginDataStore, IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDeviceInfoDataStore deviceInfoDataStore, IDownloadFileService downloadFileService, IVibrationService vibrationService, ILogManager logManager)
 		{
+			wssurl = GlobalService.wssURL;
+			_loginDataStore = loginDataStore;
+			_baseDataStore = baseDataStore;
+			_collarDataStore = collarDataStore;
+			_deviceInfoDataStore = deviceInfoDataStore;
+			_downloadFileService = downloadFileService;
+			_vibrationService = vibrationService;
 			logger = logManager.GetLog();
 
 			if (client == null)
 			{
 				logger.Debug("new client web socket");
 				client = new ClientWebSocket();
-
+				#region Subscribe to MessagingCenter
 				MessagingCenter.Subscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), (obj, item) =>
 				{
 					SendPacket(item);
 				});
-
 				MessagingCenter.Subscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (obj, item) =>
 				{
 					SendBaseStatus(item);
 				});
-
 				MessagingCenter.Subscribe<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
 				{
 					SendDiscoverBases(item);
@@ -60,30 +66,25 @@ namespace testXamarin.Services
 				{
 					SendCollarGPS(item);
 				});
+				#endregion
 			}
 			else
 			{
 				logger.Debug("reusing client web socket");
 			}
+
 			if (cts == null)
 			{
 				cts = new CancellationTokenSource();
 			}
-			wssurl = GlobalService.wssURL;
-			_loginDataStore = loginDataStore;
-			_baseDataStore = baseDataStore;
-			_collarDataStore = collarDataStore;
-			_deviceInfoDataStore = deviceInfoDataStore;
-			_downloadFileService = downloadFileService;
-			_vibrationService = vibrationService;
-
 		}
 
 		public bool HasConnectionOpen()
 		{
-			return client != null && client.State == WebSocketState.Open;
+			return client != null && (client.State == WebSocketState.Open || client.State == WebSocketState.Connecting);
 		}
 
+		#region Xamarin Essentials only
 		public bool HasNetworkAccess()
 		{
 			return Connectivity.NetworkAccess == NetworkAccess.Internet;
@@ -101,9 +102,11 @@ namespace testXamarin.Services
 
 		private void Connectivity_ConnectivityChangedAsync(object sender, ConnectivityChangedEventArgs e)
 		{
+			logger.Debug("Xamarin Essentials Connectivity changed");
 			var access = e.NetworkAccess;
 			if (access != NetworkAccess.Internet)
 			{
+				logger.Debug("Xamarin Essentials looses connectivity");
 				User cred = _loginDataStore.GetCredentials();
 				if (cred == null || !cred.TotalSilence)
 				{
@@ -113,15 +116,16 @@ namespace testXamarin.Services
 			}
 			else
 			{
+				logger.Debug("Xamarin Essentials gains connectivity");
 				Task.Run(async () =>
 				{
 					await StopAsync();
 					Start();
 				});
 				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
-			}
-			logger.Debug("connectivity changed");
+			}			
 		}
+		#endregion
 
 		public async Task<bool> OpenConnection(string u, string p)
 		{
@@ -181,7 +185,7 @@ namespace testXamarin.Services
 
 		async Task<bool> ConnectToServerAsync(string username, string password)
 		{
-			if (client != null && client.State != WebSocketState.Open && client.State != WebSocketState.Connecting)
+			if (!HasConnectionOpen())
 			{
 				try
 				{
@@ -191,8 +195,8 @@ namespace testXamarin.Services
                     //todo: when logout, error connection already open
                     await client.ConnectAsync(new Uri(url), cts.Token);
 					SendLogin(password);
-					Console.WriteLine($"Websocket state {client.State}");
-					if (client.State == WebSocketState.Open)
+					logger.Debug($"Websocket state {client.State}");
+					if (HasConnectionOpen())
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
 					}
@@ -207,11 +211,11 @@ namespace testXamarin.Services
 				}
 				catch (Exception e)
 				{
-					Console.WriteLine($"Websocket error {e.Message}");
-					if (e.Message == "Unable to connect to the remote server") //server down or wrong credentials
+					logger.Debug($"Websocket error {e.Message}");
+					if (e.Message == "Unable to connect to the remote server") //server down
 					{
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-						logger.Debug("wrong credentials or server down");
+						logger.Debug("server down");
 						return false;
 					}
 					else if (e.Message == "The WebSocket has already been started.")
@@ -232,6 +236,11 @@ namespace testXamarin.Services
 			username = u;
 			SendConnectedDeviceInfo();
 
+		}
+
+		public bool IsOffline()
+		{
+			return !GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !HasNetworkAccess();
 		}
 	}
 }

@@ -18,6 +18,7 @@ namespace testXamarin.Services
 		#endregion
 
 		public const int backgroundInterval = 30; //30 secs
+		public const int WebSocketWaitRetry = 30; //30 secs
 
 		#region SupportedPlatforms
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
@@ -75,7 +76,6 @@ namespace testXamarin.Services
 
 		public const string BaseConfigFilename = "testfile";
 		public const string BaseConfigExtension = "txt";
-
-        #endregion
-    }
+		#endregion
+	}
 }

@@ -125,5 +125,10 @@ namespace testXamarinXUnitTest
 		{
 			throw new NotImplementedException();
 		}
+
+		public bool IsOffline()
+		{
+			return false;
+		}
 	}
 }

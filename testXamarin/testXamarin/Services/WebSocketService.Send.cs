@@ -219,13 +219,13 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("send login");
+				logger.Debug("WebSocketService.Send - send login");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
 			{
 				//show an error
-				logger.Debug("WebSocketService.Send - Missing Username or Credentials.");
+				logger.Debug("WebSocketService.Send - Missing Username");
 			}
 		}
 

@@ -39,8 +39,8 @@ namespace testXamarin.Services
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password)) {
 				return false;
 			}
-
-			return (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !webSocket.HasNetworkAccess()) || webSocket.HasConnectionOpen();
+			//phone without internet or desktop connected to network
+			return (webSocket.IsOffline() || webSocket.HasConnectionOpen());
 		}
 
 		public bool Validate(string username, string password)
