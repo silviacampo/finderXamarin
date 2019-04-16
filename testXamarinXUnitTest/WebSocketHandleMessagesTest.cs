@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
 using testXamarinXUnitTest.Mock;
@@ -48,8 +49,15 @@ namespace testXamarinXUnitTest
 			{
 				message = true;
 			});
-			string msg = "{ \"m\":\"[\"/device/download?type=6&filename=new 1.txt-1_2\"]\",\"d\":1544555734,\"u\":\"system\",\"t\":16}";
-			//websocketService.HandleMessage(msg);
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DownloadFile,
+				Text = "[\"/device/download?type=7&filename=bundleconfig-3.json\",\"/device/download?type=6&filename=new 1.txt-1_2\",\"/device/download?type=4&filename=taco-2.json\",\"/device/download?type=3&filename=taco-3.json\",\"/device/download?type=2&filename=App.Release-10.config\",\"/device/download?type=5&filename=log4net.config\",\"/device/download?type=1&filename=mgaoffline-19_04_16.ubx\"]" };
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
 			Assert.True(message);
 		}
 

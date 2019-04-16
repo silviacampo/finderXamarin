@@ -17,7 +17,7 @@ namespace testXamarinXUnitTest
 
 		public string DownloadFile(string serverurl)
 		{
-			throw new System.NotImplementedException();
+			return "/test";
 		}
 	}
 }

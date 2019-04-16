@@ -5,7 +5,7 @@ using Newtonsoft.Json;
 
 namespace testXamarin.Models
 {
-    class WSMessage
+    public class WSMessage
     {
 		[JsonProperty(PropertyName = "m")]
 		public string Text { get; set; }

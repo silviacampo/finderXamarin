@@ -62,7 +62,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		private void HandleMessages(string message) {
+		public void HandleMessages(string message) {
 			try
 			{
 				var msg = JsonConvert.DeserializeObject<WSMessage>(message);
