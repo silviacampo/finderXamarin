@@ -122,9 +122,12 @@ namespace testXamarin.Views
 		protected override void OnAppearing()
 		{
 			base.OnAppearing();
-
-			if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
-            viewModel.LoadItemsCommand.Execute(null);
+			int count = 0;
+			while ((viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)&& count< 10)
+			{
+				viewModel.LoadItemsCommand.Execute(null);
+				count++;
+			}
 		}
 	}
 }
