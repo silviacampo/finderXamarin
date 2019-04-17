@@ -25,13 +25,14 @@ namespace testXamarin.Services
 						try
 						{
 							result = await client.ReceiveAsync(message, cts.Token);
-							if (result.MessageType == WebSocketMessageType.Close && result.CloseStatusDescription != "Closing from client")
+							if (result.MessageType == WebSocketMessageType.Close)
 							{
-								logger.Debug($"Websocket state {client.State}");
-								MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+								if (result.CloseStatusDescription != "Closing from client"){
+									logger.Debug($"Websocket state {client.State}");
+									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 
-								RetryConnection();
-
+									RetryConnection();
+								}
 								return;
 							}
 						}
