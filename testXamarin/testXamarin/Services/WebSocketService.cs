@@ -170,22 +170,21 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				await client.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing from client", cts.Token);
-				//client.Abort();
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				await client.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing from client", cts.Token);
 			}
 			catch (Exception e)
 			{
-
+				logger.Error("WebSocketService - StopAsync: " + e.Message);
 			}
 			finally
-			{
-				cts.Cancel();
+			{			
 				client.Dispose();
 				cts.Dispose();
+
+				client = CreateClientWebSocket();
+				cts = new CancellationTokenSource();
 			}
-			client = CreateClientWebSocket();
-			cts = new CancellationTokenSource();
 		}
 
 		async Task<bool> ConnectToServerAsync(string username, string password)
@@ -216,7 +215,7 @@ namespace testXamarin.Services
 				}
 				catch (Exception e)
 				{
-					logger.Debug($"Websocket error {e.Message}");
+					logger.Debug($"WebSocketService - ConnectToServerAsync: {e.Message}");
 					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 					RetryConnection();
 					return false;
@@ -235,10 +234,7 @@ namespace testXamarin.Services
 				{
 					logger.Debug($"Reconnecting - Websocket state {client.State}");
 					client = CreateClientWebSocket();
-						Task.Run(async () =>
-						{
-							await client.ConnectAsync(new Uri(wssurl), cts.Token);
-						});
+					Start();
 					return (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && credentialsChecked && !HasConnectionOpen();
 				}
 			}
