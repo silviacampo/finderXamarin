@@ -20,6 +20,13 @@ namespace testXamarin.Services
 		public const int backgroundInterval = 30; //30 secs
 		public const int WebSocketWaitRetry = 30; //30 secs
 
+		#region SupportedCultures
+		public const string EnCulture = "en";
+		public const string FrCulture = "fr";
+		public const string EsCulture = "es";
+		public const string DefaultCulture = EnCulture;
+		#endregion
+
 		#region SupportedPlatforms
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
 		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };

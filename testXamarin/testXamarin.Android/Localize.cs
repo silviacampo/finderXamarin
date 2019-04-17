@@ -16,7 +16,7 @@ namespace testXamarin.Droid
 		}
 		public CultureInfo GetCurrentCultureInfo()
 		{
-			var netLanguage = "en";
+			var netLanguage = Services.GlobalService.DefaultCulture;
 			var androidLocale = Java.Util.Locale.Default;
 			netLanguage = AndroidToDotnetLanguage(androidLocale.ToString().Replace("_", "-"));
 			// this gets called a lot - try/catch can be expensive so consider caching or something
@@ -37,7 +37,7 @@ namespace testXamarin.Droid
 				catch (CultureNotFoundException e2)
 				{
 					// iOS language not valid .NET culture, falling back to English
-					ci = new CultureInfo("en");
+					ci = new CultureInfo(Services.GlobalService.DefaultCulture);
 				}
 			}
 			return ci;

@@ -17,7 +17,7 @@ namespace testXamarin.Services
 			}
 			catch (CultureNotFoundException e1)
 			{
-				ci = new CultureInfo("en");
+				ci = new CultureInfo(GlobalService.DefaultCulture);
 			}
 			return ci;
 		}

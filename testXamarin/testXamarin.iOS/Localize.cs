@@ -19,7 +19,7 @@ namespace testXamarin.iOS
 
 			public CultureInfo GetCurrentCultureInfo()
 			{
-				var netLanguage = "en";
+				var netLanguage = Services.GlobalService.DefaultCulture;
 				if (NSLocale.PreferredLanguages.Length > 0)
 				{
 					var pref = NSLocale.PreferredLanguages[0];
@@ -43,7 +43,7 @@ namespace testXamarin.iOS
 					catch (CultureNotFoundException e2)
 					{
 						// iOS language not valid .NET culture, falling back to English
-						ci = new CultureInfo("en");
+						ci = new CultureInfo(Services.GlobalService.DefaultCulture);
 					}
 				}
 				return ci;
