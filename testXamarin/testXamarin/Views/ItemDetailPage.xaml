@@ -11,6 +11,7 @@
         <Label Text="{Binding Item.Description}" FontSize="Small"/>-->
 		<StackLayout Orientation="Horizontal" Padding="0">
 				<Button Text="{i18n:Translate BrowserBackButton}" HorizontalOptions="StartAndExpand" Clicked="BackClicked" />
+				<Button Text="{i18n:Translate BrowserRefreshButton}" HorizontalOptions="Center" Clicked="RefreshClicked" />
 				<Button Text="{i18n:Translate BrowserForwardButton}" HorizontalOptions="End" Clicked="ForwardClicked" />
 		</StackLayout>
 		<Label x:Name="LoadingLabel"

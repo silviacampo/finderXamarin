@@ -32,7 +32,7 @@ namespace testXamarin.ViewModels
 			else
 			{
 				string deviceGuid = deviceInfoDataStore.GetId().Replace("\"", "");
-				return GlobalService.mapURL + $"?u={username}&g={deviceGuid}&cn={id}&lg={user.Language.Name}";
+				return GlobalService.mapURL + $"?u={username}&g={deviceGuid}&cn={id}&lg={user.Language?.Name ?? "en"}";
 			}
 		}
 
