@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using testXamarin.Models;
@@ -16,10 +17,8 @@ namespace testXamarinXUnitTest
 		{
 			MockForms.Init();
 		}
-
-		[Fact]
-		public void DownloadFileTest()
-		{
+		IDataStore<Base> baseDataStore;
+		private WebSocketService CreateWebSocketService() {
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			List<Base> MockItems = new List<Base>
 			{
@@ -29,7 +28,7 @@ namespace testXamarinXUnitTest
 				new Base { BaseNumber = 4, Name="test2", IsConnected= true, IsPlugged = false, IsCharging = false, Battery=80, HasBattery = true, Radio=50},
 				new Base { BaseNumber = 5, Name="test3", IsConnected= false, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50},
 			};
-			IDataStore<Base> baseDataStore = new MockBaseDataStore(MockItems);
+			baseDataStore = new MockBaseDataStore(MockItems);
 			var mockCollars = new List<Collar>
 			{
 				new Collar { CollarNumber = 1, Name="Peppa", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 },
@@ -42,7 +41,231 @@ namespace testXamarinXUnitTest
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
 			IVibrationService vibrationService = new MockVibrationService();
 			ILogManager logManager = new MockLogManager();
-			var websocketService = new WebSocketService(loginDataStore,baseDataStore,collarDataStore, deviceInfoDataStore, downloadFileService, vibrationService, logManager);
+			var websocketService = new WebSocketService(loginDataStore, baseDataStore, collarDataStore, deviceInfoDataStore, downloadFileService, vibrationService, logManager);
+			return websocketService;
+		}
+
+		[Fact]
+		public void LoginTest() {
+			var websocketService = CreateWebSocketService();
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.Login,
+				Text = string.Empty
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+			//Todo test sending something
+			Assert.True(true);
+		}
+
+		[Fact]
+		public void BasesTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			List<Base> newBases = new List<Base>();
+			MessagingCenter.Subscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString(), (s, e) =>
+			{
+				message = true;
+				newBases = e;
+			});
+
+			var receivedBases = new List<Base>
+			{
+				new Base { BaseNumber = 1, Name="Base 1", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50},
+				new Base { BaseNumber = 2, Name="Base 2", IsConnected= false, IsPlugged = false, IsCharging = false, Battery=0, HasBattery = true, Radio=80},
+			};
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.Bases,
+				Text = JsonConvert.SerializeObject(receivedBases)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+
+			Assert.Equal(receivedBases.Count, savedBases.Count);
+			Assert.Equal(receivedBases[0].Name, savedBases[0].Name);
+			Assert.Equal(receivedBases[1].Name, savedBases[1].Name);
+			Assert.True(message);
+			Assert.Equal(receivedBases.Count, newBases.Count);
+			Assert.Equal(receivedBases[0].Name, newBases[0].Name);
+			Assert.Equal(receivedBases[1].Name, newBases[1].Name);
+		}
+
+		[Fact]
+		public void BaseTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			Base newBase = new Base();
+			MessagingCenter.Subscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString(), (s, e) =>
+			{
+				message = true;
+				newBase = e;
+			});
+
+			var receivedBase = new Base { BaseNumber = 1, Name="Base 1", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50};
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.Base,
+				Text = JsonConvert.SerializeObject(receivedBase)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+
+			Assert.Equal(6, savedBases.Count);
+			Assert.True(savedBases.Exists(b=>b.Name == receivedBase.Name));
+
+			Assert.True(message);
+			Assert.Equal(receivedBase.Name, newBase.Name);
+		}
+
+		[Fact]
+		public void BaseCoreTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			BaseCore newBase = new BaseCore();
+			MessagingCenter.Subscribe<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString(), (s, e) =>
+			{
+				message = true;
+				newBase = e;
+			});
+
+			var receivedBase = new BaseCore { BaseNumber = 1, Name = "Base new name 1"};
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.BaseCore,
+				Text = JsonConvert.SerializeObject(receivedBase)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+
+			Assert.Equal(5, savedBases.Count);
+			Assert.True(savedBases.Exists(b => b.Name == receivedBase.Name));
+
+			Assert.True(message);
+			Assert.Equal(receivedBase.Name, newBase.Name);
+		}
+
+		[Fact]
+		public void BaseStatusTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			BaseStatus newBase = new BaseStatus();
+			MessagingCenter.Subscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), (s, e) =>
+			{
+				message = true;
+				newBase = e;
+			});
+
+			var receivedBase = new BaseStatus { BaseNumber = 1, IsConnected = true, IsPlugged = true, IsCharging = true, Battery = 80, HasBattery = true, Radio = 50 }; ;
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.BaseStatus,
+				Text = JsonConvert.SerializeObject(receivedBase)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+
+			Assert.Equal(5, savedBases.Count);
+			Assert.True(savedBases.Exists(b => b.IsConnected == true && b.IsPlugged == true && b.Battery == 80));
+
+			Assert.True(message);
+			Assert.Equal(receivedBase.IsConnected, newBase.IsConnected);
+			Assert.Equal(receivedBase.IsPlugged, newBase.IsPlugged);
+			//Assert.Equal(receivedBase.IsCharging, newBase.IsCharging);
+			Assert.Equal(receivedBase.Battery, newBase.Battery);
+			//Assert.Equal(receivedBase.HasBattery, newBase.HasBattery);
+			//Assert.Equal(receivedBase.Radio, newBase.Radio);
+		}
+
+		[Fact]
+		public void DeletedBaseTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			int removedBase;
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString(), (s, e) =>
+			{
+				message = true;
+				removedBase = e;
+			});
+
+			int receivedBase = 1;
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DeletedBase,
+				Text = receivedBase.ToString()
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+
+			Assert.Equal(4, savedBases.Count);
+			Assert.False(savedBases.Exists(b => b.BaseNumber == receivedBase));
+
+			Assert.True(message);
+		}
+
+		[Fact]
+		public void CollarsTest() { }
+		[Fact]
+		public void CollarTest() { }
+		[Fact]
+		public void CollarCoreTest() { }
+		[Fact]
+		public void CollarStatusTest() { }
+		[Fact]
+		public void DeletedCollarTest() { }
+
+		[Fact]
+		public void DeviceInfoTest() { }
+		[Fact]
+		public void DeviceBannedTest() { }
+		[Fact]
+		public void MissingSubscriptionTest() { }
+		[Fact]
+		public void SwitchModeTest() { }
+
+		[Fact]
+		public void DownloadFileTest()
+		{
+			var websocketService = CreateWebSocketService();
 
 			bool message = false;
 			MessagingCenter.Subscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString(), (s, e) =>

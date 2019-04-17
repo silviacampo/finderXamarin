@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
 
@@ -11,7 +11,7 @@ namespace testXamarinXUnitTest
 {
     public class MockBaseDataStore : IDataStore<Base>
     {
-        List<Base> items;
+        public List<Base> items;
 
 		public MockBaseDataStore(List<Base> MockItems)
         {
@@ -59,27 +59,31 @@ namespace testXamarinXUnitTest
 
 		public void StoreItems(string Text)
 		{
-			throw new NotImplementedException();
+			items = JsonConvert.DeserializeObject<List<Base>>(Text);
 		}
 
 		public void InsertItem(string text)
 		{
-			throw new NotImplementedException();
+			items.Add(JsonConvert.DeserializeObject<Base>(text));
 		}
 
 		public void UpdateItemCore(string text)
 		{
-			throw new NotImplementedException();
+			BaseCore bc = JsonConvert.DeserializeObject<BaseCore>(text);
+			items.FirstOrDefault((Base arg) => arg.BaseNumber == bc.BaseNumber).Name = bc.Name; 
 		}
 
 		public void UpdateItemStatus(string text)
 		{
-			throw new NotImplementedException();
+			BaseStatus bc = JsonConvert.DeserializeObject<BaseStatus>(text);
+			items.FirstOrDefault((Base arg) => arg.BaseNumber == bc.BaseNumber).IsConnected = bc.IsConnected;
+			items.FirstOrDefault((Base arg) => arg.BaseNumber == bc.BaseNumber).IsPlugged = bc.IsPlugged;
+			items.FirstOrDefault((Base arg) => arg.BaseNumber == bc.BaseNumber).Battery = bc.Battery;
 		}
 
 		public void RemoveItem(int number)
 		{
-			throw new NotImplementedException();
+			items.Remove(items.FirstOrDefault((Base arg) => arg.BaseNumber == number));
 		}
 
 		public void RemoveItems()
