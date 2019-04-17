@@ -18,6 +18,7 @@ namespace testXamarinXUnitTest
 			MockForms.Init();
 		}
 		IDataStore<Base> baseDataStore;
+		IDataStore<Collar> collarDataStore;
 		private WebSocketService CreateWebSocketService() {
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			List<Base> MockItems = new List<Base>
@@ -36,7 +37,7 @@ namespace testXamarinXUnitTest
 				new Collar { CollarNumber = 3, Name="Peppa2", IsConnected= true, IsGPSConnected= true, Battery=80, Radio=9 },
 				new Collar { CollarNumber = 4, Name="Peppa3", IsConnected= false, IsGPSConnected= false, Battery=20, Radio=90 },
 			};
-			IDataStore<Collar> collarDataStore = new MockCollarDataStore(mockCollars);
+			collarDataStore = new MockCollarDataStore(mockCollars);
 			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("19283746");
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
 			IVibrationService vibrationService = new MockVibrationService();
@@ -243,7 +244,43 @@ namespace testXamarinXUnitTest
 		}
 
 		[Fact]
-		public void CollarsTest() { }
+		public void CollarsTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			List<Collar> newCollars = new List<Collar>();
+			MessagingCenter.Subscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString(), (s, e) =>
+			{
+				message = true;
+				newCollars = e;
+			});
+
+			var receivedCollars = new List<Collar>
+			{
+				new Collar { CollarNumber = 1, Name="Collar 1", IsConnected= true, IsGPSConnected= false, Battery=100, Radio=90 },
+				new Collar { CollarNumber = 2, Name="Collar 2", IsConnected= false, IsGPSConnected = true,  Battery=50, Radio=20 },
+			};
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.Collars,
+				Text = JsonConvert.SerializeObject(receivedCollars)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Equal(receivedCollars.Count, savedCollars.Count);
+			Assert.Equal(receivedCollars[0].Name, savedCollars[0].Name);
+			Assert.Equal(receivedCollars[1].Name, savedCollars[1].Name);
+			Assert.True(message);
+			Assert.Equal(receivedCollars.Count, newCollars.Count);
+			Assert.Equal(receivedCollars[0].Name, newCollars[0].Name);
+			Assert.Equal(receivedCollars[1].Name, newCollars[1].Name);
+		}
 		[Fact]
 		public void CollarTest() { }
 		[Fact]

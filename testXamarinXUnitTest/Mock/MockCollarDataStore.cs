@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Newtonsoft.Json;
 using testXamarin.Models;
 using testXamarin.Services;
 
@@ -11,7 +12,7 @@ namespace testXamarinXUnitTest
 {
 	public class MockCollarDataStore : IDataStore<Collar>
 	{
-		List<Collar> collars;
+		public List<Collar> collars;
 
 		public MockCollarDataStore(List<Collar> mockCollars)
 		{
@@ -59,27 +60,31 @@ namespace testXamarinXUnitTest
 
 		public void StoreItems(string Text)
 		{
-			throw new NotImplementedException();
+			collars = JsonConvert.DeserializeObject<List<Collar>>(Text);
 		}
 
 		public void InsertItem(string text)
 		{
-			throw new NotImplementedException();
+			collars.Add(JsonConvert.DeserializeObject<Collar>(text));
 		}
 
 		public void UpdateItemCore(string text)
 		{
-			throw new NotImplementedException();
+			CollarCore bc = JsonConvert.DeserializeObject<CollarCore>(text);
+			collars.FirstOrDefault((Collar arg) => arg.CollarNumber == bc.CollarNumber).Name = bc.Name;
 		}
 
 		public void UpdateItemStatus(string text)
 		{
-			throw new NotImplementedException();
+			CollarStatus bc = JsonConvert.DeserializeObject<CollarStatus>(text);
+			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).IsConnected = bc.IsConnected;
+			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).IsGPSConnected = bc.IsGPSConnected;
+			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).Battery = bc.Battery;
 		}
 
 		public void RemoveItem(int number)
 		{
-			throw new NotImplementedException();
+			collars.Remove(collars.FirstOrDefault((Collar arg) => arg.BaseNumber == number));
 		}
 
 		public void RemoveItems()
