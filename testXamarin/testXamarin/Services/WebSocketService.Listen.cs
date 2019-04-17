@@ -46,11 +46,11 @@ namespace testXamarin.Services
 
 						var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
 						string serialisedMessage = Encoding.UTF8.GetString(messageBytes);
-						Console.WriteLine($"Received: {serialisedMessage}");
+						logger.Debug($"Received: {serialisedMessage}");
 
 						HandleMessages(serialisedMessage);
 
-						Console.WriteLine($"End of message: {result.EndOfMessage}");
+						logger.Debug($"End of message: {result.EndOfMessage}");
 					} while (!result.EndOfMessage);
 				}
 			}
@@ -176,7 +176,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception ex)
 			{
-				Console.WriteLine($"Invalide message format. {ex.Message}");
+				logger.Error($"WebSocketListen - HandleMessages : Invalide message format. {ex.Message}");
 			}
 		}
 	}
