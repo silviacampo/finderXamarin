@@ -28,7 +28,7 @@ namespace testXamarin.Services
 							if (result.MessageType == WebSocketMessageType.Close)
 							{
 								if (result.CloseStatusDescription != "Closing from client"){
-									logger.Debug($"Websocket state {client.State}");
+									logger.Debug($"WebSocketService.Listen - Listen: received close message - {client.State}");
 									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 
 									RetryConnection();

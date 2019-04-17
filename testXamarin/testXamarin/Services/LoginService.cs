@@ -80,14 +80,17 @@ namespace testXamarin.Services
 
 		private async Task<bool> Login(string username, string password)
 		{
+			//Missing Credentials
 			if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
 			{
 				return false;
 			}
+			//A phone without connectivity
 			if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !webSocket.HasNetworkAccess())
 			{
 				return true;
 			}
+			//Try connect
 			bool open = await webSocket.OpenConnection(username, password);
 			if (open)
 			{

@@ -56,7 +56,7 @@ namespace testXamarin.ViewModels
 				}
 
 				ILocalize localize = DIContainer.Localize;
-				CultureInfo ci = new CultureInfo(User.Language.Name);
+				CultureInfo ci = new CultureInfo(User.Language?.Name ?? EnCulture);
 				AppResources.Culture = ci; // set the RESX for resource localization
 				localize.SetLocale(ci); // set the Thread for locale-aware methods
 

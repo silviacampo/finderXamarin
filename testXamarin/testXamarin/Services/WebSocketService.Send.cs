@@ -235,17 +235,21 @@ namespace testXamarin.Services
 
 			byte[] byteMessage = Encoding.UTF8.GetBytes(serialisedMessage);
 			var segment = new ArraySegment<byte>(byteMessage);
-			Console.WriteLine($"Websocket state {client.State}");
+			logger.Debug($"Websocket state {client.State}");
 			await _semaphore.WaitAsync();
 			try
 			{				
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
+				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
 				//closed
-				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-				logger.Debug("web socket close when sending messages:" + e.Message);
-				RetryConnection();
+				if (!HasConnectionOpen())
+				{
+					logger.Error("WebSocketService.Send - SendMessageAsync: web socket closed when sending messages");
+					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);					
+					RetryConnection();
+				}
 			}
 			finally
 			{

@@ -196,7 +196,6 @@ namespace testXamarin.Services
 					string url = wssurl + "?u=" + username + "&g=" + deviceGuid;
 					logger.Debug("web socket connect");
 					credentialsChecked = false;
-                    //todo: when logout, error connection already open
                     await client.ConnectAsync(new Uri(url), cts.Token);
 					SendLogin(password);
 					logger.Debug($"Websocket state {client.State}");
@@ -215,9 +214,14 @@ namespace testXamarin.Services
 				}
 				catch (Exception e)
 				{
-					logger.Debug($"WebSocketService - ConnectToServerAsync: {e.Message}");
-					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-					RetryConnection();
+					logger.Error("WebSocketService - ConnectToServerAsync:" + e.Message);
+					//closed
+					if (!HasConnectionOpen())
+					{
+						logger.Error($"WebSocketService - ConnectToServerAsync: web socket closed");
+						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+						RetryConnection();
+					}
 					return false;
 				}
 			}
