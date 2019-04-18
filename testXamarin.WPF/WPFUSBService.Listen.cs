@@ -48,6 +48,7 @@ namespace testXamarin.WPF
 								BroadcastBaseConnectionStatus(ba.HWId, true);
 
 								Task.Run(async () => {
+									await SendHoldMessagesAsync(holdMessagesFlag);
 									await SendCollarsAsync(ba, collars);
 									await SendGetFileLastVersion(ba);
 								});

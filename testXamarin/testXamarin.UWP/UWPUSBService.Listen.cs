@@ -72,6 +72,7 @@ namespace testXamarin.UWP
 											//Base is connected
 											BroadcastBaseConnectionStatus(ba.HWId, true);
 
+											await SendHoldMessagesAsync(holdMessagesFlag);
 											await SendCollarsAsync(ba, collars);
 											await SendGetFileLastVersion(ba);
 										}
