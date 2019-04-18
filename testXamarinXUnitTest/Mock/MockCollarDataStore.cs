@@ -89,12 +89,16 @@ namespace testXamarinXUnitTest
 
 		public void RemoveItems()
 		{
-			throw new NotImplementedException();
+			collars = null;
 		}
 
 		public void UpdateItemConfig(int number, ConfigModeTypes type)
 		{
-			throw new NotImplementedException();
+			Collar found = collars.FirstOrDefault(c => c.CollarNumber == number);
+			if (found != null)
+			{
+				found.IsLost = (type == ConfigModeTypes.Emergency);
+			}
 		}
 	}
 }

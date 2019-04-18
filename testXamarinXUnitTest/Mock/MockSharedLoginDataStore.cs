@@ -5,33 +5,31 @@ namespace testXamarinXUnitTest
 {
 	internal class MockSharedLoginDataStore : ILoginDataStore
 	{
-		private string username;
-		private string password;
+		public User User { get; set; }
 
 		public MockSharedLoginDataStore(string u, string p)
 		{
-			this.username = u;
-			this.password = p;
+			User = new User { Username = u, Password = p, Away = false, MissingSubscription = false, TotalSilence = false, Language = new Language() { Name = "en", DisplayName = "English" } };			
 		}
 
 		public User GetCredentials()
 		{
-			return new User { Username = this.username, Password = this.password, Away = false, MissingSubscription = false, TotalSilence = false, Language = new Language() {  Name="en", DisplayName = "English"} };
+			return User;
 		}
 
 		public void RemoveCredentials()
 		{
-			throw new System.NotImplementedException();
+			User = null;
 		}
 
 		public void StoreCreadentials(string username, string password, bool away = false, bool totalSilence = false, Language language = null)
 		{
-			
+			User = new User { Username = username, Password = password, Away = away, MissingSubscription = false, TotalSilence = totalSilence, Language = language };
 		}
 
 		public void StoreMissingSubscription(bool missing)
 		{
-			throw new System.NotImplementedException();
+			User.MissingSubscription = missing;
 		}
 	}
 }

@@ -88,7 +88,7 @@ namespace testXamarinXUnitTest
 
 		public void RemoveItems()
 		{
-			throw new NotImplementedException();
+			items = null;
 		}
 
 		public void UpdateItemConfig(int number, ConfigModeTypes type)

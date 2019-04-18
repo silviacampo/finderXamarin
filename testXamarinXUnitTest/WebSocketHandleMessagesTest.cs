@@ -19,8 +19,11 @@ namespace testXamarinXUnitTest
 		}
 		IDataStore<Base> baseDataStore;
 		IDataStore<Collar> collarDataStore;
+		IDeviceInfoDataStore deviceInfoDataStore;
+		ILoginDataStore loginDataStore;
+
 		private WebSocketService CreateWebSocketService() {
-			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
+			loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			List<Base> MockItems = new List<Base>
 			{
 				new Base { BaseNumber = 1, Name="Bluegiga CR Demo", IsConnected= true, IsPlugged = true, IsCharging = true, Battery=80, HasBattery = true, Radio=50},
@@ -38,7 +41,7 @@ namespace testXamarinXUnitTest
 				new Collar { CollarNumber = 4, Name="Peppa3", IsConnected= false, IsGPSConnected= false, Battery=20, Radio=90 },
 			};
 			collarDataStore = new MockCollarDataStore(mockCollars);
-			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("19283746");
+			deviceInfoDataStore = new MockDeviceInfoDataStore("19283746");
 			IDownloadFileService downloadFileService = new MockDownloadFileService();
 			IVibrationService vibrationService = new MockVibrationService();
 			ILogManager logManager = new MockLogManager();
@@ -416,13 +419,150 @@ namespace testXamarinXUnitTest
 		}
 
 		[Fact]
-		public void DeviceInfoTest() { }
+		public void DeviceInfoTest() {
+			var websocketService = CreateWebSocketService();
+
+			string receivedGuid = "123456";
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DeviceInfo,
+				Text = receivedGuid
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			string savedGuid = ((MockDeviceInfoDataStore)deviceInfoDataStore).GetId();
+
+			Assert.Equal(receivedGuid, savedGuid);
+
+		}
 		[Fact]
-		public void DeviceBannedTest() { }
+		public void DeviceBannedTrueTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DeviceBanned,
+				Text = true.ToString()
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			User savedUser = ((MockSharedLoginDataStore)loginDataStore).GetCredentials();
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Null(savedUser);
+			Assert.Null(savedBases);
+			Assert.Null(savedCollars);
+			Assert.True(message);
+		}
 		[Fact]
-		public void MissingSubscriptionTest() { }
+		public void DeviceBannedFalseTest()
+		{
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), (s, e) =>
+			{
+				message = true;
+			});
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DeviceBanned,
+				Text = false.ToString()
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			User savedUser = ((MockSharedLoginDataStore)loginDataStore).GetCredentials();
+			List<Base> savedBases = ((MockBaseDataStore)baseDataStore).items;
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.NotNull(savedUser);
+			Assert.NotNull(savedBases);
+			Assert.NotNull(savedCollars);
+			Assert.False(message);
+		}
+
 		[Fact]
-		public void SwitchModeTest() { }
+		public void MissingSubscriptionTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			bool missing = false;
+			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString(), (s, e) =>
+			{
+				message = true;
+				missing = e;
+			});
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.MissingSubscription,
+				Text = true.ToString()
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			User savedUser = ((MockSharedLoginDataStore)loginDataStore).GetCredentials();
+
+			Assert.True(savedUser.MissingSubscription);
+			Assert.True(missing);
+			Assert.True(message);
+		}
+		[Fact]
+		public void SwitchModeTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			ConfigMode newConfig = new ConfigMode();
+			MessagingCenter.Subscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString(), (s, e) =>
+			{
+				message = true;
+				newConfig = e;
+			});
+
+			ConfigMode receivedConfig = new ConfigMode() { CollarNumber = 1, Config = new byte[20], Type = ConfigModeTypes.Emergency };
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.SwitchMode,
+				Text = JsonConvert.SerializeObject(receivedConfig)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.True(savedCollars.FirstOrDefault(c => c.CollarNumber == receivedConfig.CollarNumber).IsLost);
+			Assert.Equal(receivedConfig.CollarNumber, newConfig.CollarNumber);
+			Assert.Equal(receivedConfig.Type, newConfig.Type);
+			Assert.True(message);
+		}
 
 		[Fact]
 		public void DownloadFileTest()

@@ -146,6 +146,7 @@ namespace testXamarin.Services
 						_baseDataStore.RemoveItems();
 						_collarDataStore.RemoveItems();
 						_loginDataStore.RemoveCredentials();
+						MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), banned);
 					}
 				}
 				else if (msg.Type == WSMessageType.MissingSubscription)
