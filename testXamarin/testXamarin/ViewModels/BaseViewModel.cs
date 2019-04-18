@@ -2,24 +2,27 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using testXamarin.Services;
+using testXamarin.Views;
+using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
 {
 	public class BaseViewModel : INotifyPropertyChanged
-    {
+	{
 		bool isBusy = false;
-        public bool IsBusy
-        {
-            get { return isBusy; }
-            set { SetProperty(ref isBusy, value); }
-        }
+		public bool IsBusy
+		{
+			get { return isBusy; }
+			set { SetProperty(ref isBusy, value); }
+		}
 
-        string title = string.Empty;
-        public string Title
-        {
-            get { return title; }
-            set { SetProperty(ref title, value); }
-        }
+		string title = string.Empty;
+		public string Title
+		{
+			get { return title; }
+			set { SetProperty(ref title, value); }
+		}
 
 		string bleStatus = string.Empty;
 		public string BLEStatus
@@ -43,6 +46,15 @@ namespace testXamarin.ViewModels
 			{
 				SetProperty(ref missingSubscription, value);
 			}
+		}
+
+		public BaseViewModel() {			
+			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), (obj, banned) =>
+			{
+				if (banned) {
+					Application.Current.MainPage = new NavigationPage(new LoginPage());
+				}
+			});
 		}
 
 		protected bool SetProperty<T>(ref T backingStore, T value,
