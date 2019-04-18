@@ -77,14 +77,14 @@ namespace testXamarinXUnitTest
 		public void UpdateItemStatus(string text)
 		{
 			CollarStatus bc = JsonConvert.DeserializeObject<CollarStatus>(text);
-			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).IsConnected = bc.IsConnected;
-			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).IsGPSConnected = bc.IsGPSConnected;
-			collars.FirstOrDefault((Collar arg) => arg.BaseNumber == bc.BaseNumber).Battery = bc.Battery;
+			collars.FirstOrDefault((Collar arg) => arg.CollarNumber == bc.CollarNumber).IsConnected = bc.IsConnected;
+			collars.FirstOrDefault((Collar arg) => arg.CollarNumber == bc.CollarNumber).IsGPSConnected = bc.IsGPSConnected;
+			collars.FirstOrDefault((Collar arg) => arg.CollarNumber == bc.CollarNumber).Battery = bc.Battery;
 		}
 
 		public void RemoveItem(int number)
 		{
-			collars.Remove(collars.FirstOrDefault((Collar arg) => arg.BaseNumber == number));
+			collars.Remove(collars.FirstOrDefault((Collar arg) => arg.CollarNumber == number));
 		}
 
 		public void RemoveItems()

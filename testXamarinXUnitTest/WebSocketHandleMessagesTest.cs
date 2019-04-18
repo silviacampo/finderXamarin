@@ -282,13 +282,138 @@ namespace testXamarinXUnitTest
 			Assert.Equal(receivedCollars[1].Name, newCollars[1].Name);
 		}
 		[Fact]
-		public void CollarTest() { }
+		public void CollarTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			Collar newCollar = new Collar();
+			MessagingCenter.Subscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString(), (s, e) =>
+			{
+				message = true;
+				newCollar = e;
+			});
+
+			var receivedCollar = new Collar { CollarNumber = 1, Name = "new Collar 1", IsConnected = true, IsGPSConnected = false, Battery = 100, Radio = 90 };
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.Collar,
+				Text = JsonConvert.SerializeObject(receivedCollar)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Equal(5, savedCollars.Count);
+			Assert.True(savedCollars.Exists(b => b.Name == receivedCollar.Name));
+
+			Assert.True(message);
+			Assert.Equal(receivedCollar.Name, newCollar.Name);
+		}
 		[Fact]
-		public void CollarCoreTest() { }
+		public void CollarCoreTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			CollarCore newCollar = new CollarCore();
+			MessagingCenter.Subscribe<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString(), (s, e) =>
+			{
+				message = true;
+				newCollar = e;
+			});
+
+			var receivedCollar = new CollarCore { CollarNumber = 1, Name = "Collar new name 1" };
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.CollarCore,
+				Text = JsonConvert.SerializeObject(receivedCollar)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Equal(4, savedCollars.Count);
+			Assert.True(savedCollars.Exists(b => b.Name == receivedCollar.Name));
+
+			Assert.True(message);
+			Assert.Equal(receivedCollar.Name, newCollar.Name);
+		}
 		[Fact]
-		public void CollarStatusTest() { }
+		public void CollarStatusTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			CollarStatus newCollar = new CollarStatus();
+			MessagingCenter.Subscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), (s, e) =>
+			{
+				message = true;
+				newCollar = e;
+			});
+
+			var receivedCollar = new CollarStatus { CollarNumber = 1, BaseNumber = 1, IsConnected = true, IsGPSConnected = true, Battery = 80,  Radio = 50 }; ;
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.CollarStatus,
+				Text = JsonConvert.SerializeObject(receivedCollar)
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Equal(4, savedCollars.Count);
+			Assert.True(savedCollars.Exists(b => b.IsConnected == true && b.IsGPSConnected == true && b.Battery == 80));
+
+			Assert.True(message);
+			Assert.Equal(receivedCollar.IsConnected, newCollar.IsConnected);
+			Assert.Equal(receivedCollar.IsGPSConnected, newCollar.IsGPSConnected);
+			Assert.Equal(receivedCollar.Battery, newCollar.Battery);
+		}
 		[Fact]
-		public void DeletedCollarTest() { }
+		public void DeletedCollarTest() {
+			var websocketService = CreateWebSocketService();
+
+			bool message = false;
+			int removedCollar;
+			MessagingCenter.Subscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString(), (s, e) =>
+			{
+				message = true;
+				removedCollar = e;
+			});
+
+			int receivedCollar = 1;
+
+			WSMessage wsm = new WSMessage()
+			{
+				UserId = "system",
+				MessagDateTime = DateTime.Now,
+				Type = WSMessageType.DeletedCollar,
+				Text = receivedCollar.ToString()
+			};
+
+			string msg = JsonConvert.SerializeObject(wsm);
+			websocketService.HandleMessages(msg);
+
+			List<Collar> savedCollars = ((MockCollarDataStore)collarDataStore).collars;
+
+			Assert.Equal(3, savedCollars.Count);
+			Assert.False(savedCollars.Exists(b => b.BaseNumber == receivedCollar));
+
+			Assert.True(message);
+		}
 
 		[Fact]
 		public void DeviceInfoTest() { }
@@ -408,10 +533,5 @@ namespace testXamarinXUnitTest
 		//Assert.Empty(mockViewModel.Forename.Errors);
 		//Assert.NotEmpty(mockViewModel.Surname.Errors);
 		//}
-
-		/*
-		 12/11/2018 9:15:34 AM	Message from broadcastAll	{"m":"[\"/device/download?type=6&filename=new 1.txt-1_2\"]","d":1544555734,"u":"system","t":16}
-12/11/2018 9:14:28 AM	Last Files	{"m":"[\"/device/download?type=6&filename=baseConfig.xml\",\"/device/download?type=7&filename=log4net-6.config\",\"/device/download?type=5&filename=log4net.config\",\"/device/download?type=1&filename=mgaoffline-18_11_22.ubx\"]","d":1544555668,"u":"system","t":16}
-		 */
 	}
 }
