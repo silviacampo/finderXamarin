@@ -130,13 +130,22 @@ namespace testXamarin.Services
 
 		public GPSPoint ParseGPSPoint(string HWId, Dictionary<string, string> values)
 		{
-			GPSPoint point = new GPSPoint
-			{
-				CollarNumber = byte.Parse(values.First(v => v.Key == "CollarNumber").Value),
-				CreatedDate = UnixTimestampToDateTime(values.First(v => v.Key == "Epoch").Value),
-				Latitude = double.Parse(values.First(v => v.Key == "Latitude").Value) / 10000000f,
-				Longitude = double.Parse(values.First(v => v.Key == "Longitude").Value) / 10000000f
-			};
+            byte errorSats = byte.Parse(values.First(v => v.Key == "ErrorSats").Value);
+            byte flags = byte.Parse(values.First(v => v.Key == "Flags").Value);
+            byte[] ErrorGps = { 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 22, 28, 36, 50 };   //Gps error in mts (aprox)
+
+            GPSPoint point = new GPSPoint
+            {
+                CollarNumber = byte.Parse(values.First(v => v.Key == "CollarNumber").Value),
+                CreatedDate = UnixTimestampToDateTime(values.First(v => v.Key == "Epoch").Value),
+                Latitude = double.Parse(values.First(v => v.Key == "Latitude").Value) / 10000000f,
+                Longitude = double.Parse(values.First(v => v.Key == "Longitude").Value) / 10000000f,
+                GpsValid = flags / 128 == 1,
+                Encripted = flags % 64 / 32 == 1,
+                ActivityLevel = flags % 16,
+                GpsError = ErrorGps[errorSats / 16],
+                GpsSatellites = (byte) (errorSats % 16),
+            };
 			return point;
 		}
 
