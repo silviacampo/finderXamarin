@@ -63,9 +63,9 @@ namespace testXamarin.UWP
 								{
 									case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
 										string unitid = values.First(v => v.Key == "UnitId").Value;
-										var hwid = int.Parse(unitid);
+										var hwid = uint.Parse(unitid);
 										logger.Debug($"Receive base connection info for {hwid}");
-										var b2 = bases.FirstOrDefault(c => c.HWId == unitid);
+										var b2 = bases.FirstOrDefault(c => c.HWId == hwid);
 										if (b2 != null)
 										{
 											ba.HWId = b2.HWId;
@@ -82,7 +82,7 @@ namespace testXamarin.UWP
 								}
 							}
 							UpdateLastMessage(ba.HWId, addr);
-							HandleMessages(message, ba.HWId);
+							HandleMessages(message, ba.HWId.ToString());
 						}
 					}
 				}

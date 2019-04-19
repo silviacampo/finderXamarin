@@ -27,8 +27,8 @@ namespace testXamarin.Services
 				ba.LastMessage = DateTime.Now;
 				if (CollarNumber > 0)
 				{
-					var co = ba.Collars.FirstOrDefault(b => b.CollarNumber == CollarNumber);
-					co.LastMessage = DateTime.Now;
+					//var co = ba.Collars.FirstOrDefault(b => b.CollarNumber == CollarNumber);
+					//co.LastMessage = DateTime.Now;
 				}
 			}
 		}
@@ -144,9 +144,9 @@ namespace testXamarin.Services
                 CreatedDate = UnixTimestampToDateTime(values.First(v => v.Key == "Epoch").Value),
                 Latitude = double.Parse(values.First(v => v.Key == "Latitude").Value) / 10000000f,
                 Longitude = double.Parse(values.First(v => v.Key == "Longitude").Value) / 10000000f,
-                GpsValid = flags / 128 == 1,
+//                GpsValid = flags / 128 == 1,
                 Encripted = flags % 64 / 32 == 1,
-                ActivityLevel = flags % 16,
+                //ActivityLevel = flags % 16,
                 GpsError = ErrorGps[errorSats / 16],
                 GpsSatellites = (byte) (errorSats % 16),
             };

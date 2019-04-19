@@ -182,20 +182,22 @@ namespace testXamarin.Services
 							});
 						}
 					}
-
-					BLEModels.Base ba = bases.FirstOrDefault(b => b.HWId == d.HWId);
-					if (ba.LastMessage.Year != 1 && ba.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
-					{ //connection expires because base do not sent any message in 10 mins
-						BroadcastBaseConnectionStatus(ba.HWId, false);
-					}
-					foreach (BLEModels.Collar c in ba.Collars)
-					{
-						if (c.LastMessage.Year != 1 && c.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
-						{ //connection expires because collar do not sent any message in 10 mins
-							BroadcastCollarConnectionStatus(c.HWId, false);
-						}
-					}
-
+                    if (d.HWId != 0)
+                    {
+                        BLEModels.Base ba = bases.FirstOrDefault(b => b.HWId == d.HWId);
+                        if (ba.LastMessage.Year != 1 && ba.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
+                        { //connection expires because base do not sent any message in 10 mins
+                            BroadcastBaseConnectionStatus(ba.HWId, false);
+                        }
+                        /*
+                        foreach (BLEModels.Collar c in ba.Collars)
+                        {
+                            if (c.LastMessage.Year != 1 && c.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
+                            { //connection expires because collar do not sent any message in 10 mins
+                                BroadcastCollarConnectionStatus(c.HWId, false);
+                            }
+                        }*/
+                    }
 				}
 
 			

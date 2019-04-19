@@ -20,12 +20,12 @@ namespace testXamarin.Models
 		[JsonProperty(PropertyName = "d")]
 		[JsonConverter(typeof(Newtonsoft.Json.Converters.UnixDateTimeConverter))]
 		public DateTime CreatedDate { get; set; }
-        [JsonProperty(PropertyName = "va")]
-        public bool GpsValid { get; set; }         //Invalid GPS if false
+//        [JsonProperty(PropertyName = "va")]
+//        public bool GpsValid { get; set; }         //Invalid GPS if false
         [JsonProperty(PropertyName = "en")]
         public bool Encripted { get; set; }     //Encripted Lat/Long using private key from collar
-        [JsonProperty(PropertyName = "ac")]
-        public int ActivityLevel { get; set; } //Average Activity from accelerometer, from 0 to 15 (TODO: aprox distance?)
+//        [JsonProperty(PropertyName = "ac")]
+//        public int ActivityLevel { get; set; } //Average Activity from accelerometer, from 0 to 15 (TODO: aprox distance?)
         [JsonProperty(PropertyName = "er")]
         public byte GpsError { get; set; }      //aprox GPS error in mts (can use to draw a bubble)
         [JsonProperty(PropertyName = "st")]
