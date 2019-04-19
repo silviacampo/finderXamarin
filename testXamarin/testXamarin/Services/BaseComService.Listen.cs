@@ -136,7 +136,7 @@ namespace testXamarin.Services
 		{
             byte errorSats = byte.Parse(values.First(v => v.Key == "ErrorSats").Value);
             byte flags = byte.Parse(values.First(v => v.Key == "Flags").Value);
-            byte[] ErrorGps = { 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 22, 28, 36, 50 };   //Gps error in mts (aprox)
+            byte[] ErrorGps = { 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 18, 22, 28, 36, 50 ,150};   //Gps error in mts (aprox)
 
             GPSPoint point = new GPSPoint
             {
