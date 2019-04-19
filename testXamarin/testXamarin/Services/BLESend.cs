@@ -13,7 +13,8 @@ namespace testXamarin.Services
 			{
 				gc.RegisterandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
-					UpdateLastMessage(HWId);
+					byte addr = BLEModels.Packet.Packet.DeserializeAndValidate(obj.Data).GetCollar();
+					UpdateLastMessage(HWId, addr);
 					gc.ReleaseSemaphore();
 				});
 			}

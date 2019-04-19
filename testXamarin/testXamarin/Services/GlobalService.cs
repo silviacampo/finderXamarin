@@ -38,6 +38,7 @@ namespace testXamarin.Services
 
 		#region Base Communication (BLE, USB)
 		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
+		public const int BaseComConnectionTimeOut = 600;
 		public const int BaseComMessageTimeOut = 60;
 		public const int BaseComMessageMaxAttempts = 3;
 

@@ -89,7 +89,7 @@ namespace testXamarin.Services
 						{
 							if (bases != null)
 								if (scanResult.Device.Name != null)
-									if (bases.Exists(c => c.HWId == scanResult.Device.Name))
+									if (bases.Exists(c => c.HWId.ToString() == scanResult.Device.Name))
 									{
 										IDevice device = scanResult.Device;
 										if (connectedBases.FirstOrDefault(d => d.HWId == device.Name) == null && device.IsDisconnected())
@@ -181,12 +181,12 @@ namespace testXamarin.Services
 		{
 			connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
 			{
-				BroadcastBaseConnectionStatus(obs.Name, true);
+				BroadcastBaseConnectionStatus(uint.Parse(obs.Name), true);
 			});
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
 			{
-				BroadcastBaseConnectionStatus(obs.Name, false);
+				BroadcastBaseConnectionStatus(uint.Parse(obs.Name), false);
 			});
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
