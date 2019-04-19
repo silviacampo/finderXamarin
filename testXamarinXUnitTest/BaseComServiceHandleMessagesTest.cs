@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 namespace testXamarinXUnitTest
 {
-	public class BaseComServiceListenTest
+	public class BaseComServiceHandleMessagesTest
 	{
 		[Fact]
 		public void CollarStatusPacketMissingRadioFieldsTest() {

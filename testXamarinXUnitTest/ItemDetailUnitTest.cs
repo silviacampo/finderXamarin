@@ -33,9 +33,11 @@ namespace testXamarinXUnitTest
 			ILoginDataStore loginDataStore = new MockSharedLoginDataStore("John", "123456");
 			IDeviceInfoDataStore deviceInfoDataStore = new MockDeviceInfoDataStore("1234565");
 			var itemDetailViewModel = new ItemDetailViewModel(collar, loginDataStore, deviceInfoDataStore);
-//mock the global services null is in the list with WPF
+			//mock the global services null is in the list with WPF
+			MockForms.Platform("WPF");
+
 			var maplink = itemDetailViewModel.GetMapUrl();
-			Assert.Equal("https://test.whereisfinder.com/Identity/Account/SilentLogin?Username=John&Language=en&ReturnUrl=%2FPet%2FMap%3Fusername%3DJohn%26collarnumber%3D1", maplink);
+			Assert.Equal("https://test.whereisfinder.com/Pet/Map2?u=John&g=1234565&cn=1&lg=en", maplink);
 		}
 
 	}

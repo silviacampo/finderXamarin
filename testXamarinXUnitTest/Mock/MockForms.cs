@@ -11,5 +11,9 @@ namespace testXamarinXUnitTest.Mock
 			DependencyService.Register<MockResourcesProvider>();
 			DependencyService.Register<MockDeserializer>();
 		}
+
+		public static void Platform(string platform) {
+			((MockPlatformServices)Device.PlatformServices).RuntimePlatform = platform;
+		}
 	}
 }
