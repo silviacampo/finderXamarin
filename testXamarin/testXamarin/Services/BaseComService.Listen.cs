@@ -19,20 +19,24 @@ namespace testXamarin.Services
 			return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
 		}
 
-		protected void UpdateLastMessage(string HWId)
+		protected void UpdateLastMessage(string HWId, byte CollarNumber)
 		{
-			var ba = bases.FirstOrDefault(b => b.HWId == HWId);
+			var ba = bases.FirstOrDefault(b => b.HWId == uint.Parse(HWId));
 			if (ba != null)
 			{
 				ba.LastMessage = DateTime.Now;
+				if (CollarNumber > 0)
+				{
+					var co = ba.Collars.FirstOrDefault(b => b.CollarNumber == CollarNumber);
+					co.LastMessage = DateTime.Now;
+				}
 			}
 		}
-
 
 		public CollarStatus ParseCollarStatus(string HWId, Dictionary<string,string> values) {
 			string collarn = values.First(v => v.Key == "CollarNumber").Value;
 			var collarnumber = byte.Parse(collarn);
-			var basenumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber;
+			var basenumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber;
 			var co = collars.Find(c => c.CollarNumber == collarnumber);
 			co.IsConnected = true;
 			//TODO: which one locks or seconds
@@ -71,7 +75,7 @@ namespace testXamarin.Services
 			CollarStatus cs = new CollarStatus
 			{
 				CollarNumber = co.CollarNumber,
-				BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
+				BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
 				IsConnected = true,
 				ConnectedTo = "Me",
 				IsGPSConnected = co.IsGPSConnected,
@@ -89,7 +93,7 @@ namespace testXamarin.Services
 			CollarStatus bs = new CollarStatus
 			{
 				CollarNumber = b.CollarNumber,
-				BaseNumber = bases.FirstOrDefault(a => a.HWId == HWId).BaseNumber,
+				BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
 				IsConnected = b.IsConnected,
 				ConnectedTo = "Me",
 				IsGPSConnected = false,
@@ -100,7 +104,7 @@ namespace testXamarin.Services
 		}
 
 		public BaseStatus ParseBaseStatus(string HWId, Dictionary<string, string> values) {
-			var ba2 = bases.FirstOrDefault(a => a.HWId == HWId);
+			var ba2 = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId));
 			//TODO
 			ba2.IsPlugged = int.Parse(values.First(v => v.Key == "UsbVoltage").Value) != 0;
 			byte chargingStatus = byte.Parse(values.First(v => v.Key == "ChargingStatus").Value);
@@ -145,6 +149,7 @@ namespace testXamarin.Services
 			try
 			{
                 logger.Debug($"Receive message {HWId}");
+				BroadcastBaseConnectionStatus(uint.Parse(HWId), true);
 				byte[] bytes = data;
 				MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes, HWId = HWId });
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);

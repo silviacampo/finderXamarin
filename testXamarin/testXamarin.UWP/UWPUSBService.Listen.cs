@@ -81,7 +81,7 @@ namespace testXamarin.UWP
 										break;
 								}
 							}
-							UpdateLastMessage(ba.HWId);
+							UpdateLastMessage(ba.HWId, addr);
 							HandleMessages(message, ba.HWId);
 						}
 					}
