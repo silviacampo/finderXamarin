@@ -59,7 +59,7 @@ namespace testXamarin.Services
 				{
 					SendBaseStatus(item);
 				});
-				MessagingCenter.Subscribe<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
+				MessagingCenter.Subscribe<IBaseComService, List<uint>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), (obj, item) =>
 				{
 					SendDiscoverBases(item);
 				});

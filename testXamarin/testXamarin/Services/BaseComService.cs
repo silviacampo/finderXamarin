@@ -77,7 +77,7 @@ namespace testXamarin.Services
 					{
 						BLEModels.Collar bc = BLEModels.Collar.FromModelCollar(mc);
 						collars.Add(bc);
-						foreach (var dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+						foreach (var dev in connectedBases.Where(c => c.HWId != 0))
 						{
 							Task.Run(async () => { await SendCollarsAsync(dev, collars); });
 						}
@@ -88,7 +88,7 @@ namespace testXamarin.Services
 				{
 					BLEModels.Collar b = BLEModels.Collar.FromModelCollar(item as Collar);
 					collars.Add(b);
-					foreach (var dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+					foreach (var dev in connectedBases.Where(c => c.HWId != 0))
 					{
 						Task.Run(async () => { await SendCollarsAsync(dev, new List<BLEModels.Collar>() { b }); });
 					}
@@ -183,7 +183,7 @@ namespace testXamarin.Services
 						}
 					}
 
-					BLEModels.Base ba = bases.FirstOrDefault(b => b.HWId == uint.Parse(d.HWId));
+					BLEModels.Base ba = bases.FirstOrDefault(b => b.HWId == d.HWId);
 					if (ba.LastMessage.Year != 1 && ba.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
 					{ //connection expires because base do not sent any message in 10 mins
 						BroadcastBaseConnectionStatus(ba.HWId, false);
@@ -204,7 +204,7 @@ namespace testXamarin.Services
 		private void ConnectedBases_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
 		{
 			logger.Debug($"discover devices change {connectedBases.Count()}");
-			MessagingCenter.Send<IBaseComService, List<string>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
+			MessagingCenter.Send<IBaseComService, List<uint>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString(), connectedBases.Select(d => d.HWId).ToList());
 		}
 
 		protected void BroadcastBaseConnectionStatus(uint HWId, bool connected)

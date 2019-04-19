@@ -23,7 +23,7 @@ namespace testXamarin.BLEModels
 			Base b = new Base
 			{
 				BaseNumber = @base.BaseNumber,
-				HWId = uint.Parse(@base.HWId),
+				HWId = Parser.StripNonNumeric(@base.HWId),
 				IsConnected = @base.IsConnected,
 				IsPlugged = @base.IsPlugged,
 				IsCharging = @base.IsCharging,

@@ -92,7 +92,7 @@ namespace testXamarin.Services
 									if (bases.Exists(c => c.HWId.ToString() == scanResult.Device.Name))
 									{
 										IDevice device = scanResult.Device;
-										if (connectedBases.FirstOrDefault(d => d.HWId == device.Name) == null && device.IsDisconnected())
+										if (connectedBases.FirstOrDefault(d => d.HWId.ToString() == device.Name) == null && device.IsDisconnected())
 										{
 											ConnectionConfig config = new ConnectionConfig
 											{
@@ -101,10 +101,10 @@ namespace testXamarin.Services
 											};
 
 											device.Connect(config);
-
+											uint.TryParse(device.Name, out uint hwid);
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
-												HWId = device.Name,
+												HWId = hwid,
 												MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 											};
 											connectedBases.Add(connectedDevice);
