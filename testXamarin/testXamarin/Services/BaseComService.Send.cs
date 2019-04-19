@@ -29,7 +29,7 @@ namespace testXamarin.Services
 
 		private async Task SendSwitchModeAsync(Models.ConfigMode config)
 		{
-			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != 0))
 			{
 				var msg = new BLEModels.Packet.MessageToBase()
 				{
@@ -77,7 +77,7 @@ namespace testXamarin.Services
 			}
 			else
 			{
-				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => c.HWId != 0))
 				{
 					foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 					{
@@ -157,7 +157,7 @@ namespace testXamarin.Services
                 ExtendedData = 0,
                 Index = 0
             };
-            foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+            foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != 0))
 			{
                 await QueueMessageAsync(dev, msg);
 			}

@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace testXamarin.BLEModels
 {
@@ -24,7 +22,7 @@ namespace testXamarin.BLEModels
 			Collar c = new Collar
 			{
 				CollarNumber = collar.CollarNumber,
-				HWId = StripNonNumeric(collar.HWId),
+				HWId = Parser.StripNonNumeric(collar.HWId),
 				BaseNumber = collar.BaseNumber,
 				IsConnected = collar.IsConnected,
 				IsGPSConnected = collar.IsGPSConnected,
@@ -32,16 +30,6 @@ namespace testXamarin.BLEModels
 				Radio = collar.Radio
 			};
 			return c;
-		}
-
-		public static uint StripNonNumeric(string str)
-		{
-			try {
-				return uint.Parse(new string(str.Where(c => (Char.IsDigit(c))).ToArray()));
-			}
-			catch {
-				return 0;
-			}
 		}
 	}
 

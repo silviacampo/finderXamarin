@@ -39,11 +39,11 @@ namespace testXamarin.WPF
 					{
 						case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
 							string unitid = values.First(v => v.Key == "UnitId").Value;
-							var hwid = int.Parse(unitid);
-							var b2 = bases.FirstOrDefault(c => c.HWId == uint.Parse(unitid));
+							var hwid = uint.Parse(unitid);
+							var b2 = bases.FirstOrDefault(c => c.HWId == hwid);
 							if (b2 != null)
 							{
-								ba.HWId = unitid;
+								ba.HWId = hwid;
 								//Base is connected
 								BroadcastBaseConnectionStatus(b2.HWId, true);
 
@@ -59,7 +59,7 @@ namespace testXamarin.WPF
 					}
 				}
 				UpdateLastMessage(ba.HWId, addr);
-				HandleMessages(message, ba.HWId);
+				HandleMessages(message, ba.HWId.ToString());
                 BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out message, out bufferReceiving);
             }
         }

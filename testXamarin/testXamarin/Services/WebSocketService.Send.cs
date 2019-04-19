@@ -80,7 +80,7 @@ namespace testXamarin.Services
 			}
 		}
 
-		private void SendDiscoverBases(List<string> bases)
+		private void SendDiscoverBases(List<uint> bases)
 		{
 			if (credentialsChecked && !string.IsNullOrEmpty(username))
 			{

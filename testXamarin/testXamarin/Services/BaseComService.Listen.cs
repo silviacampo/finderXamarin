@@ -19,9 +19,9 @@ namespace testXamarin.Services
 			return new DateTime(unixStart.Ticks + unixTimeStampInTicks, System.DateTimeKind.Utc);
 		}
 
-		protected void UpdateLastMessage(string HWId, byte CollarNumber)
+		protected void UpdateLastMessage(uint HWId, byte CollarNumber)
 		{
-			var ba = bases.FirstOrDefault(b => b.HWId == uint.Parse(HWId));
+			var ba = bases.FirstOrDefault(b => b.HWId == HWId);
 			if (ba != null)
 			{
 				ba.LastMessage = DateTime.Now;
@@ -159,7 +159,7 @@ namespace testXamarin.Services
 
 				if (pq.Header.Command == BLEModels.Packet.PacketType.Acknowledge)
 				{
-					var ba = connectedBases.FirstOrDefault(b => b.HWId == HWId);
+					var ba = connectedBases.FirstOrDefault(b => b.HWId == uint.Parse(HWId));
 					if (ba != null)
 					{
 						var receivedMessage = new BLEModels.Packet.MessageToBase() {
@@ -221,7 +221,7 @@ namespace testXamarin.Services
 									if (fi != null && fi.FullName != path)
 									{
 										//Base has an outdated version of the file, so should download a new one
-										BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == HWId);
+										BLEModels.ConnectedBaseDevice ba = connectedBases.FirstOrDefault(d => d.HWId == uint.Parse(HWId));
 										Task.Run(async () =>
 										{
 											await SendDownloadFileAsync(ba, fi.FullName);
