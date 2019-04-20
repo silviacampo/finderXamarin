@@ -41,7 +41,8 @@ namespace testXamarin.Services
 							logger.Debug($"Websocket state {client.State}");
 							logger.Debug("Websocket Listen Exception:" + e.Message);
 							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-							return;
+                            RetryConnection();
+                            return;
 						}
 
 						var messageBytes = message.Skip(message.Offset).Take(result.Count).ToArray();
@@ -59,7 +60,8 @@ namespace testXamarin.Services
 				logger.Debug($"Websocket state {client.State}");
 				logger.Debug("Websocket Listen Exception:" + e.Message);
 				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-				return;
+                RetryConnection();
+                return;
 			}
 		}
 
