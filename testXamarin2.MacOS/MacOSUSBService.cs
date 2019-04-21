@@ -24,11 +24,11 @@ namespace testXamarin.MacOS
 		{
 		}
 
-		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService)
+		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, NLogManager logManager)
 		{
 			if (_baseDataStore == null)
 			{
-				InitServices(baseDataStore, collarDataStore, downloadFileService);
+				InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 			}
 		}
 
@@ -48,7 +48,7 @@ namespace testXamarin.MacOS
 			//Clean unidentify ports
 			foreach (var d in connectedBases)
 			{
-				if (string.IsNullOrEmpty(d.HWId))
+				if (d.HWId ==0)
 				{
 					//logger.Debug("USB - Stream disposed HWID null");
 					//((ConnectedUSBDevice)d).SerialStream.Dispose();

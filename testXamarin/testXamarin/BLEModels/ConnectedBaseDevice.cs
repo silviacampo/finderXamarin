@@ -7,7 +7,7 @@ namespace testXamarin.BLEModels
 {
     public class ConnectedBaseDevice
     {
-		public string HWId { get; set; }
+		public uint HWId { get; set; }
 		public List<MessageToBase> MessagesToSend { get; set; }
 		public DateTime LastMessageSent { get; set; }
 	}

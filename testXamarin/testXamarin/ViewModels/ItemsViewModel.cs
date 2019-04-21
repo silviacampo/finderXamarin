@@ -1,21 +1,16 @@
 ﻿using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
-using System.Threading.Tasks;
-
 using Xamarin.Forms;
-
 using testXamarin.Models;
 using testXamarin.Services;
 using System.Collections.Generic;
 using System.Linq;
-using System.Collections.Specialized;
-using System.ComponentModel;
 using System.Windows.Input;
 
 namespace testXamarin.ViewModels
 {
-    public class ItemsViewModel : BaseViewModel
+	public class ItemsViewModel : BaseViewModel
 	{
         public ObservableCollection<Base> Bases { get; set; }
         public ObservableCollection<Collar> Collars { get; set; }
@@ -45,7 +40,7 @@ namespace testXamarin.ViewModels
 
         public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
         {
-            Title = "Trentren";
+            Title = AppResources.AppTitle;
 			
             Bases = new ObservableCollection<Base>();
             Collars = new ObservableCollection<Collar>();
@@ -59,11 +54,11 @@ namespace testXamarin.ViewModels
 			_vibrationService = vibrationService;
 			_usbService = usbService;
 
-            User = _loginDataStore.GetCredentials();
+			User = _loginDataStore.GetCredentials();
 
-			MissingSubscription = User?.MissingSubscription ?? false;
+            MissingSubscription = User?.MissingSubscription ?? false;
 
-			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(Services.GlobalService.missingSubscriptionURL)));
+			OpenWebCommand = new Command(() => Device.OpenUri(new Uri(GlobalService.missingSubscriptionURL)));
 
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 if (!User.Away)
@@ -186,8 +181,7 @@ namespace testXamarin.ViewModels
                     found.HasBattery = bc.HasBattery;
                     found.Radio = bc.Radio;
 
-					User cred = _loginDataStore.GetCredentials();
-					if (cred == null || !cred.TotalSilence)
+					if (User == null || !User.TotalSilence)
 					{
 						_vibrationService.Vibrate();
 					}
@@ -206,8 +200,7 @@ namespace testXamarin.ViewModels
 					found.Battery = bc.Battery;
 					found.Radio = bc.Radio;
 
-					User cred = _loginDataStore.GetCredentials();
-					if (cred == null || !cred.TotalSilence)
+					if (User == null || !User.TotalSilence)
 					{
 						_vibrationService.Vibrate();
 					}
@@ -219,9 +212,9 @@ namespace testXamarin.ViewModels
 				if (found != null)
 				{
 					found.IsLost = config.Type == ConfigModeTypes.Emergency;
-                    if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform)) {
-                        User cred = _loginDataStore.GetCredentials();
-                        if (cred == null || !cred.TotalSilence)
+                    if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !GlobalService.EssentialsVibrationUnsupportedPlatforms.Contains(Device.RuntimePlatform))
+                    {
+                        if (User == null || !User.TotalSilence)
                         {
                             _vibrationService.VibrateLong();
                         }
@@ -238,12 +231,8 @@ namespace testXamarin.ViewModels
 
 		public void ResetWS()
         {
-            Task.Run(async () =>
-            { 
-                await _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence);
-                MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "WebSocket Restart");
-            });
-
+            _loginService.ReValidate(User.Username, User.Password, User.Away, User.TotalSilence, User.Language);
+            MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.WebSocketRestartMsg);
         }
 
         public void ResetBLE()
@@ -253,12 +242,12 @@ namespace testXamarin.ViewModels
 				_bleService.Stop();
 				if (!User.Away)
 					_bleService.Start();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "BLE Restart");
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.BLERestartMsg);
 			}
 			else { //TODO: only for test WPF
 				_usbService.Stop();
 				_usbService.Start();
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), "USB Restart");
+				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), AppResources.USBRestartMsg);
 			}
         }
 

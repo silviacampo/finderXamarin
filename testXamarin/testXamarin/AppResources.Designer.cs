@@ -115,6 +115,15 @@ namespace testXamarin {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        public static string BrowserRefreshButton {
+            get {
+                return ResourceManager.GetString("BrowserRefreshButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to English.
         /// </summary>
         public static string EnglishOpt {

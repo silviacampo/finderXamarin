@@ -38,6 +38,12 @@ namespace testXamarin
 
 		public static IGPSPointDataStore GPSPointDataStore { get { return _container.Resolve<IGPSPointDataStore>(); } }
 
+		public static ILocalize Localize { get { return _container.Resolve<ILocalize>(); } }
+
+		public static ILogManager LogManager { get { return _container.Resolve<ILogManager>(); } }
+
+		public static INotificationService NotificationService { get { return _container.Resolve<INotificationService>(); } }
+
 		public static void Initialize()
 		{
 			if (_container == null)
@@ -73,10 +79,21 @@ namespace testXamarin
                 {
 					builder.RegisterType<BLEService>().As<IBLEService>().SingleInstance();
 				}
+
+				if (GlobalService.CurrentCultureNotFromCurrentThreadPlatforms.Contains(Device.RuntimePlatform)) {
+					builder.RegisterInstance(DependencyService.Get<ILocalize>()).AsImplementedInterfaces().SingleInstance();
+				}
+				else {
+					builder.RegisterType<SharedLocalize>().As<ILocalize>().SingleInstance();
+				}
 				
 				builder.RegisterType<VibrationService>().As<IVibrationService>().SingleInstance();
 				builder.RegisterType<WebSocketService>().As<IWebSocketService>().SingleInstance();
-				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();				
+				builder.RegisterType<LoginService>().As<ILoginService>().SingleInstance();
+			
+				builder.RegisterInstance(DependencyService.Get<ILogManager>()).AsImplementedInterfaces().SingleInstance();
+				builder.RegisterInstance(DependencyService.Get<INotificationService>()).AsImplementedInterfaces().SingleInstance();
+				
 
 				_container = builder.Build();
 			}

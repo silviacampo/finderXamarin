@@ -41,6 +41,11 @@ namespace testXamarin.Views
 			}
 		}
 
+		private void RefreshClicked(object sender, EventArgs e) {
+			//Browser.Reload();
+			Browser.Source = viewModel.GetMapUrl();
+		}
+
 		void OnNavigating(object sender, WebNavigatingEventArgs e)
 		{
 			if (e.Url != "about:blank")

@@ -31,10 +31,9 @@ namespace testXamarin.Views
 			}
 			vm = new SettingsViewModel(loginService, bleService, webSocket, _loginDataStore);
 			this.BindingContext = vm;
-			vm.DisplayInvalidLoginPrompt += () => DisplayAlert("Error", "Invalid Settings, try again", "OK");
-            vm.NavigateToMainPage += async () => await Navigation.PopModalAsync();
-
-            InitializeComponent();
+			vm.DisplayInvalidLoginPrompt += () => DisplayAlert(AppResources.ErrorTitle, AppResources.InvalidSettingsMsg, AppResources.OKButton);
+			vm.NavigateToMainPage += async () => await Navigation.PopModalAsync();			
+			InitializeComponent();
 			
 			Username.Completed += (object sender, EventArgs e) =>
 			{
@@ -52,6 +51,11 @@ namespace testXamarin.Views
 			};
 
 			TotalSilence.Toggled += (object sender, ToggledEventArgs e) =>
+			{
+				Language.Focus();
+			};
+
+			Language.SelectedIndexChanged += (object sender, EventArgs e) =>
 			{
 				//vm.SubmitCommand.Execute(null);
 			};

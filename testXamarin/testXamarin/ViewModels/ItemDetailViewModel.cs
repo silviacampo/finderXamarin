@@ -1,12 +1,10 @@
-﻿using System;
-
-using testXamarin.Models;
+﻿using testXamarin.Models;
 using testXamarin.Services;
 using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
 {
-    public class ItemDetailViewModel : BaseViewModel
+	public class ItemDetailViewModel : BaseViewModel
     {
         public Collar Item { get; set; }
 		public ILoginDataStore loginDataStore;
@@ -29,12 +27,12 @@ namespace testXamarin.ViewModels
 
 			if (!GlobalService.WebviewJSUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
-				return GlobalService.domainURL + $"/Identity/Account/SilentLogin?Username={username}&ReturnUrl=%2FPet%2FMap%3Fusername%3D{username}%26collarnumber%3D{id}";
+				return GlobalService.domainURL + $"/Identity/Account/SilentLogin?Username={username}&Language={user.Language?.Name ?? GlobalService.DefaultCulture}&ReturnUrl=%2FPet%2FMap%3Fusername%3D{username}%26collarnumber%3D{id}";
 			}
 			else
 			{
 				string deviceGuid = deviceInfoDataStore.GetId().Replace("\"", "");
-				return GlobalService.mapURL + $"?u={username}&g={deviceGuid}&cn={id}";
+				return GlobalService.mapURL + $"?u={username}&g={deviceGuid}&cn={id}&lg={user.Language?.Name ?? GlobalService.DefaultCulture}";
 			}
 		}
 

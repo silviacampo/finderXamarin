@@ -18,17 +18,27 @@ namespace testXamarin.Services
 		#endregion
 
 		public const int backgroundInterval = 30; //30 secs
+		public const int WebSocketWaitRetry = 30; //30 secs
+
+		#region SupportedCultures
+		public const string EnCulture = "en";
+		public const string FrCulture = "fr";
+		public const string EsCulture = "es";
+		public const string DefaultCulture = EnCulture;
+		#endregion
 
 		#region SupportedPlatforms
 		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
 		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
-		public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
+        public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
 		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP, Device.macOS };
-		public static List<string> EssentialsVibrationUnsupportedPlatforms = new List<string> { Device.UWP };
+        public static List<string> EssentialsVibrationUnsupportedPlatforms = new List<string> { Device.UWP };
+		public static List<string> CurrentCultureNotFromCurrentThreadPlatforms = new List<string> { Device.Android, Device.iOS };
 		#endregion
 
 		#region Base Communication (BLE, USB)
 		public const int BaseComTimeoutTimerResolution = 10;       //time of 1 tick in seconds
+		public const int BaseComConnectionTimeOut = 600;
 		public const int BaseComMessageTimeOut = 60;
 		public const int BaseComMessageMaxAttempts = 3;
 

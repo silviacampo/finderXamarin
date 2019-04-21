@@ -29,7 +29,8 @@ namespace testXamarin.Services
 			DownloadFile,
 			Packet,
 			SwitchMode,
-			MissingSubscription
+			MissingSubscription,
+			DeviceBanned
 		}
 
 		public enum Responses {

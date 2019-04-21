@@ -1,23 +1,28 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms" 
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
-             x:Class="testXamarin.Views.SettingsPage"
-		     Title="Settings">
+             x:Class="testXamarin.Views.SettingsPage"  xmlns:i18n="clr-namespace:testXamarin;assembly=testXamarin"
+		     Title="{Binding Title}">
     <ContentPage.ToolbarItems>
 		<!--<ToolbarItem Icon="save.png" Clicked="Save_Clicked" />-->
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
 		<ScrollView>
         <StackLayout Spacing="10" Padding="15">
-            <Label Text="Username" FontSize="Medium" />
+				<Label Text="{i18n:Translate UsernameLabel}" FontSize="Medium" />
 			<Entry x:Name="Username" Text="{Binding User.Username}" FontSize="Small" />
-            <Label Text="Password" FontSize="Medium" />
+				<Label Text="{i18n:Translate PasswordLabel}" FontSize="Medium" />
 			<Entry x:Name="Password" Text="{Binding User.Password}" FontSize="Small" IsPassword="True" />
-			<Label Text="Total Silence (no vibration)" FontSize="Medium" />
+				<Label Text="{i18n:Translate TotalSilenceLabel}" FontSize="Medium" />
 			<Switch x:Name="TotalSilence" HorizontalOptions="Start" IsToggled="{Binding User.TotalSilence}"></Switch>
-			<Label Text="I'm away" FontSize="Medium" />
+				<Label Text="{i18n:Translate ImAwayLabel}" FontSize="Medium" />
 			<Switch x:Name="Away" HorizontalOptions="Start" IsToggled="{Binding User.Away}"></Switch>
-			<Button Command="{Binding SubmitCommand}" Margin="0,40,0,40" Text="Save" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+				<Label Text="{i18n:Translate LanguageLabel}" FontSize="Medium" />
+				<Label Text="{Binding User.Language.DisplayName}" FontSize="Small" IsVisible="{Binding IsWPF}" />
+				<Picker x:Name="Language" Title="{Binding User.Language.DisplayName}" ItemsSource="{Binding Languages}"
+        ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding User.Language}"  >
+				</Picker>
+				<Button Command="{Binding SubmitCommand}" Margin="0,40,0,40" Text="{i18n:Translate SaveButton}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 		</StackLayout>
 		</ScrollView>
 	</ContentPage.Content>

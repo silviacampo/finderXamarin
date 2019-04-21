@@ -14,10 +14,9 @@ namespace testXamarin.Services
 		private static ILogger logger;
 		IGPSPointDataStore _gpsPointDataStore;
 
-		public GPSService(IGPSPointDataStore gPSPointDataStore) {
+        public GPSService(IGPSPointDataStore gPSPointDataStore, ILogManager logManager) {
 			_gpsPointDataStore = gPSPointDataStore;
-
-			logger = DependencyService.Get<ILogManager>().GetLog();
+			logger = logManager.GetLog();
 		}
 
 		public void Start()
@@ -76,7 +75,7 @@ namespace testXamarin.Services
 				if (location != null)
 				{
 					point = new GPSPoint() { Latitude = location.Latitude, Longitude = location.Longitude, CreatedDate = location.TimestampUtc.DateTime };
-					logger.Debug($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Time: {location.TimestampUtc}");
+                    logger.Debug($"Latitude: {location.Latitude}, Longitude: {location.Longitude}, Time: {location.TimestampUtc}");
 				}
 			}
 			catch (FeatureNotSupportedException fnsEx)

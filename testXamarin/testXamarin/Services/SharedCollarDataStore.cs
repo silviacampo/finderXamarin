@@ -11,13 +11,13 @@ using Xamarin.Forms;
 [assembly: Xamarin.Forms.Dependency(typeof(testXamarin.Services.SharedCollarDataStore))]
 namespace testXamarin.Services
 {
-	public class SharedCollarDataStore : IDataStore<Collar>
+    public class SharedCollarDataStore : IDataStore<Collar>
 	{
-		protected static ILogger logger;
+        protected static ILogger logger;
 
-		public SharedCollarDataStore()
+        public SharedCollarDataStore(ILogManager logManager)
 		{
-			logger = DependencyService.Get<ILogManager>().GetLog();
+			logger = logManager.GetLog();
 		}
 
 		public IEnumerable<Collar> GetItemsAsync(bool forceRefresh = false)
@@ -82,7 +82,7 @@ namespace testXamarin.Services
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) {
-				logger.Debug($"Saving preferences: {e.Message}");
+                logger.Debug($"Saving preferences: {e.Message}");
             }
 		}
 
@@ -148,7 +148,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
-				logger.Debug($"Saving preferences: {e.Message}");
+                logger.Debug($"Saving preferences: {e.Message}");
 			}
 		}
 	}

@@ -10,7 +10,7 @@ namespace testXamarin.Services
 	{
 		protected async Task SendCollarsAsync(BLEModels.ConnectedBaseDevice dev, List<BLEModels.Collar> collars)
 		{
-			logger.Debug($"Sending collars");
+            logger.Debug($"Sending collars");
 			foreach (BLEModels.Collar collar in collars)
 			{
 				byte[] bytes = BLEModels.Packet.PacketHelper.BuildCollar(collar);
@@ -24,12 +24,12 @@ namespace testXamarin.Services
 				};
 				await QueueMessageAsync(dev, msg);
 			}
-			logger.Debug($"Collars sent");
+            logger.Debug($"Collars sent");
 		}
 
 		private async Task SendSwitchModeAsync(Models.ConfigMode config)
 		{
-			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+			foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != 0))
 			{
 				var msg = new BLEModels.Packet.MessageToBase()
 				{
@@ -43,10 +43,10 @@ namespace testXamarin.Services
 			}
 		}
 
-		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte reserved1, byte reserver2)
+		protected async Task SendModeAsync(BLEModels.ConnectedBaseDevice dev, BLEModels.Collar collar, byte GpsPeriod, byte GpsDuration, byte NewBandwidth, byte NewSpreadFactor, byte BaseTimeout, byte NewFrequency, byte NoInternet)
 		{
-			logger.Debug($"Sending mode");
-			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, reserved1, reserver2);
+            logger.Debug($"Sending mode");
+			byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(collar.CollarNumber, GpsPeriod, GpsDuration, NewBandwidth, NewSpreadFactor, BaseTimeout, NewFrequency, NoInternet);
 			var msg = new BLEModels.Packet.MessageToBase()
 			{
 				Bytes = bytes,
@@ -57,12 +57,12 @@ namespace testXamarin.Services
 			};
 			await QueueMessageAsync(dev, msg);
 
-			logger.Debug($"mode sent");
+            logger.Debug($"mode sent");
 		}
 
 		protected async Task SendDownloadFileAsync(BLEModels.ConnectedBaseDevice dev, string path)
 		{
-			logger.Debug($"Sending file");
+            logger.Debug($"Sending file");
 			string[] pathParts = path.Split(Path.DirectorySeparatorChar);
 			var type = pathParts[pathParts.Length - 2];
 			BLEModels.Packet.FileDescriptorType fileDescriptor = (BLEModels.Packet.FileDescriptorType)byte.Parse(type);
@@ -77,7 +77,7 @@ namespace testXamarin.Services
 			}
 			else
 			{
-				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => !string.IsNullOrEmpty(c.HWId)))
+				foreach (BLEModels.ConnectedBaseDevice d in connectedBases.Where(c => c.HWId != 0))
 				{
 					foreach (BLEModels.Packet.MessageToBase msg in listBytes)
 					{
@@ -85,7 +85,7 @@ namespace testXamarin.Services
 					}
 				}
 			}
-			logger.Debug($"file sent");
+            logger.Debug($"file sent");
 		}
 
 		protected async Task SendRequest(BLEModels.ConnectedBaseDevice d, List<BLEModels.Collar> b, byte command, byte param1, byte param2)
@@ -145,6 +145,24 @@ namespace testXamarin.Services
 			logger.Debug($"GetFileLastVersion sent");
 		}
 
+		protected async Task SendHoldMessagesAsync(bool hold)
+		{
+            byte[] bytes = BLEModels.Packet.PacketHelper.BuildMode(0, 0, 0, 0, 0, 0, 0, hold ? (byte)1 : (byte)0);
+
+            var msg = new BLEModels.Packet.MessageToBase()
+            {
+                Bytes = bytes,
+                Command = (byte)BLEModels.Packet.PacketType.SwitchMode,
+                CollarNumber = 0,
+                ExtendedData = 0,
+                Index = 0
+            };
+            foreach (BLEModels.ConnectedBaseDevice dev in connectedBases.Where(c => c.HWId != 0))
+			{
+                await QueueMessageAsync(dev, msg);
+			}
+		}
+
 		private async Task QueueMessageAsync(BLEModels.ConnectedBaseDevice device, BLEModels.Packet.MessageToBase msg)
 		{
 			int maxMessageId = 0;
@@ -156,13 +174,13 @@ namespace testXamarin.Services
 			}
 			msg.MessageId = maxMessageId + 1;
 			device.MessagesToSend.Add(msg);
-			logger.Debug($"message {msg.MessageId} command {msg.Command}  queued");
-			logger.Debug($"{device.MessagesToSend.Count} messages in queue");
+            logger.Debug($"message {msg.MessageId} command {msg.Command}  queued");
+            logger.Debug($"{device.MessagesToSend.Count} messages in queue");
 			if (device.MessagesToSend.Count == 1)
 			{
 				await WriteMessageAsync(device);
-				logger.Debug($"message {msg.MessageId} command {msg.Command} sent for only one message in queue");
-				logger.Debug($"{device.MessagesToSend.Count} messages in queue");
+                logger.Debug($"message {msg.MessageId} command {msg.Command} sent for only one message in queue");
+                logger.Debug($"{device.MessagesToSend.Count} messages in queue");
 			}
 		}
 

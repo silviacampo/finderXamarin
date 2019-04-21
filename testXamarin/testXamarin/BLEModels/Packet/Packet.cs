@@ -220,7 +220,7 @@ namespace testXamarin.BLEModels.Packet
 			return String.Join(", ", values);
 		}
 
-		public List<Tuple<string, string>> GetValues() {
+		public Dictionary<string, string> GetValues() {
 			Type type = Data.GetType();
 			FieldInfo[] fields = type.GetFields();
 			PropertyInfo[] properties = type.GetProperties();
@@ -236,21 +236,21 @@ namespace testXamarin.BLEModels.Packet
 					values.Add(property.Name, property.GetValue(Data, null));
 			});
 
-			List<Tuple<string, string>> items = new List<Tuple<string, string>>();
+			Dictionary<string, string> items = new Dictionary<string, string>();
 			foreach (var property in values) {
-				items.Add(Tuple.Create(property.Key, property.Value.ToString()));
+				items.Add(property.Key, property.Value.ToString());
 			}
 			return items;
 		}
 
 		public byte GetCollar()
 		{
-			List<Tuple<string, string>> values = GetValues();
-			Tuple<string, string> collarnumber = values.FirstOrDefault(v => v.Item1 == "CollarNumber");
-			if (collarnumber != null)
+			Dictionary<string, string> values = GetValues();
+			var collarnumber = values.FirstOrDefault(v => v.Key == "CollarNumber");
+			if (collarnumber.Key != null)
 			{
 
-				return (byte)(byte.Parse(collarnumber.Item2) & Constants.CollarNumberMask);
+				return (byte)(byte.Parse(collarnumber.Value) & Constants.CollarNumberMask);
 			}
 			else {
 				return 0;

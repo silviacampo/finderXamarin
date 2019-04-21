@@ -19,5 +19,6 @@ namespace testXamarin.Services
 		void SendConnectedDeviceInfo();
 		void StartCheckingConnectivity();
 		void ResetDeviceInfo(string username);
+		bool IsOffline();
 	}
 }

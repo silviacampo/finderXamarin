@@ -24,10 +24,10 @@ namespace testXamarin.Services
 		const int bleNotScanning = 1;
 		const int bleScanning = 2;
 
-		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService) : base()
+		public BLEService(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, ILogManager logManager) : base()
 		{
 			if (_baseDataStore == null){
-				InitServices(baseDataStore, collarDataStore, downloadFileService);
+				InitServices(baseDataStore, collarDataStore, downloadFileService, logManager);
 
 				if (CrossBleAdapter.Current != null)
 				{
@@ -36,8 +36,8 @@ namespace testXamarin.Services
 
 					whenstatuschangedSubscribe = CrossBleAdapter.Current.WhenStatusChanged().Subscribe(observer =>
 					{
-						logger.Debug($"BLE adapter status {observer}");
-						if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
+                        logger.Debug($"BLE adapter status {observer}");
+                        if (observer == AdapterStatus.PoweredOn) //Unknown, Resetting, Unsupported, Unauthorized, PoweredOff, PoweredOn
                         {
                             Scan();
                         }
@@ -89,10 +89,10 @@ namespace testXamarin.Services
 						{
 							if (bases != null)
 								if (scanResult.Device.Name != null)
-									if (bases.Exists(c => c.HWId == scanResult.Device.Name))
+									if (bases.Exists(c => c.HWId.ToString() == scanResult.Device.Name))
 									{
 										IDevice device = scanResult.Device;
-										if (connectedBases.FirstOrDefault(d => d.HWId == device.Name) == null && device.IsDisconnected())
+										if (connectedBases.FirstOrDefault(d => d.HWId.ToString() == device.Name) == null && device.IsDisconnected())
 										{
 											ConnectionConfig config = new ConnectionConfig
 											{
@@ -101,10 +101,10 @@ namespace testXamarin.Services
 											};
 
 											device.Connect(config);
-
+											uint.TryParse(device.Name, out uint hwid);
 											var connectedDevice = new BLEModels.ConnectedBLEDevice
 											{
-												HWId = device.Name,
+												HWId = hwid,
 												MessagesToSend = new List<BLEModels.Packet.MessageToBase>()
 											};
 											connectedBases.Add(connectedDevice);
@@ -181,35 +181,36 @@ namespace testXamarin.Services
 		{
 			connectedDevice.WhenconnectedSubscribe = device.WhenConnected().Subscribe(obs =>
 			{
-				BroadcastBaseConnectionStatus(obs.Name, true);
+				BroadcastBaseConnectionStatus(uint.Parse(obs.Name), true);
 			});
 
 			connectedDevice.WhendisconnectedSubscribe = device.WhenDisconnected().Subscribe(obs =>
 			{
-				BroadcastBaseConnectionStatus(obs.Name, false);
+				BroadcastBaseConnectionStatus(uint.Parse(obs.Name), false);
 			});
 
 			connectedDevice.WhenanycharacteristicdiscoveredSubscribe = device.WhenAnyCharacteristicDiscovered().Subscribe(characteristic =>
 			{
-				logger.Debug($"Found characteristic {device.Name}");
+                logger.Debug($"Found characteristic {device.Name}");
 				if (characteristic.Uuid.ToString() == receivingCharacteristic)
 				{
-					logger.Debug($"Found receiving characteristic {device.Name}");
+                    logger.Debug($"Found receiving characteristic {device.Name}");
 					connectedDevice.ReceivingGC = new BLEModels.GattCharacteristic(characteristic);
 					Listen(connectedDevice.ReceivingGC, device.Name);
 				}
 				if (characteristic.Uuid.ToString() == sendingCharacteristic)
 				{
-					logger.Debug($"Found sending characteristic {device.Name}");
+                    logger.Debug($"Found sending characteristic {device.Name}");
 					connectedDevice.SendingGC = new BLEModels.GattCharacteristic(characteristic);
 					ListenReception(connectedDevice.SendingGC, device.Name);
 					Task.Run(async () => {
 						if (connectedDevice.MessagesToSend.Count > 0)
 						{
 							await WriteMessageAsync(connectedDevice);
-							logger.Debug($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
-							logger.Debug($"{connectedDevice.MessagesToSend.Count} messages in queue");
+                            logger.Debug($"message {connectedDevice.MessagesToSend[0].MessageId} sent for characteristic discovered");
+                            logger.Debug($"{connectedDevice.MessagesToSend.Count} messages in queue");
 						}
+						await SendHoldMessagesAsync(holdMessagesFlag);
 						await SendCollarsAsync(connectedDevice, collars);
 						await SendGetFileLastVersion(connectedDevice);
 					});

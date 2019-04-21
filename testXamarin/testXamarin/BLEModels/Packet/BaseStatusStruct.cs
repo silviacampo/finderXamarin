@@ -12,7 +12,7 @@ namespace testXamarin.BLEModels.Packet
 		public byte FailedBlePackets;
 		public byte LoraPackets;
 		public byte BlePackets;
-		public byte ChargingStatus;
+		public byte ChargingStatus;     //1= charging , 2=battery
 		public byte reserved;
 		public UInt16 BatVoltage;
 		public UInt16 UsbVoltage;

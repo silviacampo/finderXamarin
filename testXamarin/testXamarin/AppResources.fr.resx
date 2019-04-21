@@ -207,4 +207,7 @@
   <data name="WebSocketRestartMsg" xml:space="preserve">
     <value>WebSocket redemarré</value>
   </data>
+  <data name="BrowserRefreshButton" xml:space="preserve">
+    <value>Rafraichir</value>
+  </data>
 </root>

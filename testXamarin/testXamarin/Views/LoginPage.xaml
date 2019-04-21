@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="testXamarin.Views.LoginPage" BackgroundColor="{StaticResource Primary}" >
+             x:Class="testXamarin.Views.LoginPage"  xmlns:i18n="clr-namespace:testXamarin;assembly=testXamarin" BackgroundColor="{StaticResource Primary}" >
     <ContentPage.Content>
 		<StackLayout Orientation="Vertical" Padding="30" Spacing="30">
 			<BoxView HeightRequest="10"/>
 			<Image HorizontalOptions="Center" WidthRequest="300" Source="xamarin_logo.png"/>
 			<Frame BackgroundColor="White" HasShadow="False" Opacity="0.9">
 				<StackLayout Orientation="Vertical">
-					<Label Text="User" FontSize="Medium" Margin="20, 10, 0, 0"/>
+					<Label Text="{i18n:Translate UsernameLabel}" FontSize="Medium" Margin="20, 10, 0, 0"/>
 					<Entry x:Name="Username" Text="{Binding Username}"    
                             HeightRequest="40" BackgroundColor="White" 
                            Margin="20, 10, 0, 0"/>
-					<Label Text="Password" FontSize="Medium" Margin="20, 10, 0, 0"/>
+					<Label Text="{i18n:Translate PasswordLabel}" FontSize="Medium" Margin="20, 10, 0, 0"/>
 					<Entry x:Name="Password" Text="{Binding Password}"  
                             HeightRequest="40" BackgroundColor="White" 
                            IsPassword="True"  
                            Margin="20, 10, 0, 0"/>
 				</StackLayout>
 			</Frame>
-			<Button Command="{Binding SubmitCommand}" Text="Login" TextColor="White"  
+			<Button Command="{Binding SubmitCommand}" Text="{i18n:Translate LoginButton}" TextColor="White"  
                     FontAttributes="Bold" FontSize="Large" HorizontalOptions="FillAndExpand"  
                     BackgroundColor="{StaticResource PrimaryDark}" BorderColor="{StaticResource PrimaryDark}" />
 		</StackLayout>

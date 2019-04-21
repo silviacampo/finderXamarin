@@ -22,29 +22,33 @@ namespace testXamarin.Views
 		IUSBService USBService;
 		ILoginService LoginService;
 		IGPSPointDataStore _gpsPointDataStore;
+		ILogManager LogManager;
 		IGPSService GPSService;
 		ICompassService CompassService;
 		IDownloadFileService downloadFileService;
 		IVibrationService vibrationService;
+		INotificationService notificationService;
 
-		public ItemsPage()                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+		public ItemsPage()
         {
-			MessagingCenter.Subscribe<object, string>(this, "UpdateLabel", (s, e) =>
-            {
-                Device.BeginInvokeOnMainThread(() =>
-                {
-                   //this.BackgroundServiceLabel.Text = e;
-					DependencyService.Get<INotificationService>().ShowToast(e);
 
-				});
-            });
 			BaseDataStore = DIContainer.BaseDataStore;
 			CollarDataStore = DIContainer.CollarDataStore;
 			LoginDataStore = DIContainer.LoginDataStore;
 			DeviceInfoDataStore = DIContainer.DeviceInfoDataStore;
 			downloadFileService = DIContainer.DownloadFileService;
 			vibrationService = DIContainer.VibrationService;
-			
+			notificationService = DIContainer.NotificationService;
+			LogManager = DIContainer.LogManager;
+
+			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateLabel.ToString(), (s, e) =>
+			{
+				Device.BeginInvokeOnMainThread(() =>
+				{
+					notificationService.ShowToast(e);
+				});
+			});
+
 			WSService = DIContainer.WSService;
 			if (!GlobalService.BleUnsupportedPlatforms.Contains(Device.RuntimePlatform))
 			{
@@ -53,7 +57,7 @@ namespace testXamarin.Views
             if (GlobalService.UBBSupportedPlatforms.Contains(Device.RuntimePlatform))
             { 
                 USBService = DIContainer.UsbService;
-                USBService.LoadServices(BaseDataStore, CollarDataStore, downloadFileService);
+                USBService.LoadServices(BaseDataStore, CollarDataStore, downloadFileService, LogManager);
                 USBService.Start();
             }
 			LoginService = DIContainer.LoginService;
@@ -86,9 +90,10 @@ namespace testXamarin.Views
 			else
 			{
                 _gpsPointDataStore = DIContainer.GPSPointDataStore;
+				
                 GPSService = DIContainer.GPSService;
 				CompassService = DIContainer.CompassService;
-				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, item)));
+				await Navigation.PushAsync(new ItemDetailOfflinePage(new ItemDetailOfflineViewModel(GPSService, CompassService, LogManager, item)));
 			}
 
 			// Manually deselect item.
@@ -117,9 +122,12 @@ namespace testXamarin.Views
 		protected override void OnAppearing()
 		{
 			base.OnAppearing();
-
-			if (viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)
-            viewModel.LoadItemsCommand.Execute(null);
+			int count = 0;
+			while ((viewModel.Bases.Count == 0 || viewModel.Collars.Count == 0)&& count< 10)
+			{
+				viewModel.LoadItemsCommand.Execute(null);
+				count++;
+			}
 		}
 	}
 }

@@ -4,6 +4,7 @@ using Autofac;
 using testXamarin.Services;
 using testXamarin.Views;
 using Xamarin.Forms;
+using System.Globalization;
 
 //https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/app-lifecycle
 namespace testXamarin
@@ -15,14 +16,23 @@ namespace testXamarin
 			InitializeComponent();
 
 			DIContainer.Initialize();
+			//AppResources.Culture = new CultureInfo("fr");
+			//DependencyService.Get<ILocalize>().SetLocale(new CultureInfo("fr"));
+			//var test = AppResources.test;
+			//https://docs.microsoft.com/en-us/xamarin/xamarin-forms/app-fundamentals/localization/text?tabs=windows#localizing-platform-specific-elements
+			ILocalize localize = DIContainer.Localize;
+			var ci = localize.GetCurrentCultureInfo();
+			AppResources.Culture = ci; // set the RESX for resource localization
+			localize.SetLocale(ci); // set the Thread for locale-aware methods
 
+			//test = AppResources.test;
 			IWebSocketService webSocket = DIContainer.WSService;
 			webSocket.Start();
 
 			if (!GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform))
                 webSocket.StartCheckingConnectivity();
 
-			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore);
+			ILoginService loginService = new LoginService(webSocket, DIContainer.LoginDataStore, localize);
 
 			if (loginService.IsValidated())
 			{

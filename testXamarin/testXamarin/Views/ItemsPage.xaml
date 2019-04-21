@@ -2,14 +2,14 @@
 <ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:testXamarin;"
-             x:Class="testXamarin.Views.ItemsPage"
+             x:Class="testXamarin.Views.ItemsPage" xmlns:i18n="clr-namespace:testXamarin;assembly=testXamarin"
               Title="{Binding Title}"
              x:Name="BrowseItemsPage">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Icon="{Binding WebSocketStatus}" Clicked="WebSocketStatus_Clicked"/>
-        <ToolbarItem Icon="{Binding BLEStatus}" Clicked="BLEStatus_Clicked"/>
-        <ToolbarItem Icon="info.png" Clicked="About_Clicked"/>
-        <ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
+		<ToolbarItem Icon="{Binding WebSocketStatus}" Clicked="WebSocketStatus_Clicked"/>
+		<ToolbarItem Icon="{Binding BLEStatus}" Clicked="BLEStatus_Clicked"/>
+		<ToolbarItem Icon="info.png" Clicked="About_Clicked"/>
+		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
     <ContentPage.Content>
         <AbsoluteLayout>
@@ -201,8 +201,8 @@
             </StackLayout>
             <BoxView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All" Margin="20" BackgroundColor="White" IsVisible="{Binding MissingSubscription}" />
             <StackLayout AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"  IsVisible="{Binding MissingSubscription}">
-                <Label Text="Missing Subscriptions! Please contact us... "   />
-                <Button Margin="0,10,0,0" Text="Fix your missing subscription" Command="{Binding OpenWebCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+                <Label Text="{i18n:Translate MissingSubscriptionLabel}"   />
+                <Button Margin="0,10,0,0" Text="{i18n:Translate MissingSubscriptionButton}" Command="{Binding OpenWebCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
             </StackLayout>            
         </AbsoluteLayout>
     </ContentPage.Content>
