@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.WebSockets;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 using testXamarin.Models;
@@ -12,7 +13,7 @@ namespace testXamarin.Services
 {
 	public partial class WebSocketService : IWebSocketService
 	{
-		private async Task Listen(ClientWebSocket client)
+		private async Task Listen()
 		{
 			try
 			{
@@ -39,6 +40,14 @@ namespace testXamarin.Services
 						catch (WebSocketException e)
 						{
 							logger.Debug($"Websocket state {client.State}");
+                            if (client.State == WebSocketState.Aborted) {
+                                client.Dispose();
+                                cts.Dispose();
+
+                                client = CreateClientWebSocket();
+                                cts = new CancellationTokenSource();
+                                Start();
+                            }
 							logger.Debug("Websocket Listen Exception:" + e.Message);
 							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
                             RetryConnection();
@@ -59,8 +68,6 @@ namespace testXamarin.Services
 			{
 				logger.Debug($"Websocket state {client.State}");
 				logger.Debug("Websocket Listen Exception:" + e.Message);
-				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-                RetryConnection();
                 return;
 			}
 		}

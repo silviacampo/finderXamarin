@@ -209,14 +209,14 @@ namespace testXamarin.Services
 					}
 					await Task.Factory.StartNew(async () =>
 					{
-						await Listen(client);
+						await Listen();
 					}, cts.Token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
 				}
 				catch (Exception e)
 				{
 					logger.Error("WebSocketService - ConnectToServerAsync:" + e.Message);
-					//closed
-					if (!HasConnectionOpen())
+                    //closed
+                    if (!HasConnectionOpen())
 					{
 						logger.Error($"WebSocketService - ConnectToServerAsync: web socket closed");
 						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
@@ -230,17 +230,17 @@ namespace testXamarin.Services
 
 		private void RetryConnection() {
 			//retry to connect for the phones with internet and the desktops with credentials but not connection
-			if ((GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && credentialsChecked &&
+			if ((GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) &&
 				!HasConnectionOpen())
 			{
-				Device.StartTimer(TimeSpan.FromSeconds(WebSocketWaitRetry), loop);
-				bool loop()
-				{
-					logger.Debug($"Reconnecting - Websocket state {client.State}");
-					client = CreateClientWebSocket();
-					Start();
-					return (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && credentialsChecked && !HasConnectionOpen();
-				}
+                    Device.StartTimer(TimeSpan.FromSeconds(WebSocketWaitRetry), loop);
+                    bool loop()
+                    {
+                        logger.Debug($"Reconnecting - Websocket state {client.State}");
+                        client = CreateClientWebSocket();
+                        Start();
+                        return (GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) || HasNetworkAccess()) && !HasConnectionOpen();
+                    }
 			}
 		}
 
