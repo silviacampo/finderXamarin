@@ -24,7 +24,7 @@ namespace testXamarin.MacOS
 		{
 		}
 
-		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, NLogManager logManager)
+		public void LoadServices(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, IDownloadFileService downloadFileService, ILogManager logManager)
 		{
 			if (_baseDataStore == null)
 			{
