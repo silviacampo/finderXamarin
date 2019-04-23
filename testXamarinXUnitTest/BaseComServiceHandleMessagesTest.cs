@@ -34,9 +34,10 @@ namespace testXamarinXUnitTest
 
 			Dictionary<string, string> values = new Dictionary<string, string> { ["Packet"] = "CollarStatus", ["LoraRxPower"] = "40", ["Flags"] = "0", ["FailedLoraPackets"] = "0", ["FailedGpsLocks"] = "0", ["LoraPackets"] = "4", ["GpsLocks"] = "3", ["BatVoltage"] = "12816", ["CollarNumber"] = "1", ["GpsSeconds"] = "6", ["LoraSeconds"] = "14", ["reserved3"] = "0" };
 
-		CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values);
+			CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values, out BaseStatus bs);
 			CollarStatus expected = new CollarStatus { BaseNumber = 1, Battery = 12816, CollarNumber = 1, ConnectedTo = "Me", IsConnected = true, IsGPSConnected = true, Radio = 0 };
 			Assert.Equal(expected.Radio,cs.Radio);
+			Assert.Equal(0, bs.Radio);
 		}
 
 		[Fact]
@@ -66,9 +67,10 @@ namespace testXamarinXUnitTest
 			string HWId = "101";
 			Dictionary<string, string> values = new Dictionary<string, string> { ["Packet"] = "CollarStatus", ["LoraCollarPower"] = "40", ["Flags"] = "0", ["FailedLoraPackets"] = "0", ["FailedGpsLocks"] = "0", ["LoraPackets"] = "4", ["GpsLocks"] = "3", ["BatVoltage"] = "12816", ["CollarNumber"] = "1", ["GpsSeconds"] = "6", ["LoraSeconds"] = "14", ["LoraBasePower"] = "50" };
 
-			CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values);
+			CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values, out BaseStatus bs);
 			CollarStatus expected = new CollarStatus { BaseNumber = 1, Battery = 12816, CollarNumber = 1, ConnectedTo = "Me", IsConnected = true, IsGPSConnected = true, Radio = 40 };
 			Assert.Equal(expected.Radio, cs.Radio);
+			Assert.Equal(50, bs.Radio);
 		}
 
 		[Fact]
@@ -139,7 +141,7 @@ namespace testXamarinXUnitTest
 
 			Dictionary<string, string> values = new Dictionary<string, string> { ["Packet"] = "CollarStatus", ["LoraCollarPower"] = "40", ["Flags"] = "0", ["FailedLoraPackets"] = "0", ["FailedGpsLocks"] = "0", ["LoraPackets"] = "4", ["GpsLocks"] = "3", ["BatVoltage"] = "12816", ["CollarNumber"] = "1", ["GpsSeconds"] = "6", ["LoraSeconds"] = "14", ["LoraBasePower"] = "50" };
 
-			CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values);
+			CollarStatus cs = baseCommService.ParseCollarStatus(HWId, values, out BaseStatus bs1);
 
 			values = new Dictionary<string, string> { ["Packet"] = "BaseStatus", ["LoraRxPower"] = "18", ["BleRxPower"] = "0", ["FailedLoraPackets"] = "0", ["FailedBlePackets"] = "0", ["LoraPackets"] = "20", ["BlePackets"] = "5", ["ChargingStatus"] = "2", ["reserved"] = "0", ["BatVoltage"] = "50", ["UsbVoltage"] = "0" };
 
@@ -153,6 +155,7 @@ namespace testXamarinXUnitTest
 			Assert.Equal(expected.IsConnected, bs.IsConnected);
 			Assert.Equal(expected.IsPlugged, bs.IsPlugged);
 			Assert.Equal(expected.Radio, bs.Radio);
+			Assert.Equal(expected.Radio, bs1.Radio);
 		}
 
 		[Fact]
