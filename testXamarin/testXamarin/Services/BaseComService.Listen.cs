@@ -27,8 +27,18 @@ namespace testXamarin.Services
 				ba.LastMessage = DateTime.Now;
 				if (CollarNumber > 0)
 				{
-					//var co = ba.Collars.FirstOrDefault(b => b.CollarNumber == CollarNumber);
-					//co.LastMessage = DateTime.Now;
+					if (ba.Collars == null) {
+						ba.Collars = new List<BLEModels.Collar>();
+					}
+					if (!ba.Collars.Exists(b => b.CollarNumber == CollarNumber)) {
+						ba.Collars.Add(new BLEModels.Collar()
+						{
+							CollarNumber = CollarNumber,
+							BaseNumber = ba.BaseNumber
+						});
+					}
+					var co = ba.Collars.FirstOrDefault(b => b.CollarNumber == CollarNumber);
+					co.LastMessage = DateTime.Now;
 				}
 			}
 		}
