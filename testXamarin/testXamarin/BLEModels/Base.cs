@@ -14,6 +14,7 @@ namespace testXamarin.BLEModels
 		public int Battery { get; set; }
 		public bool HasBattery { get; set; }
 		public int Radio { get; set; }
+		public string Name { get; set; }
 		public List<Collar> Collars { get; set; }
 
 		public DateTime LastMessage { get; set; }
@@ -29,7 +30,8 @@ namespace testXamarin.BLEModels
 				IsCharging = @base.IsCharging,
 				Battery = @base.Battery,
 				HasBattery = @base.HasBattery,
-				Radio = @base.Radio
+				Radio = @base.Radio,
+				Name = @base.Name
 			};
 			return b;
 		}

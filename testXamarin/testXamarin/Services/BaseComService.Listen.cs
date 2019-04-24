@@ -87,7 +87,7 @@ namespace testXamarin.Services
 				CollarNumber = co.CollarNumber,
 				BaseNumber = @base.BaseNumber,
 				IsConnected = true,
-				ConnectedTo = "Me",
+				ConnectedTo = @base.Name,
 				IsGPSConnected = co.IsGPSConnected,
 				Battery = co.Battery,
 				Radio = co.Radio
