@@ -29,7 +29,7 @@ namespace testXamarin.WPF
 		{
 			var newNotification = new Notification()
 			{
-				Title = "Message from Finder",
+				Title = " ",
 				Message = message
 			};
 
