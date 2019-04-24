@@ -22,7 +22,9 @@ namespace testXamarin.Services
                 //for android
                 try {
                     Compass.ApplyLowPassFilter = true;
-                } catch (Exception e) { }
+                } catch (Exception e) {
+					logger.Error("CompassService -  ApplyLowPassFilter: " + e.Message);
+				}
 				
 
 				if (!Compass.IsMonitoring)

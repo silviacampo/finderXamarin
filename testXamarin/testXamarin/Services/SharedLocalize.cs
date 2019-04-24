@@ -8,6 +8,13 @@ namespace testXamarin.Services
 {
 	class SharedLocalize : ILocalize
 	{
+		private static ILogger logger;
+
+		public SharedLocalize(ILogManager logManager)
+		{
+			logger = logManager.GetLog();
+		}
+
 		public CultureInfo GetCurrentCultureInfo()
 		{
 			CultureInfo ci = null;
@@ -15,9 +22,10 @@ namespace testXamarin.Services
 			{
 				ci = Thread.CurrentThread.CurrentCulture;
 			}
-			catch (CultureNotFoundException e1)
-			{
+			catch (CultureNotFoundException e)
+			{				
 				ci = new CultureInfo(GlobalService.DefaultCulture);
+				logger.Error("SharedLocalize -  GetCurrentCultureInfo: " + e.Message);
 			}
 			return ci;
 		}

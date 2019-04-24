@@ -308,6 +308,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
+				logger.Error("BaseComService.Listen - HandleMessages: " + e.Message);
 			}
 		}
 	}

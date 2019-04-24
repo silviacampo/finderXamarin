@@ -7,6 +7,13 @@ namespace testXamarin.Services
 {
     public class VibrationService: IVibrationService
 	{
+		protected static ILogger logger;
+
+		public VibrationService(ILogManager logManager)
+		{
+			logger = logManager.GetLog();
+		}
+
 		//ios: only when device is set to "Vibrate on ring"
 		public void Vibrate() {
 			try
@@ -18,10 +25,12 @@ namespace testXamarin.Services
 			catch (FeatureNotSupportedException ex)
 			{
 				// Feature not supported on device
+				logger.Error("VibrationService - Vibrate: " + ex.Message);
 			}
 			catch (Exception ex)
 			{
 				// Other error has occurred.
+				logger.Error("VibrationService - Vibrate: " + ex.Message);
 			}
 		}
 		//not ios
@@ -35,11 +44,13 @@ namespace testXamarin.Services
 			catch (FeatureNotSupportedException ex)
 			{
 				// Feature not supported on device
+				logger.Error("VibrationService - VibrateLong: " + ex.Message);
 				Vibrate();
 			}
 			catch (Exception ex)
 			{
 				// Other error has occurred.
+				logger.Error("VibrationService - VibrateLong: " + ex.Message);
 			}
 		}
 		//not ios
@@ -51,10 +62,13 @@ namespace testXamarin.Services
 			catch (FeatureNotSupportedException ex)
 			{
 				// Feature not supported on device
+				logger.Error("VibrationService - Cancel: " + ex.Message);
 			}
 			catch (Exception ex)
 			{
 				// Other error has occurred.
+				logger.Error("VibrationService - Cancel: " + ex.Message);
+
 			}
 		}
     }

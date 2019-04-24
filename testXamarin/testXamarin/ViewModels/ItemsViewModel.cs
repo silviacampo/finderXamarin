@@ -25,8 +25,9 @@ namespace testXamarin.ViewModels
         public ILoginService _loginService;
 		public IVibrationService _vibrationService;
 		public IUSBService _usbService;
+		protected static ILogger _logger;
 
-        string bleScanningIcon = "bluetoothsearching.png";
+		string bleScanningIcon = "bluetoothsearching.png";
         string bleNotScanningIcon = "bluetooth.png";
         string bleStopIcon = "bluetoothdisabled.png";
         string usbIcon = "usb.png";
@@ -38,7 +39,7 @@ namespace testXamarin.ViewModels
 
 		public bool SubscriptionPaid { get; set; }
 
-        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService)
+        public ItemsViewModel(IDataStore<Base> baseDataStore, IDataStore<Collar> collarDataStore, ILoginDataStore loginDataStore, IWebSocketService wsService, IBLEService bleService, ILoginService loginService, IVibrationService vibrationService, IUSBService usbService, ILogManager logManager)
         {
             Title = AppResources.AppTitle;
 			
@@ -53,6 +54,8 @@ namespace testXamarin.ViewModels
             _loginService = loginService;
 			_vibrationService = vibrationService;
 			_usbService = usbService;
+
+			_logger = logManager.GetLog();
 
 			User = _loginDataStore.GetCredentials();
 
@@ -157,7 +160,8 @@ namespace testXamarin.ViewModels
                 }
                 catch (Exception e)
                 {
-                }
+					_logger.Error("ItemsViewModel: " + e.Message);
+				}
 
             });
 

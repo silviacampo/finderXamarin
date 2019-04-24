@@ -49,7 +49,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 5);
@@ -69,7 +70,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 
 			Assert.True(itemsViewModel.Bases.Count == 0);
@@ -107,7 +109,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -137,7 +140,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -167,7 +171,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService,vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -197,7 +202,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -224,7 +230,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -254,7 +261,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -287,7 +295,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;
@@ -320,7 +329,8 @@ namespace testXamarinXUnitTest
 			IBLEService bleService = new MockBLEService();
 			IUSBService usbService = new MockUSBService();
 			ILoginService loginService = new MockLoginService();
-			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService);
+			ILogManager logManager = new MockLogManager();
+			var itemsViewModel = new ItemsViewModel(baseDataStore, collarDataStore, loginDataStore, wsService, bleService, loginService, vibrationService, usbService, logManager);
 			itemsViewModel.LoadItemsCommand.Execute(null);
 			IWebSocketService webSocket = new MockWebSocketService(new MockSharedLoginDataStore("John", "123456"));
 			bool message = false;

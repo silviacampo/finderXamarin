@@ -12,7 +12,7 @@ namespace testXamarin.Droid
     public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompatActivity
     {
 		private Intent ServiceIntent;
-		private PeriodicService Service;
+		//private PeriodicService Service;
 
 		protected override void OnCreate(Bundle bundle)
         {

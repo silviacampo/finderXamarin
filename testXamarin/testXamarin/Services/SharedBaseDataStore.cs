@@ -12,8 +12,11 @@ namespace testXamarin.Services
 {
 	public class SharedBaseDataStore : IDataStore<Base>
 	{
-		public SharedBaseDataStore()
+		protected static ILogger logger;
+
+		public SharedBaseDataStore(ILogManager logManager)
 		{
+			logger = logManager.GetLog();
 		}
 
 		public IEnumerable<Base> GetItemsAsync(bool forceRefresh = false)
@@ -44,7 +47,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedBaseDataStore - InsertItem: " + e.Message);
+			}
 			
 		}
 
@@ -66,7 +71,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedBaseDataStore - UpdateItemStatus: " + e.Message);
+			}
 		}
 
 		public void UpdateItemCore(string text)
@@ -92,7 +99,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedBaseDataStore - UpdateItemCore: " + e.Message);
+			}
 		}
 
 		public void RemoveItem(int number)
@@ -111,7 +120,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.bases.ToString());
 				Preferences.Set(PreferencesService.Items.bases.ToString(), JsonConvert.SerializeObject(bases));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedBaseDataStore - RemoveItem: " + e.Message);
+			}
 		}
 
 		public void RemoveItems()
@@ -135,7 +146,9 @@ namespace testXamarin.Services
 					}
 				}
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedBaseDataStore - UpdateItemConfig: " + e.Message);
+			}
 		}
 	}
 }

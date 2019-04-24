@@ -63,7 +63,6 @@ namespace testXamarin.BLEModels
         public void ReleaseSemaphore() {
             _semaphore.Release();
         }
-		IDisposable watcher;
 
 		bool notifying;
 		public bool IsNotifying
