@@ -35,7 +35,7 @@ namespace testXamarin.MacOS
             {
                 AlertStyle = NSAlertStyle.Informational,
                 InformativeText = message,
-                MessageText = "Message from FindIt",
+                MessageText = "Trentren",
             };
             try{System.nint response = alert.RunModal();}
             catch(System.Exception ex){}

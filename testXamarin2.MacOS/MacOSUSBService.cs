@@ -55,7 +55,7 @@ namespace testXamarin.MacOS
 				}
 			}
 
-            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodemFD121");
+            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodem41");
 			foreach (var p in ports.ToList())
 			{
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
