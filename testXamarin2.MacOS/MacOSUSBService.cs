@@ -17,6 +17,7 @@ namespace testXamarin.MacOS
         private int USBWait = GlobalService.USBWait;
 		private bool mustStop = false;
         private string GeneralPortPath = "/dev";
+		private string PortPathPattern = "cu.usbmodem*";
 
 		private static byte[] bufferReceiving;
 
@@ -55,7 +56,7 @@ namespace testXamarin.MacOS
 				}
 			}
 
-            string[] ports = Directory.GetFiles(GeneralPortPath, "cu.usbmodem*");
+            string[] ports = Directory.GetFiles(GeneralPortPath, PortPathPattern);
 			foreach (var p in ports.ToList())
 			{
 				if (connectedBases.FirstOrDefault(d => ((ConnectedUSBDevice)d).PortPath == p) == null)
