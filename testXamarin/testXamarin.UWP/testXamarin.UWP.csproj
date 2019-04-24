@@ -120,6 +120,7 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Include="Strings\fr\Resources.resw" />
+    <EmbeddedResource Include="Strings\es\Resources.resw" />
     <None Include="testXamarin.UWP_TemporaryKey.pfx" />
   </ItemGroup>
   <ItemGroup>
