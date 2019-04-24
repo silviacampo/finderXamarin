@@ -82,6 +82,12 @@ namespace testXamarin.Services
 			co.Radio = co.RadioStrengths.Sum(r => r.CollarRadio) / co.RadioStrengths.Count();
 
 			co.Battery = int.Parse(values.First(v => v.Key == "BatVoltage").Value);
+
+			if (!@base.Collars.Contains(co))
+			{
+				@base.Collars.Add(co);
+			}
+
 			CollarStatus cs = new CollarStatus
 			{
 				CollarNumber = co.CollarNumber,
@@ -116,6 +122,7 @@ namespace testXamarin.Services
 		public CollarStatus ParseConnectionInfo(string HWId, Dictionary<string, string> values) {
 			string unitid = values.First(v => v.Key == "UnitId").Value;
 			var hwid = int.Parse(unitid);
+			var @base = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId));
 			var b = collars.Find(c => c.HWId == hwid);
 			b.IsConnected = true;
 			CollarStatus bs = new CollarStatus
@@ -123,7 +130,7 @@ namespace testXamarin.Services
 				CollarNumber = b.CollarNumber,
 				BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
 				IsConnected = b.IsConnected,
-				ConnectedTo = "Me",
+				ConnectedTo = @base.Name,
 				IsGPSConnected = false,
 				Battery = 0,
 				Radio = 0
