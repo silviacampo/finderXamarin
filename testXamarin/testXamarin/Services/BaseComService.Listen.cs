@@ -30,7 +30,7 @@ namespace testXamarin.Services
 					if (ba.Collars == null) {
 						ba.Collars = new List<BLEModels.Collar>();
 					}
-					if (!ba.Collars.Exists(b => b.CollarNumber == CollarNumber)) {
+					if (CollarNumber != 0 && !ba.Collars.Exists(b => b.CollarNumber == CollarNumber)) {
 						ba.Collars.Add(new BLEModels.Collar()
 						{
 							CollarNumber = CollarNumber,

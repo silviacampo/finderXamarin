@@ -193,7 +193,7 @@ namespace testXamarin.Services
                         foreach (BLEModels.Collar c in ba.Collars)
                         {
 							BLEModels.Collar co = collars.FirstOrDefault(col => col.HWId == c.HWId);
-							if (co.IsConnected && c.LastMessage != null && c.LastMessage.Year != 1 && c.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
+							if (co != null && co.IsConnected && c.LastMessage != null && c.LastMessage.Year != 1 && c.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
                             { //connection expires because collar do not sent any message in 10 mins
                                 BroadcastCollarConnectionStatus(c.HWId, false);
                             }
