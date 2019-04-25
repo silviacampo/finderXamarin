@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net.WebSockets;
 using System.Text;
+using System.Threading;
 using Newtonsoft.Json;
 using testXamarin.Models;
 using Xamarin.Essentials;
@@ -242,14 +243,21 @@ namespace testXamarin.Services
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
+				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				logger.Debug($"Websocket state {client.State}");
 				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
-				//closed
-				if (!HasConnectionOpen())
+				//WPF receives abort when server closes; MacOS receives message but remains open
+				if (client.State == WebSocketState.Aborted || (client.State == WebSocketState.Open && e.Message == RemotePartyClosedExceptionMessage))
 				{
-					logger.Error("WebSocketService.Send - SendMessageAsync: web socket closed when sending messages");
-					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);					
-					RetryConnection();
+					logger.Debug("Websocket Aborted or Open but remote closed");
+					client.Dispose();
+					cts.Dispose();
+
+					client = CreateClientWebSocket();
+					cts = new CancellationTokenSource();
+					Start();
 				}
+				RetryConnection();
 			}
 			finally
 			{

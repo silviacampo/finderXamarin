@@ -16,6 +16,7 @@ namespace testXamarin.Services
 		static string wssurl;
 		static string username;
 		static bool credentialsChecked;
+		private const string RemotePartyClosedExceptionMessage = "The remote party closed the WebSocket connection without completing the close handshake.";
 
 		static string deviceGuid;
 
