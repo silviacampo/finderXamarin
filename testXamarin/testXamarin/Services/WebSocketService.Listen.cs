@@ -40,7 +40,7 @@ namespace testXamarin.Services
 						catch (WebSocketException e)
 						{
 							logger.Debug($"Websocket state {client.State}");
-                            if (client.State == WebSocketState.Aborted) {
+                            if (client.State == WebSocketState.Aborted || e.Message == RemotePartyClosedMessage) {
                                 client.Dispose();
                                 cts.Dispose();
 

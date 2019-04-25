@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Net.WebSockets;
 using System.Text;
+using System.Threading;
 using Newtonsoft.Json;
 using testXamarin.Models;
 using Xamarin.Essentials;
@@ -242,7 +243,17 @@ namespace testXamarin.Services
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
-				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
+                logger.Debug($"Websocket state {client.State}");
+                if (client.State == WebSocketState.Aborted || e.Message == RemotePartyClosedMessage)
+                {
+                    client.Dispose();
+                    cts.Dispose();
+
+                    client = CreateClientWebSocket();
+                    cts = new CancellationTokenSource();
+                    Start();
+                }
+                logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
 				//closed
 				if (!HasConnectionOpen())
 				{
