@@ -193,7 +193,7 @@ namespace testXamarin.Services
 			try
 			{
                 logger.Debug($"Receive message {HWId}");
-				BroadcastBaseConnectionStatus(uint.Parse(HWId), true);
+
 				byte[] bytes = data;
 				MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes, HWId = HWId });
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
