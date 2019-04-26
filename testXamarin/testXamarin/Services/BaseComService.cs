@@ -189,7 +189,7 @@ namespace testXamarin.Services
                         { //connection expires because base do not sent any message in 10 mins
                             BroadcastBaseConnectionStatus(ba.HWId, false);
                         }
-                        
+                        if (ba.Collars != null)
                         foreach (BLEModels.Collar c in ba.Collars)
                         {
 							BLEModels.Collar co = collars.FirstOrDefault(col => col.HWId == c.HWId);
