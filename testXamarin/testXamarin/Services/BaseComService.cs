@@ -189,13 +189,13 @@ namespace testXamarin.Services
                         { //connection expires because base do not sent any message in 10 mins
                             BroadcastBaseConnectionStatus(ba.HWId, false);
                         }
-                        
+                        if (ba.Collars != null)
                         foreach (BLEModels.Collar c in ba.Collars)
                         {
 							BLEModels.Collar co = collars.FirstOrDefault(col => col.HWId == c.HWId);
 							if (co != null && co.IsConnected && c.LastMessage != null && c.LastMessage.Year != 1 && c.LastMessage.AddSeconds(ConnectionTimeOut) < DateTime.Now)
                             { //connection expires because collar do not sent any message in 10 mins
-                                BroadcastCollarConnectionStatus(c.HWId, false);
+                                BroadcastCollarConnectionStatus(c.HWId, false, ba.HWId);
                             }
                         }
                     }
@@ -236,7 +236,7 @@ namespace testXamarin.Services
 			MessagingCenter.Send<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString(), bs);
 		}
 
-		protected void BroadcastCollarConnectionStatus(uint HWId, bool connected)
+		protected void BroadcastCollarConnectionStatus(uint HWId, bool connected, uint BaseHWId)
 		{
 			if (connected)
 			{
@@ -248,16 +248,29 @@ namespace testXamarin.Services
 			}
 			var b = collars.Find(c => c.HWId == HWId);
 			b.IsConnected = connected;
-			CollarStatus bs = new CollarStatus
+
+			var @base = bases.Find(c => c.HWId == BaseHWId);
+			if (connected)
 			{
-				CollarNumber = b.CollarNumber,
-				IsConnected = b.IsConnected,
-				ConnectedTo = connected ? "Me" : string.Empty,
-				IsGPSConnected = false,
-				Battery = 0,
-				Radio = 0,
-				BaseNumber = b.BaseNumber
-			};
+				@base.Collars.Add(b);
+			}
+			else
+			{
+				if (@base.Collars.Contains(b)) {
+					@base.Collars.Remove(b);
+				}
+			}
+
+				CollarStatus bs = new CollarStatus
+				{
+					CollarNumber = b.CollarNumber,
+					IsConnected = b.IsConnected,
+					ConnectedTo = connected ? @base.Name : string.Empty,
+					IsGPSConnected = false,
+					Battery = 0,
+					Radio = 0,
+					BaseNumber = b.BaseNumber
+				};
 			MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
 		}
 

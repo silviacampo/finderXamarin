@@ -116,7 +116,6 @@ namespace testXamarin.Packet
         private List<Base> BaseTable;
         private List<Collar> CollarTable;
         private Timer TimeoutTimer = new Timer();
-        private byte TimeToTimeout;
         private Func<string, bool> LogInForm;
 
         public BaseCollarsTable(Func<string, bool> log)

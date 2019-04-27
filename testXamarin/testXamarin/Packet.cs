@@ -148,7 +148,6 @@ namespace testXamarin.Packet
             Packet pkt;
             Header hdr = new Header();
             byte[] payload;
-            int paddedLength;
 
             if (datagram == null)
             {
@@ -514,7 +513,6 @@ namespace testXamarin.Packet
                     break;
                 default:
                     return null;
-                    break;
             }
             return fi;
         }

@@ -11,8 +11,6 @@ namespace testXamarin
         private readonly object Lock;
         private volatile bool IsFirstCall = true;
         private readonly bool IsAngle;
-        private readonly double HighLimit = 270;
-        private readonly double LowLimit = 90;
 
         /// <summary>
         /// Initializes Averager

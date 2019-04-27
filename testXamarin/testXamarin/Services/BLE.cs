@@ -164,6 +164,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
+				logger.Error("BLEService - Stop: " + e.Message);
 			}
 		}
 

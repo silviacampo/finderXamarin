@@ -30,7 +30,7 @@ namespace testXamarin.Services
 					if (ba.Collars == null) {
 						ba.Collars = new List<BLEModels.Collar>();
 					}
-					if (!ba.Collars.Exists(b => b.CollarNumber == CollarNumber)) {
+					if (CollarNumber != 0 && !ba.Collars.Exists(b => b.CollarNumber == CollarNumber)) {
 						ba.Collars.Add(new BLEModels.Collar()
 						{
 							CollarNumber = CollarNumber,
@@ -82,12 +82,18 @@ namespace testXamarin.Services
 			co.Radio = co.RadioStrengths.Sum(r => r.CollarRadio) / co.RadioStrengths.Count();
 
 			co.Battery = int.Parse(values.First(v => v.Key == "BatVoltage").Value);
+
+			if (!@base.Collars.Contains(co))
+			{
+				@base.Collars.Add(co);
+			}
+
 			CollarStatus cs = new CollarStatus
 			{
 				CollarNumber = co.CollarNumber,
 				BaseNumber = @base.BaseNumber,
 				IsConnected = true,
-				ConnectedTo = "Me",
+				ConnectedTo = @base.Name,
 				IsGPSConnected = co.IsGPSConnected,
 				Battery = co.Battery,
 				Radio = co.Radio
@@ -116,6 +122,7 @@ namespace testXamarin.Services
 		public CollarStatus ParseConnectionInfo(string HWId, Dictionary<string, string> values) {
 			string unitid = values.First(v => v.Key == "UnitId").Value;
 			var hwid = int.Parse(unitid);
+			var @base = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId));
 			var b = collars.Find(c => c.HWId == hwid);
 			b.IsConnected = true;
 			CollarStatus bs = new CollarStatus
@@ -123,7 +130,7 @@ namespace testXamarin.Services
 				CollarNumber = b.CollarNumber,
 				BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
 				IsConnected = b.IsConnected,
-				ConnectedTo = "Me",
+				ConnectedTo = @base.Name,
 				IsGPSConnected = false,
 				Battery = 0,
 				Radio = 0
@@ -186,7 +193,7 @@ namespace testXamarin.Services
 			try
 			{
                 logger.Debug($"Receive message {HWId}");
-				BroadcastBaseConnectionStatus(uint.Parse(HWId), true);
+
 				byte[] bytes = data;
 				MessagingCenter.Send<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString(), new Models.Packet() { Data = bytes, HWId = HWId });
 				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(bytes);
@@ -301,6 +308,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
+				logger.Error("BaseComService.Listen - HandleMessages: " + e.Message);
 			}
 		}
 	}

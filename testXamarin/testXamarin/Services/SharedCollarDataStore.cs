@@ -53,7 +53,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedCollarDataStore - InsertItem: " + e.Message);
+			}
 		}
 
 		public void UpdateItemCore(string text)
@@ -82,8 +84,8 @@ namespace testXamarin.Services
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
 			catch (Exception e) {
-                logger.Debug($"Saving preferences: {e.Message}");
-            }
+				logger.Error("SharedCollarDataStore - UpdateItem: " + e.Message);
+			}
 		}
 
 		public void UpdateItemStatus(string text)
@@ -103,7 +105,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedCollarDataStore - UpdateItem: " + e.Message);
+			}
 		}
 
 		public void RemoveItem(int number)
@@ -121,7 +125,9 @@ namespace testXamarin.Services
 				Preferences.Remove(PreferencesService.Items.collars.ToString());
 				Preferences.Set(PreferencesService.Items.collars.ToString(), JsonConvert.SerializeObject(collars));
 			}
-			catch (Exception e) { }
+			catch (Exception e) {
+				logger.Error("SharedCollarDataStore - RemoveItem: " + e.Message);
+			}
 		}
 
 		public void RemoveItems()
@@ -148,7 +154,7 @@ namespace testXamarin.Services
 			}
 			catch (Exception e)
 			{
-                logger.Debug($"Saving preferences: {e.Message}");
+				logger.Error("SharedCollarDataStore - UpdateItemConfig: " + e.Message);
 			}
 		}
 	}

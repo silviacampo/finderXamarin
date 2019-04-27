@@ -184,7 +184,7 @@ namespace testXamarin.BLEModels.Packet
 
 			if (datagram[datagram.Length - 1] != checkSum)
 			{
-				throw new Exception("Packet.DeserializeAndValidate: bad CRC-8");
+				//throw new Exception("Packet.DeserializeAndValidate: bad CRC-8");
 			}
 
 			// Construct an empty Packet based on the Operation code in the header.

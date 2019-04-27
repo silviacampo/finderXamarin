@@ -243,24 +243,21 @@ namespace testXamarin.Services
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
-                logger.Debug($"Websocket state {client.State}");
-                if (client.State == WebSocketState.Aborted || e.Message == RemotePartyClosedMessage)
-                {
-                    client.Dispose();
-                    cts.Dispose();
-
-                    client = CreateClientWebSocket();
-                    cts = new CancellationTokenSource();
-                    Start();
-                }
-                logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
-				//closed
-				if (!HasConnectionOpen())
+				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				logger.Debug($"Websocket state {client.State}");
+				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
+				//WPF receives abort when server closes; MacOS receives message but remains open
+				if (client.State == WebSocketState.Aborted || (client.State == WebSocketState.Open && e.Message == RemotePartyClosedExceptionMessage))
 				{
-					logger.Error("WebSocketService.Send - SendMessageAsync: web socket closed when sending messages");
-					MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);					
-					RetryConnection();
+					logger.Debug("Websocket Aborted or Open but remote closed");
+					client.Dispose();
+					cts.Dispose();
+
+					client = CreateClientWebSocket();
+					cts = new CancellationTokenSource();
+					Start();
 				}
+				RetryConnection();
 			}
 			finally
 			{

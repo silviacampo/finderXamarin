@@ -28,7 +28,7 @@ namespace testXamarin.Services
 							result = await client.ReceiveAsync(message, cts.Token);
 							if (result.MessageType == WebSocketMessageType.Close)
 							{
-								if (result.CloseStatusDescription != "Closing from client"){
+								if (result.CloseStatusDescription != "Closing from client") {
 									logger.Debug($"WebSocketService.Listen - Listen: received close message - {client.State}");
 									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 
@@ -37,19 +37,21 @@ namespace testXamarin.Services
 								return;
 							}
 						}
-						catch (WebSocketException e)
-						{
+						catch (Exception e)
+						{							
+							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 							logger.Debug($"Websocket state {client.State}");
-                            if (client.State == WebSocketState.Aborted || e.Message == RemotePartyClosedMessage) {
-                                client.Dispose();
+							logger.Error("Websocket Listen Exception receiving message:" + e.Message);
+							//WPF receives abort when server closes; MacOS receives message but remains open
+							if (client.State == WebSocketState.Aborted || (client.State == WebSocketState.Open && e.Message == RemotePartyClosedExceptionMessage)) {
+								logger.Debug("Websocket Aborted or Open but remote closed");
+								client.Dispose();
                                 cts.Dispose();
 
                                 client = CreateClientWebSocket();
                                 cts = new CancellationTokenSource();
                                 Start();
-                            }
-							logger.Debug("Websocket Listen Exception:" + e.Message);
-							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+                            }													
                             RetryConnection();
                             return;
 						}
@@ -67,7 +69,7 @@ namespace testXamarin.Services
 			catch (Exception e)
 			{
 				logger.Debug($"Websocket state {client.State}");
-				logger.Debug("Websocket Listen Exception:" + e.Message);
+				logger.Debug("Websocket Listen Exception handling messages:" + e.Message);
                 return;
 			}
 		}

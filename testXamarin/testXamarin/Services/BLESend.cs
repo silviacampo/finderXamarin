@@ -23,7 +23,7 @@ namespace testXamarin.Services
 		protected override async Task WriteMessageAsync(BLEModels.ConnectedBaseDevice d)
 		{
 			BLEModels.ConnectedBLEDevice device = (BLEModels.ConnectedBLEDevice)d;
-			if (device.SendingGC.Characteristic.CanWrite() && device.MessagesToSend.Count > 0)
+			if (device.SendingGC != null && device.SendingGC.Characteristic.CanWrite() && device.MessagesToSend.Count > 0)
 			{
 				await device.SendingGC.DoWrite(device.MessagesToSend[0].Bytes);
 				device.MessagesToSend[0].Attempt++;
