@@ -52,7 +52,9 @@ namespace testXamarin.ViewModels
 			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), (obj, banned) =>
 			{
 				if (banned) {
-					Application.Current.MainPage = new NavigationPage(new LoginPage());
+                    Device.BeginInvokeOnMainThread(() => {
+                        Application.Current.MainPage = new NavigationPage(new LoginPage());
+                    });                    
 				}
 			});
 		}
