@@ -48,7 +48,7 @@ namespace testXamarin.ViewModels
 			}
 		}
 
-		public BaseViewModel() {			
+		public BaseViewModel() {	 		
 			MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString(), (obj, banned) =>
 			{
 				if (banned) {
