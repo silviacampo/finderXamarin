@@ -243,7 +243,7 @@ namespace testXamarin.Services
 				await client.SendAsync(segment, WebSocketMessageType.Text, true, cts.Token);
 			}
 			catch (Exception e) {
-				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 				logger.Debug($"Websocket state {client.State}");
 				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
 				//WPF receives abort when server closes; MacOS receives message but remains open

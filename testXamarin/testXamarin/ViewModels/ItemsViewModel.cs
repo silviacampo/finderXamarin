@@ -10,8 +10,8 @@ using System.Windows.Input;
 
 namespace testXamarin.ViewModels
 {
-	public class ItemsViewModel : BaseViewModel
-	{
+	public class ItemsViewModel : BaseViewModel, IDisposable
+    {
         public ObservableCollection<Base> Bases { get; set; }
         public ObservableCollection<Collar> Collars { get; set; }
         public Command LoadItemsCommand { get; set; }
@@ -72,12 +72,12 @@ namespace testXamarin.ViewModels
 
             LoadItemsCommand = new Command(() => ExecuteLoadItemsCommand());
 
-            MessagingCenter.Subscribe<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
+            MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
             {
                 WebSocketStatus = e ? wsOpenIcon : wsClosedIcon;
             });
 
-            MessagingCenter.Subscribe<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
+            MessagingCenter.Subscribe<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), (s, e) =>
             {
                 BLEStatus = e == 2 ? bleScanningIcon : (e == 1 ? bleNotScanningIcon : bleStopIcon);
             });
@@ -307,6 +307,52 @@ namespace testXamarin.ViewModels
             {
                 IsBusy = false;
             }
+        }
+
+        bool is_disposed = false;
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!is_disposed) // only dispose once!
+            {
+                if (disposing)
+                {
+                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                }
+                // perform cleanup for this object
+                Console.WriteLine("Disposing...");
+                MessagingCenter.Unsubscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, BaseCore>(this, MessagingCenterService.Items.UpdateBaseCore.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, CollarCore>(this, MessagingCenterService.Items.UpdateCollarCore.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.MissingSubscription.ToString());
+
+            }
+            this.is_disposed = true;
+        }
+
+        public new void Dispose()
+        {
+            base.Dispose(true);
+            Dispose(true);
+            // tell the GC not to finalize
+            GC.SuppressFinalize(this);
+        }
+
+        ~ItemsViewModel()
+        {
+            base.Dispose(false);
+            Dispose(false);
         }
     }
 }

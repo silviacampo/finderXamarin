@@ -42,7 +42,7 @@ namespace testXamarin.Services
                             Scan();
                         }
                         else {
-                            MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
+                            MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
 
                         }
 					});
@@ -58,7 +58,7 @@ namespace testXamarin.Services
 				await Task.Delay(bleActive * 1000);
 				CrossBleAdapter.Current.StopScan();
 				scanSubscribe?.Dispose();
-				MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+				MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 			});
 			Device.StartTimer(TimeSpan.FromSeconds(bleSleep), loop);
 			bool loop()
@@ -69,7 +69,7 @@ namespace testXamarin.Services
 					await Task.Delay(bleActive * 1000);
 					CrossBleAdapter.Current.StopScan();
 					scanSubscribe?.Dispose();
-					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+					MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 				});
 				return !mustStop;
 			}
@@ -82,7 +82,7 @@ namespace testXamarin.Services
 				if (CrossBleAdapter.Current != null && CrossBleAdapter.Current.Status == AdapterStatus.PoweredOn && !CrossBleAdapter.Current.IsScanning)
 				{
 					var scan = CrossBleAdapter.Current.Scan();
-					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
+					MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
 					scanSubscribe = scan.Subscribe(scanResult =>
 					{
 						try
@@ -114,7 +114,7 @@ namespace testXamarin.Services
 											if (bases.TrueForAll(a => a.IsConnected))
 											{
 												CrossBleAdapter.Current.StopScan();
-												MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+												MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 											}
 										}
 									}
@@ -127,11 +127,11 @@ namespace testXamarin.Services
 				}
 				if (CrossBleAdapter.Current.IsScanning)
 				{
-					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
+					MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleScanning);
 				}
 				else
 				{
-					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
+					MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleNotScanning);
 				}
 
 			}
@@ -149,7 +149,7 @@ namespace testXamarin.Services
 				{
 					CrossBleAdapter.Current.StopScan();
 					scanSubscribe?.Dispose();
-					MessagingCenter.Send<object, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
+					MessagingCenter.Send<IBaseComService, int>(this, MessagingCenterService.Items.BLEStatus.ToString(), bleStop);
 					List<IDevice> devices = CrossBleAdapter.Current.GetConnectedDevices().ToList();
 					foreach (var device in devices)
 					{

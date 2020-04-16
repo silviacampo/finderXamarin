@@ -8,8 +8,8 @@ using Xamarin.Forms;
 
 namespace testXamarin.ViewModels
 {
-	public class BaseViewModel : INotifyPropertyChanged
-	{
+	public class BaseViewModel : INotifyPropertyChanged, IDisposable
+    {
 		bool isBusy = false;
 		public bool IsBusy
 		{
@@ -83,5 +83,33 @@ namespace testXamarin.ViewModels
             changed.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
         #endregion
+
+        bool is_disposed = false;
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!is_disposed) // only dispose once!
+            {
+                if (disposing)
+                {
+                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                }
+                // perform cleanup for this object
+                Console.WriteLine("Disposing...");
+                MessagingCenter.Unsubscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.DeviceBanned.ToString());
+            }
+            this.is_disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            // tell the GC not to finalize
+            GC.SuppressFinalize(this);
+        }
+
+        ~BaseViewModel()
+        {
+            Dispose(false);
+        }
     }
 }

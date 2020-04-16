@@ -9,8 +9,8 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public partial class WebSocketService : IWebSocketService
-	{
+	public partial class WebSocketService : IWebSocketService, IDisposable
+    {
 		static ClientWebSocket client;
 		static CancellationTokenSource cts;
 		static string wssurl;
@@ -171,7 +171,7 @@ namespace testXamarin.Services
 		{
 			try
 			{
-				MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 				await client.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing from client", cts.Token);
 			}
 			catch (Exception e)
@@ -180,7 +180,7 @@ namespace testXamarin.Services
 			}
 			finally
 			{			
-				client.Dispose();
+				//client.Dispose();
 				cts.Dispose();
 
 				client = CreateClientWebSocket();
@@ -202,11 +202,11 @@ namespace testXamarin.Services
 					logger.Debug($"Websocket state {client.State}");
 					if (HasConnectionOpen())
 					{
-						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
+						MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), true);
 					}
 					else
 					{
-						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+						MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 					}
 					await Task.Factory.StartNew(async () =>
 					{
@@ -220,7 +220,7 @@ namespace testXamarin.Services
                     if (!HasConnectionOpen())
 					{
 						logger.Error($"WebSocketService - ConnectToServerAsync: web socket closed");
-						MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+						MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 						RetryConnection();
 					}
 					return false;
@@ -257,5 +257,37 @@ namespace testXamarin.Services
 		{
 			return !GlobalService.EssentialsUnsupportedPlatforms.Contains(Device.RuntimePlatform) && !HasNetworkAccess();
 		}
-	}
+
+        bool is_disposed = false;
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!is_disposed) // only dispose once!
+            {
+                if (disposing)
+                {
+                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                }
+                // perform cleanup for this object
+                Console.WriteLine("Disposing...");
+                MessagingCenter.Unsubscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, List<uint>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString());
+                MessagingCenter.Unsubscribe<IBaseComService, GPSPoint>(this, MessagingCenterService.Items.UpdateCollarGPS.ToString());                
+            }
+            this.is_disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            // tell the GC not to finalize
+            GC.SuppressFinalize(this);
+        }
+
+        ~WebSocketService()
+        {
+            Dispose(false);
+        }
+    }
 }

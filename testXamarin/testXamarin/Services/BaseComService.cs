@@ -10,8 +10,8 @@ using Xamarin.Forms;
 
 namespace testXamarin.Services
 {
-	public partial class BaseComService : IBaseComService
-	{
+	public partial class BaseComService : IBaseComService, IDisposable
+    {
 		public static List<BLEModels.Base> bases;
 		public static List<BLEModels.Collar> collars;
 		public static ObservableCollection<BLEModels.ConnectedBaseDevice> connectedBases;
@@ -283,5 +283,42 @@ namespace testXamarin.Services
 		{
 			throw new NotImplementedException();
 		}
+
+        bool is_disposed = false;
+        protected virtual void Dispose(bool disposing)
+        {
+            if (!is_disposed) // only dispose once!
+            {
+                if (disposing)
+                {
+                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                }
+                // perform cleanup for this object
+                Console.WriteLine("Disposing...");
+                MessagingCenter.Unsubscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveBase.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, List<Collar>>(this, MessagingCenterService.Items.StoreCollars.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, Collar>(this, MessagingCenterService.Items.NewCollar.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, int>(this, MessagingCenterService.Items.RemoveCollar.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, string>(this, MessagingCenterService.Items.DownloadFile.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, ConfigMode>(this, MessagingCenterService.Items.SwitchMode.ToString());
+                MessagingCenter.Unsubscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString());
+            }
+            this.is_disposed = true;
+        }
+
+        public void Dispose()
+        {
+            Dispose(true);
+            // tell the GC not to finalize
+            GC.SuppressFinalize(this);
+        }
+
+        ~ BaseComService() {
+            Dispose(false);
+        }
 	}
 }

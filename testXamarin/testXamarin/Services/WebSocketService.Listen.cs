@@ -30,7 +30,7 @@ namespace testXamarin.Services
 							{
 								if (result.CloseStatusDescription != "Closing from client") {
 									logger.Debug($"WebSocketService.Listen - Listen: received close message - {client.State}");
-									MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+									MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 
 									RetryConnection();
 								}
@@ -39,7 +39,7 @@ namespace testXamarin.Services
 						}
 						catch (Exception e)
 						{							
-							MessagingCenter.Send<object, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
+							MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
 							logger.Debug($"Websocket state {client.State}");
 							logger.Error("Websocket Listen Exception receiving message:" + e.Message);
 							//WPF receives abort when server closes; MacOS receives message but remains open

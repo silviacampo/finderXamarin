@@ -35,7 +35,7 @@ namespace testXamarin.Services
 			}
 			catch (FeatureNotSupportedException fnsEx)
 			{
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(),MessagingCenterService.Responses.FeatureNotSupported.ToString());
+				MessagingCenter.Send<ICompassService, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(),MessagingCenterService.Responses.FeatureNotSupported.ToString());
 				logger.Error("Compass Feature not supported: " + fnsEx.Message);
 			}
 			catch (Exception ex)
@@ -49,7 +49,7 @@ namespace testXamarin.Services
 			//Reading from 0 to 360
 			var data = e.Reading;
 			logger.Debug($"Compass Reading: {data.HeadingMagneticNorth} degrees");
-			MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), data.HeadingMagneticNorth.ToString());
+			MessagingCenter.Send<ICompassService, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), data.HeadingMagneticNorth.ToString());
 		}
 
 		public void Stop() {
@@ -60,7 +60,7 @@ namespace testXamarin.Services
 			}
 			catch (FeatureNotSupportedException fnsEx)
 			{
-				MessagingCenter.Send<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), MessagingCenterService.Responses.FeatureNotSupported.ToString());
+				MessagingCenter.Send<ICompassService, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), MessagingCenterService.Responses.FeatureNotSupported.ToString());
 				logger.Error("Compass Feature not supported: " + fnsEx.Message);
 			}
 			catch (Exception ex)

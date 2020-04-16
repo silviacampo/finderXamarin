@@ -50,7 +50,7 @@ namespace testXamarin.Views
 				});
 			});
 
-			MessagingCenter.Subscribe<object, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), (s, e) =>
+			MessagingCenter.Subscribe<ICompassService, string>(this, MessagingCenterService.Items.UpdateCompass.ToString(), (s, e) =>
 			{
 				Device.BeginInvokeOnMainThread(() =>
 				{

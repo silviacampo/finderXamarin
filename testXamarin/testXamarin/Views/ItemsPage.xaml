@@ -3,11 +3,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:testXamarin;"
              x:Class="testXamarin.Views.ItemsPage" xmlns:i18n="clr-namespace:testXamarin;assembly=testXamarin"
-              Title="{Binding Title}"
+              Title="{Binding Title, Mode=OneWay}"
              x:Name="BrowseItemsPage">
     <ContentPage.ToolbarItems>
-		<ToolbarItem Icon="{Binding WebSocketStatus}" Clicked="WebSocketStatus_Clicked"/>
-		<ToolbarItem Icon="{Binding BLEStatus}" Clicked="BLEStatus_Clicked"/>
+        <ToolbarItem Icon="{Binding WebSocketStatus, Mode=OneWay}" Clicked="WebSocketStatus_Clicked"/>
+        <ToolbarItem Icon="{Binding BLEStatus, Mode=OneWay}" Clicked="BLEStatus_Clicked"/>
 		<ToolbarItem Icon="info.png" Clicked="About_Clicked"/>
 		<ToolbarItem Icon="settings.png" Clicked="Settings_Clicked"/>
     </ContentPage.ToolbarItems>
@@ -16,7 +16,7 @@
 			<StackLayout AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All">				
 				<Image Source="home.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
 				<ListView x:Name="ItemsListView" 
-                ItemsSource="{Binding Bases}"
+                ItemsSource="{Binding Bases, Mode=OneWay}"
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
                  IsPullToRefreshEnabled="true"
@@ -46,16 +46,16 @@
 												<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
 											</ResourceDictionary>
 										</ContentPage.Resources>
-										<Label Text="{Binding Name}" 
+                                        <Label Text="{Binding Name, Mode=OneWay}" 
                        LineBreakMode="NoWrap" 
                        Style="{DynamicResource ListItemTextStyle}" 
                        FontSize="16"  Grid.Row="0" Grid.Column="0"/>
-										<Label Text="{Binding ConnectedToLabel}" 
+                                        <Label Text="{Binding ConnectedToLabel, Mode=OneWay}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
 										<!--circle-->
-										<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+                                        <Image Source="{Binding IsConnected, Mode=OneWay, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
 										<!--plug-->
 										<Image Source="plug.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
 										<!--slash-->
@@ -64,10 +64,10 @@
                                        FontAttributes="Bold"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
-                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotPlugged}">
+                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotPlugged, Mode=OneWay}">
 										</Label>
 										<!--battery-->
-										<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
+                                        <Image Source="{Binding Battery, Mode=OneWay, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
 										<!--bolt-->
 										<Image Source="bolt.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40" IsVisible="{Binding IsCharging}"  ></Image>
 										<!--slash-->
@@ -76,12 +76,12 @@
                                        FontAttributes="Bold"
                                        TextColor="Black"
                                        VerticalOptions="Center" 
-                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="4" IsVisible="{Binding IsMissingBattery}">
+                                       HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="4" IsVisible="{Binding IsMissingBattery, Mode=OneWay}">
 										</Label>
 										<!--antena-->
 										<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
 										<!--percentage-->
-										<Label Text="{Binding RadioPercentage}" 
+                                        <Label Text="{Binding RadioPercentage, Mode=OneWay}" 
                                         LineBreakMode="NoWrap" 
                                         Style="{DynamicResource ListItemTextStyle}" 
                                         Font="Bold,13" HorizontalOptions="Center"  Grid.Row="0" Grid.Column="5" />
@@ -93,7 +93,7 @@
 				</ListView>
 				<Image Source="paw.png" BackgroundColor="SkyBlue" HorizontalOptions="Fill"  HeightRequest="40" ></Image>
 				<ListView x:Name="CollarsListView" 
-                ItemsSource="{Binding Collars}"
+                ItemsSource="{Binding Collars, Mode=OneWay}"
                 
                  HasUnevenRows="true"
                  RefreshCommand="{Binding LoadItemsCommand}"
@@ -125,16 +125,16 @@
 												<local:PercentageValueToColorConverter x:Key="PercentageValueToColorConverter" />
 											</ResourceDictionary>
 										</ContentPage.Resources>
-										<Label Text="{Binding Name}" 
+                                        <Label Text="{Binding Name, Mode=OneWay}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
                                        FontSize="16" Grid.Row="0" Grid.Column="0" FontAttributes="{Binding IsLost, Converter={StaticResource BooleanToFontAttrConverter}}"  TextColor="{Binding IsLost, Converter={StaticResource BooleanToColorConverter2}}"/>
-										<Label Text="{Binding ConnectedToLabel}" 
+                                        <Label Text="{Binding ConnectedToLabel, Mode=OneWay}" 
                        LineBreakMode="NoWrap"
                        Style="{DynamicResource ListItemDetailTextStyle}"
                        FontSize="13" Grid.Row="0" Grid.Column="1" VerticalTextAlignment="Center"/>
 										<!--Circle-->
-										<Image Source="{Binding IsConnected, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
+                                        <Image Source="{Binding IsConnected, Mode=OneWay, Converter={StaticResource BooleanToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="2"  HeightRequest="40"  ></Image>
 										<!--GPS-->
 										<Image Source="marker.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="3"  HeightRequest="40"  ></Image>
 										<!--slash-->
@@ -146,11 +146,11 @@
                                        HorizontalOptions="Center" Margin="0, 0,0,3"  Grid.Row="0" Grid.Column="3" IsVisible="{Binding IsNotGPSConnected}">
 										</Label>
 										<!--battery-->
-										<Image Source="{Binding Battery, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
+                                        <Image Source="{Binding Battery, Mode=OneWay, Converter={StaticResource PercentageValueToColorConverter}}" HorizontalOptions="Center" Grid.Row="0" Grid.Column="4"  HeightRequest="40"  ></Image>
 										<!--antena-->
 										<Image Source="signal.png" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5"  HeightRequest="40"  ></Image>
 										<!--percentage-->
-										<Label Text="{Binding RadioPercentage}" 
+                                        <Label Text="{Binding RadioPercentage, Mode=OneWay}" 
                                        LineBreakMode="NoWrap" 
                                        Style="{DynamicResource ListItemTextStyle}" 
                                        Font="Bold,13" HorizontalOptions="Center" Grid.Row="0" Grid.Column="5" />
@@ -161,10 +161,10 @@
 					</ListView.ItemTemplate>
 				</ListView>
 			</StackLayout>
-			<BoxView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All" Margin="20" BackgroundColor="White" IsVisible="{Binding MissingSubscription}" />
-			<StackLayout AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"  IsVisible="{Binding MissingSubscription}">
-				<Label Text="{i18n:Translate MissingSubscriptionLabel}" />				
-				<Button Margin="0,10,0,0" Text="{i18n:Translate MissingSubscriptionButton}" Command="{Binding OpenWebCommand}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
+            <BoxView AbsoluteLayout.LayoutBounds="0, 0, 1, 1" AbsoluteLayout.LayoutFlags="All" Margin="20" BackgroundColor="White" IsVisible="{Binding MissingSubscription, Mode=OneWay}" />
+            <StackLayout AbsoluteLayout.LayoutBounds="0.5, 0.5, -1, -1" AbsoluteLayout.LayoutFlags="PositionProportional"  IsVisible="{Binding MissingSubscription, Mode=OneWay}">
+				<Label Text="{i18n:Translate MissingSubscriptionLabel}" />
+                <Button Margin="0,10,0,0" Text="{i18n:Translate MissingSubscriptionButton}" Command="{Binding OpenWebCommand, Mode=OneWay}" BackgroundColor="{StaticResource Primary}" TextColor="White" />
 			</StackLayout>			
 		</AbsoluteLayout>
 	</ContentPage.Content>
