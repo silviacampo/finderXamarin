@@ -16,7 +16,7 @@ namespace testXamarin.ViewModels
 
 		public User User { get; set; }
 		public List<Language> Languages { get; set; }
-		public bool IsWPF { get; set; }
+		public bool IsMobile { get; set; }
 
 		readonly string oldUsername;
 		ILoginService _loginService;
@@ -33,7 +33,7 @@ namespace testXamarin.ViewModels
 			_webSocket = webSocket;
 			
 			Languages = new List<Language> { new Language { Name = GlobalService.EnCulture, DisplayName = AppResources.EnglishOpt }, new Language { Name = GlobalService.FrCulture, DisplayName = AppResources.FrenchOpt }, new Language { Name = GlobalService.EsCulture, DisplayName = AppResources.SpanishOpt } };
-			IsWPF = (Device.RuntimePlatform == Device.WPF);
+			IsMobile = !(Device.RuntimePlatform == Device.WPF || Device.RuntimePlatform == Device.macOS);
 			User = _loginDataStore.GetCredentials();
 			oldUsername = User?.Username;
 		}
