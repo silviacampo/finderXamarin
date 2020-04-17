@@ -72,6 +72,8 @@ namespace testXamarin.ViewModels
 
             LoadItemsCommand = new Command(() => ExecuteLoadItemsCommand());
 
+            bool IsMobile = !(Device.RuntimePlatform == Device.WPF || Device.RuntimePlatform == Device.macOS);
+
             MessagingCenter.Subscribe<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), (s, e) =>
             {
                 WebSocketStatus = e ? wsOpenIcon : wsClosedIcon;
@@ -185,7 +187,7 @@ namespace testXamarin.ViewModels
                     found.HasBattery = bc.HasBattery;
                     found.Radio = bc.Radio;
 
-					if (User == null || !User.TotalSilence)
+					if (IsMobile &&(User == null || !User.TotalSilence))
 					{
 						_vibrationService.Vibrate();
 					}
@@ -204,8 +206,8 @@ namespace testXamarin.ViewModels
 					found.Battery = bc.Battery;
 					found.Radio = bc.Radio;
 
-					if (User == null || !User.TotalSilence)
-					{
+                    if (IsMobile && (User == null || !User.TotalSilence))
+                    {
 						_vibrationService.Vibrate();
 					}
 				}

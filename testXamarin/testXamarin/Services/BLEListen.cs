@@ -11,8 +11,10 @@ namespace testXamarin.Services
 			{
 				gc.RegisterandnotifySubscribe = gc.Characteristic.RegisterAndNotify(true).Subscribe(obj =>
 				{
-					byte addr = BLEModels.Packet.Packet.DeserializeAndValidate(obj.Data).GetCollar();
-					UpdateLastMessage(uint.Parse(HWId), addr);
+                    var pq = BLEModels.Packet.Packet.DeserializeAndValidate(obj.Data);
+                    byte addr = pq.GetCollar();
+                    logger.Info($"device: '{HWId}' - message: '{Newtonsoft.Json.JsonConvert.SerializeObject(pq)}' - bytes: '{BitConverter.ToString(new byte[0])}' has been received from ble");
+                    UpdateLastMessage(uint.Parse(HWId), addr);
 					HandleMessages(obj.Data, HWId);
 				});
 			}

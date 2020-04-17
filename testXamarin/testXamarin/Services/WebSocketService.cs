@@ -265,10 +265,10 @@ namespace testXamarin.Services
             {
                 if (disposing)
                 {
-                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                    logger.Debug("Not in destructor, OK to reference other objects");
                 }
                 // perform cleanup for this object
-                Console.WriteLine("Disposing...");
+                logger.Debug("Disposing...");
                 MessagingCenter.Unsubscribe<IBaseComService, Models.Packet>(this, MessagingCenterService.Items.Packet.ToString());
                 MessagingCenter.Unsubscribe<IBaseComService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
                 MessagingCenter.Unsubscribe<IBaseComService, List<uint>>(this, MessagingCenterService.Items.BLEDiscoverDevices.ToString());

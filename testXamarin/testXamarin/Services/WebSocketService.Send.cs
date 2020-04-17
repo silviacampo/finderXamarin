@@ -220,13 +220,12 @@ namespace testXamarin.Services
 				};
 
 				string serialisedMessage = JsonConvert.SerializeObject(msg);
-				logger.Debug("WebSocketService.Send - send login");
 				SendMessageAsync(serialisedMessage);
 			}
 			else
 			{
 				//show an error
-				logger.Debug("WebSocketService.Send - Missing Username");
+				logger.Debug("WebSocketService.SendLogin - Missing Username");
 			}
 		}
 
@@ -244,12 +243,12 @@ namespace testXamarin.Services
 			}
 			catch (Exception e) {
 				MessagingCenter.Send<IWebSocketService, bool>(this, MessagingCenterService.Items.WSStatus.ToString(), false);
-				logger.Debug($"Websocket state {client.State}");
-				logger.Error("WebSocketService.Send - SendMessageAsync:" + e.Message);
+				logger.Debug($"WebSocketService.SendMessage - Websocket state {client.State}");
+				logger.Error("WebSocketService.SendMessage - SendMessageAsync:" + e.Message);
 				//WPF receives abort when server closes; MacOS receives message but remains open
 				if (client.State == WebSocketState.Aborted || (client.State == WebSocketState.Open && e.Message == RemotePartyClosedExceptionMessage))
 				{
-					logger.Debug("Websocket Aborted or Open but remote closed");
+					logger.Debug("WebSocketService.SendMessage - Websocket Aborted or Open but remote closed");
 					client.Dispose();
 					cts.Dispose();
 
@@ -263,8 +262,8 @@ namespace testXamarin.Services
 			{
 				_semaphore.Release();
 			}
-			Console.WriteLine($"Websocket message sent");
-		}
+            logger.Info($"message: '{message}' has been sent to websocket");
+        }
 
 	}
 }

@@ -32,10 +32,12 @@ namespace testXamarin.ViewModels
 			_bleService = bleService;
 			_webSocket = webSocket;
 			
-			Languages = new List<Language> { new Language { Name = GlobalService.EnCulture, DisplayName = AppResources.EnglishOpt }, new Language { Name = GlobalService.FrCulture, DisplayName = AppResources.FrenchOpt }, new Language { Name = GlobalService.EsCulture, DisplayName = AppResources.SpanishOpt } };
+			Languages = GlobalService.Languages;
 			IsMobile = !(Device.RuntimePlatform == Device.WPF || Device.RuntimePlatform == Device.macOS);
 			User = _loginDataStore.GetCredentials();
-			oldUsername = User?.Username;
+            User.Language = User.Language ?? GlobalService.DefaultLanguage; 
+
+            oldUsername = User?.Username;
 		}
 		public void OnSubmit()
 		{

@@ -28,7 +28,8 @@ namespace testXamarin.Services
 				await device.SendingGC.DoWrite(device.MessagesToSend[0].Bytes);
 				device.MessagesToSend[0].Attempt++;
 				device.LastMessageSent = DateTime.Now;
-			}
+                logger.Info($"device: '{d.HWId}' - message: '{Newtonsoft.Json.JsonConvert.SerializeObject(device.MessagesToSend[0])}' - bytes: '{BitConverter.ToString(device.MessagesToSend[0].Bytes)}' has been sent to ble");
+            }
 		}
 	}
 }

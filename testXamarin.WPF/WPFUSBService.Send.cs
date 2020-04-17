@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text;
 using System.Threading.Tasks;
 using testXamarin.Services;
 
@@ -22,11 +23,11 @@ namespace testXamarin.WPF
 						int offset = 0;
 						int count = input.Length;
 						device.SerialPort.Write(input, offset, count);
-						Console.WriteLine("data '{0}' has been sent to serial port", input);
+                        logger.Info($"device: '{device.PortName}/{device.HWId}' - message: '{Newtonsoft.Json.JsonConvert.SerializeObject(device.MessagesToSend[0])}' - bytes: '{BitConverter.ToString(input)}' has been sent to serial port");
 					}
 					catch (Exception ex)
 					{
-						Console.WriteLine(ex.Message);
+						logger.Error(ex.Message);
 					}
 					finally
 					{

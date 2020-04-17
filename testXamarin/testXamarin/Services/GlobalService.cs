@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 using System.Text;
+using testXamarin.Models;
 using Xamarin.Forms;
 
 namespace testXamarin.Services
@@ -25,10 +26,12 @@ namespace testXamarin.Services
 		public const string FrCulture = "fr";
 		public const string EsCulture = "es";
 		public const string DefaultCulture = EnCulture;
-		#endregion
+        public static readonly List<Language> Languages = new List<Language> { new Language { Name = GlobalService.EnCulture, DisplayName = AppResources.EnglishOpt}, new Language { Name = GlobalService.FrCulture, DisplayName = AppResources.FrenchOpt}, new Language { Name = GlobalService.EsCulture, DisplayName = AppResources.SpanishOpt } };
+        public static readonly Language  DefaultLanguage = new Language { Name = GlobalService.EnCulture, DisplayName = AppResources.EnglishOpt};
+    #endregion
 
-		#region SupportedPlatforms
-		public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
+    #region SupportedPlatforms
+    public static List<string> EssentialsUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
 		public static List<string> BleUnsupportedPlatforms = new List<string> { Device.WPF, Device.macOS };
         public static List<string> WebviewJSUnsupportedPlatforms = new List<string> { Device.WPF };
 		public static List<string> UBBSupportedPlatforms = new List<string> { Device.WPF, Device.UWP, Device.macOS };

@@ -119,22 +119,25 @@ namespace testXamarin.Services
 			return cs;
 		}
 
-		public CollarStatus ParseConnectionInfo(string HWId, Dictionary<string, string> values) {
-			string unitid = values.First(v => v.Key == "UnitId").Value;
-			var hwid = int.Parse(unitid);
-			var @base = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId));
-			var b = collars.Find(c => c.HWId == hwid);
-			b.IsConnected = true;
-			CollarStatus bs = new CollarStatus
-			{
-				CollarNumber = b.CollarNumber,
-				BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
-				IsConnected = b.IsConnected,
-				ConnectedTo = @base.Name,
-				IsGPSConnected = false,
-				Battery = 0,
-				Radio = 0
-			};
+        public CollarStatus ParseConnectionInfo(string HWId, Dictionary<string, string> values) {
+            string unitid = values.First(v => v.Key == "UnitId").Value;
+            var hwid = int.Parse(unitid);
+            var @base = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId));
+            CollarStatus bs = null;
+            if (collars.Exists(c => c.HWId == hwid))
+            { 
+            var b = collars.Find(c => c.HWId == hwid);
+            b.IsConnected = true;
+            bs = new CollarStatus
+            {
+                CollarNumber = b.CollarNumber,
+                BaseNumber = bases.FirstOrDefault(a => a.HWId == uint.Parse(HWId)).BaseNumber,
+                IsConnected = b.IsConnected,
+                ConnectedTo = @base.Name,
+                IsGPSConnected = false,
+                Battery = 0,
+                Radio = 0
+            }; }
 			return bs;
 		}
 
@@ -235,7 +238,8 @@ namespace testXamarin.Services
 							Task.Run(async () =>
 							{
 								await WriteMessageAsync(ba);
-                                logger.Debug($"message {ba.MessagesToSend[0].MessageId} sent for ack");
+                                if (ba.MessagesToSend.Count>0)
+                                logger.Debug($"message {ba.MessagesToSend[0]?.MessageId} sent for ack");
                                 logger.Debug($"{ba.MessagesToSend.Count} messages in queue");
 							});
 						}
@@ -289,7 +293,8 @@ namespace testXamarin.Services
 						{
 							case (byte)BLEModels.Packet.PacketType.ConnectionInfo:
 								CollarStatus bs = ParseConnectionInfo(HWId, values);
-								MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
+                                if (bs != null)
+                                MessagingCenter.Send<IBaseComService, CollarStatus>(this, MessagingCenterService.Items.UpdateCollarStatus.ToString(), bs);
 								break;
 							case (byte)BLEModels.Packet.PacketType.CollarStatus:
 								CollarStatus cs = ParseCollarStatus(HWId, values, out BaseStatus bas);

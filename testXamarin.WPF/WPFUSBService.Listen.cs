@@ -29,8 +29,8 @@ namespace testXamarin.WPF
 			
 			BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out byte[] message, out bufferReceiving);
 			while (message.Count() > 0) {
-				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);
-				Dictionary<string, string> values = pq.GetValues();
+				var pq = BLEModels.Packet.Packet.DeserializeAndValidate(message);                
+                Dictionary<string, string> values = pq.GetValues();
 				byte addr = pq.GetCollar();
 				if (addr == 0)
 				{
@@ -58,7 +58,8 @@ namespace testXamarin.WPF
 							break;
 					}
 				}
-				UpdateLastMessage(ba.HWId, addr);
+                logger.Info($"device: '{sp.PortName}/{ba.HWId}' - message: '{Newtonsoft.Json.JsonConvert.SerializeObject(pq)}' - bytes: '{BitConverter.ToString(message)}' has been received from serial port");
+                UpdateLastMessage(ba.HWId, addr);
 				HandleMessages(message, ba.HWId.ToString());
                 BLEModels.Packet.Packet.GetFirstMessage(bufferReceiving, out message, out bufferReceiving);
             }

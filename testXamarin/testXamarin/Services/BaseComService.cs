@@ -172,11 +172,11 @@ namespace testXamarin.Services
 								logger.Debug($"message {msg.MessageId} dump for timeout");
 							}
 							Task.Run(async () =>
-							{
-								await WriteMessageAsync(d);
+							{								
 								if (d.MessagesToSend.Count > 0)
 								{
-									logger.Debug($"message {d.MessagesToSend[0].MessageId} sent for timeout");
+                                    await WriteMessageAsync(d);
+                                    logger.Debug($"message {d.MessagesToSend[0].MessageId} sent for timeout");
 								}
 								logger.Debug($"{d.MessagesToSend.Count} messages in queue");
 							});
@@ -291,10 +291,10 @@ namespace testXamarin.Services
             {
                 if (disposing)
                 {
-                    Console.WriteLine("Not in destructor, OK to reference other objects");
+                   logger.Debug("Not in destructor, OK to reference other objects");
                 }
                 // perform cleanup for this object
-                Console.WriteLine("Disposing...");
+                logger.Debug("Disposing...");
                 MessagingCenter.Unsubscribe<IWebSocketService, List<Base>>(this, MessagingCenterService.Items.StoreBases.ToString());
                 MessagingCenter.Unsubscribe<IWebSocketService, Base>(this, MessagingCenterService.Items.NewBase.ToString());
                 MessagingCenter.Unsubscribe<IWebSocketService, BaseStatus>(this, MessagingCenterService.Items.UpdateBaseStatus.ToString());
