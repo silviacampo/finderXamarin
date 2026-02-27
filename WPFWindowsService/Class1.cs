@@ -9,12 +9,12 @@ using Xamarin.Forms.Platform.WPF;
 
 namespace WPFWindowsService
 {
-	class Class1
-	{
+	class Class1 : FormsApplicationPage
+    {
 		public Class1()
 		{
-		//Forms.Init();
-		BackGroundSync.Start();
+            Forms.Init();
+            BackGroundSync.Start();
 	}
 	}
 }

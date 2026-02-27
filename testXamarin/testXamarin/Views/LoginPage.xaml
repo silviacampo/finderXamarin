@@ -9,9 +9,10 @@
 			<Frame BackgroundColor="White" HasShadow="False" Opacity="0.9">
 				<StackLayout Orientation="Vertical">
 					<Label Text="{i18n:Translate UsernameLabel}" FontSize="Medium" Margin="20, 10, 0, 0"/>
-					<Entry x:Name="Username" Text="{Binding Username, Mode=OneWayToSource}"    
+                    <Entry x:Name="Username" Text="{Binding Username, Mode=OneWayToSource}"    
                             HeightRequest="40" BackgroundColor="White" 
-                           Margin="20, 10, 0, 0"/>
+                           Margin="20, 10, 0, 0">                        
+                    </Entry>
 					<Label Text="{i18n:Translate PasswordLabel}" FontSize="Medium" Margin="20, 10, 0, 0"/>
                     <Entry x:Name="Password" Text="{Binding Password, Mode=OneWayToSource}"  
                             HeightRequest="40" BackgroundColor="White" 

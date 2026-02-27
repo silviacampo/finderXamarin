@@ -11,6 +11,7 @@ namespace testXamarin.Models
 		[JsonProperty(PropertyName = "hw")]
 		public string HWId { get; set; }
 
+
 		private string name;
 		[JsonProperty(PropertyName = "n")]
 		public string Name

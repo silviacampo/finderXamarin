@@ -35,7 +35,7 @@ namespace testXamarin.ViewModels
 			Languages = GlobalService.Languages;
 			IsMobile = !(Device.RuntimePlatform == Device.WPF || Device.RuntimePlatform == Device.macOS);
 			User = _loginDataStore.GetCredentials();
-            User.Language = User.Language ?? GlobalService.DefaultLanguage; 
+            User.Language = User?.Language ?? GlobalService.DefaultLanguage; 
 
             oldUsername = User?.Username;
 		}
